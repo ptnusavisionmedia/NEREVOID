@@ -1,0 +1,194 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir/materials/metal_dark.tres" id="1_87tb5"]
+[ext_resource type="Material" path="res://assets/nadir/materials/metal.tres" id="2_h50lm"]
+[ext_resource type="Material" path="res://assets/nadir/materials/liquid.tres" id="3_a6fpm"]
+[ext_resource type="Material" path="res://assets/nadir/materials/glass.tres" id="4_kvcqv"]
+[ext_resource type="Material" path="res://assets/nadir/materials/black.tres" id="5_gmd2l"]
+[ext_resource type="Material" path="res://assets/nadir/materials/led_g.tres" id="6_61pye"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pxolq"]
+height = 0.3
+radius = 2.25
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_p86p6"]
+height = 3.9
+radius = 2.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jste7"]
+top_radius = 2.25
+bottom_radius = 2.25
+height = 0.3
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_028es"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.08
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_a43jv"]
+top_radius = 1.97
+bottom_radius = 1.97
+height = 3.51
+radial_segments = 40
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kqbps"]
+top_radius = 2.0
+bottom_radius = 2.0
+height = 3.9
+radial_segments = 40
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ccx5p"]
+top_radius = 2.15
+bottom_radius = 2.15
+height = 0.2
+radial_segments = 24
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_40dgs"]
+inner_radius = 2.005
+outer_radius = 2.055
+rings = 32
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yr2od"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.19999981
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_pcjeh"]
+size = Vector3(0.4, 0.3, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ne6y5"]
+size = Vector3(0.04, 0.04, 0.01)
+
+[node name="tank_l" type="Node3D" unique_id=1012944241]
+
+[node name="Col" type="StaticBody3D" parent="." unique_id=1619012071]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=493310373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("CylinderShape3D_pxolq")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=27146255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+shape = SubResource("CylinderShape3D_p86p6")
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=335182519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+material_override = ExtResource("1_87tb5")
+mesh = SubResource("CylinderMesh_jste7")
+
+[node name="Parafuso" type="MeshInstance3D" parent="." unique_id=272830034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.14, 0.33, 0)
+material_override = ExtResource("2_h50lm")
+mesh = SubResource("CylinderMesh_028es")
+
+[node name="Parafuso2" type="MeshInstance3D" parent="." unique_id=1317575624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5132085, 0.33, 1.5132085)
+material_override = ExtResource("2_h50lm")
+mesh = SubResource("CylinderMesh_028es")
+
+[node name="Parafuso3" type="MeshInstance3D" parent="." unique_id=561725206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3103287e-16, 0.33, 2.14)
+material_override = ExtResource("2_h50lm")
+mesh = SubResource("CylinderMesh_028es")
+
+[node name="Parafuso4" type="MeshInstance3D" parent="." unique_id=1855247988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5132085, 0.33, 1.5132085)
+material_override = ExtResource("2_h50lm")
+mesh = SubResource("CylinderMesh_028es")
+
+[node name="Parafuso5" type="MeshInstance3D" parent="." unique_id=1553978019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.14, 0.33, 2.6206575e-16)
+material_override = ExtResource("2_h50lm")
+mesh = SubResource("CylinderMesh_028es")
+
+[node name="Parafuso6" type="MeshInstance3D" parent="." unique_id=1272757424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5132085, 0.33, -1.5132085)
+material_override = ExtResource("2_h50lm")
+mesh = SubResource("CylinderMesh_028es")
+
+[node name="Parafuso7" type="MeshInstance3D" parent="." unique_id=173651304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9309865e-16, 0.33, -2.14)
+material_override = ExtResource("2_h50lm")
+mesh = SubResource("CylinderMesh_028es")
+
+[node name="Parafuso8" type="MeshInstance3D" parent="." unique_id=1224668781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5132085, 0.33, -1.5132085)
+material_override = ExtResource("2_h50lm")
+mesh = SubResource("CylinderMesh_028es")
+
+[node name="Liquido" type="MeshInstance3D" parent="." unique_id=1578347126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.094, 0)
+material_override = ExtResource("3_a6fpm")
+mesh = SubResource("CylinderMesh_a43jv")
+
+[node name="Vidro" type="MeshInstance3D" parent="." unique_id=616088170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+material_override = ExtResource("4_kvcqv")
+mesh = SubResource("CylinderMesh_kqbps")
+
+[node name="Tampa" type="MeshInstance3D" parent="." unique_id=1927372423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0)
+material_override = ExtResource("1_87tb5")
+mesh = SubResource("CylinderMesh_ccx5p")
+
+[node name="Aro" type="MeshInstance3D" parent="." unique_id=747130334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+material_override = ExtResource("2_h50lm")
+mesh = SubResource("TorusMesh_40dgs")
+
+[node name="Aro2" type="MeshInstance3D" parent="." unique_id=487290432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+material_override = ExtResource("2_h50lm")
+mesh = SubResource("TorusMesh_40dgs")
+
+[node name="Aro3" type="MeshInstance3D" parent="." unique_id=298816523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05, 0)
+material_override = ExtResource("2_h50lm")
+mesh = SubResource("TorusMesh_40dgs")
+
+[node name="Cano" type="MeshInstance3D" parent="." unique_id=1324443201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87758255, 4.5, 0.47942555)
+material_override = ExtResource("1_87tb5")
+mesh = SubResource("CylinderMesh_yr2od")
+
+[node name="Cano2" type="MeshInstance3D" parent="." unique_id=84969741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85398597, 4.5, 0.52029604)
+material_override = ExtResource("1_87tb5")
+mesh = SubResource("CylinderMesh_yr2od")
+
+[node name="Cano3" type="MeshInstance3D" parent="." unique_id=1903554823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023596585, 4.5, -0.9997216)
+material_override = ExtResource("1_87tb5")
+mesh = SubResource("CylinderMesh_yr2od")
+
+[node name="Caixa" type="MeshInstance3D" parent="." unique_id=839229966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 2.28)
+material_override = ExtResource("5_gmd2l")
+mesh = SubResource("BoxMesh_pcjeh")
+
+[node name="CaixaLED" type="MeshInstance3D" parent="." unique_id=1572934213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.5, 2.35)
+material_override = ExtResource("6_61pye")
+mesh = SubResource("BoxMesh_ne6y5")
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=264745071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+light_color = Color(0.3, 1, 0.8, 1)
+light_energy = 0.9
+light_specular = 0.6
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_shadow = 14.0
+distance_fade_length = 8.0
+omni_range = 6.8
+omni_attenuation = 1.3

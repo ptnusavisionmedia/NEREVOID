@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir/materials/rust.tres" id="1_shngv"]
+[ext_resource type="Material" path="res://assets/nadir/materials/metal_dark.tres" id="2_8tvun"]
+[ext_resource type="Material" path="res://assets/nadir/materials/paper.tres" id="3_70cpd"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/streak_a.png" id="4_bs83r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vlq6g"]
+size = Vector3(1.6, 1.2, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wpjtw"]
+size = Vector3(1.6, 1.2, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s5qtc"]
+size = Vector3(0.09, 1.23, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qg431"]
+size = Vector3(1.62, 0.03, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ccosp"]
+size = Vector3(0.18, 1.08, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hfrlt"]
+size = Vector3(0.28, 0.16, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aeyfn"]
+resource_name = "decal"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0.8)
+albedo_texture = ExtResource("4_bs83r")
+metallic_specular = 0.8
+roughness = 0.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_vf4im"]
+size = Vector2(1.44, 0.72)
+
+[node name="crate_m" type="Node3D" unique_id=1665546085]
+
+[node name="Col" type="StaticBody3D" parent="." unique_id=1893580500]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1992501838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_vlq6g")
+
+[node name="Corpo" type="MeshInstance3D" parent="." unique_id=172837384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+material_override = ExtResource("1_shngv")
+mesh = SubResource("BoxMesh_wpjtw")
+
+[node name="Pilar" type="MeshInstance3D" parent="." unique_id=1622119724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.6, -0.56)
+material_override = ExtResource("2_8tvun")
+mesh = SubResource("BoxMesh_s5qtc")
+
+[node name="Pilar2" type="MeshInstance3D" parent="." unique_id=686924230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.6, 0.56)
+material_override = ExtResource("2_8tvun")
+mesh = SubResource("BoxMesh_s5qtc")
+
+[node name="Pilar3" type="MeshInstance3D" parent="." unique_id=449732098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 0.6, -0.56)
+material_override = ExtResource("2_8tvun")
+mesh = SubResource("BoxMesh_s5qtc")
+
+[node name="Pilar4" type="MeshInstance3D" parent="." unique_id=802787416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 0.6, 0.56)
+material_override = ExtResource("2_8tvun")
+mesh = SubResource("BoxMesh_s5qtc")
+
+[node name="FitaA" type="MeshInstance3D" parent="." unique_id=691547128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.21, 0)
+material_override = ExtResource("2_8tvun")
+mesh = SubResource("BoxMesh_qg431")
+
+[node name="FitaB" type="MeshInstance3D" parent="." unique_id=1711719045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.60800004)
+material_override = ExtResource("2_8tvun")
+mesh = SubResource("BoxMesh_ccosp")
+
+[node name="Etiket" type="MeshInstance3D" parent="." unique_id=1832121108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.352, 0.78000003, 0.61200005)
+material_override = ExtResource("3_70cpd")
+mesh = SubResource("BoxMesh_hfrlt")
+
+[node name="Noda" type="MeshInstance3D" parent="." unique_id=1932049730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0.60400003)
+material_override = SubResource("StandardMaterial3D_aeyfn")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_vf4im")

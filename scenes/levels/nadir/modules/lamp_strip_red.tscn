@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir/materials/metal_dark.tres" id="1_jbxkd"]
+[ext_resource type="Material" path="res://assets/nadir/materials/lamp_red.tres" id="2_h22bd"]
+[ext_resource type="Material" path="res://assets/nadir/materials/black.tres" id="3_mpyaj"]
+[ext_resource type="Material" path="res://assets/nadir/materials/metal.tres" id="4_tijwr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_d0mi5"]
+size = Vector3(2, 0.1, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uke8s"]
+size = Vector3(1.84, 0.025, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y5vkx"]
+size = Vector3(0.06, 0.14, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fsmas"]
+size = Vector3(0.08, 0.1, 0.08)
+
+[node name="lamp_strip_red" type="Node3D" unique_id=1840268853]
+
+[node name="Carcasa" type="MeshInstance3D" parent="." unique_id=1728787727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+material_override = ExtResource("1_jbxkd")
+mesh = SubResource("BoxMesh_d0mi5")
+
+[node name="Diff" type="MeshInstance3D" parent="." unique_id=831847506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
+material_override = ExtResource("2_h22bd")
+mesh = SubResource("BoxMesh_uke8s")
+
+[node name="TutupA" type="MeshInstance3D" parent="." unique_id=2007803917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.06, 0)
+material_override = ExtResource("3_mpyaj")
+mesh = SubResource("BoxMesh_y5vkx")
+
+[node name="TutupB" type="MeshInstance3D" parent="." unique_id=1141642021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.06, 0)
+material_override = ExtResource("3_mpyaj")
+mesh = SubResource("BoxMesh_y5vkx")
+
+[node name="BrakA" type="MeshInstance3D" parent="." unique_id=1567036935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.05, 0)
+material_override = ExtResource("4_tijwr")
+mesh = SubResource("BoxMesh_fsmas")
+
+[node name="BrakB" type="MeshInstance3D" parent="." unique_id=2135997700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.05, 0)
+material_override = ExtResource("4_tijwr")
+mesh = SubResource("BoxMesh_fsmas")
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=6837225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+light_color = Color(1, 0.1, 0.06, 1)
+light_energy = 1.7
+light_specular = 0.6
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_shadow = 14.0
+distance_fade_length = 8.0
+omni_range = 4.6
+omni_attenuation = 1.3

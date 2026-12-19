@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c2ump3ijhwqq0"]
+
+[ext_resource type="Texture2D" uid="uid://b0oo6nvg6wk5u" path="res://assets/nadir/textures/yellow_a.png" id="1_w7046"]
+[ext_resource type="Texture2D" uid="uid://y7brbfy12fi0" path="res://assets/nadir/textures/yellow_n.png" id="2_338ur"]
+
+[resource]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.92, 0.88, 0.8, 1)
+albedo_texture = ExtResource("1_w7046")
+metallic = 0.05
+roughness = 0.7
+normal_enabled = true
+normal_texture = ExtResource("2_338ur")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

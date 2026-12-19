@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir/materials/wall_dark.tres" id="1_sqe7x"]
+[ext_resource type="Material" path="res://assets/nadir/materials/metal_dark.tres" id="2_01cia"]
+[ext_resource type="Material" path="res://assets/nadir/materials/black.tres" id="3_7sb7n"]
+[ext_resource type="Material" path="res://assets/nadir/materials/screen_g.tres" id="4_00u4v"]
+[ext_resource type="Material" path="res://assets/nadir/materials/led_a.tres" id="5_baer2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7l0fy"]
+size = Vector3(0.7, 1, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2qmke"]
+size = Vector3(0.7, 1, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rj40j"]
+size = Vector3(0.76, 0.06, 0.56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5k5qr"]
+size = Vector3(0.7, 0.45, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ocues"]
+size = Vector3(0.62, 0.37, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m2324"]
+size = Vector3(0.14, 0.04, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iqh78"]
+size = Vector3(0.02, 0.01, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_krrst"]
+size = Vector3(0.36, 0.02, 0.14)
+
+[node name="terminal_rec" type="Node3D" unique_id=1619750630]
+
+[node name="Col" type="StaticBody3D" parent="." unique_id=1017517025]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=603299305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_7l0fy")
+
+[node name="Pedestal" type="MeshInstance3D" parent="." unique_id=1802979477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = ExtResource("1_sqe7x")
+mesh = SubResource("BoxMesh_2qmke")
+
+[node name="Tampo" type="MeshInstance3D" parent="." unique_id=158734663]
+transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 1.04, 0.05)
+material_override = ExtResource("2_01cia")
+mesh = SubResource("BoxMesh_rj40j")
+
+[node name="Tela" type="MeshInstance3D" parent="." unique_id=2105062319]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0, 1.45, -0.12)
+material_override = ExtResource("3_7sb7n")
+mesh = SubResource("BoxMesh_5k5qr")
+
+[node name="TelaE" type="MeshInstance3D" parent="." unique_id=754287586]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0, 1.45, -0.09)
+material_override = ExtResource("4_00u4v")
+mesh = SubResource("BoxMesh_ocues")
+
+[node name="Leitor" type="MeshInstance3D" parent="." unique_id=1662228799]
+transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0.22, 1.1, 0.2)
+material_override = ExtResource("3_7sb7n")
+mesh = SubResource("BoxMesh_m2324")
+
+[node name="LeitorLED" type="MeshInstance3D" parent="." unique_id=1185284432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1.125, 0.2)
+material_override = ExtResource("5_baer2")
+mesh = SubResource("BoxMesh_iqh78")
+
+[node name="Teclado" type="MeshInstance3D" parent="." unique_id=922116434]
+transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, -0.1, 1.1, 0.22)
+material_override = ExtResource("3_7sb7n")
+mesh = SubResource("BoxMesh_krrst")

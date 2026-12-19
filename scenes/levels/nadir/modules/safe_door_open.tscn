@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir/materials/metal_dark.tres" id="1_0r2hi"]
+[ext_resource type="Material" path="res://assets/nadir/materials/metal.tres" id="2_rkcix"]
+[ext_resource type="Material" path="res://assets/nadir/materials/black.tres" id="3_qdgp1"]
+[ext_resource type="Material" path="res://assets/nadir/materials/led_g.tres" id="4_owubc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7768l"]
+size = Vector3(1.8, 2, 0.14)
+
+[sub_resource type="TorusMesh" id="TorusMesh_sn133"]
+inner_radius = 0.235
+outer_radius = 0.285
+rings = 32
+ring_segments = 10
+
+[sub_resource type="BoxMesh" id="BoxMesh_kpjfn"]
+size = Vector3(0.16, 0.22, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ne6y5"]
+size = Vector3(0.04, 0.04, 0.01)
+
+[node name="safe_door_open" type="Node3D" unique_id=1213925565]
+
+[node name="Porta" type="Node3D" parent="." unique_id=24461429]
+transform = Transform3D(-0.24192187, 0, -0.9702957, 0, 1, 0, 0.9702957, 0, -0.24192187, -0.95, 1.1, 0.46)
+
+[node name="Folha" type="MeshInstance3D" parent="Porta" unique_id=190337309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, 0)
+material_override = ExtResource("1_0r2hi")
+mesh = SubResource("BoxMesh_7768l")
+
+[node name="Roda" type="MeshInstance3D" parent="Porta" unique_id=2111668091]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.95, 0, 0.1)
+material_override = ExtResource("2_rkcix")
+mesh = SubResource("TorusMesh_sn133")
+
+[node name="Leitor" type="MeshInstance3D" parent="Porta" unique_id=1468175086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.5, 0.08)
+material_override = ExtResource("3_qdgp1")
+mesh = SubResource("BoxMesh_kpjfn")
+
+[node name="LeitorLED" type="MeshInstance3D" parent="Porta" unique_id=1762714064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.58, 0.1)
+material_override = ExtResource("4_owubc")
+mesh = SubResource("BoxMesh_ne6y5")

@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir/materials/metal_dark.tres" id="1_rhja3"]
+[ext_resource type="Material" path="res://assets/nadir/materials/wall_c.tres" id="2_cte1s"]
+[ext_resource type="Material" path="res://assets/nadir/materials/metal.tres" id="3_ncn3x"]
+[ext_resource type="Material" path="res://assets/nadir/materials/metal_light.tres" id="4_4biju"]
+[ext_resource type="Material" path="res://assets/nadir/materials/screen_a.tres" id="5_fa4tr"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_48abn"]
+height = 0.1
+radius = 0.3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n0c4p"]
+height = 1.0
+radius = 0.16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ebisv"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r145w"]
+top_radius = 0.16
+bottom_radius = 0.16
+height = 1.0
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5y10k"]
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.08
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_8ganr"]
+size = Vector3(0.07, 0.4, 0.07)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_niloj"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.05
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4pmhc"]
+top_radius = 0.085
+bottom_radius = 0.085
+height = 0.01
+radial_segments = 14
+rings = 1
+
+[node name="valve_stem" type="Node3D" unique_id=1005253210]
+
+[node name="Col" type="StaticBody3D" parent="." unique_id=1468574456]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=41533500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("CylinderShape3D_48abn")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=407737010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("CylinderShape3D_n0c4p")
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=1904396537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = ExtResource("1_rhja3")
+mesh = SubResource("CylinderMesh_ebisv")
+
+[node name="Corpo" type="MeshInstance3D" parent="." unique_id=898573168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+material_override = ExtResource("2_cte1s")
+mesh = SubResource("CylinderMesh_r145w")
+
+[node name="Flange" type="MeshInstance3D" parent="." unique_id=612328200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+material_override = ExtResource("1_rhja3")
+mesh = SubResource("CylinderMesh_5y10k")
+
+[node name="Haste" type="MeshInstance3D" parent="." unique_id=233674611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+material_override = ExtResource("3_ncn3x")
+mesh = SubResource("BoxMesh_8ganr")
+
+[node name="Manometro" type="MeshInstance3D" parent="." unique_id=1116259583]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.75, 0.17)
+material_override = ExtResource("4_4biju")
+mesh = SubResource("CylinderMesh_niloj")
+
+[node name="MostradorM" type="MeshInstance3D" parent="." unique_id=1213104464]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.75, 0.2)
+material_override = ExtResource("5_fa4tr")
+mesh = SubResource("CylinderMesh_4pmhc")

@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c1c5k7qpmbnst"]
+
+[ext_resource type="Texture2D" uid="uid://d1fyd37trop5q" path="res://assets/nadir/textures/plate_a.png" id="1_utgcw"]
+[ext_resource type="Texture2D" uid="uid://kt2cfortwb8w" path="res://assets/nadir/textures/plate_n.png" id="2_0r36o"]
+
+[resource]
+albedo_color = Color(0.55, 0.65, 0.7, 1)
+albedo_texture = ExtResource("1_utgcw")
+metallic = 0.5
+roughness = 0.12
+normal_enabled = true
+normal_texture = ExtResource("2_0r36o")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

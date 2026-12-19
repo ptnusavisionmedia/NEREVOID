@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir/materials/paper.tres" id="1_pvt08"]
+[ext_resource type="Material" path="res://assets/nadir/materials/lamp_red.tres" id="2_yk7jc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pcjeh"]
+size = Vector3(0.4, 0.3, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6jcuq"]
+size = Vector3(0.18, 0.05, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s5k5p"]
+size = Vector3(0.05, 0.18, 0.01)
+
+[node name="med_box" type="Node3D" unique_id=189192247]
+
+[node name="Caixa" type="MeshInstance3D" parent="." unique_id=1992391081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+material_override = ExtResource("1_pvt08")
+mesh = SubResource("BoxMesh_pcjeh")
+
+[node name="CruzA" type="MeshInstance3D" parent="." unique_id=4315403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.115)
+material_override = ExtResource("2_yk7jc")
+mesh = SubResource("BoxMesh_6jcuq")
+
+[node name="CruzB" type="MeshInstance3D" parent="." unique_id=1965555262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.115)
+material_override = ExtResource("2_yk7jc")
+mesh = SubResource("BoxMesh_s5k5p")

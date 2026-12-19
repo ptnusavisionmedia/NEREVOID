@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir/materials/metal_dark.tres" id="1_i03ic"]
+[ext_resource type="Material" path="res://assets/nadir/materials/black.tres" id="2_na8f6"]
+[ext_resource type="Material" path="res://assets/nadir/materials/led_g.tres" id="3_alsch"]
+[ext_resource type="Material" path="res://assets/nadir/materials/led_r.tres" id="4_qhumb"]
+[ext_resource type="Material" path="res://assets/nadir/materials/metal.tres" id="5_yboev"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jb4yw"]
+size = Vector3(1.3, 0.05, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1bere"]
+size = Vector3(1.3, 0.4, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ngpki"]
+size = Vector3(0.09, 0.22, 0.06)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fkare"]
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.18
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_orsvg"]
+size = Vector3(0.02, 0.02, 0.005)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bdj4j"]
+size = Vector3(0.1, 0.06, 0.1)
+
+[node name="radio_charger" type="Node3D" unique_id=205402444]
+
+[node name="Rak" type="MeshInstance3D" parent="." unique_id=217018154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.12)
+material_override = ExtResource("1_i03ic")
+mesh = SubResource("BoxMesh_jb4yw")
+
+[node name="Punggung" type="MeshInstance3D" parent="." unique_id=504023834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.01)
+material_override = ExtResource("2_na8f6")
+mesh = SubResource("BoxMesh_1bere")
+
+[node name="Radio" type="MeshInstance3D" parent="." unique_id=1932420555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.14, 0.1)
+material_override = ExtResource("2_na8f6")
+mesh = SubResource("BoxMesh_ngpki")
+
+[node name="Antena" type="MeshInstance3D" parent="." unique_id=133697552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 0.32, 0.1)
+material_override = ExtResource("2_na8f6")
+mesh = SubResource("CylinderMesh_fkare")
+
+[node name="LED" type="MeshInstance3D" parent="." unique_id=2083758695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.2, 0.135)
+material_override = ExtResource("3_alsch")
+mesh = SubResource("BoxMesh_orsvg")
+
+[node name="Radio2" type="MeshInstance3D" parent="." unique_id=718403470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.14, 0.1)
+material_override = ExtResource("2_na8f6")
+mesh = SubResource("BoxMesh_ngpki")
+
+[node name="Antena2" type="MeshInstance3D" parent="." unique_id=1178195002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.32, 0.1)
+material_override = ExtResource("2_na8f6")
+mesh = SubResource("CylinderMesh_fkare")
+
+[node name="LED2" type="MeshInstance3D" parent="." unique_id=115524666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.2, 0.135)
+material_override = ExtResource("4_qhumb")
+mesh = SubResource("BoxMesh_orsvg")
+
+[node name="Radio3" type="MeshInstance3D" parent="." unique_id=912090491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0.1)
+material_override = ExtResource("2_na8f6")
+mesh = SubResource("BoxMesh_ngpki")
+
+[node name="Antena3" type="MeshInstance3D" parent="." unique_id=118134838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.32, 0.1)
+material_override = ExtResource("2_na8f6")
+mesh = SubResource("CylinderMesh_fkare")
+
+[node name="LED3" type="MeshInstance3D" parent="." unique_id=1376057905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.135)
+material_override = ExtResource("3_alsch")
+mesh = SubResource("BoxMesh_orsvg")
+
+[node name="Radio4" type="MeshInstance3D" parent="." unique_id=1483774706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.14, 0.1)
+material_override = ExtResource("2_na8f6")
+mesh = SubResource("BoxMesh_ngpki")
+
+[node name="Antena4" type="MeshInstance3D" parent="." unique_id=438246106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.32, 0.1)
+material_override = ExtResource("2_na8f6")
+mesh = SubResource("CylinderMesh_fkare")
+
+[node name="LED4" type="MeshInstance3D" parent="." unique_id=689751130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.2, 0.135)
+material_override = ExtResource("3_alsch")
+mesh = SubResource("BoxMesh_orsvg")
+
+[node name="Steker" type="MeshInstance3D" parent="." unique_id=847040068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.06, 0.12)
+material_override = ExtResource("5_yboev")
+mesh = SubResource("BoxMesh_bdj4j")

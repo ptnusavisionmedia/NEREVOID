@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir/materials/lamp_red.tres" id="1_rkdwm"]
+[ext_resource type="Material" path="res://assets/nadir/materials/metal.tres" id="2_6o0pk"]
+[ext_resource type="Material" path="res://assets/nadir/materials/metal_dark.tres" id="3_rao1h"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2rfry"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.5
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1e5yl"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.08
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_rr5ma"]
+size = Vector3(0.2, 0.5, 0.03)
+
+[node name="fire_ext" type="Node3D" unique_id=555103385]
+
+[node name="Corpo" type="MeshInstance3D" parent="." unique_id=1430888732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.1)
+material_override = ExtResource("1_rkdwm")
+mesh = SubResource("CylinderMesh_2rfry")
+
+[node name="Valvula" type="MeshInstance3D" parent="." unique_id=901627497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.1)
+material_override = ExtResource("2_6o0pk")
+mesh = SubResource("CylinderMesh_1e5yl")
+
+[node name="Suporte" type="MeshInstance3D" parent="." unique_id=358251046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+material_override = ExtResource("3_rao1h")
+mesh = SubResource("BoxMesh_rr5ma")

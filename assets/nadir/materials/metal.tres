@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bgdl7nwrsihwc"]
+
+[ext_resource type="Texture2D" uid="uid://ev5wwt8k682m" path="res://assets/nadir/textures/metal_a.png" id="1_cruvg"]
+[ext_resource type="Texture2D" uid="uid://d6370lgp1hqw" path="res://assets/nadir/textures/metal_n.png" id="2_mkctq"]
+
+[resource]
+albedo_texture = ExtResource("1_cruvg")
+metallic = 0.8
+roughness = 0.45
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_mkctq")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

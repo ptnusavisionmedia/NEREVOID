@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cs04rw8s05qqa"]
+
+[ext_resource type="Script" uid="uid://cll34roacxalm" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/levels/nadir/stasiun_nadir.tscn" id="2_nadir"]
+[ext_resource type="Script" uid="uid://odc6rsf5xfkt" path="res://scripts/game/level.gd" id="3_level"]
+
+[sub_resource type="CapsuleShape3D" id="player_shape"]
+
+[node name="Main" type="Node3D" unique_id=2089301138]
+
+[node name="StasiunNadir" parent="." unique_id=1945461069 instance=ExtResource("2_nadir")]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=439232397]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -27, 1.15, 12)
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1763017116]
+shape = SubResource("player_shape")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=404633635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=967755716]
+
+[node name="Gameplay" type="Node3D" parent="." unique_id=739726410]
+script = ExtResource("3_level")
