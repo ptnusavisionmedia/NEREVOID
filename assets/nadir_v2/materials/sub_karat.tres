@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/rust_a.png" id="1_cu33j"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/rust_n.png" id="2_g03qn"]
+
+[resource]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_cu33j")
+metallic = 0.45
+roughness = 0.88
+normal_enabled = true
+normal_texture = ExtResource("2_g03qn")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

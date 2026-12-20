@@ -1,0 +1,130 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+======== bagian kendali
+== kendali: dua input serentak, interaksi berulang, tahan, fokus, ambang terhalang, klik basi
+  [snapshot CP0]
+rute A mode 1: 53 langkah, CP0 pos=(-27.0, -0.049, 12.0)
+  OK  A02_POS                         Pos dikenali. J01 tersedia di jurnal.  -> T=T02 CP=CP0 k=0
+  OK  A03_UJI        tes              Tes dinding dok: debu jatuh di sisi bunyi, Perayap bergerak   -> T=T02 CP=CP0 k=0 (tdk diterapkan)
+  OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
+  [snapshot CP1]
+  OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
+  OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  [MATI #1] cp=CP1 hp=0
+GAGAL JALAN AB_BAWAH/: mati
+GAGAL JALAN AB_BAWAH/: waktu habis
+  taktik: mundur ke titik aman (1.0, 0.0, 5.5) lalu menunggu 9 dtk
+  [MATI #2] cp=CP1 hp=0
+GAGAL JALAN AB_BAWAH/: mati
+GAGAL JALAN AB_BAWAH/: waktu habis
+  taktik: mundur ke titik aman (1.0, 0.0, 5.5) lalu menunggu 9 dtk
+  [snapshot CP2]
+  OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
+  OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
+  OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      lampu            Lampu kerja ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
+  [snapshot CP3]
+  OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi kaca sel.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+  [snapshot CP4]
+  OK  B04_AMBANG                        -> T=T13 CP=CP4 k=2
+  OK  B04_KARTU                       Teks Ratih dikenali tetap menyala.  -> T=T14 CP=CP4 k=2
+  OK  B04_JAM        pakai_stasiun    Pita motor pindah ke 02.11. Cap asli tetap terlihat.  -> T=T15 CP=CP4 k=2
+  OK  B04_SEBAB      pompa            Pratinjau urutan 02.11 → 02.12 → 02.16.  -> T=T16 CP=CP4 k=2
+  OK  B04_EKSPOR     salin            Tiga pita diberi centang. J09 tersimpan. Pengikat dudukan te  -> T=T17 CP=CP4 k=2
+  OK  B04_KOPER                       J10 tersimpan. Akses gudang terbuka.  -> T=T18 CP=CP4 k=3
+  OK  B05_AMBANG                        -> T=T18 CP=CP4 k=3
+  OK  B05_AKTUATOR                    J11 tersimpan. Akses BC aktif.  -> T=T19 CP=CP4 k=3
+  [snapshot CP5]
+  OK  BC_BORDES                       Bordes atas BC dicapai.  -> T=T19 CP=CP5 k=3
+  OK  C01_CATWALK                     J12 dan J13 tersimpan. Tanda roda menyala di cabang utara.  -> T=T20 CP=CP5 k=3
+  OK  C01_POROS                       Roda terlihat pada poros. Panah aliran siap diputar.  -> T=T21 CP=CP5 k=3
+  OK  C01_ALIRAN     ke_bak           Pita pada kaca bergerak ke bak. Tombol motor siap.  -> T=T22 CP=CP5 k=3
+  OK  C01_MOTOR                       Motor bergerak. Arah dikunci. Permukaan air mulai turun.  -> T=T23 CP=CP5 k=3
+  [snapshot CP5B]
+  OK  C01_LEPAS      siku1            Siku 1 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      siku2            Siku 2 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      bypass           TEKANAN LEPAS, uap mati, air turun lagi.  -> T=T25 CP=CP5B k=3
+  [snapshot s02_sebelum_pintu]
+  [snapshot CP6]
+  OK  C02_SEGEL      periksa          C02 sudah terbuka dan kering.  -> T=T26 CP=CP6 k=4 (tdk diterapkan)
+  OK  C02_KAMERA     lihat            J15 tersimpan. Denah menunjukkan letak panel, palka dan kait  -> T=T27 CP=CP6 k=4
+  OK  C03_AMBANG                        -> T=T27 CP=CP6 k=4
+  OK  C03_AKTUATOR                    Lampu motor menyala. Pegangan rel kini aktif.  -> T=T28 CP=CP6 k=4
+  OK  C03_KAIT                        Lengan rak terbuka. Kait bebas. Koper masih harus dikunci di  -> T=T28 CP=CP6 k=4
+  OK  C03_PEMUKUL    utara            Pemukul utara berdenyut dua kali. Tidak ada yang menanggapi.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  OK  C03_REL                         Rel mulai bergerak. Garis belang menandai zona sapuan.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  [snapshot CP7]
+  [snapshot cp7_bebas]
+  [snapshot CP8]
+  OK  C03_PALKA                       Kait bebas • Kunci koper di rak kabin. Belum berangkat.  -> T=T32 CP=CP8 k=4
+  OK  C04_AMBANG                      Kamu sudah di kabin NADIR-2.  -> T=T32 CP=CP8 k=4 (tdk diterapkan)
+  OK  C04_KUNCI      kunci            Dua kait tertutup dan dua tanda kunci muncul.  -> T=T33 CP=CP8 k=4
+  [snapshot cp8_kunci]
+  OK  C04_LUNCUR     luncurkan        Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T33 CP=CP8 k=4 (tdk diterapkan)
+  konfirmasi akhir E01: true akhir=E01
+LULUS  rute A: semua langkah tuntas
+LULUS  rute A: akhir E01
+LULUS  rute A: E03 tidak diberikan
+rute A mode 1: akhir=E01+ mati=2 muat=2 elak=4538 perban=0 hp=40 cp=CP8 | bab(dtk permainan)={ "1": 18.1, "2": 311.8, "3": 28.7, "4": 63.6, "5": 52.4, "0": 0.0 } | slot pernah hadir 6 ["A03-02", "A05a-01", "B01-03", "B01-04", "B03-03", "C03-01"]; maks aktif 3, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 13 kali; status sesi { "A03-02": "selesai", "A05a-01": "selesai", "B01-03": "selesai", "B01-04": "selesai", "B03-03": "selesai", "B03-04": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-03": "selesai", "C03-01": "hadir" }
+LULUS  rute A: tanpa aksi ditolak yang mengubah status
+LULUS  rute A: simpanan akhir lolos invarian
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 9, "cp": "CP2", "galat_generasi": [] }
+LULUS  modul diambil
+GAGAL  dua input serentak + 10 ketukan cepat: tepat satu transaksi (revisi +1)  12 -> 14
+LULUS  permintaan ke sesi dibatasi jeda 0,3 dtk (3)
+LULUS  J05 tepat sekali
+LULUS  tombol ditahan 3 dtk: satu permintaan, tidak mengulang
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 6, "cp": "CP1", "galat_generasi": [] }
+  macet: tabrak [] wp=(-5.125, 0.250004, 12.5) idx=2 makhluk=[] | v=(-0.03631, 0.0, 2.99978) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=3.13
+GAGAL JALAN A03_SEKAT/tutup: macet di (-5.10, -0.05, 10.37) tujuan (-10.10, 0.00, 14.90) path=14
+GAGAL  sekat dok terhalang tubuh: ditolak tanpa transaksi  { "ok": false, "sebab": "macet di (-5.10, -0.05, 10.37) tujuan (-10.10, 0.00, 14.90) path=14", "tahap": "jalan" }
+GAGAL  pesan Ambang terhalang ditampilkan  
+  macet: tabrak [] wp=(-5.125, 0.250004, 9.950001) idx=1 makhluk=[] | v=(0.032166, 0.0, -2.999828) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-0.01
+GAGAL JALAN A03_SEKAT/tutup: macet di (-5.13, -0.05, 10.57) tujuan (-10.10, 0.00, 14.90) path=14
+GAGAL  sekat dok menutup setelah kosong  terbuka
+GAGAL  visual sekat tertutup mengikuti sesi  
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 60, "cp": "CP6", "galat_generasi": [] }
+  macet: tabrak [] wp=(12.14, -13.85, 11.67) idx=3 makhluk=[] | v=(-0.073722, 0.0, 0.030173) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=1.93
+GAGAL JALAN C03_AKTUATOR/: macet di (12.78, -14.05, 11.52) tujuan (38.00, -14.00, 10.40) path=41
+  macet: tabrak ["/root/MainV2/StasiunNadir/DekC/C02_LORONG_DRAINASE/Col@(13.00445, -13.49902, 12.0) n=(-0.630698, 0.0, -0.776029)"] wp=(14.76, -13.85, 11.67) idx=4 makhluk=[] | v=(0.834197, 0.0, -0.677973) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-1.59
+GAGAL JALAN C03_REL/: macet di (12.68, -14.05, 11.62) tujuan (38.00, -14.00, 11.80) path=39
+GAGAL  rel terhalang awal: ditolak, aktuator tetap terpasang  
+  macet: tabrak ["/root/MainV2/StasiunNadir/DekC/C02_LORONG_DRAINASE/Col@(13.00362, -13.49902, 12.0) n=(-0.698949, 0.0, -0.715171)"] wp=(14.76, -13.85, 11.67) idx=2 makhluk=[] | v=(0.982195, 0.0, -0.959917) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-1.57
+GAGAL JALAN C03_REL/: macet di (12.65, -14.05, 11.65) tujuan (38.00, -14.00, 11.80) path=37
+LULUS  rel terhalang di tengah gerak: kembali ke awal, status tetap awal
+GAGAL  aktuator tetap terpasang setelah rel gagal  
+  macet: tabrak ["/root/MainV2/StasiunNadir/DekC/C02_LORONG_DRAINASE/Col@(13.00386, -13.49902, 12.0) n=(-0.690602, 0.0, -0.723235)"] wp=(14.76, -13.85, 11.67) idx=3 makhluk=[] | v=(0.70766, 0.0, -0.675731) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-1.57
+GAGAL JALAN C03_REL/: macet di (12.65, -14.05, 11.65) tujuan (38.00, -14.00, 11.80) path=38
+GAGAL  rel maju sesudah kosong; palka terbuka  awal
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 68, "cp": "CP8", "galat_generasi": [] }
+  OK  C04_LUNCUR     luncurkan        Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T33 CP=CP8 k=4 (tdk diterapkan)
+LULUS  dialog luncur terbuka lewat dunia
+LULUS  panel keputusan tampil dari sinyal sesi
+LULUS  fokus awal pada Batal
+LULUS  klik terlalu cepat sesudah panel muncul tidak meluncurkan
+LULUS  hilang fokus: dialog ditutup, tidak ada peluncuran
+LULUS  konfirmasi tanpa dialog/token sah ditolak
+LULUS  layar keputusan dapat dibuka kembali (tidak macet)
+LULUS  darurat tidak tersedia setelah koper terkunci
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 21, "cp": "CP3", "galat_generasi": [] }
+LULUS  buka jurnal: dunia dan ancaman beku
+LULUS  tutup panel: dunia berjalan lagi
+== gabungan seluruh run
+tujuan T01-T34 yang pernah aktif: 31/34 kurang: ["T30", "T31", "T34"]
+jurnal terbuka: 17/23 kurang: ["J17", "P01", "P02", "P03", "E02", "E03"]
+rute A mode 1: akhir=E01+ mati=2 muat=2 elak=4538 perban=0 hp=40 cp=CP8 | bab(dtk permainan)={ "1": 18.1, "2": 311.8, "3": 28.7, "4": 63.6, "5": 52.4, "0": 0.0 } | slot pernah hadir 6 ["A03-02", "A05a-01", "B01-03", "B01-04", "B03-03", "C03-01"]; maks aktif 3, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 13 kali; status sesi { "A03-02": "selesai", "A05a-01": "selesai", "B01-03": "selesai", "B01-04": "selesai", "B03-03": "selesai", "B03-04": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-03": "selesai", "C03-01": "hadir" }
+--- LULUS=20 GAGAL=8 TERHALANG=0 BELUM=0 (216.9 dtk nyata)
+exit 1

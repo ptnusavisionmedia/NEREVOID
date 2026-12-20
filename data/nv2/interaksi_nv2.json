@@ -1,0 +1,401 @@
+{
+  "versi": "2.2",
+  "bahasa": "id",
+  "keterangan": "Aturan untuk perancang. Gunakan tujuan_nv2.json untuk teks layar. Titik berarti ID semantik, bukan nama node wajib. Lanjut berisi kemungkinan, bukan urutan eksekusi. JEJAK memilih T10, T11 atau T12 yang belum ditemukan, lalu T13 jika kartu belum dipindai atau T14 jika sudah.",
+  "interaksi": [
+    {
+      "id": "T01",
+      "titik": "A02_POS",
+      "lokasi": "A02 · pintu pos di timur dok, lambang perisai",
+      "aksi": "Masuk lewat pintu pos.",
+      "umpan_balik": "Pos dikenali. J01 tersedia di jurnal.",
+      "pemulihan": "Jika berbalik ke A01, tanda ke simpang tetap ada.",
+      "lanjut": [
+        "T02"
+      ]
+    },
+    {
+      "id": "T02",
+      "titik": "A03_PILAR",
+      "lokasi": "A03 · pilar simpang dari A03a atau A03r",
+      "aksi": "Dekati simpang. Bisa lewat jalur servis atau sekat.",
+      "umpan_balik": "Radio putus sekali. J02, lampu DOK padam, kondisi 1.",
+      "pemulihan": "Sekat tertutup? Kembali ke pos dan gunakan lorong servis. Kematian Perayap tidak mematikan pemicu.",
+      "lanjut": [
+        "T03"
+      ]
+    },
+    {
+      "id": "T03",
+      "titik": "A04_KONTROL",
+      "lokasi": "A04 · konsol tapal kuda atau panel pintu timur",
+      "aksi": "Buka status dok lalu pilih Tampilkan kendaraan tersedia.",
+      "umpan_balik": "NADIR-2 terlihat. J03 tersalin, pintu timur dan CP1 aktif saat aman.",
+      "pemulihan": "Tutup sebelum siluet muncul? Panel timur melanjutkan langkah yang belum selesai.",
+      "lanjut": [
+        "T04"
+      ]
+    },
+    {
+      "id": "T04",
+      "titik": "AB_BAWAH",
+      "lokasi": "AB · ujung lorong timur, bordes bawah bertanda BENGKEL",
+      "aksi": "Masuk poros dan turuni kedua lintasan tangga.",
+      "umpan_balik": "CP2. Gambar modul dan roda muncul bersama tujuan pertama.",
+      "pemulihan": "Di ceruk A05, arahkan panah kembali ke lorong dan belokan menuju AB.",
+      "lanjut": [
+        "T05"
+      ]
+    },
+    {
+      "id": "T05",
+      "titik": "B01_MODUL",
+      "lokasi": "B01 · rak selatan, dudukan persegi di dekat motor",
+      "aksi": "Ambil modul daya.",
+      "umpan_balik": "Lampu dudukan padam. Modul tercatat. J05 jika ini barang pertama.",
+      "pemulihan": "Jika roda sudah dibawa, lewati T06. Bila kedua barang hilang dari rak, periksa inventaris dan soket.",
+      "lanjut": [
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "T06",
+      "titik": "B01_RODA",
+      "lokasi": "B01 · rak selatan, tanda roda P-03",
+      "aksi": "Ambil roda katup.",
+      "umpan_balik": "Rak kosong, ikon roda terisi. J05 jika belum disalin.",
+      "pemulihan": "Jika diambil lebih dulu, arahkan ke modul. Bila modul terpasang, arahkan ke panel.",
+      "lanjut": [
+        "T05",
+        "T07",
+        "T08"
+      ]
+    },
+    {
+      "id": "T07",
+      "titik": "B02_SOKET",
+      "lokasi": "B02 · kabinet di pertemuan kisi dan karet",
+      "aksi": "Pasang modul satu kali.",
+      "umpan_balik": "Tiga petak daya siap. Uji otomatis K-2 dan J04 bila belum dicoba.",
+      "pemulihan": "Roda tertinggal? Modul terkunci aman. Ikuti penanda kembali ke rak.",
+      "lanjut": [
+        "T06",
+        "T08"
+      ]
+    },
+    {
+      "id": "T08",
+      "titik": "B02_PANEL",
+      "lokasi": "B02 · panel beban di atas soket",
+      "aksi": "Aktifkan Pintu lab dan satu bantuan lalu pilih Alirkan daya.",
+      "umpan_balik": "Tiga petak terisi. Nama bantuan, garis ke LAB dan pintu aktif. Kondisi 2.",
+      "pemulihan": "Empat petak? Tawarkan Tukar. Roda belum dibawa? Simpan susunan, tampilkan T06. Jangan habiskan bantuan.",
+      "lanjut": [
+        "T06",
+        "T09"
+      ]
+    },
+    {
+      "id": "T09",
+      "titik": "B03_GALERI",
+      "lokasi": "B03 · sisi aman di balik pintu LAB",
+      "aksi": "Masuki galeri sampai melewati ambang.",
+      "umpan_balik": "CP3 saat aman. Denah tiga alat menampilkan Jejak 0/3 saat baru datang.",
+      "pemulihan": "Bila pintu sedang menunggu tubuh, jangan jepit pemain. Pintu bisa dibuka kembali dari lab.",
+      "lanjut": [
+        "T10",
+        "T11",
+        "T12"
+      ]
+    },
+    {
+      "id": "T10",
+      "titik": "B03_MOTOR",
+      "lokasi": "B03 · terminal P-03 di timur galeri",
+      "aksi": "Pilih Salin pita motor.",
+      "umpan_balik": "J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan stiker +7 tersimpan.",
+      "pemulihan": "Jika telah disalin, tampilkan Baca ulang. Pertahankan bukti lain.",
+      "lanjut": [
+        "JEJAK"
+      ]
+    },
+    {
+      "id": "T11",
+      "titik": "B03_TANGKI",
+      "lokasi": "B03 · pelat bengkok pada pangkal tangki besar",
+      "aksi": "Buka pelindung rekaman lalu pilih Salin.",
+      "umpan_balik": "J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.",
+      "pemulihan": "Ubah posisi sekat dari tuas terlindung atau tunggu lintasan bebas. Penutup terbuka tetap terbuka.",
+      "lanjut": [
+        "JEJAK"
+      ]
+    },
+    {
+      "id": "T12",
+      "titik": "B03_KACA",
+      "lokasi": "B03 · kotak di sebelah kaca BARAT menghadap B06",
+      "aksi": "Pilih Salin rekaman K-2 dari sisi lab.",
+      "umpan_balik": "J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.",
+      "pemulihan": "Jangan tandai bagian dalam sel. Tunjukkan kotak sebelum kaca.",
+      "lanjut": [
+        "JEJAK"
+      ]
+    },
+    {
+      "id": "T13",
+      "titik": "B04_KARTU",
+      "lokasi": "B04 · pembaca di sisi brankas utara",
+      "aksi": "Pindai kartu Ratih dari klip motor.",
+      "umpan_balik": "Teks Ratih dikenali tetap menyala. CP4 bila ketiga bukti ada dan ruang aman.",
+      "pemulihan": "Kartu dipindai lebih awal tetap sah. Bila data belum lengkap, kembali ke jejak yang hilang.",
+      "lanjut": [
+        "JEJAK",
+        "T14"
+      ]
+    },
+    {
+      "id": "T14",
+      "titik": "B04_JAM",
+      "lokasi": "B04 · pemutar di sebelah pembaca",
+      "aksi": "Pilih pita lokal lalu Pakai jam stasiun.",
+      "umpan_balik": "Pita motor pindah ke 02.11. Cap asli tetap terlihat.",
+      "pemulihan": "Bila memilih jam cetak, sorot label LOKAL dan foto stiker. Tidak perlu menghitung manual.",
+      "lanjut": [
+        "T15"
+      ]
+    },
+    {
+      "id": "T15",
+      "titik": "B04_SEBAB",
+      "lokasi": "B04 · dua ikon sumber getaran pada pemutar",
+      "aksi": "Tentukan getaran yang mendahului benturan.",
+      "umpan_balik": "Pilihan pompa mengaktifkan pratinjau urutan 02.11 → 02.12 → 02.16.",
+      "pemulihan": "Pilihan K-2 memperlihatkan selisih waktu. Dua kekeliruan memberi opsi Putar rekonstruksi terpandu. Ganti acuan untuk kembali ke T14.",
+      "lanjut": [
+        "T14",
+        "T16"
+      ]
+    },
+    {
+      "id": "T16",
+      "titik": "B04_EKSPOR",
+      "lokasi": "B04 · pemutar, tombol Salin ke koper",
+      "aksi": "Tinjau lalu konfirmasi ekspor.",
+      "umpan_balik": "Tiga pita diberi centang. J09 tersimpan. Pengikat dudukan terbuka.",
+      "pemulihan": "Jika satu syarat belum siap, sorot syarat pertama. Ekspor yang sudah selesai tidak dimulai ulang.",
+      "lanjut": [
+        "T17"
+      ]
+    },
+    {
+      "id": "T17",
+      "titik": "B04_KOPER",
+      "lokasi": "B04 · dudukan di dalam brankas",
+      "aksi": "Ambil koper setelah kait terbuka.",
+      "umpan_balik": "J10 tersimpan. Kondisi 3. Akses gudang terbuka.",
+      "pemulihan": "Bila masih terkunci, kembali ke pemutar. Melewati rekaman tidak menghapus transkrip.",
+      "lanjut": [
+        "T18"
+      ]
+    },
+    {
+      "id": "T18",
+      "titik": "B05_AKTUATOR",
+      "lokasi": "B05 · dudukan rahang kuning dekat akses BC",
+      "aksi": "Ambil aktuator lalu dekati bordes.",
+      "umpan_balik": "J11 tersimpan. Akses BC aktif. CP5 saat tiba di bordes atas.",
+      "pemulihan": "Sorot dudukan bila pemain berjalan langsung ke tangga. P03 tetap opsional.",
+      "lanjut": [
+        "T19"
+      ]
+    },
+    {
+      "id": "T19",
+      "titik": "C01_CATWALK",
+      "lokasi": "C01 · catwalk barat di bawah bordes BC",
+      "aksi": "Turun ke area pompa dan lihat daftar awak.",
+      "umpan_balik": "J12 dan J13 tersimpan. Tanda roda menyala di cabang utara.",
+      "pemulihan": "Pemicu cadangan di kedua tangga menyimpan dua entri bila pemain bergerak cepat.",
+      "lanjut": [
+        "T20"
+      ]
+    },
+    {
+      "id": "T20",
+      "titik": "C01_POROS",
+      "lokasi": "C01 · poros barat, di bawah tangga BARAT • POROS",
+      "aksi": "Dari BC, ambil cabang utara dan turun lewat tangga BARAT • POROS. Pasang roda.",
+      "umpan_balik": "Roda terlihat pada poros. Panah aliran siap diputar.",
+      "pemulihan": "Dari tangga timur ikuti jalur kering selatan menuju poros. Jangan mengulang pengambilan di B01.",
+      "lanjut": [
+        "T21"
+      ]
+    },
+    {
+      "id": "T21",
+      "titik": "C01_ALIRAN",
+      "lokasi": "C01 · roda dan cabang pipa di poros",
+      "aksi": "Putar ke KE BAK. Uji aliran bila perlu.",
+      "umpan_balik": "Pita pada kaca bergerak ke bak. Tombol motor siap.",
+      "pemulihan": "Air kembali ke C02? Ulang putaran, tanpa mengembalikan roda ke inventaris.",
+      "lanjut": [
+        "T22"
+      ]
+    },
+    {
+      "id": "T22",
+      "titik": "C01_MOTOR",
+      "lokasi": "C01 · sakelar pada poros atau panel atas",
+      "aksi": "Tekan Nyalakan P-03.",
+      "umpan_balik": "Motor bergerak. Arah dikunci. Permukaan air mulai turun.",
+      "pemulihan": "Jika aliran berubah, kembalikan T21. Kedua sakelar terhubung ke motor yang sama.",
+      "lanjut": [
+        "T21",
+        "T23"
+      ]
+    },
+    {
+      "id": "T23",
+      "titik": "C01_GARIS",
+      "lokasi": "C01 · kaca pintu C02 atau indikator panel",
+      "aksi": "Amati air. Tidak perlu menekan tombol.",
+      "umpan_balik": "Saat air mencapai garis putih, tampilkan TEKANAN TERTAHAN, CP5B dan dua ikon pelepas.",
+      "pemulihan": "Jika indikator macet, baca kembali sensor dan tahap mesin. Jangan paksa pemain mengulang motor.",
+      "lanjut": [
+        "T24"
+      ]
+    },
+    {
+      "id": "T24",
+      "titik": "C01_LEPAS",
+      "lokasi": "C01 · panel atas barat atau dua kisi uap menuju tuas timur",
+      "aksi": "Sambung kedua siku dan buka bypass, atau lintasi uap dan tarik tuas.",
+      "umpan_balik": "TEKANAN LEPAS, uap mati, air turun lagi. Satu pilihan cukup.",
+      "pemulihan": "Siku salah tetap bisa diperbaiki. Uap mengembalikan ke bibir aman. Ganti rute kapan saja sebelum berhasil.",
+      "lanjut": [
+        "T25"
+      ]
+    },
+    {
+      "id": "T25",
+      "titik": "C02_SEGEL",
+      "lokasi": "C01 · jendela sekat timur menuju C02",
+      "aksi": "Periksa indikator. Kunci membuka otomatis.",
+      "umpan_balik": "Air rendah dan tekanan nol membuka kedua ujung. Kondisi 4, J14 dan CP6 saat aman.",
+      "pemulihan": "Jangan tekan lagi. Bila ambang tertutup objek, pertahankan tahap dan aktifkan kembali sensor pembuka saat kosong.",
+      "lanjut": [
+        "T26"
+      ]
+    },
+    {
+      "id": "T26",
+      "titik": "C02_KAMERA",
+      "lokasi": "C02 · ujung timur lorong di kaca pengamatan",
+      "aksi": "Lalui lorong kering dan periksa denah di ujungnya.",
+      "umpan_balik": "J15 tersimpan. Denah menunjukkan letak panel, palka dan kait peti 2.",
+      "pemulihan": "Ambang masuk C03 memanggil data yang sama bila kaca terlewat.",
+      "lanjut": [
+        "T27"
+      ]
+    },
+    {
+      "id": "T27",
+      "titik": "C03_AKTUATOR",
+      "lokasi": "C03 · panel di ceruk timur seberang palka",
+      "aksi": "Pilih rute aman lalu pasang aktuator pada soket.",
+      "umpan_balik": "Lampu motor menyala. Pegangan rel kini aktif.",
+      "pemulihan": "Jika terdesak, mundur ke ceruk dan pilih pemukul berlawanan atau pancing seruduk. Kait boleh dibebaskan di perjalanan.",
+      "lanjut": [
+        "T28"
+      ]
+    },
+    {
+      "id": "T28",
+      "titik": "C03_REL",
+      "lokasi": "C03 · tuas di samping soket timur",
+      "aksi": "Periksa garis sapuan dan tarik tuas rel.",
+      "umpan_balik": "Rel transfer menutup tengah. Palka terbuka untuk akses, CP7 saat aman. Gerbang laut masih tertutup.",
+      "pemulihan": "Jika terhalang, tampilkan Zona rel terhalang. Tarik perhatian ke sisi luar lalu coba lagi. Aktuator tidak terlepas.",
+      "lanjut": [
+        "T29"
+      ]
+    },
+    {
+      "id": "T29",
+      "titik": "C03_PALKA",
+      "lokasi": "C03 · sisi barat daya, pintu sambungan menuju C04",
+      "aksi": "Kembali lewat tepi dan masuk ke kabin.",
+      "umpan_balik": "CP8, J16 dan status rak ditampilkan. Belum berangkat.",
+      "pemulihan": "Kait yang sudah dibebaskan melewatkan T30. Bila keluar lagi dengan koper terkunci, status tetap di rak.",
+      "lanjut": [
+        "T30",
+        "T32",
+        "T33"
+      ]
+    },
+    {
+      "id": "T30",
+      "titik": "C04_RAK",
+      "lokasi": "C04 · rak samping kursi, kait masih macet",
+      "aksi": "Pilih Kembali ke peti 2 atau Tinjau keberangkatan darurat.",
+      "umpan_balik": "Rute peti disorot atau peringatan J17 dibuka.",
+      "pemulihan": "Batal tetap di kabin. Tidak ada penghitung waktu dan tidak ada keputusan otomatis.",
+      "lanjut": [
+        "T31",
+        "T34"
+      ]
+    },
+    {
+      "id": "T31",
+      "titik": "C03_KAIT",
+      "lokasi": "C03 · pembuka pada peti 2 jalur selatan",
+      "aksi": "Tarik pembuka pengaman. Periksa tanda KAIT BEBAS.",
+      "umpan_balik": "Lengan rak terbuka. Koper masih harus dikunci di kabin.",
+      "pemulihan": "Bila kait dibebaskan dini, lanjutkan tugas rel. Jika kembali dengan kait macet, tampilkan T30. Di CP8 dengan kait bebas, tampilkan T32.",
+      "lanjut": [
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T32"
+      ]
+    },
+    {
+      "id": "T32",
+      "titik": "C04_KUNCI",
+      "lokasi": "C04 · rak koper dengan kait bebas",
+      "aksi": "Pilih Kunci koper.",
+      "umpan_balik": "Dua kait tertutup dan dua tanda kunci muncul. Perbarui CP8.",
+      "pemulihan": "Jika memilih darurat sebelum mengunci, buka T34. Sesudah terkunci, aksi darurat hilang.",
+      "lanjut": [
+        "T33",
+        "T34"
+      ]
+    },
+    {
+      "id": "T33",
+      "titik": "C04_LUNCUR",
+      "lokasi": "C04 · panel peluncuran, koper terkunci",
+      "aksi": "Pilih Tutup palka dan luncurkan lalu konfirmasi.",
+      "umpan_balik": "Segel, isi ruang peluncuran, buka gerbang luar. E01 lalu E03 jika memenuhi syarat.",
+      "pemulihan": "Batal tidak mengubah apa pun. Jika terputus sesudah keputusan, pulihkan laporan yang sama.",
+      "lanjut": [
+        "E01"
+      ]
+    },
+    {
+      "id": "T34",
+      "titik": "C04_DARURAT",
+      "lokasi": "C04 · dialog peringatan J17",
+      "aksi": "Baca konsekuensi lalu pilih Batal atau Luncurkan tanpa pengikat.",
+      "umpan_balik": "Hanya konfirmasi kedua yang sah menghasilkan E02. E03 tetap mungkin.",
+      "pemulihan": "Fokus awal Batal. Batal kembali ke T30 atau T32. Kehilangan fokus dan ketuk ganda tidak mengonfirmasi.",
+      "lanjut": [
+        "T30",
+        "T32",
+        "E02"
+      ]
+    }
+  ]
+}

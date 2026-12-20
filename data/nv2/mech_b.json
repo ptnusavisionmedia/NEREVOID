@@ -1,0 +1,272 @@
+{
+  "versi": "2.2",
+  "dek": "B",
+  "mekanisme": [
+    {
+      "id": "DUDUKAN_MODUL",
+      "jenis": "dudukan",
+      "room": "B01",
+      "states": [
+        "terisi",
+        "kosong"
+      ],
+      "default": "terisi",
+      "node": "MECH_DUDUKAN_MODUL",
+      "keterangan": "Dudukan modul daya (T05); kosong menampakkan rahang dan pegas"
+    },
+    {
+      "id": "DUDUKAN_RODA",
+      "jenis": "dudukan",
+      "room": "B01",
+      "states": [
+        "terisi",
+        "kosong"
+      ],
+      "default": "terisi",
+      "node": "MECH_DUDUKAN_RODA",
+      "keterangan": "Dudukan roda katup P-03 (T06)"
+    },
+    {
+      "id": "SAKELAR_K2",
+      "jenis": "sakelar",
+      "room": "B01",
+      "states": [
+        "mati",
+        "hidup"
+      ],
+      "default": "mati",
+      "node": "MECH_SAKELAR_K2",
+      "keterangan": "Sakelar J04 uji K-2; hidup = dua denyut lampu dan kabel putih berdaya"
+    },
+    {
+      "id": "PEMUKUL_K2_B01",
+      "jenis": "pemukul",
+      "room": "B01",
+      "states": [
+        "diam",
+        "ketuk"
+      ],
+      "default": "diam",
+      "node": "MECH_PEMUKUL_K2_B01",
+      "keterangan": "Pemukul K-2 dinding barat B01; kepala menyentuh pelat pada keadaan ketuk"
+    },
+    {
+      "id": "SOKET_B02",
+      "jenis": "soket",
+      "room": "B02",
+      "states": [
+        "kosong",
+        "terpasang"
+      ],
+      "default": "kosong",
+      "node": "MECH_SOKET_B02",
+      "keterangan": "Soket modul daya (T07)"
+    },
+    {
+      "id": "PANEL_B02",
+      "jenis": "panel",
+      "room": "B02",
+      "states": [
+        "padam",
+        "siap",
+        "teralir"
+      ],
+      "default": "padam",
+      "node": "MECH_PANEL_B02",
+      "keterangan": "Papan beban tiga petak (T08); teralir menyalakan garis ke LAB"
+    },
+    {
+      "id": "DUDUKAN_KARTU",
+      "jenis": "dudukan",
+      "room": "B03",
+      "states": [
+        "terisi",
+        "kosong"
+      ],
+      "default": "terisi",
+      "node": "MECH_DUDUKAN_KARTU",
+      "keterangan": "Klip kartu Ratih pada pita motor (J06); kosong setelah disalin"
+    },
+    {
+      "id": "PEREKAM_MOTOR",
+      "jenis": "perekam",
+      "room": "B03",
+      "states": [
+        "belum",
+        "tersalin"
+      ],
+      "default": "belum",
+      "node": "MECH_PEREKAM_MOTOR",
+      "keterangan": "Lampu status terminal pita motor (J06)"
+    },
+    {
+      "id": "PEREKAM_TANGKI",
+      "jenis": "perekam",
+      "room": "B03",
+      "states": [
+        "tertutup",
+        "terbuka",
+        "tersalin"
+      ],
+      "default": "tertutup",
+      "node": "MECH_PEREKAM_TANGKI",
+      "keterangan": "Perekam J07 pada pangkal tangki; penutup terbuka tetap terbuka (T11)"
+    },
+    {
+      "id": "SEKAT_LAB",
+      "jenis": "sekat",
+      "room": "B03",
+      "states": [
+        "A",
+        "B"
+      ],
+      "default": "A",
+      "node": "MECH_SEKAT_LAB",
+      "keterangan": "Sekat putar pulau alat; A = daun ke timur (Lindungi tangki), B = daun ke selatan (Lindungi kaca sel)"
+    },
+    {
+      "id": "PEREKAM_KACA",
+      "jenis": "perekam",
+      "room": "B03",
+      "states": [
+        "belum",
+        "tersalin"
+      ],
+      "default": "belum",
+      "node": "MECH_PEREKAM_KACA",
+      "keterangan": "Kotak hitam J08 menghadap kaca barat B06 (T12)"
+    },
+    {
+      "id": "LAMPU_KERJA_B03",
+      "jenis": "lampu",
+      "room": "B03",
+      "states": [
+        "mati",
+        "hidup"
+      ],
+      "default": "mati",
+      "node": "MECH_LAMPU_KERJA_B03",
+      "keterangan": "Lampu kerja pilihan daya: menyorot kaca observasi, tangki pecah dan jalur tepi"
+    },
+    {
+      "id": "PEMBACA_KARTU",
+      "jenis": "pembaca",
+      "room": "B04",
+      "states": [
+        "menunggu",
+        "dikenali"
+      ],
+      "default": "menunggu",
+      "node": "MECH_PEMBACA_KARTU",
+      "keterangan": "Pembaca kartu Ratih (T13)"
+    },
+    {
+      "id": "JAM_B04",
+      "jenis": "pemutar",
+      "room": "B04",
+      "states": [
+        "cetak",
+        "stasiun"
+      ],
+      "default": "cetak",
+      "node": "MECH_JAM_B04",
+      "keterangan": "Pemutar jam: cetak (LOKAL) atau jam stasiun; cap asli tetap terlihat (T14)"
+    },
+    {
+      "id": "BRANKAS",
+      "jenis": "pintu",
+      "room": "B04",
+      "states": [
+        "tertutup",
+        "terbuka"
+      ],
+      "default": "tertutup",
+      "node": "MECH_BRANKAS",
+      "keterangan": "Pintu brankas geser (rel masuk rumah); terbuka setelah ekspor J09"
+    },
+    {
+      "id": "DUDUKAN_KOPER",
+      "jenis": "dudukan",
+      "room": "B04",
+      "states": [
+        "terisi",
+        "kosong"
+      ],
+      "default": "terisi",
+      "node": "MECH_DUDUKAN_KOPER",
+      "keterangan": "Dudukan koper penyalin (T17); satu koper saja"
+    },
+    {
+      "id": "KUNCI_KOPER",
+      "jenis": "kunci",
+      "room": "B04",
+      "states": [
+        "terkunci",
+        "terlepas"
+      ],
+      "default": "terkunci",
+      "node": "MECH_KUNCI_KOPER",
+      "keterangan": "Pengikat dudukan koper; terlepas setelah ekspor J09"
+    },
+    {
+      "id": "DUDUKAN_AKTUATOR",
+      "jenis": "dudukan",
+      "room": "B05",
+      "states": [
+        "terisi",
+        "kosong"
+      ],
+      "default": "terisi",
+      "node": "MECH_DUDUKAN_AKTUATOR",
+      "keterangan": "Dudukan aktuator rahang kuning bergaris dua (T18)"
+    },
+    {
+      "id": "PINTU_LAB",
+      "jenis": "pintu",
+      "room": "B02",
+      "states": [
+        "tertutup",
+        "terbuka"
+      ],
+      "default": "tertutup",
+      "node": "MECH_PINTU_LAB",
+      "keterangan": "Pintu B02-B03: tertutup pada kondisi 0-1, terbuka dari kondisi 2; responsif dari kedua sisi"
+    },
+    {
+      "id": "PINTU_B04",
+      "jenis": "pintu",
+      "room": "B03",
+      "states": [
+        "tertutup",
+        "terbuka"
+      ],
+      "default": "tertutup",
+      "node": "MECH_PINTU_B04",
+      "keterangan": "Pintu B03-B04 (arsip): daya lab cukup"
+    },
+    {
+      "id": "PINTU_GUDANG",
+      "jenis": "pintu",
+      "room": "B04",
+      "states": [
+        "tertutup",
+        "terbuka"
+      ],
+      "default": "tertutup",
+      "node": "MECH_PINTU_GUDANG",
+      "keterangan": "Pintu B04-B05 (gudang): terbuka setelah koper diambil (kondisi 3), tetap terbuka"
+    },
+    {
+      "id": "PINTU_BC",
+      "jenis": "pintu",
+      "room": "B05",
+      "states": [
+        "tertutup",
+        "terbuka"
+      ],
+      "default": "tertutup",
+      "node": "MECH_PINTU_BC",
+      "keterangan": "Pintu servis B05-BC: terbuka setelah aktuator diambil; kembali tetap sah"
+    }
+  ]
+}

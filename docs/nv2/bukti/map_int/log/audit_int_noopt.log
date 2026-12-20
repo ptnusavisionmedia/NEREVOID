@@ -1,0 +1,227 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== audit_int: ruang pemain = 26 AABB ST_RUANG (margin 0.10 m) ==
+== G01 ringkas (seluruh stasiun) ==
+   mesh 9488, segitiga bermakna 441682 | tak terhingga 0 | tanpa material 0 | skala terbalik 0 | normal terbalik (non-impor) 0 | luas nol 8924
+== G02 segitiga duplikat dan lapisan sebidang ==
+      EX DekA/A00_TRANSFER/Friso | DekA/A00_TRANSFER/locker_row/Cuerpo  n=(0.0, 1.0, 0.0) gap=0.0mm ov=0.0038  A=[(-40.6, 0.0, 8.05) (-34.6, 0.0, 8.05) (-40.6, 0.0, 7.99)]  B=[(-40.55, 0.0, 8.5) (-39.05, 0.0, 8.5) (-40.55, 0.0, 8.0)]
+      EX DekA/A00_TRANSFER/Friso | DekA/A00_TRANSFER/locker_row/Cuerpo  n=(0.0, 1.0, 0.0) gap=0.0mm ov=0.0697  A=[(-40.6, 0.0, 8.05) (-34.6, 0.0, 8.05) (-40.6, 0.0, 7.99)]  B=[(-39.05, 0.0, 8.5) (-39.05, 0.0, 8.0) (-40.55, 0.0, 8.0)]
+      EX DekA/A00_TRANSFER/Friso | DekA/A00_TRANSFER/locker_row/Cuerpo  n=(0.0, 1.0, 0.0) gap=0.0mm ov=0.0015  A=[(-34.6, 0.0, 8.05) (-34.6, 0.0, 7.99) (-40.6, 0.0, 7.99)]  B=[(-39.05, 0.0, 8.5) (-39.05, 0.0, 8.0) (-40.55, 0.0, 8.0)]
+      EX DekA/A03r_LORONG_DOK/KakiSolenoid | DekA/A03r_LORONG_DOK/AlasSolenoid  n=(0.0, 1.0, 0.0) gap=0.0mm ov=0.0450  A=[(-28.4, 0.0, 20.25) (-28.1, 0.0, 20.25) (-28.4, 0.0, 19.95)]  B=[(-28.5, 0.0, 20.35) (-28.0, 0.0, 20.35) (-28.5, 0.0, 19.85)]
+      EX DekA/A03r_LORONG_DOK/KakiSolenoid | DekA/A03r_LORONG_DOK/AlasSolenoid  n=(0.0, 1.0, 0.0) gap=0.0mm ov=0.0450  A=[(-28.1, 0.0, 20.25) (-28.1, 0.0, 19.95) (-28.4, 0.0, 19.95)]  B=[(-28.0, 0.0, 20.35) (-28.0, 0.0, 19.85) (-28.5, 0.0, 19.85)]
+      EX DekA/A02_POS_JAGA/chair/Kaki | DekA/A02_POS_JAGA/chair/Kaki2  n=(0.0, 1.0, 0.0) gap=0.0mm ov=0.0006  A=[(-21.3, 0.055, 10.522) (-20.96, 0.055, 10.522) (-21.3, 0.055, 10.477)]  B=[(-21.321, 0.055, 10.507) (-21.216, 0.055, 10.83) (-21.279, 0.055, 10.493)]
+      EX DekB/B05_GUDANG_AKTUATOR/MECH_PINTU_BC/Alojamento | PorosTangga/BC_TANGGA_BC/Luva  n=(0.0, 0.0, -1.0) gap=0.0mm ov=0.0068  A=[(-29.15, -3.02, 6.05) (-26.85, -3.02, 6.05) (-29.15, -3.26, 6.05)]  B=[(-28.5, -3.0, 6.05) (-28.427, -3.176, 6.05) (-28.5, -3.19, 6.05)]
+      EX DekB/B05_GUDANG_AKTUATOR/MECH_PINTU_BC/Alojamento | PorosTangga/BC_TANGGA_BC/Luva  n=(0.0, 0.0, -1.0) gap=0.0mm ov=0.0068  A=[(-29.15, -3.02, 6.05) (-26.85, -3.02, 6.05) (-29.15, -3.26, 6.05)]  B=[(-28.5, -3.0, 6.05) (-28.366, -3.134, 6.05) (-28.427, -3.176, 6.05)]
+      EX DekB/B05_GUDANG_AKTUATOR/MECH_PINTU_BC/Alojamento | PorosTangga/BC_TANGGA_BC/Luva  n=(0.0, 0.0, -1.0) gap=0.0mm ov=0.0066  A=[(-29.15, -3.02, 6.05) (-26.85, -3.02, 6.05) (-29.15, -3.26, 6.05)]  B=[(-28.5, -3.0, 6.05) (-28.324, -3.073, 6.05) (-28.366, -3.134, 6.05)]
+      EX DekA/A03n_LEHER_A03R/Porta_A03n_A03r/Verga | DekA/A03n_LEHER_A03R/Dinding7  n=(0.0, 0.0, -1.0) gap=0.0mm ov=0.0103  A=[(-21.74, 2.74, 18.0) (-19.46, 2.74, 18.0) (-21.74, 2.6, 18.0)]  B=[(-21.9, 3.5, 18.0) (-21.6, 3.5, 18.0) (-21.9, -0.3, 18.0)]
+      EX DekA/A03n_LEHER_A03R/Porta_A03n_A03r/Verga | DekA/A03n_LEHER_A03R/Dinding7  n=(0.0, 0.0, -1.0) gap=0.0mm ov=0.0087  A=[(-21.74, 2.74, 18.0) (-19.46, 2.74, 18.0) (-21.74, 2.6, 18.0)]  B=[(-21.6, 3.5, 18.0) (-21.6, -0.3, 18.0) (-21.9, -0.3, 18.0)]
+      EX DekA/A03n_LEHER_A03R/Porta_A03n_A03r/Verga | DekA/A03n_LEHER_A03R/Dinding8  n=(0.0, 0.0, -1.0) gap=0.0mm ov=0.0006  A=[(-21.74, 2.74, 18.0) (-19.46, 2.74, 18.0) (-21.74, 2.6, 18.0)]  B=[(-19.6, 3.5, 18.0) (-19.3, 3.5, 18.0) (-19.6, -0.3, 18.0)]
+      EX DekA/A05a_KORIDOR_TIMUR/Porta_A05a_A05b/BatenteE2 | DekA/A05b_KORIDOR_AB/Dinding5  n=(0.0, 0.0, 1.0) gap=0.0mm ov=0.0149  A=[(22.5, 2.6, 7.6) (22.36, 2.6, 7.6) (22.5, 0.0, 7.6)]  B=[(22.4, 3.5, 7.6) (22.1, 3.5, 7.6) (22.4, -0.3, 7.6)]
+      EX DekA/A05a_KORIDOR_TIMUR/Porta_A05a_A05b/BatenteE2 | DekA/A05b_KORIDOR_AB/Dinding5  n=(0.0, 0.0, 1.0) gap=0.0mm ov=0.0875  A=[(22.36, 2.6, 7.6) (22.36, 0.0, 7.6) (22.5, 0.0, 7.6)]  B=[(22.4, 3.5, 7.6) (22.1, 3.5, 7.6) (22.4, -0.3, 7.6)]
+      EX DekA/A05a_KORIDOR_TIMUR/Porta_A05a_A05b/BatenteE2 | DekA/A05b_KORIDOR_AB/Dinding5  n=(0.0, 0.0, 1.0) gap=0.0mm ov=0.0017  A=[(22.36, 2.6, 7.6) (22.36, 0.0, 7.6) (22.5, 0.0, 7.6)]  B=[(22.1, 3.5, 7.6) (22.1, -0.3, 7.6) (22.4, -0.3, 7.6)]
+      EX DekC/C02_LORONG_DRAINASE/GarisPutihDinding | DekC/C02_LORONG_DRAINASE/KameraMuat/RumahLayar  n=(0.0, 0.0, 1.0) gap=0.0mm ov=0.0126  A=[(12.95, -12.72, 9.5) (-2.95, -12.72, 9.5) (12.95, -12.78, 9.5)]  B=[(11.8, -12.1, 9.5) (10.6, -12.1, 9.5) (11.8, -12.9, 9.5)]
+      EX DekC/C02_LORONG_DRAINASE/GarisPutihDinding | DekC/C02_LORONG_DRAINASE/KameraMuat/RumahLayar  n=(0.0, 0.0, 1.0) gap=0.0mm ov=0.0514  A=[(12.95, -12.72, 9.5) (-2.95, -12.72, 9.5) (12.95, -12.78, 9.5)]  B=[(10.6, -12.1, 9.5) (10.6, -12.9, 9.5) (11.8, -12.9, 9.5)]
+      EX DekC/C02_LORONG_DRAINASE/GarisPutihDinding | DekC/C02_LORONG_DRAINASE/KameraMuat/RumahLayar  n=(0.0, 0.0, 1.0) gap=0.0mm ov=0.0009  A=[(-2.95, -12.72, 9.5) (-2.95, -12.78, 9.5) (12.95, -12.78, 9.5)]  B=[(11.8, -12.1, 9.5) (10.6, -12.1, 9.5) (11.8, -12.9, 9.5)]
+      EX DekB/B01_BENGKEL/Porta_B01_AB/BatenteD2 | DekB/B01_BENGKEL/Remendo  n=(-1.0, 0.0, 0.0) gap=0.0mm ov=0.0016  A=[(25.4, -3.4, 11.9) (25.4, -6.0, 11.9) (25.4, -6.0, 12.04)]  B=[(25.4, -5.984, 12.0) (25.4, -5.984, 10.3) (25.4, -6.0, 12.0)]
+      EX DekB/B01_BENGKEL/Porta_B01_AB/BatenteD2 | DekB/B01_BENGKEL/Remendo  n=(0.0, 1.0, 0.0) gap=0.0mm ov=0.0031  A=[(25.35, -6.0, 11.9) (25.35, -6.0, 12.04) (25.4, -6.0, 11.9)]  B=[(25.4, -6.0, 12.0) (25.4, -6.0, 10.3) (12.0, -6.0, 10.3)]
+      EX DekB/B01_BENGKEL/Porta_B01_AB/BatenteD2 | DekB/B01_BENGKEL/Remendo  n=(0.0, 1.0, 0.0) gap=0.0mm ov=0.0017  A=[(25.35, -6.0, 12.04) (25.4, -6.0, 12.04) (25.4, -6.0, 11.9)]  B=[(25.4, -6.0, 12.0) (25.4, -6.0, 10.3) (12.0, -6.0, 10.3)]
+      EX DekB/B05_GUDANG_AKTUATOR/Luva2 | DekB/B05_GUDANG_AKTUATOR/MECH_PINTU_BC/Alojamento  n=(0.0, 0.0, 1.0) gap=0.0mm ov=0.0016  A=[(-28.5, -3.0, 5.35) (-28.5, -3.19, 5.35) (-28.427, -3.176, 5.35)]  B=[(-26.85, -3.02, 5.35) (-29.15, -3.02, 5.35) (-26.85, -3.26, 5.35)]
+      EX DekB/B05_GUDANG_AKTUATOR/Luva2 | DekB/B05_GUDANG_AKTUATOR/MECH_PINTU_BC/Alojamento  n=(0.0, 0.0, 1.0) gap=0.0mm ov=0.0052  A=[(-28.5, -3.0, 5.35) (-28.5, -3.19, 5.35) (-28.427, -3.176, 5.35)]  B=[(-29.15, -3.02, 5.35) (-29.15, -3.26, 5.35) (-26.85, -3.26, 5.35)]
+      EX DekB/B05_GUDANG_AKTUATOR/Luva2 | DekB/B05_GUDANG_AKTUATOR/MECH_PINTU_BC/Alojamento  n=(0.0, 0.0, 1.0) gap=0.0mm ov=0.0025  A=[(-28.5, -3.0, 5.35) (-28.427, -3.176, 5.35) (-28.366, -3.134, 5.35)]  B=[(-26.85, -3.02, 5.35) (-29.15, -3.02, 5.35) (-26.85, -3.26, 5.35)]
+   segitiga 441682, pasangan kandidat 4902900, duplikat 130, sebidang searah di ruang pemain 1060 | dikecualikan: berlawanan arah (kontak solid) 18960, di luar ruang pemain 3623, terkubur 997, dekal/transparan sah 1748
+      sebidang gap 0.0 mm tumpang 0.002 m2: BrakA <-> LubangPlafon @(-13.64, 3.2, 15.04)
+      sebidang gap 0.0 mm tumpang 0.001 m2: BrakA <-> LubangPlafon @(-13.64, 3.2, 15.04)
+      sebidang gap 0.0 mm tumpang 0.003 m2: BrakA <-> LubangPlafon @(-13.56, 3.2, 15.04)
+      sebidang gap 0.0 mm tumpang 0.003 m2: BrakB <-> LubangPlafon @(23.94, 3.2, 13.69)
+      sebidang gap 0.0 mm tumpang 0.003 m2: BrakB <-> LubangPlafon @(23.94, 3.2, 13.61)
+      sebidang gap 0.0 mm tumpang 0.160 m2: Peti2PitaA <-> Peti2Tutup @(25.21, -12.08, 19.59)
+      sebidang gap 0.0 mm tumpang 0.047 m2: Peti2PitaA <-> Peti2Tutup @(25.21, -12.08, 19.59)
+      sebidang gap 0.0 mm tumpang 0.047 m2: Peti2PitaA <-> Peti2Tutup @(22.79, -12.08, 19.59)
+      sebidang gap 0.0 mm tumpang 0.160 m2: Peti2PitaA <-> Peti2Tutup @(22.79, -12.08, 19.59)
+      sebidang gap 1.0 mm tumpang 0.003 m2: BrakA <-> KlemLampu @(-22.66, -8.9, 12.44)
+      sebidang gap 1.0 mm tumpang 0.003 m2: BrakA <-> KlemLampu @(-22.74, -8.9, 12.44)
+      sebidang gap 1.0 mm tumpang 0.003 m2: BrakB <-> KlemLampu2 @(-21.26, -8.9, 12.44)
+      sebidang gap 1.0 mm tumpang 0.003 m2: BrakB <-> KlemLampu2 @(-21.34, -8.9, 12.44)
+      sebidang gap 1.0 mm tumpang 0.003 m2: BrakA <-> KlemLampu3 @(-10.06, -8.9, 14.04)
+      duplikat Air <-> Permukaan @(-34.65, 2.4, 15.95)
+      duplikat Air <-> Permukaan @(-40.55, 2.4, 15.95)
+      duplikat Poste <-> Poste12 @(-23.2, -8.95, 4.43)
+      duplikat Poste <-> Poste12 @(-23.18, -8.95, 4.42)
+      duplikat Poste <-> Poste12 @(-23.2, -9.48, 4.43)
+      duplikat Poste <-> Poste12 @(-23.18, -9.48, 4.42)
+      duplikat Poste23 <-> Poste24 @(-6.5, -8.95, 4.43)
+      duplikat Poste23 <-> Poste24 @(-6.48, -8.95, 4.42)
+      duplikat Poste23 <-> Poste24 @(-6.5, -9.48, 4.43)
+      duplikat Poste23 <-> Poste24 @(-6.48, -9.48, 4.42)
+   pasangan bahan sebidang terbanyak:
+      Kaki ~ Kaki (searah): 80
+      Jeruji ~ PalangAtas (searah): 45
+      Jeruji ~ PalangBawah (searah): 45
+      Cradle ~ CradlePe (searah): 40
+      CruzA ~ CruzB (searah): 40
+      BrakA ~ KlemLampu (searah): 30
+      BrakB ~ KlemLampu (searah): 30
+      Bingkai ~ DudukanEngsel (searah): 24
+      Corpo ~ Friso (searah): 23
+      Alojamento ~ Luva (searah): 22
+      Teclado ~ Teclas (searah): 21
+      JerujiAtas ~ PalangAtas (searah): 21
+      JerujiBawah ~ PalangBawah (searah): 21
+      GerbangArmasi ~ GerbangRusuk (searah): 18
+      RakBalokDepan ~ RakTiangDepan (searah): 16
+      AlasBawah ~ Longarina (searah): 14
+      RakBalokSamping ~ RakTiangDepan (searah): 12
+      RakBalokSamping ~ RakTiangBelakang (searah): 12
+      Luva ~ Verga (searah): 12
+      Faixa ~ Remendo (searah): 12
+      KisiLubangServis ~ LubangServis (searah): 12
+      Friso ~ PartisiRangka (searah): 10
+      Dasar ~ Dasar (searah): 10
+      BordaPanel ~ BordaPanel (searah): 10
+      SB4_Depan ~ SB4_UjungT (searah): 9
+      SB3_Depan ~ SB3_UjungB (searah): 9
+      NB3_Depan ~ NB3_UjungB (searah): 9
+      Friso ~ Pe (searah): 9
+      NB2_Depan ~ NB2_UjungT (searah): 9
+      NB1_Depan ~ NB1_UjungB (searah): 9
+      Etiket ~ FitaB (searah): 8
+      DaunServisBuka ~ KantongTimurA (searah): 8
+      BingkaiKisi ~ TiangKisi (searah): 8
+      Friso ~ Suporte (searah): 8
+      PlatformAmbang ~ PlatformAtas (searah): 8
+      BingkaiUap ~ KisiUap (searah): 8
+      Friso ~ Remendo (searah): 8
+      Faixa ~ Faixa (searah): 8
+      Corpo ~ RelTank (searah): 8
+      CelahRumah ~ TandaGerak (searah): 8
+   pasangan SUMBER (jalur simpul) terbanyak:
+      DekB/B05_GUDANG_AKTUATOR/Luva2 ~ DekB/B05_GUDANG_AKTUATOR/MECH_PINTU_BC/Alojamento: 14
+      DekC/C05_AKSES_ALAT_BERAT/Faixa ~ DekC/C05_AKSES_ALAT_BERAT/Remendo: 12
+      DekC/C03_HANGGAR/SB3_Depan ~ DekC/C03_HANGGAR/SB3_UjungB: 9
+      DekC/C03_HANGGAR/NB3_Depan ~ DekC/C03_HANGGAR/NB3_UjungB: 9
+      DekC/C03_HANGGAR/NB2_Depan ~ DekC/C03_HANGGAR/NB2_UjungT: 9
+      DekC/C03_HANGGAR/NB1_Depan ~ DekC/C03_HANGGAR/NB1_UjungB: 9
+      DekB/B06_SEL_SUBJEK_BERAT/PalangAtas ~ DekB/B06_SEL_SUBJEK_BERAT/Jeruji: 8
+      DekC/C04_RUANG_PELUNCURAN/Cradle2 ~ DekC/C04_RUANG_PELUNCURAN/CradlePe4: 8
+      DekC/C04_RUANG_PELUNCURAN/Cradle1 ~ DekC/C04_RUANG_PELUNCURAN/CradlePe3: 8
+      DekB/B06_SEL_SUBJEK_BERAT/PalangAtas ~ DekB/B06_SEL_SUBJEK_BERAT/Jeruji6: 8
+      DekB/B06_SEL_SUBJEK_BERAT/PalangAtas ~ DekB/B06_SEL_SUBJEK_BERAT/Jeruji4: 8
+      DekB/B06_SEL_SUBJEK_BERAT/PalangAtas ~ DekB/B06_SEL_SUBJEK_BERAT/JerujiAtas2: 8
+      DekC/C03_HANGGAR/med_box/CruzA ~ DekC/C03_HANGGAR/med_box/CruzB: 8
+      DekB/B06_SEL_SUBJEK_BERAT/Jeruji6 ~ DekB/B06_SEL_SUBJEK_BERAT/PalangBawah: 8
+      DekB/B06_SEL_SUBJEK_BERAT/Jeruji4 ~ DekB/B06_SEL_SUBJEK_BERAT/PalangBawah: 8
+      DekB/B06_SEL_SUBJEK_BERAT/JerujiBawah2 ~ DekB/B06_SEL_SUBJEK_BERAT/PalangBawah: 8
+      DekB/B06_SEL_SUBJEK_BERAT/Jeruji2 ~ DekB/B06_SEL_SUBJEK_BERAT/PalangBawah: 8
+      DekB/B06_SEL_SUBJEK_BERAT/Jeruji ~ DekB/B06_SEL_SUBJEK_BERAT/PalangBawah: 8
+      DekB/B05_GUDANG_AKTUATOR/med_box/CruzA ~ DekB/B05_GUDANG_AKTUATOR/med_box/CruzB: 8
+      DekA/A04_KONTROL/med_box/CruzA ~ DekA/A04_KONTROL/med_box/CruzB: 8
+      DekB/B05_GUDANG_AKTUATOR/MECH_PINTU_BC/Alojamento ~ PorosTangga/BC_TANGGA_BC/Luva: 8
+      DekB/B03_LABORATORIUM/med_box/CruzA ~ DekB/B03_LABORATORIUM/med_box/CruzB: 8
+      DekB/B01_BENGKEL/RakTiangDepan2 ~ DekB/B01_BENGKEL/RakBalokDepan: 8
+      DekC/C04_RUANG_PELUNCURAN/PlatformAmbang ~ DekC/C04_RUANG_PELUNCURAN/PlatformAtas: 8
+      DekA/A03a_PENDEKATAN/med_box/CruzA ~ DekA/A03a_PENDEKATAN/med_box/CruzB: 8
+      DekB/B06_SEL_SUBJEK_BERAT/PalangAtas ~ DekB/B06_SEL_SUBJEK_BERAT/Jeruji2: 8
+      DekB/B06_SEL_SUBJEK_BERAT/JerujiBawah ~ DekB/B06_SEL_SUBJEK_BERAT/PalangBawah: 7
+      DekB/B06_SEL_SUBJEK_BERAT/Jeruji5 ~ DekB/B06_SEL_SUBJEK_BERAT/PalangBawah: 7
+      DekB/B06_SEL_SUBJEK_BERAT/PalangAtas ~ DekB/B06_SEL_SUBJEK_BERAT/JerujiAtas: 7
+      DekB/B06_SEL_SUBJEK_BERAT/PalangAtas ~ DekB/B06_SEL_SUBJEK_BERAT/Jeruji5: 7
+      DekB/B04_ARSIP/BrankasAtas ~ DekB/B04_ARSIP/BrankasMolduraAtas: 7
+      DekC/C03_HANGGAR/SB4_Depan ~ DekC/C03_HANGGAR/SB4_UjungT: 6
+      DekB/B06_SEL_SUBJEK_BERAT/PalangAtas ~ DekB/B06_SEL_SUBJEK_BERAT/Jeruji3: 6
+      DekC/C03_HANGGAR/LubangServis ~ DekC/C03_HANGGAR/KisiLubangServis: 6
+      DekC/C03_HANGGAR/LubangServis2 ~ DekC/C03_HANGGAR/KisiLubangServis2: 6
+      DekC/C04_RUANG_PELUNCURAN/Cradle2 ~ DekC/C04_RUANG_PELUNCURAN/CradlePe2: 6
+      DekC/C04_RUANG_PELUNCURAN/Cradle1 ~ DekC/C04_RUANG_PELUNCURAN/CradlePe5: 6
+      DekB/B06_SEL_SUBJEK_BERAT/Jeruji3 ~ DekB/B06_SEL_SUBJEK_BERAT/PalangBawah: 6
+      DekC/C04_RUANG_PELUNCURAN/Cradle1 ~ DekC/C04_RUANG_PELUNCURAN/CradlePe: 6
+      DekB/B06_SEL_SUBJEK_BERAT/JerujiBawah3 ~ DekB/B06_SEL_SUBJEK_BERAT/PalangBawah: 6
+      DekA/A02_POS_JAGA/DenahEvakuasi/Ruang3 ~ DekA/A02_POS_JAGA/DenahEvakuasi/Ruang4: 6
+      DekC/C04_RUANG_PELUNCURAN/GerbangArmasi ~ DekC/C04_RUANG_PELUNCURAN/GerbangRusuk: 6
+      DekB/B06_SEL_SUBJEK_BERAT/PalangAtas ~ DekB/B06_SEL_SUBJEK_BERAT/JerujiAtas3: 6
+      DekC/C04_RUANG_PELUNCURAN/Cradle2 ~ DekC/C04_RUANG_PELUNCURAN/CradlePe6: 6
+      DekC/C04_RUANG_PELUNCURAN/GerbangArmasi ~ DekC/C04_RUANG_PELUNCURAN/GerbangRusuk3: 6
+      DekC/C04_RUANG_PELUNCURAN/GerbangArmasi ~ DekC/C04_RUANG_PELUNCURAN/GerbangRusuk2: 6
+      DekA/A04_KONTROL/console_seg/BordaPanel ~ DekA/A04_KONTROL/console_seg2/BordaPanel: 5
+      DekC/C04_RUANG_PELUNCURAN/GerbangArmasi ~ DekC/C04_RUANG_PELUNCURAN/GerbangHazard: 5
+      DekA/A04_KONTROL/console_seg/BordaPanel ~ DekA/A04_KONTROL/console_seg3/BordaPanel: 5
+      DekC/C01_RUANG_POMPA/KisiUap2 ~ DekC/C01_RUANG_POMPA/BingkaiUap2: 4
+      DekB/B02_DISTRIBUSI_DAYA/PemisahAtas ~ DekB/B02_DISTRIBUSI_DAYA/PemisahRelB: 4
+      DekB/B01_BENGKEL/RakTiangDepan ~ DekB/B01_BENGKEL/RakBalokDepan: 4
+      DekC/C01_RUANG_POMPA/Friso22 ~ DekC/C01_RUANG_POMPA/rack_equip/Corpo: 4
+      DekB/B04_ARSIP/BrankasBawah ~ DekB/B04_ARSIP/BrankasMolduraBawah: 4
+      DekA/A01_DOK/Klem_1/DudukanEngsel ~ DekA/A01_DOK/Klem_1/Bingkai: 4
+      DekA/A01_DOK/Klem_2/DudukanEngsel ~ DekA/A01_DOK/Klem_2/Bingkai: 4
+      DekB/B01_BENGKEL/RakTiangDepan3 ~ DekB/B01_BENGKEL/RakBalokDepan: 4
+      DekC/C05_AKSES_ALAT_BERAT/Friso10 ~ DekC/C05_AKSES_ALAT_BERAT/crate_l/Corpo: 4
+      DekA/A01_DOK/Klem_4/DudukanEngsel ~ DekA/A01_DOK/Klem_4/Bingkai: 4
+      DekA/A01_DOK/Klem_5/DudukanEngsel ~ DekA/A01_DOK/Klem_5/Bingkai: 4
+      DekC/C05_AKSES_ALAT_BERAT/Friso ~ DekC/C05_AKSES_ALAT_BERAT/MulutTerowongan: 4
+      DekB/B01_BENGKEL/RakTiangBelakang ~ DekB/B01_BENGKEL/RakBalokSamping: 4
+      DekB/B01_BENGKEL/RakTiangDepan ~ DekB/B01_BENGKEL/RakBalokSamping: 4
+      DekB/B01_BENGKEL/RakTiangBelakang2 ~ DekB/B01_BENGKEL/RakBalokSamping2: 4
+      DekB/B01_BENGKEL/RakTiangDepan2 ~ DekB/B01_BENGKEL/RakBalokSamping2: 4
+      DekA/A05a_KORIDOR_TIMUR/Friso5 ~ DekA/A05a_KORIDOR_TIMUR/fire_ext/Suporte: 4
+      DekC/C03_HANGGAR/Faixa2 ~ DekC/C03_HANGGAR/Faixa3: 4
+      DekC/C02_LORONG_DRAINASE/GarisPutihDinding2 ~ DekC/C02_LORONG_DRAINASE/DenahMuat/Rumah: 4
+      C03_HANGGAR/MECH_PINTU_SERVIS_C03/S_terbuka/DaunServisBuka_1 ~ DekC/C03_HANGGAR/KantongTimurA_1: 4
+      DekC/C01_RUANG_POMPA/KisiUap ~ DekC/C01_RUANG_POMPA/BingkaiUap: 4
+      DekC/C03_HANGGAR/KantongTimurA_0 ~ C03_HANGGAR/MECH_PINTU_SERVIS_C03/S_terbuka/DaunServisBuka_0: 4
+      DekC/C02_LORONG_DRAINASE/KameraMuat/RumahLayar ~ DekC/C02_LORONG_DRAINASE/Rusuk4: 4
+      DekB/B01_BENGKEL/PemukulBraket ~ DekB/B01_BENGKEL/PemukulBraketAtas: 4
+      DekC/C02_LORONG_DRAINASE/GarisPutihDinding ~ DekC/C02_LORONG_DRAINASE/KameraMuat/RumahLayar: 4
+      DekB/B01_BENGKEL/RakTiangDepan3 ~ DekB/B01_BENGKEL/RakBalokSamping3: 4
+      DekB/B01_BENGKEL/RakTiangBelakang3 ~ DekB/B01_BENGKEL/RakBalokSamping3: 4
+      DekC/C03_HANGGAR/Peti2PitaA ~ DekC/C03_HANGGAR/Peti2Tutup: 4
+      PorosTangga/AB_TANGGA_AB/Longarina2 ~ PorosTangga/AB_TANGGA_AB/AlasBawah: 4
+      PorosTangga/AB_TANGGA_AB/Longarina ~ PorosTangga/AB_TANGGA_AB/AlasBawah: 4
+      DekC/C05_AKSES_ALAT_BERAT/KisiTerowongan ~ DekC/C05_AKSES_ALAT_BERAT/lamp_cage_red/Placa: 4
+   klaster sebidang terbesar (X|Z|Y dibulatkan 2 m: jumlah):
+      -24.0|18.0|-2.0: 36
+      -24.0|20.0|-2.0: 33
+      -28.0|6.0|-4.0: 22
+      -4.0|4.0|0.0: 22
+      -24.0|18.0|-6.0: 21
+      -24.0|22.0|-6.0: 17
+      -24.0|16.0|-6.0: 16
+      20.0|18.0|-4.0: 15
+      18.0|26.0|-14.0: 14
+      -24.0|20.0|-6.0: 14
+      -2.0|8.0|-6.0: 13
+      -6.0|6.0|0.0: 13
+      -16.0|-2.0|-4.0: 13
+      14.0|16.0|-14.0: 12
+      20.0|26.0|-14.0: 12
+      18.0|18.0|-4.0: 11
+      18.0|28.0|-14.0: 11
+      12.0|6.0|0.0: 10
+      -22.0|10.0|0.0: 10
+      -18.0|10.0|0.0: 10
+      0.0|6.0|0.0: 10
+      2.0|10.0|0.0: 10
+      -20.0|4.0|-6.0: 10
+      14.0|10.0|-6.0: 10
+      20.0|28.0|-14.0: 10
+      20.0|20.0|-6.0: 9
+      14.0|8.0|-14.0: 9
+      26.0|26.0|-12.0: 8
+      36.0|-2.0|-14.0: 8
+      -14.0|16.0|2.0: 8
+      -34.0|10.0|2.0: 8
+      22.0|18.0|-4.0: 8
+      2.0|12.0|2.0: 8
+      -34.0|14.0|2.0: 8
+      -22.0|0.0|-4.0: 8
+      0.0|12.0|-4.0: 8
+      14.0|20.0|-12.0: 8
+      -16.0|-2.0|-6.0: 7
+      12.0|10.0|-12.0: 7
+      26.0|30.0|-10.0: 7
+   GAGAL: G02: 130 duplikat, 1060 sebidang tidak sah (lihat contoh)
+== RINGKASAN audit_int: 1 kegagalan ==
+exit=1

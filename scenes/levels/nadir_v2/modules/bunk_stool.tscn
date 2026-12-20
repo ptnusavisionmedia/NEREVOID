@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir_v2/materials/metal_dark.tres" id="1_d6hoa"]
+[ext_resource type="Material" path="res://assets/nadir_v2/materials/metal.tres" id="2_ikr2b"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xqk4q"]
+height = 0.06
+radius = 0.22
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p4li5"]
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.06
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4bqj8"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.44
+radial_segments = 6
+rings = 1
+
+[node name="bunk_stool" type="Node3D" unique_id=29226729]
+
+[node name="Col" type="StaticBody3D" parent="." unique_id=202936173]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1724384994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_xqk4q")
+
+[node name="Dudukan" type="MeshInstance3D" parent="." unique_id=1680925356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+material_override = ExtResource("1_d6hoa")
+mesh = SubResource("CylinderMesh_p4li5")
+
+[node name="Kaki" type="MeshInstance3D" parent="." unique_id=1488475369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.22, 0)
+material_override = ExtResource("2_ikr2b")
+mesh = SubResource("CylinderMesh_4bqj8")
+
+[node name="Kaki2" type="MeshInstance3D" parent="." unique_id=1580007092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.22, 0.12124356)
+material_override = ExtResource("2_ikr2b")
+mesh = SubResource("CylinderMesh_4bqj8")
+
+[node name="Kaki3" type="MeshInstance3D" parent="." unique_id=2066716506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.22, -0.12124356)
+material_override = ExtResource("2_ikr2b")
+mesh = SubResource("CylinderMesh_4bqj8")

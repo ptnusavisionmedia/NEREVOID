@@ -1,0 +1,506 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+======== bagian pecah
+== mati-lalu-muat di tiap CP (keluar aplikasi -> Lanjutkan -> mati terkendali -> pulih)
+  [snapshot CP0]
+rute D mode 2: 52 langkah, CP0 pos=(-27.0, -0.049, 12.0)
+  OK  A02_SURAT      baca             Surat dibaca dan disimpan di catatan.  -> T=T01 CP=CP0 k=0
+  OK  A02_POS                         Pos dikenali. J01 tersedia di jurnal.  -> T=T02 CP=CP0 k=0
+  OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
+  [snapshot CP1]
+  OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
+  OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  OK  A04_PERBAN     ambil            Perban diambil (1/2).  -> T=T04 CP=CP1 k=1
+  [snapshot CP2]
+  OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
+  OK  B01_LABEL      baca_balik       Sisi balik kartu servis dibaca.  -> T=T05 CP=CP2 k=1
+  OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
+  OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      k2               Pemukul K-2 ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
+  [snapshot CP3]
+  OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+  [snapshot CP4]
+  OK  B04_AMBANG                        -> T=T13 CP=CP4 k=2
+  OK  B04_KARTU                       Teks Ratih dikenali tetap menyala.  -> T=T14 CP=CP4 k=2
+  OK  B04_JAM        pakai_stasiun    Pita motor pindah ke 02.11. Cap asli tetap terlihat.  -> T=T15 CP=CP4 k=2
+  OK  B04_SEBAB      pompa            Pratinjau urutan 02.11 → 02.12 → 02.16.  -> T=T16 CP=CP4 k=2
+  OK  B04_EKSPOR     salin            Tiga pita diberi centang. J09 tersimpan. Pengikat dudukan te  -> T=T17 CP=CP4 k=2
+  OK  B04_KOPER                       J10 tersimpan. Akses gudang terbuka.  -> T=T18 CP=CP4 k=3
+  OK  B05_AMBANG                        -> T=T18 CP=CP4 k=3
+  OK  B05_PERBAN     ambil            Perban diambil (2/2).  -> T=T18 CP=CP4 k=3
+  OK  B05_AKTUATOR                    J11 tersimpan. Akses BC aktif.  -> T=T19 CP=CP4 k=3
+  [snapshot CP5]
+  OK  BC_BORDES                       Bordes atas BC dicapai.  -> T=T19 CP=CP5 k=3
+  OK  C01_CATWALK                     J12 dan J13 tersimpan. Tanda roda menyala di cabang utara.  -> T=T20 CP=CP5 k=3
+  OK  C01_POROS                       Roda terlihat pada poros. Panah aliran siap diputar.  -> T=T21 CP=CP5 k=3
+  OK  C01_ALIRAN     ke_bak           Pita pada kaca bergerak ke bak. Tombol motor siap.  -> T=T22 CP=CP5 k=3
+  OK  C01_MOTOR                       Motor bergerak. Arah dikunci. Permukaan air mulai turun.  -> T=T23 CP=CP5 k=3
+  [snapshot CP5B]
+  OK  C01_LEPAS      siku1            Siku 1 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      siku2            Siku 2 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      bypass           TEKANAN LEPAS, uap mati, air turun lagi.  -> T=T25 CP=CP5B k=3
+  [snapshot s02_sebelum_pintu]
+  [snapshot CP6]
+  OK  C02_SEGEL      periksa          C02 sudah terbuka dan kering.  -> T=T26 CP=CP6 k=4 (tdk diterapkan)
+  OK  C02_KAMERA     lihat            J15 tersimpan. Denah menunjukkan letak panel, palka dan kait  -> T=T27 CP=CP6 k=4
+  OK  C03_AMBANG                        -> T=T27 CP=CP6 k=4
+  OK  C03_AKTUATOR                    Lampu motor menyala. Pegangan rel kini aktif.  -> T=T28 CP=CP6 k=4
+  OK  C03_REL                         Rel mulai bergerak. Garis belang menandai zona sapuan.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  [snapshot CP7]
+  [snapshot cp7_macet]
+  OK  C03_KAIT                        Lengan rak terbuka. Kait bebas. Koper masih harus dikunci di  -> T=T29 CP=CP7 k=4
+  [snapshot CP8]
+  OK  C03_PALKA                       Kait bebas • Kunci koper di rak kabin. Belum berangkat.  -> T=T32 CP=CP8 k=4
+  OK  C04_AMBANG                      Kamu sudah di kabin NADIR-2.  -> T=T32 CP=CP8 k=4 (tdk diterapkan)
+  OK  C04_RAK        tinjau_darurat   Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T34 CP=CP8 k=4
+  batal dialog: dialog='' akhir='' jeda=false
+  OK  C04_RAK        tinjau_darurat   Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T34 CP=CP8 k=4 (tdk diterapkan)
+  konfirmasi akhir E02: true akhir=E02
+LULUS  rute D: semua langkah tuntas
+LULUS  rute D: akhir E02
+LULUS  rute D: E03 tidak diberikan
+rute D mode 2: akhir=E02+ mati=0 muat=0 elak=173 perban=0 hp=80 cp=CP8 | bab(dtk permainan)={ "1": 13.2, "2": 45.1, "3": 26.5, "4": 66.0, "5": 23.4, "0": 0.0 } | slot pernah hadir 10 ["A03-01", "A03-02", "A05a-01", "A05a-02", "B01-01", "B01-02", "B01-03", "B01-04", "C03-01", "C03-02"]; maks aktif 4, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 1 kali; status sesi { "A03-01": "selesai", "A03-02": "selesai", "A03-03": "menunggu", "A05a-01": "selesai", "A05a-02": "selesai", "A05a-03": "selesai", "A05a-04": "selesai", "B01-01": "selesai", "B01-02": "selesai", "B01-03": "selesai", "B01-04": "selesai", "B03-01": "selesai", "B03-03": "selesai", "B03-06": "selesai", "B03-02": "selesai", "B03-04": "selesai", "B03-07": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-02": "selesai", "B05-03": "selesai", "C03-01": "hadir", "C03-02": "hadir" }
+LULUS  rute D: tanpa aksi ditolak yang mengubah status
+LULUS  rute D: simpanan akhir lolos invarian
+  [snapshot CP0]
+rute A mode 1: 56 langkah, CP0 pos=(-27.0, -0.049, 12.0)
+  OK  A02_POS                         Pos dikenali. J01 tersedia di jurnal.  -> T=T02 CP=CP0 k=0
+  OK  A03_UJI        tes              Tes dinding dok: debu jatuh di sisi bunyi, Perayap bergerak   -> T=T02 CP=CP0 k=0 (tdk diterapkan)
+  OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
+  [snapshot CP1]
+  OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
+  OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  OK  A04_PERBAN     ambil            Perban diambil (1/2).  -> T=T04 CP=CP1 k=1
+  [snapshot CP2]
+  OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
+  OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
+  OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      lampu            Lampu kerja ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
+  [snapshot CP3]
+  OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi kaca sel.  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi tangki.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+  [snapshot CP4]
+  OK  B04_AMBANG                        -> T=T13 CP=CP4 k=2
+  OK  B04_KARTU                       Teks Ratih dikenali tetap menyala.  -> T=T14 CP=CP4 k=2
+  OK  B04_JAM        pakai_stasiun    Pita motor pindah ke 02.11. Cap asli tetap terlihat.  -> T=T15 CP=CP4 k=2
+  OK  B04_SEBAB      pompa            Pratinjau urutan 02.11 → 02.12 → 02.16.  -> T=T16 CP=CP4 k=2
+  OK  B04_EKSPOR     salin            Tiga pita diberi centang. J09 tersimpan. Pengikat dudukan te  -> T=T17 CP=CP4 k=2
+  OK  B04_KOPER                       J10 tersimpan. Akses gudang terbuka.  -> T=T18 CP=CP4 k=3
+  OK  B05_AMBANG                        -> T=T18 CP=CP4 k=3
+  OK  B05_PERBAN     ambil            Perban diambil (2/2).  -> T=T18 CP=CP4 k=3
+  OK  B05_AKTUATOR                    J11 tersimpan. Akses BC aktif.  -> T=T19 CP=CP4 k=3
+  [snapshot CP5]
+  OK  BC_BORDES                       Bordes atas BC dicapai.  -> T=T19 CP=CP5 k=3
+  OK  C01_CATWALK                     J12 dan J13 tersimpan. Tanda roda menyala di cabang utara.  -> T=T20 CP=CP5 k=3
+  OK  C01_POROS                       Roda terlihat pada poros. Panah aliran siap diputar.  -> T=T21 CP=CP5 k=3
+  OK  C01_ALIRAN     ke_bak           Pita pada kaca bergerak ke bak. Tombol motor siap.  -> T=T22 CP=CP5 k=3
+  OK  C01_MOTOR                       Motor bergerak. Arah dikunci. Permukaan air mulai turun.  -> T=T23 CP=CP5 k=3
+  [snapshot CP5B]
+  OK  C01_LEPAS      siku1            Siku 1 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      siku2            Siku 2 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      bypass           TEKANAN LEPAS, uap mati, air turun lagi.  -> T=T25 CP=CP5B k=3
+  [snapshot s02_sebelum_pintu]
+  [snapshot CP6]
+  OK  C02_SEGEL      periksa          C02 sudah terbuka dan kering.  -> T=T26 CP=CP6 k=4 (tdk diterapkan)
+  OK  C02_KAMERA     lihat            J15 tersimpan. Denah menunjukkan letak panel, palka dan kait  -> T=T27 CP=CP6 k=4
+  OK  C03_AMBANG                        -> T=T27 CP=CP6 k=4
+  OK  C03_AKTUATOR                    Lampu motor menyala. Pegangan rel kini aktif.  -> T=T28 CP=CP6 k=4
+  OK  C03_KAIT                        Lengan rak terbuka. Kait bebas. Koper masih harus dikunci di  -> T=T28 CP=CP6 k=4
+  OK  C03_PEMUKUL    utara            Pemukul utara berdenyut dua kali. Tidak ada yang menanggapi.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  OK  C03_REL                         Rel mulai bergerak. Garis belang menandai zona sapuan.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  [snapshot CP7]
+  [snapshot cp7_bebas]
+  [snapshot CP8]
+  OK  C03_PALKA                       Kait bebas • Kunci koper di rak kabin. Belum berangkat.  -> T=T32 CP=CP8 k=4
+  OK  C04_AMBANG                      Kamu sudah di kabin NADIR-2.  -> T=T32 CP=CP8 k=4 (tdk diterapkan)
+  OK  C04_KUNCI      kunci            Dua kait tertutup dan dua tanda kunci muncul.  -> T=T33 CP=CP8 k=4
+  [snapshot cp8_kunci]
+  OK  C04_LUNCUR     luncurkan        Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T33 CP=CP8 k=4 (tdk diterapkan)
+  konfirmasi akhir E01: true akhir=E01
+LULUS  rute A: semua langkah tuntas
+LULUS  rute A: akhir E01
+LULUS  rute A: E03 tidak diberikan
+rute A mode 1: akhir=E01+ mati=0 muat=0 elak=618 perban=1 hp=80 cp=CP8 | bab(dtk permainan)={ "1": 28.5, "2": 81.7, "3": 64.1, "4": 132.3, "5": 78.0, "0": 0.3 } | slot pernah hadir 7 ["A03-01", "A03-02", "A05a-01", "B01-01", "B01-02", "B01-03", "C03-01"]; maks aktif 3, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 3 kali; status sesi { "A03-01": "selesai", "A03-02": "selesai", "A05a-01": "selesai", "A05a-02": "selesai", "A05a-03": "selesai", "B01-01": "selesai", "B01-02": "selesai", "B01-03": "selesai", "B01-04": "selesai", "B03-01": "selesai", "B03-02": "selesai", "B03-03": "selesai", "B03-04": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-02": "selesai", "B05-03": "selesai", "C03-01": "hadir" }
+LULUS  rute A: tanpa aksi ditolak yang mengubah status
+LULUS  rute A: simpanan akhir lolos invarian
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 1, "cp": "CP0", "galat_generasi": [] }
+LULUS  muat CP0: CP sama
+LULUS  muat CP0: pemain ditempatkan di titik CP
+LULUS  muat CP0: tepat satu tujuan aktif (T01)
+LULUS  muat CP0: tubuh makhluk tidak ganda
+LULUS  muat CP0: simpanan sah
+  [MATI #1] cp=CP0 hp=0
+LULUS  mati di CP0: pulih setelah mati
+LULUS  mati di CP0: HP pulih >= 60%
+LULUS  mati di CP0: CP CP0
+LULUS  mati di CP0: tujuan T01
+LULUS  mati di CP0: pemain di titik CP0
+LULUS  mati di CP0: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati di CP0: lima benda tetap di lokasi yang sama
+LULUS  mati di CP0: satu tubuh per ID makhluk
+LULUS  mati di CP0: akhir tidak berubah/ganda
+LULUS  mati di CP0: simpanan sah
+LULUS  mati di CP0: tanpa pelanggaran transaksi
+  [MATI #2] cp=CP0 hp=0
+LULUS  mati ulang di CP0: pulih setelah mati
+LULUS  mati ulang di CP0: HP pulih >= 60%
+LULUS  mati ulang di CP0: CP CP0
+LULUS  mati ulang di CP0: tujuan T01
+LULUS  mati ulang di CP0: pemain di titik CP0
+LULUS  mati ulang di CP0: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati ulang di CP0: lima benda tetap di lokasi yang sama
+LULUS  mati ulang di CP0: satu tubuh per ID makhluk
+LULUS  mati ulang di CP0: akhir tidak berubah/ganda
+LULUS  mati ulang di CP0: simpanan sah
+LULUS  mati ulang di CP0: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 8, "cp": "CP1", "galat_generasi": [] }
+LULUS  muat CP1: CP sama
+LULUS  muat CP1: pemain ditempatkan di titik CP
+LULUS  muat CP1: tepat satu tujuan aktif (T04)
+LULUS  muat CP1: tubuh makhluk tidak ganda
+LULUS  muat CP1: simpanan sah
+  [MATI #3] cp=CP1 hp=0
+LULUS  mati di CP1: pulih setelah mati
+LULUS  mati di CP1: HP pulih >= 60%
+LULUS  mati di CP1: CP CP1
+LULUS  mati di CP1: tujuan T04
+LULUS  mati di CP1: pemain di titik CP1
+LULUS  mati di CP1: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati di CP1: lima benda tetap di lokasi yang sama
+LULUS  mati di CP1: satu tubuh per ID makhluk
+LULUS  mati di CP1: akhir tidak berubah/ganda
+LULUS  mati di CP1: simpanan sah
+LULUS  mati di CP1: tanpa pelanggaran transaksi
+  [MATI #4] cp=CP1 hp=0
+LULUS  mati ulang di CP1: pulih setelah mati
+LULUS  mati ulang di CP1: HP pulih >= 60%
+LULUS  mati ulang di CP1: CP CP1
+LULUS  mati ulang di CP1: tujuan T04
+LULUS  mati ulang di CP1: pemain di titik CP1
+LULUS  mati ulang di CP1: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati ulang di CP1: lima benda tetap di lokasi yang sama
+LULUS  mati ulang di CP1: satu tubuh per ID makhluk
+LULUS  mati ulang di CP1: akhir tidak berubah/ganda
+LULUS  mati ulang di CP1: simpanan sah
+LULUS  mati ulang di CP1: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 14, "cp": "CP2", "galat_generasi": [] }
+LULUS  muat CP2: CP sama
+LULUS  muat CP2: pemain ditempatkan di titik CP
+LULUS  muat CP2: tepat satu tujuan aktif (T05)
+LULUS  muat CP2: tubuh makhluk tidak ganda
+LULUS  muat CP2: simpanan sah
+  [MATI #5] cp=CP2 hp=0
+LULUS  mati di CP2: pulih setelah mati
+LULUS  mati di CP2: HP pulih >= 60%
+LULUS  mati di CP2: CP CP2
+LULUS  mati di CP2: tujuan T05
+LULUS  mati di CP2: pemain di titik CP2
+LULUS  mati di CP2: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati di CP2: lima benda tetap di lokasi yang sama
+LULUS  mati di CP2: satu tubuh per ID makhluk
+LULUS  mati di CP2: akhir tidak berubah/ganda
+LULUS  mati di CP2: simpanan sah
+LULUS  mati di CP2: tanpa pelanggaran transaksi
+  [MATI #6] cp=CP2 hp=0
+LULUS  mati ulang di CP2: pulih setelah mati
+LULUS  mati ulang di CP2: HP pulih >= 60%
+LULUS  mati ulang di CP2: CP CP2
+LULUS  mati ulang di CP2: tujuan T05
+LULUS  mati ulang di CP2: pemain di titik CP2
+LULUS  mati ulang di CP2: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati ulang di CP2: lima benda tetap di lokasi yang sama
+LULUS  mati ulang di CP2: satu tubuh per ID makhluk
+LULUS  mati ulang di CP2: akhir tidak berubah/ganda
+LULUS  mati ulang di CP2: simpanan sah
+LULUS  mati ulang di CP2: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 34, "cp": "CP3", "galat_generasi": [] }
+LULUS  muat CP3: CP sama
+LULUS  muat CP3: pemain ditempatkan di titik CP
+LULUS  muat CP3: tepat satu tujuan aktif (T10)
+LULUS  muat CP3: tubuh makhluk tidak ganda
+LULUS  muat CP3: simpanan sah
+  [MATI #7] cp=CP3 hp=0
+LULUS  mati di CP3: pulih setelah mati
+LULUS  mati di CP3: HP pulih >= 60%
+LULUS  mati di CP3: CP CP3
+LULUS  mati di CP3: tujuan T10
+LULUS  mati di CP3: pemain di titik CP3
+LULUS  mati di CP3: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati di CP3: lima benda tetap di lokasi yang sama
+LULUS  mati di CP3: satu tubuh per ID makhluk
+LULUS  mati di CP3: akhir tidak berubah/ganda
+LULUS  mati di CP3: simpanan sah
+LULUS  mati di CP3: tanpa pelanggaran transaksi
+  [MATI #8] cp=CP3 hp=0
+LULUS  mati ulang di CP3: pulih setelah mati
+LULUS  mati ulang di CP3: HP pulih >= 60%
+LULUS  mati ulang di CP3: CP CP3
+LULUS  mati ulang di CP3: tujuan T10
+LULUS  mati ulang di CP3: pemain di titik CP3
+LULUS  mati ulang di CP3: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati ulang di CP3: lima benda tetap di lokasi yang sama
+LULUS  mati ulang di CP3: satu tubuh per ID makhluk
+LULUS  mati ulang di CP3: akhir tidak berubah/ganda
+LULUS  mati ulang di CP3: simpanan sah
+LULUS  mati ulang di CP3: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 45, "cp": "CP4", "galat_generasi": [] }
+LULUS  muat CP4: CP sama
+LULUS  muat CP4: pemain ditempatkan di titik CP
+LULUS  muat CP4: tepat satu tujuan aktif (T13)
+LULUS  muat CP4: tubuh makhluk tidak ganda
+LULUS  muat CP4: simpanan sah
+  [MATI #9] cp=CP4 hp=0
+LULUS  mati di CP4: pulih setelah mati
+LULUS  mati di CP4: HP pulih >= 60%
+LULUS  mati di CP4: CP CP4
+LULUS  mati di CP4: tujuan T13
+LULUS  mati di CP4: pemain di titik CP4
+LULUS  mati di CP4: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati di CP4: lima benda tetap di lokasi yang sama
+LULUS  mati di CP4: satu tubuh per ID makhluk
+LULUS  mati di CP4: akhir tidak berubah/ganda
+LULUS  mati di CP4: simpanan sah
+LULUS  mati di CP4: tanpa pelanggaran transaksi
+  [MATI #10] cp=CP4 hp=0
+LULUS  mati ulang di CP4: pulih setelah mati
+LULUS  mati ulang di CP4: HP pulih >= 60%
+LULUS  mati ulang di CP4: CP CP4
+LULUS  mati ulang di CP4: tujuan T13
+LULUS  mati ulang di CP4: pemain di titik CP4
+LULUS  mati ulang di CP4: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati ulang di CP4: lima benda tetap di lokasi yang sama
+LULUS  mati ulang di CP4: satu tubuh per ID makhluk
+LULUS  mati ulang di CP4: akhir tidak berubah/ganda
+LULUS  mati ulang di CP4: simpanan sah
+LULUS  mati ulang di CP4: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 62, "cp": "CP5", "galat_generasi": [] }
+LULUS  muat CP5: CP sama
+LULUS  muat CP5: pemain ditempatkan di titik CP
+LULUS  muat CP5: tepat satu tujuan aktif (T19)
+LULUS  muat CP5: tubuh makhluk tidak ganda
+LULUS  muat CP5: simpanan sah
+  [MATI #11] cp=CP5 hp=0
+LULUS  mati di CP5: pulih setelah mati
+LULUS  mati di CP5: HP pulih >= 60%
+LULUS  mati di CP5: CP CP5
+LULUS  mati di CP5: tujuan T19
+LULUS  mati di CP5: pemain di titik CP5
+LULUS  mati di CP5: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati di CP5: lima benda tetap di lokasi yang sama
+LULUS  mati di CP5: satu tubuh per ID makhluk
+LULUS  mati di CP5: akhir tidak berubah/ganda
+LULUS  mati di CP5: simpanan sah
+LULUS  mati di CP5: tanpa pelanggaran transaksi
+  [MATI #12] cp=CP5 hp=0
+LULUS  mati ulang di CP5: pulih setelah mati
+LULUS  mati ulang di CP5: HP pulih >= 60%
+LULUS  mati ulang di CP5: CP CP5
+LULUS  mati ulang di CP5: tujuan T19
+LULUS  mati ulang di CP5: pemain di titik CP5
+LULUS  mati ulang di CP5: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati ulang di CP5: lima benda tetap di lokasi yang sama
+LULUS  mati ulang di CP5: satu tubuh per ID makhluk
+LULUS  mati ulang di CP5: akhir tidak berubah/ganda
+LULUS  mati ulang di CP5: simpanan sah
+LULUS  mati ulang di CP5: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 74, "cp": "CP5B", "galat_generasi": [] }
+LULUS  muat CP5B: CP sama
+LULUS  muat CP5B: pemain ditempatkan di titik CP
+LULUS  muat CP5B: tepat satu tujuan aktif (T24)
+LULUS  muat CP5B: tubuh makhluk tidak ganda
+LULUS  muat CP5B: simpanan sah
+  [MATI #13] cp=CP5B hp=0
+LULUS  mati di CP5B: pulih setelah mati
+LULUS  mati di CP5B: HP pulih >= 60%
+LULUS  mati di CP5B: CP CP5B
+LULUS  mati di CP5B: tujuan T24
+LULUS  mati di CP5B: pemain di titik CP5B
+LULUS  mati di CP5B: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati di CP5B: lima benda tetap di lokasi yang sama
+LULUS  mati di CP5B: satu tubuh per ID makhluk
+LULUS  mati di CP5B: akhir tidak berubah/ganda
+LULUS  mati di CP5B: simpanan sah
+LULUS  mati di CP5B: tanpa pelanggaran transaksi
+  [MATI #14] cp=CP5B hp=0
+LULUS  mati ulang di CP5B: pulih setelah mati
+LULUS  mati ulang di CP5B: HP pulih >= 60%
+LULUS  mati ulang di CP5B: CP CP5B
+LULUS  mati ulang di CP5B: tujuan T24
+LULUS  mati ulang di CP5B: pemain di titik CP5B
+LULUS  mati ulang di CP5B: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati ulang di CP5B: lima benda tetap di lokasi yang sama
+LULUS  mati ulang di CP5B: satu tubuh per ID makhluk
+LULUS  mati ulang di CP5B: akhir tidak berubah/ganda
+LULUS  mati ulang di CP5B: simpanan sah
+LULUS  mati ulang di CP5B: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 80, "cp": "CP6", "galat_generasi": [] }
+LULUS  muat CP6: CP sama
+LULUS  muat CP6: pemain ditempatkan di titik CP
+LULUS  muat CP6: tepat satu tujuan aktif (T26)
+LULUS  muat CP6: tubuh makhluk tidak ganda
+LULUS  muat CP6: simpanan sah
+  [MATI #15] cp=CP6 hp=0
+LULUS  mati di CP6: pulih setelah mati
+LULUS  mati di CP6: HP pulih >= 60%
+LULUS  mati di CP6: CP CP6
+LULUS  mati di CP6: tujuan T26
+LULUS  mati di CP6: pemain di titik CP6
+LULUS  mati di CP6: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati di CP6: lima benda tetap di lokasi yang sama
+LULUS  mati di CP6: satu tubuh per ID makhluk
+LULUS  mati di CP6: akhir tidak berubah/ganda
+LULUS  mati di CP6: simpanan sah
+LULUS  mati di CP6: tanpa pelanggaran transaksi
+  [MATI #16] cp=CP6 hp=0
+LULUS  mati ulang di CP6: pulih setelah mati
+LULUS  mati ulang di CP6: HP pulih >= 60%
+LULUS  mati ulang di CP6: CP CP6
+LULUS  mati ulang di CP6: tujuan T26
+LULUS  mati ulang di CP6: pemain di titik CP6
+LULUS  mati ulang di CP6: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati ulang di CP6: lima benda tetap di lokasi yang sama
+LULUS  mati ulang di CP6: satu tubuh per ID makhluk
+LULUS  mati ulang di CP6: akhir tidak berubah/ganda
+LULUS  mati ulang di CP6: simpanan sah
+LULUS  mati ulang di CP6: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 87, "cp": "CP7", "galat_generasi": [] }
+LULUS  muat CP7: CP sama
+LULUS  muat CP7: pemain ditempatkan di titik CP
+LULUS  muat CP7: tepat satu tujuan aktif (T29)
+LULUS  muat CP7: tubuh makhluk tidak ganda
+LULUS  muat CP7: simpanan sah
+  [MATI #17] cp=CP7 hp=0
+LULUS  mati di CP7: pulih setelah mati
+LULUS  mati di CP7: HP pulih >= 60%
+LULUS  mati di CP7: CP CP7
+LULUS  mati di CP7: tujuan T29
+LULUS  mati di CP7: pemain di titik CP7
+LULUS  mati di CP7: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati di CP7: lima benda tetap di lokasi yang sama
+LULUS  mati di CP7: satu tubuh per ID makhluk
+LULUS  mati di CP7: akhir tidak berubah/ganda
+LULUS  mati di CP7: simpanan sah
+LULUS  mati di CP7: tanpa pelanggaran transaksi
+  [MATI #18] cp=CP7 hp=0
+LULUS  mati ulang di CP7: pulih setelah mati
+LULUS  mati ulang di CP7: HP pulih >= 60%
+LULUS  mati ulang di CP7: CP CP7
+LULUS  mati ulang di CP7: tujuan T29
+LULUS  mati ulang di CP7: pemain di titik CP7
+LULUS  mati ulang di CP7: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati ulang di CP7: lima benda tetap di lokasi yang sama
+LULUS  mati ulang di CP7: satu tubuh per ID makhluk
+LULUS  mati ulang di CP7: akhir tidak berubah/ganda
+LULUS  mati ulang di CP7: simpanan sah
+LULUS  mati ulang di CP7: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 88, "cp": "CP8", "galat_generasi": [] }
+LULUS  muat CP8: CP sama
+LULUS  muat CP8: pemain ditempatkan di titik CP
+LULUS  muat CP8: tepat satu tujuan aktif (T32)
+LULUS  muat CP8: tubuh makhluk tidak ganda
+LULUS  muat CP8: simpanan sah
+  [MATI #19] cp=CP8 hp=0
+LULUS  mati di CP8: pulih setelah mati
+LULUS  mati di CP8: HP pulih >= 60%
+LULUS  mati di CP8: CP CP8
+LULUS  mati di CP8: tujuan T32
+LULUS  mati di CP8: pemain di titik CP8
+LULUS  mati di CP8: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati di CP8: lima benda tetap di lokasi yang sama
+LULUS  mati di CP8: satu tubuh per ID makhluk
+LULUS  mati di CP8: akhir tidak berubah/ganda
+LULUS  mati di CP8: simpanan sah
+LULUS  mati di CP8: tanpa pelanggaran transaksi
+  [MATI #20] cp=CP8 hp=0
+LULUS  mati ulang di CP8: pulih setelah mati
+LULUS  mati ulang di CP8: HP pulih >= 60%
+LULUS  mati ulang di CP8: CP CP8
+LULUS  mati ulang di CP8: tujuan T32
+LULUS  mati ulang di CP8: pemain di titik CP8
+LULUS  mati ulang di CP8: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati ulang di CP8: lima benda tetap di lokasi yang sama
+LULUS  mati ulang di CP8: satu tubuh per ID makhluk
+LULUS  mati ulang di CP8: akhir tidak berubah/ganda
+LULUS  mati ulang di CP8: simpanan sah
+LULUS  mati ulang di CP8: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 77, "cp": "CP5B", "galat_generasi": [] }
+LULUS  S02 muat setelah pelepas sah sebelum pintu terbuka: simpanan sah
+  [MATI #21] cp=CP5B hp=0
+LULUS  S02 muat setelah pelepas sah sebelum pintu terbuka: pulih setelah mati
+LULUS  S02 muat setelah pelepas sah sebelum pintu terbuka: HP pulih >= 60%
+LULUS  S02 muat setelah pelepas sah sebelum pintu terbuka: pemain di titik CP5B
+LULUS  S02 muat setelah pelepas sah sebelum pintu terbuka: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  S02 muat setelah pelepas sah sebelum pintu terbuka: lima benda tetap di lokasi yang sama
+LULUS  S02 muat setelah pelepas sah sebelum pintu terbuka: satu tubuh per ID makhluk
+LULUS  S02 muat setelah pelepas sah sebelum pintu terbuka: akhir tidak berubah/ganda
+LULUS  S02 muat setelah pelepas sah sebelum pintu terbuka: simpanan sah
+LULUS  S02 muat setelah pelepas sah sebelum pintu terbuka: tanpa pelanggaran transaksi
+LULUS  S02: tidak diminta pelepas ulang (tahap=tekanan_lepas)
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 87, "cp": "CP7", "galat_generasi": [] }
+LULUS  S03 CP7 dengan kait bebas: simpanan sah
+  [MATI #22] cp=CP7 hp=0
+LULUS  S03 CP7 dengan kait bebas: pulih setelah mati
+LULUS  S03 CP7 dengan kait bebas: HP pulih >= 60%
+LULUS  S03 CP7 dengan kait bebas: pemain di titik CP7
+LULUS  S03 CP7 dengan kait bebas: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  S03 CP7 dengan kait bebas: lima benda tetap di lokasi yang sama
+LULUS  S03 CP7 dengan kait bebas: satu tubuh per ID makhluk
+LULUS  S03 CP7 dengan kait bebas: akhir tidak berubah/ganda
+LULUS  S03 CP7 dengan kait bebas: simpanan sah
+LULUS  S03 CP7 dengan kait bebas: tanpa pelanggaran transaksi
+LULUS  S03: kait bebas, rel maju, aktuator terpasang satu
+LULUS  S03: tujuan T29 (kait bebas: palka lalu kabin)
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 96, "cp": "CP7", "galat_generasi": [] }
+LULUS  S03 CP7 dengan kait macet: simpanan sah
+  [MATI #23] cp=CP7 hp=0
+LULUS  S03 CP7 dengan kait macet: pulih setelah mati
+LULUS  S03 CP7 dengan kait macet: HP pulih >= 60%
+LULUS  S03 CP7 dengan kait macet: pemain di titik CP7
+LULUS  S03 CP7 dengan kait macet: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  S03 CP7 dengan kait macet: lima benda tetap di lokasi yang sama
+LULUS  S03 CP7 dengan kait macet: satu tubuh per ID makhluk
+LULUS  S03 CP7 dengan kait macet: akhir tidak berubah/ganda
+LULUS  S03 CP7 dengan kait macet: simpanan sah
+LULUS  S03 CP7 dengan kait macet: tanpa pelanggaran transaksi
+LULUS  S03: kait macet tetap macet, rel menutup tengah
+LULUS  S03: tujuan T29 atau T31
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 89, "cp": "CP8", "galat_generasi": [] }
+LULUS  S05 koper terkunci: simpanan sah
+  [MATI #24] cp=CP8 hp=0
+LULUS  S05 koper terkunci: pulih setelah mati
+LULUS  S05 koper terkunci: HP pulih >= 60%
+LULUS  S05 koper terkunci: pemain di titik CP8
+LULUS  S05 koper terkunci: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  S05 koper terkunci: lima benda tetap di lokasi yang sama
+LULUS  S05 koper terkunci: satu tubuh per ID makhluk
+LULUS  S05 koper terkunci: akhir tidak berubah/ganda
+LULUS  S05 koper terkunci: simpanan sah
+LULUS  S05 koper terkunci: tanpa pelanggaran transaksi
+LULUS  S05: koper di rak, terkunci
+LULUS  S05: tujuan T33 tanpa pilihan darurat
+== gabungan seluruh run
+tujuan T01-T34 yang pernah aktif: 32/34 kurang: ["T30", "T31"]
+jurnal terbuka: 21/23 kurang: ["P03", "E03"]
+rute D mode 2: akhir=E02+ mati=0 muat=0 elak=173 perban=0 hp=80 cp=CP8 | bab(dtk permainan)={ "1": 13.2, "2": 45.1, "3": 26.5, "4": 66.0, "5": 23.4, "0": 0.0 } | slot pernah hadir 10 ["A03-01", "A03-02", "A05a-01", "A05a-02", "B01-01", "B01-02", "B01-03", "B01-04", "C03-01", "C03-02"]; maks aktif 4, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 1 kali; status sesi { "A03-01": "selesai", "A03-02": "selesai", "A03-03": "menunggu", "A05a-01": "selesai", "A05a-02": "selesai", "A05a-03": "selesai", "A05a-04": "selesai", "B01-01": "selesai", "B01-02": "selesai", "B01-03": "selesai", "B01-04": "selesai", "B03-01": "selesai", "B03-03": "selesai", "B03-06": "selesai", "B03-02": "selesai", "B03-04": "selesai", "B03-07": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-02": "selesai", "B05-03": "selesai", "C03-01": "hadir", "C03-02": "hadir" }
+rute A mode 1: akhir=E01+ mati=0 muat=0 elak=618 perban=1 hp=80 cp=CP8 | bab(dtk permainan)={ "1": 28.5, "2": 81.7, "3": 64.1, "4": 132.3, "5": 78.0, "0": 0.3 } | slot pernah hadir 7 ["A03-01", "A03-02", "A05a-01", "B01-01", "B01-02", "B01-03", "C03-01"]; maks aktif 3, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 3 kali; status sesi { "A03-01": "selesai", "A03-02": "selesai", "A05a-01": "selesai", "A05a-02": "selesai", "A05a-03": "selesai", "B01-01": "selesai", "B01-02": "selesai", "B01-03": "selesai", "B01-04": "selesai", "B03-01": "selesai", "B03-02": "selesai", "B03-03": "selesai", "B03-04": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-02": "selesai", "B05-03": "selesai", "C03-01": "hadir" }
+--- LULUS=327 GAGAL=0 TERHALANG=0 BELUM=0 (183.8 dtk nyata)
+exit 0

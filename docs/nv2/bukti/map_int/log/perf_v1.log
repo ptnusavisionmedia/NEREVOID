@@ -1,0 +1,33 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1050 Ti
+ERROR: Could not create directory: 'user://vulkan'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Can't create shader cache folder, no shader caching will happen: user://
+   at: RendererCompositorRD (servers/rendering/renderer_rd/renderer_compositor_rd.cpp:338)
+
+== waktu muat+instansiasi: 2663 ms
+== profil kualitas efektif: TINGGI
+== GPU: NVIDIA GeForce GTX 1050 Ti | (1280, 720) | metode: mobile
+Titik                                    FPS rata  ms rata   ms p95  ms maks    draw   prim(k)
+A01 dok (CP0)                               208.7     4.79     5.64     8.49     250        29
+A03 simpang                                 253.8     3.94     4.92     5.80     200        15
+A04 kontrol + jendela                       185.9     5.38     6.09     6.27     183        31
+A05a koridor 20 m                           314.1     3.18     4.38     5.20     133        12
+AB poros atas                               249.2     4.01     4.94     5.93     116         9
+B01 bengkel dari AB                         231.0     4.33     5.35     5.63     475        48
+B03 galeri (terburuk V1)                    123.6     8.09     8.53     9.04     624        68
+B03 sisi tangki                             137.5     7.27     7.65    11.11     322        35
+B04 arsip                                   258.3     3.87     4.76     4.92     108        12
+C01 pompa dari catwalk                      165.4     6.05     6.45     6.85     502        65
+C01 pompa lantai (poros)                    188.4     5.31     6.06     6.88     473        59
+C03 hanggar dari ceruk barat                273.6     3.65     4.71     4.87     436        75
+C03 hanggar ceruk timur                     164.8     6.07     6.43     7.08     537       122
+C04 peluncuran + kapal                      678.2     1.47     2.84     3.04      12         1
+== memori: statis 276 MB (puncak 276) | tekstur 157 MB | buffer render 18 MB | video 951 MB | objek 10103 | simpul 5007
+== Rata-rata semua titik: 207.6 FPS | terburuk: 123.6 FPS (8.09 ms)

@@ -1,0 +1,265 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== bagian: data
+LULUS  D1  26 ID unik di spawn_nv2.json — unik=26
+LULUS  D2  tepat satu Penghantam (ID tunggal C03-03) 
+LULUS  D3  mode 0 memuat 12 slot — slot=12
+LULUS  D3b  mode 0: batas total dari data = 12 
+LULUS  D3  mode 1 memuat 20 slot — slot=20
+LULUS  D3b  mode 1: batas total dari data = 20 
+LULUS  D3  mode 2 memuat 26 slot — slot=26
+LULUS  D3b  mode 2: batas total dari data = 26 
+=== bagian: total
+LULUS  T1  mode 0: total individu unik sepanjang perjalanan = 12 — hadir=12
+LULUS  T1b  mode 0: tak ada ID ganda di dunia 
+LULUS  T1c  mode 0: 14 slot luar mode tak pernah muncul 
+LULUS  T1  mode 1: total individu unik sepanjang perjalanan = 20 — hadir=20
+LULUS  T1b  mode 1: tak ada ID ganda di dunia 
+LULUS  T1c  mode 1: 6 slot luar mode tak pernah muncul 
+LULUS  T1  mode 2: total individu unik sepanjang perjalanan = 26 — hadir=26
+LULUS  T1b  mode 2: tak ada ID ganda di dunia 
+LULUS  T1c  mode 2: 0 slot luar mode tak pernah muncul 
+LULUS  T1d  batas total Cerita = 12 walau data berisi 18 slot — hadir=12 slot=18
+LULUS  T1e  penundaan karena batas_total tercatat — n=6
+=== bagian: aktif
+LULUS  A1  mode 0: aktif di sekitar pemain tidak melebihi 2 — maks=1
+LULUS  A2  mode 0: penundaan batas_aktif tercatat (kandidat menunggu, tidak muncul) — n=8
+LULUS  A1  mode 1: aktif di sekitar pemain tidak melebihi 3 — maks=1
+LULUS  A2  mode 1: penundaan batas_aktif tercatat (kandidat menunggu, tidak muncul) — n=14
+LULUS  A1  mode 2: aktif di sekitar pemain tidak melebihi 4 — maks=2
+LULUS  A2  mode 2: penundaan batas_aktif tercatat (kandidat menunggu, tidak muncul) — n=18
+LULUS  A3  mode 0: pengejar bersamaan tidak melebihi 1 — maks=1
+LULUS  A4  mode 0: batas pengejar dipakai penuh (1) dan sisanya mengamati/menyelidik/berpatroli — maks=1 bukan=1
+LULUS  A3  mode 1: pengejar bersamaan tidak melebihi 2 — maks=2
+LULUS  A4  mode 1: batas pengejar dipakai penuh (2) dan sisanya mengamati/menyelidik/berpatroli — maks=2 bukan=3
+LULUS  A3  mode 2: pengejar bersamaan tidak melebihi 3 — maks=3
+LULUS  A4  mode 2: batas pengejar dipakai penuh (3) dan sisanya mengamati/menyelidik/berpatroli — maks=3 bukan=2
+=== bagian: kontak
+LULUS  K1  satu hak serang: tak pernah >1 penyerang dalam fase kontak — maks_kontak=1 pelanggaran=0
+LULUS  K2  serangan benar-benar terjadi pada uji kontak (>=2 cedera) — cedera=5
+LULUS  K3  kerusakan beruntun dibatasi >=1,5 dtk (2 dtk setelah insiden pembuka) — gap_min=1.98
+LULUS  K4  satu pasangan serangan-korban kena sekali (ID serangan unik) 
+LULUS  K5  cedera pertama A03 (insiden pembuka) memberi perlindungan 2 dtk; berikutnya 1,5 dtk — grace0=2.0 grace1=1.5
+LULUS  K6  cedera persen HP maks via session.terima_kerusakan 
+LULUS  K7  Perayap melukai 20% HP maks — jumlah=20000
+=== bagian: spawn
+LULUS  S1  tidak muncul di kamera utama (garis pandang terbuka lewat pintu) — di_kamera
+LULUS  S1b  slot menunggu, tidak ada tubuh saat terlihat 
+LULUS  S1c  setelah kamera berpaling, slot yang tertunda muncul (periksa ulang berkala) 
+LULUS  S2  tidak muncul di titik pulih (<3 m) — dekat_titik_pulih
+LULUS  S2b  jauh dari titik pulih: boleh 
+LULUS  S3  tidak muncul di atas interaksi wajib (<3 m) — dekat_interaksi
+LULUS  S4  tidak muncul di jalur keluar (pintu) pemain — di_pintu_keluar
+LULUS  S5  tidak mengapit pemain dari dua sisi dalam lorong (alasan harus 'mengapit') — mengapit
+LULUS  S6  jarak awal minimal 6 m dari pemain — terlalu_dekat_pemain
+LULUS  S7a  kandidat tertunda selama pemain masih di sektor — dekat_interaksi
+LULUS  S7b  setelah pemain melewati sektor, kandidat dipensiunkan (tidak disusulkan) — selesai/dilewati
+LULUS  S8  slot berpenanda di sektor aman (A01) tak pernah muncul — sektor_aman
+LULUS  S9  kapsul harus bebas dari dinding — kapsul_terhalang
+LULUS  S11  session.ancaman_diizinkan(id)=false menunda slot — sesi_menolak
+LULUS  S12  A03-02 menunggu perlindungan pembuka habis — perlindungan_pembuka
+LULUS  S12b  perlindungan pembuka habis: A03-02 boleh 
+LULUS  S10  penanda SP hilang: tidak muncul, alasan jelas (Terhalang oleh peta) 
+=== bagian: tanda
+LULUS  N1  perayap: ada serangan terjadi pada uji — cedera=5
+LULUS  N2  perayap: setiap cedera didahului tanda ancang (ID serangan sama) 
+LULUS  N3  perayap: tanda bunyi dan takarir dari peristiwa yang sama — sfx=11 takarir=7
+LULUS  N4  perayap: jeda ancang terjangan >= 0.6 dtk — min=0.78
+LULUS  N5  perayap: jeda ancang pukulan kontak >= 0.45 dtk — min=0.47
+LULUS  N1  pendengar: ada serangan terjadi pada uji — cedera=4
+LULUS  N2  pendengar: setiap cedera didahului tanda ancang (ID serangan sama) 
+LULUS  N3  pendengar: tanda bunyi dan takarir dari peristiwa yang sama — sfx=8 takarir=5
+LULUS  N5  pendengar: jeda ancang pukulan kontak >= 0.50 dtk — min=0.52
+LULUS  N1  penyelam: ada serangan terjadi pada uji — cedera=4
+LULUS  N2  penyelam: setiap cedera didahului tanda ancang (ID serangan sama) 
+LULUS  N3  penyelam: tanda bunyi dan takarir dari peristiwa yang sama — sfx=9 takarir=6
+LULUS  N4  penyelam: jeda ancang terjangan >= 1.2 dtk — min=1.55
+LULUS  N5  penyelam: jeda ancang pukulan kontak >= 0.45 dtk — min=0.47
+LULUS  N1  penghantam: ada serangan terjadi pada uji — cedera=3
+LULUS  N2  penghantam: setiap cedera didahului tanda ancang (ID serangan sama) 
+LULUS  N3  penghantam: tanda bunyi dan takarir dari peristiwa yang sama — sfx=7 takarir=5
+LULUS  N4  penghantam: jeda ancang terjangan >= 1.8 dtk — min=2.22
+LULUS  N5  penghantam: jeda ancang pukulan kontak >= 0.70 dtk — min=0.70
+=== bagian: penyelam
+LULUS  P1  Penyelam: ancang terlihat dahulu (tanda) sebelum terjang 
+LULUS  P2  Penyelam: ancang 1,2 dtk (mode Normal) — ancang=1.20
+LULUS  P3  Penyelam menerjang LURUS (simpangan maks 0.000 m dari arah terkunci) 
+LULUS  P4b  Penyelam: langkah fisika maks 0.000 m/langkah (tanpa teleport) 
+LULUS  P4  Penyelam tidak berbelok walau pemain bergeser menyamping — cedera=0
+LULUS  P5  jeda setelah terjangan >= 2,5 dtk sebelum ancang berikutnya — jeda=3.58
+LULUS  P6  Penyelam berhenti saat membentur pelindung solid (tidak menembus alat; berhenti x=-4.90, muka alat x=-4.50) 
+=== bagian: penghantam
+LULUS  H1  Penghantam tak mati oleh 200 peluru (kepala/tubuh) 
+LULUS  H2  peluru memantul: teks 'Peluru memantul • Cari perlindungan' 
+LULUS  H3  teks pantulan tidak membanjiri (dibatasi per 6 dtk) — n=1
+LULUS  H4  Penghantam: ancang 1,8 dtk dengan serbuk pertanda — ancang=1.82
+LULUS  H5  Penghantam menerjang lurus (simpangan 0.000 m) 
+LULUS  H6  Penghantam: jeda >= 3 dtk setelah benturan — jeda=5.10
+=== bagian: c03
+LULUS  C1  KAMERA_MUAT: penjaga C03-01 hadir (Normal tanpa C03-02) 
+ERROR: Parameter "space" is null.
+   at: body_test_motion (modules/jolt_physics/jolt_physics_server_3d.cpp:963)
+   GDScript backtrace (most recent call first):
+       [0] _langkah_fisika (res://scripts/nv2/monster_v2.gd:725)
+       [1] _physics_process (res://scripts/nv2/monster_v2.gd:639)
+ERROR: Parameter "space" is null.
+   at: body_test_motion (modules/jolt_physics/jolt_physics_server_3d.cpp:963)
+   GDScript backtrace (most recent call first):
+       [0] _langkah_fisika (res://scripts/nv2/monster_v2.gd:725)
+       [1] _physics_process (res://scripts/nv2/monster_v2.gd:639)
+LULUS  C2  penjaga ditarik (mundur) sebelum Penghantam aktif — tank_muncul=3.1 dtk
+LULUS  C3  Penghantam tidak aktif sebelum penjaga dinonaktifkan; saat aktif hanya 1 aktif — aktif=1 status=selesai
+LULUS  C4  penjaga yang ditarik tidak menyerang selama mundur 
+LULUS  C5  maks satu Penghantam; tahap = galeri (3); pintu C05 dibuka lewat sesi (mesin PINTU_C05=terbuka) 
+LULUS  C5b  setelah tubuh melewati ambang, akses C05 ditutup lagi (khusus makhluk) — [["PINTU_C05", "terbuka"], ["PINTU_C05", "tertutup"]]
+LULUS  C6  penjaga mati tidak wajib: Penghantam tetap muncul, penjaga mati tidak hidup lagi 
+LULUS  C7  tanpa penjaga kecil baru setelah PINTU_BERAT 
+LULUS  C8  pemukul utara menjalankan siklus (MENUJU) — { "ok": true, "terpicu": true, "alasan": "menuju" }
+LULUS  C8b  tampil MENUJU 
+LULUS  C9  kedua pemukul berbagi satu siklus (selatan ditolak saat MENUJU) — { "ok": false, "alasan": "belum_siap", "fase": "MENUJU" }
+LULUS  C10  TERPIKAT tepat 8,0 dtk sejak tiba (log waktu permainan) — terpikat=8.017
+LULUS  C11  PULIH 2,0 dtk lalu SIAP — pulih=2.017
+LULUS  C12  teks PULIH dan SIAP tampil 
+LULUS  C13  Penghantam benar-benar mendatangi pemukul (jarak <2 m saat tiba) — jarak=1.35
+LULUS  C14  boleh diulang tanpa batas (siklus kedua, sisi selatan) — { "ok": true, "terpicu": true, "alasan": "menuju" }
+LULUS  C15  jeda mempertahankan sisa waktu TERPIKAT (4.983 → 4.983) 
+LULUS  C15b  setelah jeda ditutup, perlindungan serangan singkat (tanpa serangan gratis) 
+LULUS  C16  gagal rute: lepas kunci, siklus tetap SIAP, kegagalan dicatat (tanpa sibuk palsu) — { "ok": false, "alasan": "gagal_rute", "sebab": "rute" }
+LULUS  C17  setelah gagal rute, kendali boleh dicoba lagi 
+LULUS  C20  saat TERPIKAT tubuhnya tetap melukai pemain yang menghalangi (didahului tanda ancang_melee, cedera 40%) — [{ "jumlah": 400.0, "sumber": "Penghantam C03-03" }, { "jumlah": 400.0, "sumber": "Penghantam C03-03" }]
+LULUS  C20b  siklus K-2 tetap berjalan setelah pukulan kontak (TERPIKAT/PULIH) 
+LULUS  C21  mati saat TERPIKAT: siklus kembali SIAP, Penghantam dilepas dari K-2, antrean kosong 
+LULUS  C18  saat terjangan: satu perintah antre ('Menunggu lintasan bebas'), kedua ditolak — { "ok": true, "alasan": "menunggu", "teks": "Menunggu lintasan bebas" }{ "ok": false, "alasan": "antre_penuh", "teks": "Menunggu lintasan bebas" }
+LULUS  C19  perintah antre berjalan setelah terjangan (sisi tidak berganti diam-diam) — fase=MENUJU sisi=utara antre= tank=K2_MENUJU waktu=60.83 log=[{ "t": 55.4833333333315, "nama": "C03", "fase": "MENUJU" }, { "t": 57.7833333333313, "nama": "C03", "fase": "TERPIKAT" }, { "t": 60.2666666666645, "nama": "C03", "fase": "MENUJU" }]
+=== bagian: k2b03
+LULUS  B1  tanpa Penyelam aktif: 'Jalur aman', perintah diabaikan, jatah tidak terpakai 
+LULUS  B2  GALERI_AMAN memunculkan Penyelam B03-01 
+LULUS  B3  umpan B03 berjalan sekali: jatah terpakai saat sumber aktif — { "ok": true, "alasan": "dijalankan" }
+LULUS  B4  penekanan ganda ditolak (jatah habis) — { "ok": false, "alasan": "jatah_habis", "teks": "Pengalihan lab sudah dipakai" }
+LULUS  B5  Penyelam menuju transduser (jarak 1.4 m) tanpa melewati pintu (min 2.7 m) 
+LULUS  B6  B03 sekali pakai: setelah dipakai, perintah baru ditolak selamanya 
+LULUS  B7  jatah B03 terpakai tidak mengunci siklus C03 (status C03 tetap SIAP) 
+LULUS  B8  Penyelam sempat mengancang 
+LULUS  B9  saat terjangan: 'Menunggu lintasan bebas', antrean paling banyak satu, penekanan ganda ditolak — { "ok": true, "alasan": "menunggu", "teks": "Menunggu lintasan bebas" }{ "ok": false, "alasan": "antre_penuh", "teks": "Menunggu lintasan bebas" }
+LULUS  B10  terjangan tidak berbelok oleh perintah tertunda (simpangan 0.000) 
+LULUS  B11  antrean dijalankan sesudah terjangan; jatah terpakai saat sumber aktif 
+LULUS  B12  Penyelam mati sebelum bunyi: 'Jalur aman', jatah TIDAK terpakai, antrean kosong — { "ok": true, "alasan": "menunggu", "teks": "Menunggu lintasan bebas" }
+LULUS  B13  transduser yang menuntut melewati pintu ditolak, jatah tidak terpakai — { "ok": false, "alasan": "rute" }
+LULUS  B14  uji K-2 B01 tidak memakai jatah B03 
+=== bagian: k2lain
+LULUS  L1  BENGKEL_TERLIHAT menempatkan dua Pendengar 
+LULUS  L2  uji K-2 B01: Pendengar menerima sinyal dan berbalik ke barat — { "ok": true, "terpicu": true, "penerima": 2 }
+LULUS  L3  dua penekanan beruntun: yang kedua ditolak selama jendela 6 dtk 
+LULUS  L4  Pendengar tertahan sampai akhir jendela 6 dtk sejak aktivasi — waktu=8.62 akhir=8.60
+LULUS  L5  teks 'K-2 mengetuk di dinding barat' dan 'Sumber berpindah • Bengkel' 
+LULUS  L6  DAYA_AKTIF (K-2): ancaman tambahan ditunda selama enam detik bantuan 
+LULUS  L6b  B01-05/B01-06 tidak muncul di dalam jendela 
+LULUS  L6c  sesudah jendela, penjaga yang ditunda boleh muncul 
+LULUS  L7  uji A03r: Perayap menyelidiki kisi sisi dok — { "ok": true, "terpicu": true, "penerima": 1 }
+LULUS  L8  pengulangan mesin tidak mengunci patroli: bisa dipanggil lagi, tidak memakai jatah B03 
+LULUS  L9  lempar kaleng: perkiraan titik jatuh pada permukaan terlihat 
+LULUS  L10  kaleng siap lagi setelah 3 dtk (langsung ditolak) 
+LULUS  L11  tanpa sasaran sah (tak ada permukaan terjangkau): batal tanpa biaya 
+=== bagian: pulih
+LULUS  R0  ada makhluk untuk uji pemulihan — n=4
+LULUS  R1  kematian: epoch naik, serangan dibatalkan, hak serang kosong 
+LULUS  R2  kematian: antrean umpan dan siklus C03 dikosongkan 
+LULUS  R3  makhluk hidup dipindah ke posisi patroli aman di luar pandangan titik pulih 
+LULUS  R4  pulih/muat berulang 5x tidak menggandakan makhluk (4 → 4) 
+LULUS  R5  ID tetap unik di dunia 
+LULUS  R6  ekspor status dapat diserialisasi JSON 
+LULUS  R7  impor status berhasil 
+LULUS  R8  makhluk yang mati tetap mati setelah muat; tidak dibangkitkan 
+LULUS  R9  jatah B03 yang terpakai tidak pulih setelah muat 
+LULUS  R10  muat membangun ulang satu tubuh per ID (kandidat hidup/menunggu=5, tubuh=4), tak ada yang mati/selesai dibangkitkan 
+LULUS  R11  total individu unik tidak bertambah karena muat (<= jumlah ID pernah hadir + menunggu) — total=5
+LULUS  R12  tanpa tombol/serangan tertinggal: hak serang kosong setelah muat 
+LULUS  R13  data rusak/versi asing ditolak tanpa mengubah status 
+=== bagian: pendengar
+LULUS  E1  berjalan di karet 3,5-5 m dari Pendengar: tak ada reaksi (radius 1 m) 
+LULUS  E2  diam (3 m) tidak memicu langkah 
+LULUS  E3  berjalan di kisi dalam 5 m: Pendengar menyelidik 
+LULUS  E4  kepala miring/menoleh sebelum bergerak (tanda 'menoleh') 
+LULUS  E5  jalan di kisi pada ~9-10 m: tak bereaksi (>5 m) 
+LULUS  E6  lari di kisi pada ~9-10 m: bereaksi (radius 12 m) 
+LULUS  E7  Pendengar buta: pemain diam 1,7 m di depannya tak terlihat (hanya sentuhan berbahaya) — PATROL
+LULUS  E8  menyentuh tubuh Pendengar tetap berbahaya (ancang_melee lalu cedera 25%) — [{ "jumlah": 250.0, "sumber": "Pendengar B01-01" }, { "jumlah": 250.0, "sumber": "Pendengar B01-01" }]
+=== bagian: sektor
+LULUS  X1  monster tidak pernah memasuki koridor AB (sektor aman); z maks = -4.00 
+LULUS  X2  sektor aman bebas musuh: pemain di AB tidak pernah diserang — cedera=0 paksa=0
+LULUS  X3  tidak ada slot di sektor aman (A00 A01 A02 A04 A05 AB B04 BC C01 C02 C04) 
+=== bagian: mode
+LULUS  M1  Cerita: ancang Perayap 0,9 dtk (0,6 × 1,5) — ancang=0.90
+LULUS  M2  Cerita: cedera separuh (10% HP maks, bukan 20%) — 100.0
+LULUS  M3  Sulit: pencarian lokal 6 dtk 
+LULUS  M4  Normal: ancang 1,0x dan pencarian 4 dtk 
+LULUS  M5  Sulit: radius dengar langkah di kisi 6 m (5 × 1,2) — r=6.00
+=== bagian: lacak
+LULUS  Z1  mode 1: melihat pemain: mengejar 
+LULUS  Z2  mode 1: hilang kontak: pencarian lalu kembali berpatroli — cari=0.8 patroli=4.8
+LULUS  Z3  mode 1: pencarian setempat 4 dtk sebelum patroli — durasi=4.02
+LULUS  Z4  tak mengikuti pemain di balik dinding (jarak min 18.6 m, pemain 19 m di balik dinding) 
+LULUS  Z5  mode 1: tak ada teleport: langkah fisika maks 0.000 m (batas 0,25) 
+LULUS  Z1  mode 2: melihat pemain: mengejar 
+LULUS  Z2  mode 2: hilang kontak: pencarian lalu kembali berpatroli — cari=0.8 patroli=6.8
+LULUS  Z3  mode 2: pencarian setempat 6 dtk sebelum patroli — durasi=6.02
+LULUS  Z4  tak mengikuti pemain di balik dinding (jarak min 19.0 m, pemain 19 m di balik dinding) 
+LULUS  Z5  mode 2: tak ada teleport: langkah fisika maks 0.000 m (batas 0,25) 
+=== bagian: jeda
+LULUS  J1  jeda dunia: AI, penghitung waktu dan pengelola beku (process_mode pausable) — dClock=0.000 dWaktu=0.000
+LULUS  J2  setelah jeda ditutup: serangan baru ditahan 0,5 dtk (tanpa serangan gratis) 
+LULUS  J3  pengaturan uji 'tanpa AI': tidak ada makhluk muncul 
+=== bagian: rute
+LULUS  W1  Perayap: mengelak menyamping saat bahu turun → lompatan meleset tanpa cedera — cedera=0
+LULUS  W2  lompatan meleset: cakar tersangkut sesaat (tanda dan pemulihan 1,4 dtk) 
+LULUS  W3  Penghantam: dengan satu siklus K-2 pemain melintasi sisi lawan (tepi selatan) dalam jendela 8.0 dtk — fase=TERPIKAT sisa=0.95 tiba=true
+LULUS  W4  rute Penghantam selesai tanpa membunuh/tembak dan tanpa cedera 
+TERHALANG  W6  rute nyata CP0→C04 dengan peta V2 (A03r, kedua rute B01, kaca B06, jalur tepi C03, hanggar saat ramai) — peta V2 final belum menyediakan penanda SP_/ST_; lihat docs/nv2/threat.md
+=== bagian: marker
+LULUS  MK1  fixture sintetis lengkap: tak ada penanda SP_/ST_K2 yang hilang — []
+TERHALANG  MK2  scene peta V2 kanonik (res://scenes/levels/nadir_v2/nadir_v2.tscn) belum ada: rute nyata tak dapat diuji 
+=== bagian: buntu
+LULUS  U1  makhluk yang terhalang memantau kemajuan dan menyatakan buntu (3 kali) 
+LULUS  U2  tidak menembus dinding (x maks 21.90 < sisi dinding 22.30) 
+LULUS  U3  tidak teleport saat buntu (langkah fisika maks 0.000 m) 
+LULUS  U4  tetap berfungsi (tidak diam permanen): tidak berstatus mati/dormant 
+=== bagian: kaleng
+LULUS  Q1  lempar kaleng sungguhan: perkiraan titik jatuh ada 
+LULUS  Q2  hanya benturan pertama menjadi umpan (bunyi 'benda' = 1 walau kaleng memantul) 
+LULUS  Q3  umpan kaleng 14 m: makhluk dalam sektor menoleh dan menyelidik sumber 
+LULUS  Q4  kaleng/tembakan tidak membatalkan ancang/terjangan yang sudah dimulai 
+LULUS  Q5  kaleng tidak mengalahkan K-2 aktif (sasaran tetap kisi A03r) — { "ok": true, "terpicu": true, "penerima": 1 }
+LULUS  Q6  suara latar/efek tidak menggerakkan AI (hanya bunyi() dari titik fisik) 
+=== bagian: b03_7
+LULUS  V1  Sulit: B03-07 tidak muncul selama Penyelam utama masih menguasai lintasan — lintasan_dikuasai
+LULUS  V2  hanya satu Penyelam hidup di lintasan 
+LULUS  V3  setelah Penyelam utama mati, B03-07 menggantikan (satu Penyelam) 
+LULUS  V4  tetap tepat satu Penyelam hidup 
+=== bagian: muat
+LULUS  M7a  muat di tengah pertemuan C03: impor berhasil, tahap Penghantam tersimpan (3) 
+LULUS  M7b  Penghantam dibangun ulang tepat satu, hidup, tanpa membuka lagi pintu C05 — tubuh=1 mesin=[]
+LULUS  M7c  posisi sesudah muat: aman (tak terlihat dari titik pulih atau >= 8 m) 
+LULUS  M7d  penjaga C03 tidak dibangun ulang (mati tetap mati / ditarik tetap selesai) 
+LULUS  M7e  muat tidak mengaktifkan K-2: siklus SIAP, tanpa antrean, hak serang kosong 
+LULUS  M7f  total individu unik tetap (2: penjaga mati + Penghantam) — total=2
+=== bagian: c03b
+LULUS  Y0  penjaga ditempatkan saat tak terlihat (kamera membelakangi pintu) 
+LULUS  Y0b  penjaga kini terlihat kamera (jalur mundur tak dapat tertutup pandangan) 
+LULUS  Y1  penjaga yang ditarik tidak pernah menyerang setelah PINTU_BERAT 
+LULUS  Y2  jalur mundur terlihat/macet: Penghantam tetap aktif setelah penjaga dinonaktifkan secara fungsi (12.9 dtk) — alasan= guard=mundur/IDLE mundur_t=12.25
+LULUS  Y3  penjaga tetap ada dan diam (tidak teleport, tidak mati paksa) 
+LULUS  Y4  hanya Penghantam yang boleh mengejar pada fase ini 
+=== bagian: perf
+  info perf: aktif=4 langkah=1201 | skrip ancaman rata/langkah: pengelola 101 us + makhluk 182 us = 0.283 ms; puncak pengelola 824 us, puncak 1 makhluk 636 us
+  info perf (informasi, mesin+OS bersama proses lain): TIME_PHYSICS_PROCESS rata=27.44 ms puncak=180.04 ms memori statis=94.3 MB objek=1897
+LULUS  F1  biaya rata-rata skrip ancaman 0.283 ms/langkah (4 aktif) < 1,5 ms (9% anggaran 16,6 ms) 
+LULUS  F2  puncak langkah pengelola 0.82 ms < 8 ms 
+LULUS  F3  puncak satu makhluk 0.64 ms < 4 ms 
+=== RINGKASAN: LULUS=216 GAGAL=0 TERHALANG=2 (216.6 dtk nyata)
+exit=0

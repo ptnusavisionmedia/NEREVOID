@@ -1,0 +1,91 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+======== bagian kendali
+== kendali: dua input serentak, interaksi berulang, tahan, fokus, ambang terhalang, klik basi
+  [snapshot CP0]
+rute A mode 1: 54 langkah, CP0 pos=(-27.0, -0.049, 12.0)
+  OK  A02_POS                         Pos dikenali. J01 tersedia di jurnal.  -> T=T02 CP=CP0 k=0
+  OK  A03_UJI        tes              Tes dinding dok: debu jatuh di sisi bunyi, Perayap bergerak   -> T=T02 CP=CP0 k=0 (tdk diterapkan)
+  OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
+  [snapshot CP1]
+  OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
+  [MATI #1] cp=CP1 hp=0
+GAGAL JALAN A05A_AMBANG/: mati
+GAGAL JALAN A05A_AMBANG/: waktu habis
+  taktik: mundur ke titik aman (1.0, 0.0, 5.5) lalu menunggu 9 dtk
+  OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  [snapshot CP2]
+  OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
+  OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
+  OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      lampu            Lampu kerja ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
+  [snapshot CP3]
+  OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi kaca sel.  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi tangki.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+  [snapshot CP4]
+  OK  B04_AMBANG                        -> T=T13 CP=CP4 k=2
+  macet: tabrak [] wp=(-17.8, -5.749996, 4.4) idx=2 makhluk=[] | v=(0.03592, 0.0, -2.999785) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-0.01
+GAGAL JALAN B04_KARTU/: macet di (-17.83, -6.05, 6.54) tujuan (-18.90, -6.00, -0.90) path=8
+  macet: tabrak [] wp=(-17.8, -5.749996, 4.4) idx=2 makhluk=[] | v=(0.035751, 0.0, -2.834015) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-0.01
+GAGAL JALAN B04_KARTU/: macet di (-17.83, -6.05, 6.62) tujuan (-18.90, -6.00, -0.90) path=8
+  macet: tabrak [] wp=(-17.8, -5.749996, 4.4) idx=2 makhluk=[] | v=(0.110462, 0.0, 1.597965) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-0.25
+GAGAL JALAN B04_KARTU/: macet di (-17.83, -6.05, 6.75) tujuan (-18.90, -6.00, -0.90) path=8
+  macet: tabrak [] wp=(-17.8, -5.749996, 4.4) idx=3 makhluk=[] | v=(-0.192889, 0.0, 2.299727) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-0.86
+GAGAL JALAN B04_KARTU/: macet di (-17.82, -6.05, 6.64) tujuan (-18.90, -6.00, -0.90) path=9
+  macet: tabrak [] wp=(-17.8, -5.749996, 4.4) idx=2 makhluk=[] | v=(0.008168, 0.0, 1.006166) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-0.11
+GAGAL JALAN B04_KARTU/: macet di (-17.85, -6.05, 6.80) tujuan (-18.90, -6.00, -0.90) path=8
+  macet: tabrak [] wp=(-17.8, -5.749996, 4.4) idx=3 makhluk=[] | v=(-0.192743, 0.0, 2.299726) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-0.86
+GAGAL JALAN B04_KARTU/: macet di (-17.82, -6.05, 6.64) tujuan (-18.90, -6.00, -0.90) path=9
+  macet: tabrak [] wp=(-17.8, -5.749996, 4.4) idx=2 makhluk=[] | v=(0.008188, 0.0, 1.006212) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-0.11
+GAGAL JALAN B04_KARTU/: macet di (-17.85, -6.05, 6.80) tujuan (-18.90, -6.00, -0.90) path=8
+  macet: tabrak [] wp=(-17.8, -5.749996, 4.4) idx=3 makhluk=[] | v=(-0.192723, 0.0, 2.299725) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-0.86
+GAGAL JALAN B04_KARTU/: macet di (-17.82, -6.05, 6.64) tujuan (-18.90, -6.00, -0.90) path=9
+  macet: tabrak [] wp=(-17.8, -5.749996, 4.4) idx=2 makhluk=[] | v=(0.008078, 0.0, 1.00636) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-0.11
+GAGAL JALAN B04_KARTU/: macet di (-17.85, -6.05, 6.80) tujuan (-18.90, -6.00, -0.90) path=8
+  macet: tabrak [] wp=(-17.8, -5.749996, 4.4) idx=3 makhluk=[] | v=(-0.192823, 0.0, 2.299726) lantai=true terkunci=false jongkok=false heal=0.0 hold=0.0 maju=true yaw=-0.86
+GAGAL JALAN B04_KARTU/: macet di (-17.82, -6.05, 6.64) tujuan (-18.90, -6.00, -0.90) path=9
+GAGAL rute A di langkah 20 (B04_KARTU/): { "ok": false, "sebab": "macet di (-17.82, -6.05, 6.64) tujuan (-18.90, -6.00, -0.90) path=9", "tahap": "jalan" }
+GAGAL  rute A: semua langkah tuntas  
+GAGAL  rute A: akhir E01  akhir=
+LULUS  rute A: E03 tidak diberikan
+rute A mode 1: akhir=+ mati=1 muat=1 elak=2494 perban=0 hp=40 cp=CP4 | bab(dtk permainan)={ "1": 15.6, "2": 189.3, "3": 164.5 } | slot pernah hadir 6 ["A03-01", "A03-02", "A05a-01", "B01-01", "B01-02", "B01-03"]; maks aktif 3, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 8 kali; status sesi { "A03-01": "selesai", "A03-02": "selesai", "A05a-01": "selesai", "A05a-02": "selesai", "A05a-03": "selesai", "B01-01": "hadir", "B01-02": "hadir", "B01-03": "hadir", "B01-04": "selesai", "B03-01": "menunggu", "B03-02": "menunggu", "B03-03": "menunggu", "B03-04": "menunggu", "B03-05": "menunggu" }
+LULUS  rute A: tanpa aksi ditolak yang mengubah status
+LULUS  rute A: simpanan akhir lolos invarian
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 14, "cp": "CP2", "galat_generasi": [] }
+LULUS  modul diambil
+GAGAL  dua input serentak + 10 ketukan cepat: tepat satu transaksi (revisi +1)  16 -> 18
+LULUS  permintaan ke sesi dibatasi jeda 0,3 dtk (3)
+LULUS  J05 tepat sekali
+LULUS  tombol ditahan 3 dtk: satu permintaan, tidak mengulang
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 8, "cp": "CP1", "galat_generasi": [] }
+  [MATI #2] cp=CP1 hp=0
+GAGAL JALAN A03_SEKAT/tutup: mati
+GAGAL  sekat dok terhalang tubuh: ditolak tanpa transaksi  { "ok": false, "sebab": "mati", "tahap": "jalan" }
+GAGAL  pesan Ambang terhalang ditampilkan  
+GAGAL JALAN A03_SEKAT/tutup: mati
+GAGAL  sekat dok menutup setelah kosong  terbuka
+GAGAL  visual sekat tertutup mengikuti sesi  
+TERHALANG  snapshot cp_CP6 tidak ada
+TERHALANG  snapshot cp8_kunci tidak ada
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 33, "cp": "CP3", "galat_generasi": [] }
+LULUS  buka jurnal: dunia dan ancaman beku
+LULUS  tutup panel: dunia berjalan lagi
+== gabungan seluruh run
+tujuan T01-T34 yang pernah aktif: 13/34 kurang: ["T14", "T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22", "T23", "T24", "T25", "T26", "T27", "T28", "T29", "T30", "T31", "T32", "T33", "T34"]
+jurnal terbuka: 8/23 kurang: ["J09", "J10", "J11", "J12", "J13", "J14", "J15", "J16", "J17", "P01", "P02", "P03", "E01", "E02", "E03"]
+rute A mode 1: akhir=+ mati=1 muat=1 elak=2494 perban=0 hp=40 cp=CP4 | bab(dtk permainan)={ "1": 15.6, "2": 189.3, "3": 164.5 } | slot pernah hadir 6 ["A03-01", "A03-02", "A05a-01", "B01-01", "B01-02", "B01-03"]; maks aktif 3, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 8 kali; status sesi { "A03-01": "selesai", "A03-02": "selesai", "A05a-01": "selesai", "A05a-02": "selesai", "A05a-03": "selesai", "B01-01": "hadir", "B01-02": "hadir", "B01-03": "hadir", "B01-04": "selesai", "B03-01": "menunggu", "B03-02": "menunggu", "B03-03": "menunggu", "B03-04": "menunggu", "B03-05": "menunggu" }
+--- LULUS=9 GAGAL=7 TERHALANG=0 BELUM=0 (141.1 dtk nyata)
+exit 1

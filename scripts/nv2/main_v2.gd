@@ -1,0 +1,284 @@
+extends Node
+## Scene masuk NEREVOID V2.2 "Stasiun Nadir": menyusun peta V2, pemain, NV2Session, NV2Threat, NV2Hud, runtime mekanisme,
+## pengikat interaksi dan penghubung. Menu: Permainan baru (Cerita/Normal/Sulit), Lanjutkan, Pratinjau peta bebas.
+## Jalankan: godot --path . res://scenes/nv2/main_v2.tscn
+## Argumen uji (lingkungan): NV2_AUTOSTART=1, NV2_MODE=0|1|2|cerita|normal|sulit, NV2_CONTINUE=1, NV2_PRATINJAU=1,
+## NV2_SAVE_DIR=<jalur>, NV2_PETA=<res://...tscn>. Juga argumen setelah `--`: --autostart --mode=1 --continue --pratinjau.
+
+const PlayerScript := preload("res://scripts/nv2/player_v2.gd")
+const RuntimeScript := preload("res://scripts/nv2/world/mech_runtime.gd")
+const InteraksiScript := preload("res://scripts/nv2/world/interaksi_dunia.gd")
+const PenghubungScript := preload("res://scripts/nv2/world/penghubung.gd")
+const KameraScript := preload("res://scripts/nv2/world/kamera_bebas.gd")
+const PETA_BAWAAN := "res://scenes/levels/nadir_v2/stasiun_nadir.tscn"
+
+signal dunia_siap
+
+var peta_path: String = PETA_BAWAAN
+var peta_instans: Node3D = null          # uji: peta pengganti (mis. dunia dummy); dipakai sekali
+var nav_override: NavigationMesh = null  # uji: navmesh pengganti
+var skala_waktu: float = 1.0             # uji: mempercepat gerak mekanisme
+var tanpa_menu: bool = false             # uji: tidak membuat menu
+var tunda_pulih: float = 1.6
+var sesi: NV2Session = null
+var peta: Node3D = null
+var pemain: CharacterBody3D = null
+var hud: NV2Hud = null
+var ancaman: NV2Threat = null
+var runtime: Node = null
+var ida: Node = null
+var hub: Node = null
+var kamera: Node3D = null
+var menu: CanvasLayer = null
+var mode_pilihan: int = 1
+var sedang_main: bool = false
+var pratinjau: bool = false
+
+
+func _ready() -> void:
+	var peta_env: String = OS.get_environment("NV2_PETA")
+	if peta_env != "":
+		peta_path = peta_env
+	if tanpa_menu:
+		return
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var auto: bool = OS.get_environment("NV2_AUTOSTART") == "1" or "--autostart" in args
+	var lanjut: bool = OS.get_environment("NV2_CONTINUE") == "1" or "--continue" in args
+	var prat: bool = OS.get_environment("NV2_PRATINJAU") == "1" or "--pratinjau" in args
+	var md: String = OS.get_environment("NV2_MODE").to_lower()
+	for a in args:
+		if a.begins_with("--mode="):
+			md = a.substr(7).to_lower()
+	match md:
+		"0", "cerita": mode_pilihan = 0
+		"2", "sulit": mode_pilihan = 2
+		_: mode_pilihan = 1
+	_buat_sesi()
+	if prat:
+		mulai_pratinjau()
+	elif lanjut:
+		lanjutkan()
+	elif auto:
+		mulai_baru(mode_pilihan)
+	else:
+		_tampil_menu()
+
+
+func _buat_sesi() -> void:
+	if sesi != null and is_instance_valid(sesi):
+		return
+	sesi = NV2Session.new()
+	sesi.name = "NV2Session"
+	add_child(sesi)
+
+
+# ================================================================== menu
+func _tampil_menu() -> void:
+	_bersihkan_dunia()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	menu = CanvasLayer.new()
+	menu.layer = 40
+	add_child(menu)
+	var latar := ColorRect.new()
+	latar.color = Color(0.02, 0.04, 0.06, 1.0)
+	latar.set_anchors_preset(Control.PRESET_FULL_RECT)
+	menu.add_child(latar)
+	var tengah := CenterContainer.new()
+	tengah.set_anchors_preset(Control.PRESET_FULL_RECT)
+	menu.add_child(tengah)
+	var kotak := VBoxContainer.new()
+	kotak.custom_minimum_size = Vector2(420, 0)
+	kotak.add_theme_constant_override("separation", 10)
+	tengah.add_child(kotak)
+	var judul := Label.new()
+	judul.text = "NEREVOID · Stasiun Nadir"
+	judul.add_theme_font_size_override("font_size", 30)
+	kotak.add_child(judul)
+	var sub := Label.new()
+	sub.text = "Pilih mode lalu mulai. Pratinjau peta tidak mengubah simpanan."
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	kotak.add_child(sub)
+	var baris := HBoxContainer.new()
+	kotak.add_child(baris)
+	var grup := ButtonGroup.new()
+	var nama: Array[String] = ["Cerita", "Normal", "Sulit"]
+	for i in 3:
+		var b := Button.new()
+		b.text = nama[i]
+		b.toggle_mode = true
+		b.button_group = grup
+		b.button_pressed = (i == mode_pilihan)
+		b.custom_minimum_size = Vector2(130, 52)
+		b.pressed.connect(func() -> void: mode_pilihan = i)
+		baris.add_child(b)
+	var baru := Button.new()
+	baru.text = "Permainan baru"
+	baru.custom_minimum_size = Vector2(0, 56)
+	baru.pressed.connect(func() -> void: mulai_baru(mode_pilihan))
+	kotak.add_child(baru)
+	var lanjut := Button.new()
+	lanjut.text = "Lanjutkan"
+	lanjut.custom_minimum_size = Vector2(0, 56)
+	lanjut.disabled = not sesi.slot_terpakai(0)
+	lanjut.pressed.connect(lanjutkan)
+	kotak.add_child(lanjut)
+	var prat := Button.new()
+	prat.text = "Pratinjau peta bebas"
+	prat.custom_minimum_size = Vector2(0, 56)
+	prat.pressed.connect(mulai_pratinjau)
+	kotak.add_child(prat)
+	if lanjut.disabled:
+		var info := Label.new()
+		info.text = "Belum ada simpanan."
+		kotak.add_child(info)
+	(baru as Control).grab_focus()
+
+
+func _tutup_menu() -> void:
+	if menu != null and is_instance_valid(menu):
+		menu.queue_free()
+	menu = null
+
+
+# ================================================================== alur
+func mulai_baru(mode: int) -> bool:
+	_tutup_menu()
+	_buat_sesi()
+	_bersihkan_dunia()
+	sesi.baru(mode)
+	_bangun_dunia()
+	return true
+
+
+func lanjutkan() -> Dictionary:
+	_tutup_menu()
+	_buat_sesi()
+	_bersihkan_dunia()
+	var r: Dictionary = sesi.muat(0)
+	if not bool(r.get("ok", false)):
+		push_warning("NV2: " + str(r.get("pesan", "")))
+		_tampil_menu()
+		return r
+	_bangun_dunia()
+	if hub != null:
+		hub._pada_dimuat(r)
+	return r
+
+
+func mulai_pratinjau() -> void:
+	## mode terpisah: tanpa sesi, tanpa ancaman, kondisi peta tidak diubah
+	_tutup_menu()
+	_bersihkan_dunia()
+	pratinjau = true
+	peta = _buat_peta()
+	if peta == null:
+		_tampil_menu()
+		return
+	add_child(peta)
+	runtime = RuntimeScript.new()
+	runtime.name = "MechRuntime"
+	add_child(runtime)
+	runtime.siapkan(null, peta)
+	kamera = KameraScript.new()
+	kamera.name = "KameraBebas"
+	add_child(kamera)
+	var ap: Node = peta.get_node_or_null("Marcadores/NV2/CP0")
+	if ap is Node3D:
+		kamera.global_position = (ap as Node3D).global_position + Vector3(0, 1.7, 0)
+	else:
+		kamera.global_position = Vector3(0, 3, 6)
+	kamera.keluar.connect(func() -> void: _tampil_menu())
+	sedang_main = true
+	dunia_siap.emit()
+
+
+func _buat_peta() -> Node3D:
+	if peta_instans != null:
+		var p: Node3D = peta_instans
+		peta_instans = null
+		return p
+	if not ResourceLoader.exists(peta_path):
+		push_error("NV2: peta tidak ditemukan: " + peta_path)
+		return null
+	var ps: PackedScene = load(peta_path)
+	return ps.instantiate() as Node3D
+
+
+func _buat_pemain() -> CharacterBody3D:
+	var p := CharacterBody3D.new()
+	p.set_script(PlayerScript)
+	p.name = "Pemain"
+	var cs := CollisionShape3D.new()
+	cs.name = "CollisionShape3D"
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.5
+	cap.height = 2.0
+	cs.shape = cap
+	p.add_child(cs)
+	var head := Node3D.new()
+	head.name = "Head"
+	head.position = Vector3(0, 0.6, 0)
+	p.add_child(head)
+	var cam := Camera3D.new()
+	cam.name = "Camera3D"
+	head.add_child(cam)
+	return p
+
+
+func _bangun_dunia() -> void:
+	var peta_uji: bool = peta_instans != null          # dunia uji kecil: tanpa zona turunan
+	peta = _buat_peta()
+	if peta == null:
+		return
+	add_child(peta)
+	pemain = _buat_pemain()
+	add_child(pemain)
+	pemain.pasang(sesi, null)
+	runtime = RuntimeScript.new()
+	runtime.name = "MechRuntime"
+	runtime.nav_override = nav_override
+	runtime.skala_waktu = skala_waktu
+	add_child(runtime)
+	hud = NV2Hud.new()
+	hud.name = "NV2Hud"
+	add_child(hud)
+	hud.pasang(sesi, pemain)
+	runtime.siapkan(sesi, peta, pemain, hud)
+	ancaman = NV2Threat.new()
+	ancaman.name = "NV2Threat"
+	add_child(ancaman)
+	ancaman.siapkan(sesi, peta, pemain)
+	pemain.ancaman = ancaman
+	ida = InteraksiScript.new()
+	ida.name = "InteraksiDunia"
+	add_child(ida)
+	ida.siapkan(sesi, peta, pemain, runtime, hud, not peta_uji)
+	hub = PenghubungScript.new()
+	hub.name = "Penghubung"
+	hub.tunda_pulih = tunda_pulih
+	add_child(hub)
+	hub.siapkan(sesi, ancaman, pemain, runtime, ida, hud, peta)
+	hub.tempatkan_di_cp()
+	if DisplayServer.get_name() != "headless" and not (OS.get_environment("NV2_TANPA_TANGKAP") == "1"):
+		var g: Node = get_node_or_null("/root/Game")
+		if g == null or not bool(g.get("touch_mode")):
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	sedang_main = true
+	dunia_siap.emit()
+
+
+func _bersihkan_dunia() -> void:
+	for n in [kamera, hub, ida, ancaman, hud, runtime, pemain, peta]:
+		if n != null and is_instance_valid(n):
+			(n as Node).queue_free()
+	kamera = null
+	hub = null
+	ida = null
+	ancaman = null
+	hud = null
+	runtime = null
+	pemain = null
+	peta = null
+	sedang_main = false
+	pratinjau = false
+	get_tree().paused = false

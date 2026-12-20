@@ -1,0 +1,127 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[LULUS] Marcadores/NV2 ada 
+== penanda: 180 ==
+[LULUS] interaksi_nv2.json: 34 titik 34
+[LULUS] 34 penanda I_<titik> ada dengan stand/look/room/radius salah=0, punya _ALT=9
+[LULUS] semua I_*_ALT bermeta lengkap dan punya penanda utama salah=0
+[LULUS] CP0..CP8 + CP5B ada dengan meta room salah=0
+[LULUS] spawn_nv2.json: 26 slot 26
+   SP_A03-01 cacat: patrol=5 escape=true room=true patrol0_bukan_awal=false
+   SP_A03-02 cacat: patrol=4 escape=true room=true patrol0_bukan_awal=false
+   SP_A03-03 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_A05a-01 cacat: patrol=4 escape=true room=true patrol0_bukan_awal=false
+   SP_A05a-02 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_A05a-03 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_A05a-04 cacat: patrol=4 escape=true room=true patrol0_bukan_awal=false
+   SP_B01-01 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_B01-02 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_B01-03 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_B01-04 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_B01-05 cacat: patrol=2 escape=true room=true patrol0_bukan_awal=false
+   SP_B01-06 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_B03-01 cacat: patrol=2 escape=true room=true patrol0_bukan_awal=false
+   SP_B03-02 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_B03-03 cacat: patrol=2 escape=true room=true patrol0_bukan_awal=false
+   SP_B03-04 cacat: patrol=2 escape=true room=true patrol0_bukan_awal=false
+   SP_B03-05 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_B03-06 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_B03-07 cacat: patrol=2 escape=true room=true patrol0_bukan_awal=false
+   SP_B05-01 cacat: patrol=3 escape=true room=true patrol0_bukan_awal=false
+   SP_B05-02 cacat: patrol=2 escape=true room=true patrol0_bukan_awal=false
+   SP_B05-03 cacat: patrol=2 escape=true room=true patrol0_bukan_awal=false
+   SP_C03-01 cacat: patrol=4 escape=true room=true patrol0_bukan_awal=false
+   SP_C03-02 cacat: patrol=4 escape=true room=true patrol0_bukan_awal=false
+   SP_C03-03 cacat: patrol=6 escape=true room=true patrol0_bukan_awal=false
+[GAGAL] 26 SP_<slot> dengan room, patrol>=2 (titik pertama bukan titik awal), escape salah=26
+   hilang ST_K2_B03_TRANSDUSER
+   hilang ST_PINTU_LAB
+[GAGAL] penanda K-2 (5) + I_A03_SEKAT_JAUH + I_C04_AMBANG + ST_PINTU_LAB salah=2
+[GAGAL] ST_PINTU_LAB bermeta radius 
+[LULUS] I_A03_SEKAT_JAUH bermeta stand/look/room/radius 
+[LULUS] I_C04_AMBANG bermeta stand/look/room/radius 
+   ST_RUANG_A00 kurang (min/max)
+   ST_RUANG_A01 kurang (min/max)
+   ST_RUANG_A02 kurang (min/max)
+   ST_RUANG_A03a kurang (min/max)
+   ST_RUANG_A03r kurang (min/max)
+   ST_RUANG_A03 kurang (min/max)
+   ST_RUANG_A04 kurang (min/max)
+   ST_RUANG_A05a kurang (min/max)
+   ST_RUANG_A05 kurang (min/max)
+   ST_RUANG_A05b kurang (min/max)
+   ST_RUANG_AB kurang (min/max)
+   ST_RUANG_B01 kurang (min/max)
+   ST_RUANG_B02 kurang (min/max)
+   ST_RUANG_B03 kurang (min/max)
+   ST_RUANG_B04 kurang (min/max)
+   ST_RUANG_B05 kurang (min/max)
+   ST_RUANG_B06 kurang (min/max)
+   ST_RUANG_BC kurang (min/max)
+   ST_RUANG_C01 kurang (min/max)
+   ST_RUANG_C02 kurang (min/max)
+   ST_RUANG_C03 kurang (min/max)
+   ST_RUANG_C04 kurang (min/max)
+   ST_RUANG_C05 kurang (min/max)
+[GAGAL] ST_RUANG_<kode> untuk 23 ruang (min/max AABB dunia sah) salah=23
+[GAGAL] kode ruang meta CP/SP/I_ konsisten dengan AABB ST_RUANG (margin 0,6 m) diperiksa=0 luar=0
+   tidak ada ST_TRIG_POS_DILEWATI
+   tidak ada ST_TRIG_SIMPANG_DITINGGALKAN
+   tidak ada ST_TRIG_LORONG_DIMASUKI
+   tidak ada ST_TRIG_CERUK_DILEWATI
+   tidak ada ST_TRIG_BENGKEL_TERLIHAT
+   tidak ada ST_TRIG_GALERI_AMAN
+   tidak ada ST_TRIG_LAB_DILALUI
+   tidak ada ST_TRIG_GUDANG_DIMASUKI
+   tidak ada ST_TRIG_PINTU_BERAT
+[GAGAL] ST_TRIG_<pemicu ruang> (9) ada dengan meta radius salah=9
+[LULUS] tiap pemicu slot dipetakan ke zona peta atau peristiwa sesi 
+[GAGAL] tempat berlindung ST_CERUK* (>=3) dan ST_LINDUNG* (>=3) CERUK=0 LINDUNG=0
+[GAGAL] perlindungan ada di sektor ["A03", "A05", "B01", "B03", "B05", "C03"] kurang=["A03", "A05", "B01", "B03", "B05", "C03"] ada={  }
+[GAGAL] meta permukaan hanya karet|kisi|pelat 
+[GAGAL] lantai karet, kisi dan pelat sama-sama ada (meta permukaan) { "karet": 0, "kisi": 0, "pelat": 0, "lain": 7 }
+[GAGAL] badan kaca bermeta kaca jumlah=0
+[GAGAL] setiap kaca Vidro* punya badan bermeta kaca tanpa=21
+   MECH_SEKAT_A03A tanpa grup sekat/meta pintu
+   MECH_KISI_A03R tanpa grup sekat/meta pintu
+   MECH_SEKAT_KONTROL tanpa grup sekat/meta pintu
+   MECH_PINTU_A04_TIMUR tanpa grup sekat/meta pintu
+   MECH_PINTU_LAB tanpa grup sekat/meta pintu
+   MECH_SEKAT_LAB tanpa grup sekat/meta pintu
+   MECH_PINTU_B04 tanpa grup sekat/meta pintu
+   MECH_PINTU_GUDANG tanpa grup sekat/meta pintu
+   MECH_PINTU_BC tanpa grup sekat/meta pintu
+   MECH_SEGEL_C02 tanpa grup sekat/meta pintu
+   MECH_REL_C03 tanpa grup sekat/meta pintu
+   MECH_PALKA_C04 tanpa grup sekat/meta pintu
+   MECH_PINTU_C05 tanpa grup sekat/meta pintu
+   MECH_PINTU_SERVIS_C03 tanpa grup sekat/meta pintu
+[GAGAL] MECH pintu/sekat/segel/rel/palka masuk grup 'sekat' (atau meta pintu) diperiksa=14 tanpa=14
+[GAGAL] grup nv2_kamera_muat berisi Camera3D jumlah=0
+[LULUS] 18 ID NV2Session.daftar_mesin() punya simpul MECH di peta salah=0
+[LULUS] tiap MECH: states/default sah, S_<keadaan> ada, tepat satu tampak (default), kolisi lain mati, meta room MECH=41 salah=0
+[LULUS] MECH_SEKAT_A03A punya Sweep (Area3D) 
+[LULUS] MECH_SEKAT_KONTROL punya Sweep (Area3D) 
+[LULUS] MECH_SEKAT_LAB punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_LAB punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_B04 punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_GUDANG punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_BC punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_A04_TIMUR punya Sweep (Area3D) 
+[LULUS] MECH_REL_C03 punya Sweep (Area3D) 
+[LULUS] MECH_SEGEL_C02 punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_C05 punya Sweep (Area3D) 
+[GAGAL] MECH_SEGEL_C02 punya simpul bernama persis 'Sweep' 
+SCRIPT ERROR: Invalid access to property or key 'mekanisme' on a base object of type 'Array'.
+   at: _manifes (res://tools/nadir_v2/audit_penanda.gd:410)
+   GDScript backtrace (most recent call first):
+       [0] _manifes (res://tools/nadir_v2/audit_penanda.gd:410)
+       [1] _run (res://tools/nadir_v2/audit_penanda.gd:74)
+== RINGKASAN audit_penanda: LULUS=22 GAGAL=15 ==
+exit=1

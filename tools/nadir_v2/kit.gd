@@ -1,0 +1,566 @@
+extends RefCounted
+## Kit geometri generator Stasiun Nadir. Semua fungsi statis; dipakai oleh tools/nadir/*.gd.
+## Konvensi: 1 unit = 1 m, +Y atas, +X timur, -Z utara.
+
+const TEX := "res://assets/nadir/textures/"
+const Paths = preload("res://tools/nadir_v2/paths.gd")
+
+static var OWN: Node                # pemilik node untuk scene yang sedang dibangun
+static var COL: StaticBody3D        # body collision aktif (ruang lokalnya = ruang parent mesh)
+static var _col_stack: Array = []
+static var _mats := {}
+static var _meshes := {}
+static var _shapes := {}
+static var rng := RandomNumberGenerator.new()
+
+# nama: [tekstur, tint, roughness, metallic, skala uv (1/m), kekuatan normal]
+const TEXMATS := {
+	"wall_a": ["panel", Color(0.74, 0.84, 0.95), 0.62, 0.15, 0.5, 0.8],
+	"wall_b": ["panel", Color(0.92, 0.74, 0.48), 0.62, 0.15, 0.5, 0.8],
+	"wall_c": ["panel", Color(0.50, 0.78, 0.70), 0.62, 0.15, 0.5, 0.8],
+	"wall_dark": ["panel", Color(0.36, 0.40, 0.45), 0.55, 0.3, 0.5, 0.8],
+	"hull": ["panel", Color(0.42, 0.50, 0.56), 0.5, 0.4, 0.4, 0.9],
+	"floor_a": ["plate", Color(1.5, 1.62, 1.75), 0.45, 0.3, 0.5, 0.8],
+	"floor_b": ["plate", Color(1.8, 1.55, 1.2), 0.45, 0.3, 0.5, 0.8],
+	"floor_c": ["plate", Color(1.3, 1.75, 1.6), 0.4, 0.3, 0.5, 0.8],
+	"floor_wet": ["plate", Color(0.55, 0.65, 0.70), 0.12, 0.5, 0.5, 1.0],
+	"rubber": ["rubber", Color(2.4, 2.4, 2.4), 0.85, 0.0, 0.5, 1.0],
+	"grate": ["grate", Color(1, 1, 1), 0.5, 0.7, 0.5, 1.0],
+	"concrete": ["concrete", Color(0.95, 0.97, 1.0), 0.9, 0.0, 0.5, 1.0],
+	"ceil": ["ceiling", Color(0.78, 0.82, 0.86), 0.8, 0.05, 0.5, 0.8],
+	"metal": ["metal", Color(1, 1, 1), 0.45, 0.8, 0.5, 0.8],
+	"metal_dark": ["panel", Color(0.34, 0.36, 0.40), 0.5, 0.6, 0.5, 0.8],
+	"metal_light": ["panel", Color(0.55, 0.60, 0.66), 0.4, 0.6, 0.5, 0.8],
+	"yellow": ["yellow", Color(1, 1, 1), 0.55, 0.3, 0.5, 1.0],
+	"rust": ["rust", Color(1, 1, 1), 0.85, 0.35, 0.5, 1.0],
+	"hazard": ["hazard", Color(1, 1, 1), 0.7, 0.1, 0.5, 0.5],
+	"black": ["panel", Color(0.14, 0.14, 0.16), 0.6, 0.4, 0.5, 0.5],
+	# kapal selam: warna vertex (kotoran, karat, alga) dikali tekstur; elemen ke-7 = pakai warna vertex
+	"sub_cat": ["yellow", Color(0.92, 0.88, 0.8), 0.7, 0.05, 0.5, 1.0, true],
+	"sub_karat": ["rust", Color(1, 1, 1), 0.88, 0.45, 0.5, 1.0, true],
+	"sub_baja": ["panel", Color(0.34, 0.36, 0.40), 0.58, 0.8, 0.5, 0.8, true],
+	"sub_logam": ["panel", Color(0.62, 0.64, 0.68), 0.46, 1.0, 0.5, 0.8, true],
+}
+
+# bahan sederhana: nama: [albedo, roughness, metallic, emisi(Color atau null), energi, alpha]
+const FLATMATS := {
+	"lamp_w": [Color(0.9, 0.95, 1.0), 0.3, 0.0, Color(0.85, 0.93, 1.0), 3.0, 1.0],
+	"lamp_warm": [Color(1.0, 0.75, 0.4), 0.3, 0.0, Color(1.0, 0.7, 0.35), 3.0, 1.0],
+	"lamp_cyan": [Color(0.5, 0.95, 0.85), 0.3, 0.0, Color(0.4, 0.95, 0.8), 3.0, 1.0],
+	"lamp_red": [Color(1.0, 0.1, 0.05), 0.3, 0.0, Color(1.0, 0.08, 0.03), 4.0, 1.0],
+	"screen_g": [Color(0.1, 0.3, 0.15), 0.3, 0.0, Color(0.2, 1.0, 0.45), 1.6, 1.0],
+	"screen_b": [Color(0.05, 0.15, 0.3), 0.3, 0.0, Color(0.25, 0.6, 1.0), 1.6, 1.0],
+	"screen_a": [Color(0.3, 0.2, 0.05), 0.3, 0.0, Color(1.0, 0.65, 0.2), 1.6, 1.0],
+	"screen_r": [Color(0.3, 0.05, 0.05), 0.3, 0.0, Color(1.0, 0.15, 0.1), 1.8, 1.0],
+	"led_g": [Color(0.1, 0.8, 0.2), 0.3, 0.0, Color(0.2, 1.0, 0.3), 3.0, 1.0],
+	"led_r": [Color(0.9, 0.1, 0.1), 0.3, 0.0, Color(1.0, 0.1, 0.1), 3.0, 1.0],
+	"led_a": [Color(0.9, 0.6, 0.1), 0.3, 0.0, Color(1.0, 0.6, 0.1), 3.0, 1.0],
+	"glass": [Color(0.55, 0.75, 0.82, 0.16), 0.04, 0.0, null, 0.0, 0.16],
+	"glass_dirty": [Color(0.45, 0.58, 0.60, 0.30), 0.15, 0.0, null, 0.0, 0.30],
+	"water": [Color(0.02, 0.13, 0.17, 0.78), 0.05, 0.2, null, 0.0, 0.78],
+	"liquid": [Color(0.15, 0.55, 0.45, 0.55), 0.1, 0.0, Color(0.1, 0.5, 0.4), 0.7, 0.55],
+	"cloth": [Color(0.15, 0.17, 0.12), 0.95, 0.0, null, 0.0, 1.0],
+	"rubber_y": [Color(0.75, 0.6, 0.08), 0.8, 0.0, null, 0.0, 1.0],
+	"paper": [Color(0.75, 0.72, 0.62), 0.95, 0.0, null, 0.0, 1.0],
+	"case": [Color(0.10, 0.11, 0.12), 0.5, 0.6, null, 0.0, 1.0],
+	"sea": [Color(0.004, 0.02, 0.03), 1.0, 0.0, null, 0.0, 1.0],
+	"stripe_a": [Color(0.62, 0.80, 0.98), 0.5, 0.1, null, 0.0, 1.0],
+	"stripe_b": [Color(0.88, 0.58, 0.16), 0.5, 0.1, null, 0.0, 1.0],
+	"stripe_c": [Color(0.16, 0.66, 0.50), 0.5, 0.1, null, 0.0, 1.0],
+	"water_surf": [Color(0.10, 0.32, 0.38, 0.35), 0.05, 0.3, Color(0.05, 0.2, 0.25), 0.4, 0.35],
+	"bubble": [Color(0.7, 0.9, 1.0, 0.22), 0.1, 0.0, Color(0.5, 0.8, 1.0), 0.4, 0.22],
+	"pipe_p03": [Color(0.92, 0.72, 0.06), 0.45, 0.35, null, 0.0, 1.0],
+	"wood": [Color(0.22, 0.15, 0.10), 0.85, 0.0, null, 0.0, 1.0],
+	# nv2_c: cat merah panah/penahan, putih garis air dan pegangan peti, kaca pelindung uap
+	"nv2_merah": [Color(0.55, 0.07, 0.05), 0.7, 0.1, null, 0.0, 1.0],
+	"nv2_putih": [Color(0.88, 0.91, 0.92), 0.55, 0.1, null, 0.0, 1.0],
+	"nv2_layar": [Color(0.03, 0.10, 0.16), 0.3, 0.0, Color(0.12, 0.42, 0.55), 0.55, 1.0],
+	"nv2_air": [Color(0.012, 0.07, 0.095, 0.86), 0.05, 0.0, null, 0.0, 0.86],
+	"nv2_uap": [Color(0.8, 0.88, 0.9, 0.35), 0.4, 0.0, null, 0.0, 0.35],
+}
+
+
+static func mat(key: String) -> Material:
+	if _mats.has(key):
+		return _mats[key]
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	if TEXMATS.has(key):
+		var d: Array = TEXMATS[key]
+		m.albedo_texture = load(TEX + d[0] + "_a.png")
+		m.albedo_color = d[1]
+		m.roughness = d[2]
+		m.metallic = d[3]
+		var s: float = d[4]
+		m.uv1_scale = Vector3(s, s, s)
+		m.uv1_triplanar = true
+		m.uv1_world_triplanar = true
+		var nt = load(TEX + d[0] + "_n.png")
+		if nt != null:
+			m.normal_enabled = true
+			m.normal_texture = nt
+			m.normal_scale = d[5]
+		if d.size() > 6 and d[6]:
+			m.vertex_color_use_as_albedo = true
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	elif FLATMATS.has(key):
+		var f: Array = FLATMATS[key]
+		m.albedo_color = f[0]
+		m.roughness = f[1]
+		m.metallic = f[2]
+		if f[3] != null:
+			m.emission_enabled = true
+			m.emission = f[3]
+			m.emission_energy_multiplier = f[4]
+		if f[5] < 1.0:
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED if key.begins_with("glass") else BaseMaterial3D.CULL_BACK
+		if key == "nv2_air":
+			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED   # air C02 tidak menambah beban lampu pada mesh panjang
+		if key == "sea":
+			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			m.cull_mode = BaseMaterial3D.CULL_FRONT
+	elif key in ["stain", "streak", "dirt", "crack", "peel", "rustpatch"]:
+		m.albedo_texture = load(TEX + key + "_a.png")
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.roughness = 0.4
+		m.metallic_specular = 0.8
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	else:
+		push_error("material tidak dikenal: " + key)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(Paths.mat_dir()))
+	var path := Paths.mat_dir() + key + ".tres"
+	ResourceSaver.save(m, path)
+	var out = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_REPLACE)
+	_mats[key] = out
+	return out
+
+
+# ---------------------------------------------------------------- dasar node
+static func bs(rot_deg: Vector3) -> Basis:
+	return Basis.from_euler(rot_deg * (PI / 180.0))
+
+
+static func _own(n: Node, parent: Node) -> void:
+	parent.add_child(n, true)
+	n.owner = OWN
+
+
+static func node3d(parent: Node, nm: String, pos := Vector3.ZERO, rot := Vector3.ZERO) -> Node3D:
+	var n := Node3D.new()
+	n.name = nm
+	n.transform = Transform3D(bs(rot), pos)
+	_own(n, parent)
+	return n
+
+
+static func begin_body(parent: Node, nm: String) -> StaticBody3D:
+	var b := StaticBody3D.new()
+	b.name = nm
+	_own(b, parent)
+	_col_stack.push_back(COL)
+	COL = b
+	return b
+
+
+static func end_body() -> void:
+	COL = _col_stack.pop_back()
+
+
+static func _xf_in_col(parent: Node, local: Transform3D) -> Transform3D:
+	var x := local
+	var p := parent
+	var top := COL.get_parent()
+	while p != null and p != top:
+		if p is Node3D:
+			x = (p as Node3D).transform * x
+		p = p.get_parent()
+	return x
+
+
+static func _shape_box(size: Vector3) -> BoxShape3D:
+	var k := "b%.3f,%.3f,%.3f" % [size.x, size.y, size.z]
+	if not _shapes.has(k):
+		var s := BoxShape3D.new()
+		s.size = size
+		_shapes[k] = s
+	return _shapes[k]
+
+
+static func add_box_shape(parent: Node, pos: Vector3, size: Vector3, rot := Vector3.ZERO) -> void:
+	var cs := CollisionShape3D.new()
+	cs.shape = _shape_box(size)
+	cs.transform = _xf_in_col(parent, Transform3D(bs(rot), pos))
+	COL.add_child(cs, true)
+	cs.owner = OWN
+
+
+static func _mesh_box(size: Vector3) -> BoxMesh:
+	var k := "b%.3f,%.3f,%.3f" % [size.x, size.y, size.z]
+	if not _meshes.has(k):
+		var m := BoxMesh.new()
+		m.size = size
+		_meshes[k] = m
+	return _meshes[k]
+
+
+# ---------------------------------------------------------------- primitif
+static func box(parent: Node, nm: String, pos: Vector3, size: Vector3, m: Material, solid := false, rot := Vector3.ZERO) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.name = nm
+	mi.mesh = _mesh_box(size)
+	mi.material_override = m
+	mi.transform = Transform3D(bs(rot), pos)
+	_own(mi, parent)
+	if solid:
+		var tag := nv2_tag(m)
+		if tag != "":
+			nv2_tagged_shape(parent, pos, size, rot, tag)
+		else:
+			add_box_shape(parent, pos, size, rot)
+	return mi
+
+
+## nv2_: kolisi padat berbahan kaca atau kisi masuk ke badan terpisah bermeta (kaca / permukaan=kisi) di sebelah badan aktif,
+## supaya ancaman (threat.md §4) dapat membedakan kaca dan permukaan langkah tanpa menandai seluruh badan ruang.
+static func nv2_tag(m: Material) -> String:
+	if m == null or COL == null:
+		return ""
+	if m == _mats.get("glass") or m == _mats.get("glass_dirty"):
+		return "kaca"
+	if m == _mats.get("grate"):
+		return "kisi"
+	return ""
+
+
+static var _nv2_tagbody := {}
+
+
+static func nv2_tag_body(tag: String) -> StaticBody3D:
+	var key := "%d|%s" % [COL.get_instance_id(), tag]
+	var body: StaticBody3D = _nv2_tagbody.get(key)
+	if body == null or not is_instance_valid(body):
+		body = StaticBody3D.new()
+		body.name = String(COL.name) + "_" + tag
+		body.transform = COL.transform
+		if tag == "kaca":
+			body.set_meta("kaca", true)
+		else:
+			body.set_meta("permukaan", tag)
+		COL.get_parent().add_child(body, true)
+		body.owner = OWN
+		_nv2_tagbody[key] = body
+	return body
+
+
+static func nv2_tagged_shape(parent: Node, pos: Vector3, size: Vector3, rot: Vector3, tag: String) -> void:
+	var body := nv2_tag_body(tag)
+	var cs := CollisionShape3D.new()
+	cs.shape = _shape_box(size)
+	cs.transform = _xf_in_col(parent, Transform3D(bs(rot), pos))
+	body.add_child(cs, true)
+	cs.owner = OWN
+
+
+static func cyl(parent: Node, nm: String, pos: Vector3, radius: float, height: float, m: Material, solid := false, rot := Vector3.ZERO, segs := 20) -> MeshInstance3D:
+	var k := "c%.3f,%.3f,%d" % [radius, height, segs]
+	if not _meshes.has(k):
+		var cm := CylinderMesh.new()
+		cm.top_radius = radius
+		cm.bottom_radius = radius
+		cm.height = height
+		cm.radial_segments = segs
+		cm.rings = 1
+		_meshes[k] = cm
+	var mi := MeshInstance3D.new()
+	mi.name = nm
+	mi.mesh = _meshes[k]
+	mi.material_override = m
+	mi.transform = Transform3D(bs(rot), pos)
+	_own(mi, parent)
+	if solid:
+		var kk := "cs%.3f,%.3f" % [radius, height]
+		if not _shapes.has(kk):
+			var cs := CylinderShape3D.new()
+			cs.radius = radius
+			cs.height = height
+			_shapes[kk] = cs
+		var sh := CollisionShape3D.new()
+		sh.shape = _shapes[kk]
+		sh.transform = _xf_in_col(parent, Transform3D(bs(rot), pos))
+		var tag := nv2_tag(m)
+		if tag == "":
+			COL.add_child(sh, true)
+		else:
+			sh.transform = _xf_in_col(parent, Transform3D(bs(rot), pos))
+			nv2_tag_body(tag).add_child(sh, true)
+		sh.owner = OWN
+	return mi
+
+
+static func sph(parent: Node, nm: String, pos: Vector3, radius: float, m: Material, scale_v := Vector3.ONE) -> MeshInstance3D:
+	var k := "s%.3f" % radius
+	if not _meshes.has(k):
+		var sm := SphereMesh.new()
+		sm.radius = radius
+		sm.height = radius * 2.0
+		sm.radial_segments = 20
+		sm.rings = 10
+		_meshes[k] = sm
+	var mi := MeshInstance3D.new()
+	mi.name = nm
+	mi.mesh = _meshes[k]
+	mi.material_override = m
+	mi.transform = Transform3D(Basis.from_scale(scale_v), pos)
+	_own(mi, parent)
+	return mi
+
+
+static func capsule(parent: Node, nm: String, pos: Vector3, radius: float, height: float, m: Material, rot := Vector3.ZERO) -> MeshInstance3D:
+	var k := "k%.3f,%.3f" % [radius, height]
+	if not _meshes.has(k):
+		var cm := CapsuleMesh.new()
+		cm.radius = radius
+		cm.height = height
+		cm.radial_segments = 24
+		cm.rings = 8
+		_meshes[k] = cm
+	var mi := MeshInstance3D.new()
+	mi.name = nm
+	mi.mesh = _meshes[k]
+	mi.material_override = m
+	mi.transform = Transform3D(bs(rot), pos)
+	_own(mi, parent)
+	return mi
+
+
+static func torus(parent: Node, nm: String, pos: Vector3, outer: float, inner: float, m: Material, rot := Vector3.ZERO) -> MeshInstance3D:
+	var k := "t%.3f,%.3f" % [outer, inner]
+	if not _meshes.has(k):
+		var tm := TorusMesh.new()
+		tm.outer_radius = outer + inner      # outer = jari-jari cincin, inner = jari-jari tabung
+		tm.inner_radius = outer - inner
+		tm.rings = 32
+		tm.ring_segments = 10
+		_meshes[k] = tm
+	var mi := MeshInstance3D.new()
+	mi.name = nm
+	mi.mesh = _meshes[k]
+	mi.material_override = m
+	mi.transform = Transform3D(bs(rot), pos)
+	_own(mi, parent)
+	return mi
+
+
+## pipa/silinder dari a ke b (sumbu Y lokal diarahkan a->b)
+static func pipe(parent: Node, nm: String, a: Vector3, b: Vector3, r: float, m: Material, solid := false, clamps := false) -> MeshInstance3D:
+	var d := b - a
+	var l := d.length()
+	var q := Quaternion(Vector3.UP, d.normalized()) if absf(d.normalized().dot(Vector3.UP)) < 0.9999 else (Quaternion() if d.y > 0 else Quaternion(Vector3.RIGHT, PI))
+	var eul := Basis(q).get_euler() * (180.0 / PI)
+	var mi := cyl(parent, nm, (a + b) * 0.5, r, l, m, solid, eul, 14)
+	if clamps and l > 1.5:
+		var n := int(l / 1.8)
+		for i in n:
+			var p := a + d * ((i + 0.5) / n)
+			var ring := cyl(parent, nm + "_cl", p, r + 0.035, 0.08, mat("metal_dark"), false, eul, 14)
+	return mi
+
+
+static func sign_plate(parent: Node, text: String, pos: Vector3, yaw_deg: float, w := 0.9, h := 0.28, col := Color(0.9, 0.95, 1.0), plate := "black", px := 0.0035) -> Node3D:
+	var g := node3d(parent, "Sinyal_" + text.substr(0, 8).replace(" ", "_"), pos, Vector3(0, yaw_deg, 0))
+	box(g, "Pelat", Vector3.ZERO, Vector3(w, h, 0.03), mat(plate))
+	var l := Label3D.new()
+	l.name = "Teks"
+	l.text = text
+	var maxlen := 1
+	for ln in text.split("\n"):
+		maxlen = maxi(maxlen, ln.length())
+	var lines := text.split("\n").size()
+	var fs := clampi(int(minf((w / px - 24.0) / (maxlen * 0.86), (h / px - 16.0) / (lines * 1.3))), 18, 64)
+	l.font_size = fs * 2
+	l.pixel_size = px / 2.0
+	l.modulate = col
+	l.outline_size = 0
+	l.shaded = false
+	l.double_sided = false
+	l.visibility_range_end = 22.0
+	l.visibility_range_end_margin = 3.0
+	l.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	l.position = Vector3(0, 0, 0.02)
+	l.width = w / px * 2.0
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_own(l, g)
+	var l2 := l.duplicate() as Label3D
+	l2.name = "TeksBelakang"
+	l2.position = Vector3(0, 0, -0.02)
+	l2.rotation_degrees = Vector3(0, 180, 0)
+	g.add_child(l2, true)
+	l2.owner = OWN
+	return g
+
+
+static func label(parent: Node, text: String, pos: Vector3, yaw_deg: float, px := 0.004, col := Color(0.9, 0.95, 1.0), size := 64) -> Label3D:
+	var l := Label3D.new()
+	l.name = "Label"
+	l.text = text
+	l.font_size = size * 2
+	l.pixel_size = px / 2.0
+	l.modulate = col
+	l.shaded = false
+	l.double_sided = false
+	l.visibility_range_end = 26.0
+	l.visibility_range_end_margin = 3.0
+	l.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	l.transform = Transform3D(bs(Vector3(0, yaw_deg, 0)), pos)
+	_own(l, parent)
+	return l
+
+
+static func omni(parent: Node, pos: Vector3, col: Color, energy: float, rng_m: float, shadow := false, nm := "Luz") -> OmniLight3D:
+	var o := OmniLight3D.new()
+	o.name = nm
+	o.light_color = col
+	o.light_energy = energy
+	o.omni_range = rng_m
+	o.omni_attenuation = 1.3
+	o.light_specular = 0.6
+	o.shadow_enabled = shadow
+	o.distance_fade_enabled = true
+	o.distance_fade_begin = 26.0
+	o.distance_fade_length = 8.0
+	o.distance_fade_shadow = 14.0
+	o.position = pos
+	_own(o, parent)
+	return o
+
+
+static func spot(parent: Node, pos: Vector3, target: Vector3, col: Color, energy: float, rng_m: float, angle := 45.0, shadow := false) -> SpotLight3D:
+	var s := SpotLight3D.new()
+	s.name = "Sorot"
+	s.light_color = col
+	s.light_energy = energy
+	s.spot_range = rng_m
+	s.spot_angle = angle
+	s.spot_attenuation = 1.2
+	s.shadow_enabled = shadow
+	s.distance_fade_enabled = true
+	s.distance_fade_begin = 30.0
+	s.distance_fade_length = 8.0
+	s.distance_fade_shadow = 16.0
+	_own(s, parent)
+	var dir := (target - pos).normalized()
+	var up := Vector3.UP if absf(dir.y) < 0.99 else Vector3.RIGHT
+	s.transform = Transform3D(Basis.looking_at(dir, up), pos)
+	return s
+
+
+static func marker(parent: Node, nm: String, pos: Vector3, yaw_deg := 0.0) -> Marker3D:
+	var m := Marker3D.new()
+	m.name = nm
+	m.transform = Transform3D(bs(Vector3(0, yaw_deg, 0)), pos)
+	_own(m, parent)
+	return m
+
+
+## noda/jejak pada permukaan: normal = arah hadap quad. Material di-cache per (jenis, tint, roughness)
+## sehingga ratusan decal dapat digabung menjadi beberapa mesh.
+static var _decal_mats := {}
+
+
+static func decal(parent: Node, pos: Vector3, normal: Vector3, size: Vector2, key := "stain", roll_deg := 0.0, tint := Color(1, 1, 1, 1), rough := -1.0) -> MeshInstance3D:
+	var q := QuadMesh.new()
+	q.size = size
+	var mi := MeshInstance3D.new()
+	mi.name = "Noda"
+	mi.mesh = q
+	var ck := "%s|%s|%.2f" % [key, tint.to_html(true), rough]
+	if not _decal_mats.has(ck):
+		var m: StandardMaterial3D = (mat(key) as StandardMaterial3D).duplicate()
+		m.albedo_color = tint
+		if rough >= 0.0:
+			m.roughness = rough
+			m.metallic = 0.3
+			m.metallic_specular = 1.0
+		m.resource_name = "decal"
+		_decal_mats[ck] = m
+	mi.material_override = _decal_mats[ck]
+	var n := normal.normalized()
+	var b := Basis.looking_at(-n, Vector3.UP if absf(n.y) < 0.99 else Vector3.RIGHT)
+	b = b * Basis(Vector3(0, 0, 1), roll_deg * PI / 180.0)
+	mi.transform = Transform3D(b, pos + n * _nv2_decal_lift(parent, pos, n, size))
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_own(mi, parent)
+	return mi
+
+## nv2_: daftar decal yang sudah dibuat (ruang dunia) agar dua decal sebidang tidak saling menutupi pada kedalaman sama.
+## Decal baru yang bertumpang dengan decal lain pada bidang yang sama (selisih < 2,5 mm) dinaikkan 3 mm per lapis (maks 6 lapis).
+static var _nv2_decals: Array = []
+
+
+static func _nv2_decal_lift(parent: Node, pos: Vector3, n_local: Vector3, size: Vector2) -> float:
+	var xf := Transform3D.IDENTITY
+	var p := parent
+	while p != null and p is Node3D and p != OWN:
+		xf = (p as Node3D).transform * xf
+		p = p.get_parent()
+	var n: Vector3 = (xf.basis * n_local).normalized()
+	var r: float = 0.5 * sqrt(size.x * size.x + size.y * size.y)
+	for k in 8:
+		var lift: float = 0.004 + 0.005 * k       # INT-PETA: 5 mm per lapis (selisih bidang dasar 1-2 mm tetap > 2,5 mm)
+		var pw: Vector3 = xf * (pos + n_local * lift)
+		var d: float = n.dot(pw)
+		var clash := false
+		for e in _nv2_decals:
+			if (e[0] as Vector3).dot(n) < 0.98:
+				continue
+			if absf(float(e[1]) - d) > 0.0035:    # INT-PETA: selisih <= 3,5 mm dianggap satu lapis (audit G02: < 2,5 mm = sebidang)
+				continue
+			if (e[2] as Vector3).distance_to(pw) < (float(e[3]) + r) * 1.0:
+				clash = true
+				break
+		if not clash:
+			_nv2_decals.append([n, d, pw, r])
+			return lift
+	var pl: Vector3 = xf * (pos + n_local * 0.044)
+	_nv2_decals.append([n, n.dot(pl), pl, r])
+	return 0.044
+
+
+static func inst(parent: Node, path: String, pos := Vector3.ZERO, rot := Vector3.ZERO, nm := "") -> Node3D:
+	var ps = ResourceLoader.load(path, "PackedScene", ResourceLoader.CACHE_MODE_REUSE)
+	var n := (ps as PackedScene).instantiate() as Node3D
+	if nm != "":
+		n.name = nm
+	n.transform = Transform3D(bs(rot), pos)
+	parent.add_child(n, true)
+	n.owner = OWN
+	return n
+
+
+static func save_scene(root: Node, path: String) -> int:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
+	var ps := PackedScene.new()
+	var err := ps.pack(root)
+	if err != OK:
+		push_error("pack gagal: " + path)
+		return err
+	err = ResourceSaver.save(ps, path)
+	ResourceLoader.load(path, "PackedScene", ResourceLoader.CACHE_MODE_REPLACE)
+	return err
+
+
+## tandai node sebagai bagian dari kondisi map (aktif pada daftar indeks kondisi)
+static func kond(n: Node, active_states: Array) -> void:
+	n.set_meta("kond", PackedInt32Array(active_states))
+	n.add_to_group("nadir_kond", true)
+
+
+static func reset() -> void:
+	_nv2_tagbody.clear()
+	_nv2_decals.clear()
+	_decal_mats.clear()
+	_meshes.clear()
+	_shapes.clear()
+	_col_stack.clear()
+	COL = null

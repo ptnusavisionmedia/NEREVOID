@@ -1,0 +1,629 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== NV2 uji inti · basis simpan: C:/Users/USER/AppData/Roaming/../Local/Temp/claude/s/662705538383/scratchpad/reg_1777
+-- D01/D02 data
+LULUS  D01 validasi data bawaan kosong
+LULUS  D01 23 jurnal
+LULUS  D01 34 tujuan
+LULUS  D01 102 bantuan (3 per tujuan)
+LULUS  D01 34 interaksi dan 34 titik unik
+LULUS  D01 26 slot unik
+LULUS  D01 hitung ulang mode 12/20/26
+LULUS  D01 teks UTF-8 J06 utuh (jam LOKAL, pemisah baris)
+LULUS  D01 tanda kutip tipografis terbaca
+LULUS  D01 semua 34 titik terpetakan ke aksi sesi
+LULUS  D02 cacat 'ID jurnal ganda' terdeteksi dengan berkas+ID+sebab
+LULUS  D02 cacat 'ruang tak dikenal' terdeteksi dengan berkas+ID+sebab
+LULUS  D02 cacat 'bantuan kosong' terdeteksi dengan berkas+ID+sebab
+LULUS  D02 cacat 'referensi lanjut putus' terdeteksi dengan berkas+ID+sebab
+LULUS  D02 cacat 'titik semantik ganda' terdeteksi dengan berkas+ID+sebab
+LULUS  D02 cacat 'total mode salah' terdeteksi dengan berkas+ID+sebab
+LULUS  D02 cacat 'ID slot ganda' terdeteksi dengan berkas+ID+sebab
+LULUS  D02 cacat 'berkas hilang' terdeteksi dengan berkas+ID+sebab
+LULUS  D02 data utama tidak tergantikan oleh data cacat
+-- aksi dasar, validasi permintaan
+LULUS  baru: CP0, J01 tercatat, tujuan T01, kondisi 0
+LULUS  baru: revisi 0, hp penuh, peluru 8, perban 0
+LULUS  jurnal awal tidak membocorkan judul rekaman belum ditemukan
+LULUS  titik tak dikenal ditolak
+LULUS  aksi tak dikenal ditolak dengan daftar pilihan
+LULUS  di luar jangkauan ditolak, menyebut lokasi
+LULUS  penolakan tidak mengubah status
+LULUS  pesan dari sesi lain ditolak
+LULUS  sesi sama diterima, revisi naik sekali
+LULUS  syarat kurang: alasan = satu tindakan + lokasi (T-id)
+LULUS  tindakan tak berurutan tidak mengubah revisi
+LULUS  pemain mati: interaksi ditolak
+-- Rute A · tanpa tembakan
+LULUS  A · radio rusak tanpa cedera pembuka
+LULUS  A · lampu terkunci di CP3
+LULUS  A · CP4 belum sebelum masuk B04
+LULUS  A · kondisi 3 dan CP4 setelah arsip
+LULUS  A · C02 terbuka, kondisi 4, CP6
+LULUS  A · di kabin dengan kait bebas -> T32
+LULUS  A · koper terkunci di rak, T33
+LULUS  A · peluncuran E01 sah
+LULUS  A · akhir E01
+LULUS  A · E03 tidak ada
+LULUS  A · tujuan disembunyikan setelah akhir
+LULUS  A · laporan tersimpan di berkas terpisah dari CP8
+LULUS  A · tiap ID jurnal tepat sekali
+LULUS  A · akhir terbit tepat sekali
+LULUS  A · akhir tidak digandakan oleh sentuhan/klik ulang setelah laporan tersimpan
+LULUS  A · tanpa membunuh, menembak: peluru utuh
+LULUS  A · tidak ada simpan gagal
+LULUS  invarian status · rute A
+LULUS  tanpa pelanggaran transaksi · rute A
+-- Rute B · tanpa suara, K-2, E02 lalu E03
+LULUS  B · J04 menyisipkan 'Tadi aku mengetuk balik' hanya karena membalas
+LULUS  B · K-2 terkunci
+LULUS  B · pengalihan lab terpakai
+LULUS  B · pelepas bawah dicatat
+LULUS  B · di kabin kait macet -> T30
+LULUS  B · luncur biasa ditolak: koper belum terkunci
+LULUS  B · tinjau darurat membuka J17 dan tujuan T34
+LULUS  B · fokus awal Batal, belum ada akhir
+LULUS  B · konfirmasi tanpa token (sentuhan lama) ditolak
+LULUS  B · konfirmasi kedua sah menghasilkan E02
+LULUS  B · akhir E02
+LULUS  B · E03 ada
+LULUS  B · tujuan disembunyikan setelah akhir
+LULUS  B · laporan tersimpan di berkas terpisah dari CP8
+LULUS  B · tiap ID jurnal tepat sekali
+LULUS  B · E02 lalu E03 diterbitkan berurutan
+LULUS  invarian status · rute B
+LULUS  tanpa pelanggaran transaksi · rute B
+-- Rute C · berubah pikiran
+LULUS  C · alirkan tanpa roda ditolak, tujuan T06, modul tetap terpasang
+LULUS  C · setelah roda diambil tujuan T08 (tanpa modul kedua)
+LULUS  C · pindai dini sah, tujuan tetap T11/T12
+LULUS  C · dua jawaban salah menawarkan terpandu
+LULUS  C · ekspor sebelum jejak lengkap ditolak (T11/T12)
+LULUS  C · ubah jam kembali menghapus hanya jawaban rekonstruksi
+LULUS  C · pindah rute atas->bawah sah
+LULUS  C · batalkan darurat: tetap di kabin, tak ada akhir
+LULUS  C · kembali ke peti 2 -> T31 setelah keluar
+LULUS  C · di luar dengan niat kembali -> T31
+LULUS  C · kait bebas menghapus niat -> T29 di luar
+LULUS  C · masuk kembali dengan kait bebas -> T32
+LULUS  C · rel tetap lepas dan aktuator satu salinan
+LULUS  C · akhir E01
+LULUS  C · E03 ada
+LULUS  C · tujuan disembunyikan setelah akhir
+LULUS  C · laporan tersimpan di berkas terpisah dari CP8
+LULUS  C · tiap ID jurnal tepat sekali
+LULUS  invarian status · rute C
+LULUS  tanpa pelanggaran transaksi · rute C
+-- Rute D · melawan ancaman, E02 saja
+LULUS  D · insiden dok tetap terjadi walau Perayap mati (tanpa kerusakan)
+LULUS  D · K-2 dipilih tetapi jatah lab tidak diaktifkan
+LULUS  D · kait bebas belum berarti koper terkunci
+LULUS  D · darurat sadar menghasilkan E02
+LULUS  D · akhir E02
+LULUS  D · E03 tidak ada
+LULUS  D · tujuan disembunyikan setelah akhir
+LULUS  D · laporan tersimpan di berkas terpisah dari CP8
+LULUS  D · tiap ID jurnal tepat sekali
+LULUS  invarian status · rute D
+LULUS  tanpa pelanggaran transaksi · rute D
+-- semua mode, tanpa senjata, tanpa suara
+LULUS  mode Cerita selesai E01 tanpa senjata/suara
+LULUS  mode Cerita: pakai_peluru ditolak saat tanpa senjata
+LULUS  mode Normal selesai E01 tanpa senjata/suara
+LULUS  mode Normal: pakai_peluru ditolak saat tanpa senjata
+LULUS  mode Sulit selesai E01 tanpa senjata/suara
+LULUS  mode Sulit: pakai_peluru ditolak saat tanpa senjata
+-- R01 A03
+LULUS  R01 jalur 'a03a': satu insiden, satu J02, kondisi 1, tanpa cedera
+LULUS  R01 jalur 'a03r': satu insiden, satu J02, kondisi 1, tanpa cedera
+LULUS  R01 jalur 'ambang': satu insiden, satu J02, kondisi 1, tanpa cedera
+LULUS  R01 jalur 'hindari': satu insiden, satu J02, kondisi 1, tanpa cedera
+LULUS  R01 jalur 'dekati': satu insiden, satu J02, kondisi 1, tanpa cedera
+LULUS  R01 tertabrak: cedera pembuka Perayap 20%
+LULUS  R01 tertabrak lagi: tidak ada cedera pembuka kedua
+LULUS  R01 kondisi 1 diterbitkan sekali
+LULUS  R01 J03 dari panel timur berbagi satu status (idempoten)
+LULUS  R01 tutup panel tidak mengubah apa pun
+LULUS  R01 pintu A04 timur terbuka dan CP1
+LULUS  R01 A04 tanpa pemicu pilar: insiden disusulkan tanpa cedera
+-- R02 B01-B02
+LULUS  R02[modul_dulu] dua barang di rak: sorot modul dahulu (T05)
+LULUS  R02 modul dibawa, roda di rak -> T06
+LULUS  R02 dua barang dibawa -> T07
+LULUS  R02[modul_dulu] setelah keduanya: T08, J04 dan J05 ada
+LULUS  R02[roda_dulu] dua barang di rak: sorot modul dahulu (T05)
+LULUS  R02 roda dulu -> arahkan ke modul (T05)
+LULUS  R02[roda_dulu] setelah keduanya: T08, J04 dan J05 ada
+LULUS  R02[soket_dulu] dua barang di rak: sorot modul dahulu (T05)
+LULUS  R02 modul terpasang, roda di rak: T06 lalu T08
+LULUS  R02 modul tidak bisa diminta dua kali
+LULUS  R02[soket_dulu] setelah keduanya: T08, J04 dan J05 ada
+LULUS  R02 beban keempat tidak mematikan rangkaian; ditawari Tukar
+LULUS  R02 alirkan tanpa roda: ditolak, susunan disimpan, bantuan tidak habis
+LULUS  R02 tukar ke lampu
+LULUS  R02 alirkan tanpa pintu lab ditolak
+LULUS  R02 susunan tersimpan menunggu setelah roda (T08)
+LULUS  R02 satu bantuan aktif, kondisi 2, pintu lab terbuka
+LULUS  R02 alirkan ulang tidak diminta lagi
+LULUS  R02 pilihan terkunci setelah dialirkan (tidak ada bantuan kedua)
+LULUS  R02 CP3 menyimpan pilihan; kembali ke B02 tidak menggandakan bantuan
+LULUS  R02 kembali ke B02 setelah CP3: tidak bisa mengganti bantuan
+LULUS  invarian status · R02
+LULUS  tanpa pelanggaran transaksi · R02
+-- R03 B03 enam urutan x dua daya = 12
+LULUS  R03 lampu B03_MOTOR→B03_TANGKI→B03_KACA
+LULUS  R03 lampu B03_MOTOR→B03_KACA→B03_TANGKI
+LULUS  R03 lampu B03_TANGKI→B03_MOTOR→B03_KACA
+LULUS  R03 lampu B03_TANGKI→B03_KACA→B03_MOTOR
+LULUS  R03 lampu B03_KACA→B03_MOTOR→B03_TANGKI
+LULUS  R03 lampu B03_KACA→B03_TANGKI→B03_MOTOR
+LULUS  R03 k2 B03_MOTOR→B03_TANGKI→B03_KACA
+LULUS  R03 k2 B03_MOTOR→B03_KACA→B03_TANGKI
+LULUS  R03 k2 B03_TANGKI→B03_MOTOR→B03_KACA
+LULUS  R03 k2 B03_TANGKI→B03_KACA→B03_MOTOR
+LULUS  R03 k2 B03_KACA→B03_MOTOR→B03_TANGKI
+LULUS  R03 k2 B03_KACA→B03_TANGKI→B03_MOTOR
+LULUS  R03 12 urutan pencarian teruji
+LULUS  R03 sekat terhalang ditolak, posisi lama bertahan
+LULUS  R03 sekat berputar ke sisi lain
+LULUS  R03 sekat kembali ke sisi awal
+LULUS  R03 pelindung terbuka tetap terbuka
+LULUS  R03 jarak terdekat dipakai bila tak ada pilihan (T10)
+LULUS  R03 pilihan pemutar B04 mengalahkan jarak (T12)
+-- R04 B04
+LULUS  R04 datangi arsip dahulu: masih T10-T12
+LULUS  R04 kartu belum diambil: ditolak menunjuk T10
+LULUS  R04 jam cetak: label LOKAL, tak perlu menghitung
+LULUS  R04 sebab sebelum jam selaras ditolak menunjuk T14
+LULUS  R04 pemindaian dini tidak diulang
+LULUS  R04 selama jejak kurang, tujuan masih T11/T12 (mengalahkan pemindaian)
+LULUS  R04 jejak lengkap + kartu dini: T14 (T13 dilewati)
+LULUS  R04 CP4 saat jejak lengkap dan di B04
+LULUS  R04 CP4 tersimpan saat ruang arsip aman
+LULUS  R04 ekspor tanpa rekonstruksi ditolak (T15)
+LULUS  R04 terpandu ditolak sebelum dua kali salah
+LULUS  R04 dua salah tersimpan (tanpa penalti)
+LULUS  R04 balik jam setelah benar: hanya jawaban terhapus
+LULUS  R04 koper sebelum ekspor ditolak (T16), B05 tertutup
+LULUS  R04 B05 hanya sesudah J10
+LULUS  R04 J09 hanya saat ekspor dan sekali
+LULUS  R04 setelah ekspor pita terkunci
+LULUS  R04 urutan terverifikasi memuat 02.11/02.12/02.16 di jurnal J09
+LULUS  R04 koper: J10, kondisi 3, gudang terbuka
+LULUS  R04 hanya satu koper berpindah tangan
+LULUS  invarian status · R04
+LULUS  tanpa pelanggaran transaksi · R04
+-- R05 B05-BC
+LULUS  R05 BC terkunci sebelum aktuator
+LULUS  R05 bordes BC tanpa aktuator ditolak (T18)
+LULUS  R05 catwalk tanpa aktuator ditolak
+LULUS  R05 P03 tak menggantikan tujuan utama (T18)
+LULUS  R05 aktuator: J11, BC terbuka, tujuan T19
+LULUS  R05 CP5 di bordes atas
+LULUS  R05 perban B05 sekali
+LULUS  R05 aktuator terpasang di C03 dan gudang tetap terbuka
+LULUS  R05 koper terkunci di rak; gudang tetap memenuhi akses
+LULUS  invarian status · R05
+LULUS  tanpa pelanggaran transaksi · R05
+-- R06 C01 aliran, siku, uap, CP5B
+LULUS  R06 CP5 tercatat sebelum pompa
+LULUS  R06 J12 dan J13 satu entri tiap ID
+LULUS  R06 pemicu cadangan tangga kedua tidak menggandakan
+LULUS  R06 motor tanpa roda ditolak
+LULUS  R06 roda terpasang -> T21, panah BALIK KE LORONG
+LULUS  R06 uji aliran salah: 'Air kembali ke C02. Putar roda ke bak.'
+LULUS  R06 motor dengan arah salah ditolak, pintu tak terbuka
+LULUS  R06 arah ke bak -> T22
+LULUS  R06 uji aliran benar: pita ke bak
+LULUS  R06 motor menyala -> T23, arah dikunci
+LULUS  R06 motor ditekan ulang tidak mengulang fase
+LULUS  R06 posisi/aksi dini tidak memaksa garis putih
+LULUS  R06 pelepas sebelum tekanan tertahan ditolak (T23)
+LULUS  R06 air turun bertahap (2)
+LULUS  R06 CP5B menunggu garis putih stabil, T24
+LULUS  R06 tekanan tinggi saja tidak membuka C02
+LULUS  R06 4 kombinasi siku: hanya (benar,benar) membuka bypass; salah menyebut sambungan pertama
+LULUS  R06 dua gagal menawarkan contoh putaran
+LULUS  R06 terkena uap: kembali ke bibir aman tanpa hapus kemajuan
+LULUS  R06 satu siku lalu beralih ke bawah sah
+LULUS  R06 pelepas kedua tidak mengulang fase
+LULUS  invarian status · R06
+LULUS  tanpa pelanggaran transaksi · R06
+-- R07 C02
+LULUS  R07 dua pelepas berdekatan: hanya satu dicatat
+LULUS  R07 lorong tetap tertutup sampai syarat aman
+LULUS  R07 ambang terhalang: tahap dipertahankan, C02 tidak dipaksa terbuka
+LULUS  R07 sensor saat ambang terisi ditolak
+LULUS  R07 muat saat air turun: ok, T25 tanpa mengulang pelepas
+LULUS  R07 pelepas tidak diminta ulang setelah muat
+LULUS  R07 C02 terbuka setelah air rendah dan tekanan nol: kondisi 4, J14, CP6
+LULUS  R07 J14 dan J15 tidak berulang
+LULUS  R07 setelah CP6, kembali ke panel: C02 tetap kering/terbuka
+LULUS  R07 C01/C02 bebas musuh: tak ada slot bersektor aman
+LULUS  invarian status · R07
+LULUS  tanpa pelanggaran transaksi · R07
+-- R08 C03
+LULUS  R08 rel sebelum aktuator ditolak (T27)
+LULUS  R08 aktuator sebelum mencapai C03: J15 disusulkan, terpasang
+LULUS  R08 T28 setelah aktuator terpasang
+LULUS  R08 rel terhalang: ditolak, Zona rel terhalang, aktuator tetap
+LULUS  R08 coba lagi saat kosong: gerak dimulai, belum CP7
+LULUS  R08 klik ulang saat bergerak ditolak
+LULUS  R08 rel belum ditandai lepas saat masih bergerak
+LULUS  R08 gerak gagal di ujung: kembali ke tahap sebelumnya, tanpa CP7
+LULUS  R08 rel berhenti: CP7, palka terbuka, tujuan T29
+LULUS  R08 rel lepas tidak menyegel kembali (tepi tersedia: palka masuk)
+LULUS  invarian status · R08
+LULUS  tanpa pelanggaran transaksi · R08
+-- R09 C04
+LULUS  R09[pergi] di kabin kait bebas: T32 (J16 sekali)
+LULUS  R09[pergi] terkunci: T33, tanpa pilihan darurat
+LULUS  R09[pulang] di kabin kait bebas: T32 (J16 sekali)
+LULUS  R09[pulang] terkunci: T33, tanpa pilihan darurat
+LULUS  R09[luar] niat kembali: T31
+LULUS  R09[luar] kait bebas di luar: T29
+LULUS  R09[luar] di kabin kait bebas: T32 (J16 sekali)
+LULUS  R09[luar] terkunci: T33, tanpa pilihan darurat
+LULUS  R09 masuk kait macet: T30, J16 sekali, CP8
+LULUS  R09 kunci koper ditolak saat kait macet (T31)
+LULUS  R09 buka J17: belum ada akhir, T34, dialog aktif
+LULUS  R09 token salah tidak meluncurkan
+LULUS  R09 hilang fokus menutup dialog tanpa keputusan -> kembali T30
+LULUS  R09 sentuhan lama (token lama) tidak meluncurkan
+LULUS  R09 batal: kembali T30 dengan semua barang, tanpa penghitung
+LULUS  R09 keluar ke peti: T31 saat di ambang diarahkan ke pintu keluar kabin dulu
+LULUS  R09 berbalik ke kabin tanpa menarik pembuka: niat dihapus, T30
+LULUS  R09 CP8 diperbarui tiap masuk kabin
+LULUS  invarian status · R09
+LULUS  tanpa pelanggaran transaksi · R09
+-- D05 kombinasi surat x akhir
+LULUS  D05 16 kombinasi: tepat satu hasil utama tiap kombinasi, E03 hanya pada 2
+-- tujuan, bantuan, jurnal
+LULUS  tujuan memuat kunci kontrak
+LULUS  T01 kode ruang A02, patokan dari lokasi interaksi
+LULUS  tiga tingkat bantuan atas permintaan, tingkat 3 menetap
+LULUS  tingkat bantuan di-reset untuk tujuan baru
+LULUS  tujuan_berubah diterbitkan per perubahan tujuan
+LULUS  satu tujuan aktif (T04 setelah J03)
+LULUS  ikon petunjuk muncul sekali setelah 90 dtk tanpa perubahan
+LULUS  waktu jeda tidak dihitung (dijeda)
+LULUS  T29 setelah kait bebas: anjuran peti 2 dihapus dari bantuan
+LULUS  surat dibaca tercatat dibaca; jurnal_dibaca menandai entri lain
+LULUS  jurnal() hanya memuat yang sudah ditemukan (J01, P01)
+-- HP, mode, perban
+LULUS  cedera mode Normal: 20/25/30/40% (Cerita separuh)
+LULUS  batas kerusakan beruntun 1,5 dtk (mode Normal)
+LULUS  satu hak kontak serangan pada satu waktu (Normal)
+LULUS  hak kembali setelah dilepas
+LULUS  batas aktif/pengejar mode Normal
+LULUS  cedera mode Sulit: 20/25/30/40% (Cerita separuh)
+LULUS  batas kerusakan beruntun 1,5 dtk (mode Sulit)
+LULUS  satu hak kontak serangan pada satu waktu (Sulit)
+LULUS  hak kembali setelah dilepas
+LULUS  batas aktif/pengejar mode Sulit
+LULUS  cedera mode Cerita: 20/25/30/40% (Cerita separuh)
+LULUS  batas kerusakan beruntun 1,5 dtk (mode Cerita)
+LULUS  satu hak kontak serangan pada satu waktu (Cerita)
+LULUS  hak kembali setelah dilepas
+LULUS  batas aktif/pengejar mode Cerita
+LULUS  satu terjangan melukai sekali (ID serangan)
+LULUS  perlindungan pembuka 2 dtk penuh
+LULUS  perban tak terpakai saat HP penuh
+LULUS  perban A04 sekali ambil
+LULUS  perban pulih 40% HP maks
+LULUS  perban tidak melebihi batas HP
+LULUS  bawa maksimal 2 perban (ditolak, tidak hilang)
+LULUS  pemain mati: interaksi ditolak, kendali dibekukan
+LULUS  pulih: HP minimal 60% (Normal), peluru/perban tidak bertambah
+LULUS  rangkaian pulih hanya diproses sekali
+LULUS  tindakan sebelum mati tetap berlaku (J03, CP1)
+LULUS  invarian status · pulih
+LULUS  tanpa pelanggaran transaksi · pulih
+-- M01 slot ancaman
+LULUS  M01 mode Cerita: 12 slot unik
+LULUS  M01 mode Cerita: tepat satu Penghantam
+LULUS  M01 mode Cerita: slot di luar mode ditolak
+LULUS  M01 mode Normal: 20 slot unik
+LULUS  M01 mode Normal: tepat satu Penghantam
+LULUS  M01 mode Normal: slot di luar mode ditolak
+LULUS  M01 mode Sulit: 26 slot unik
+LULUS  M01 mode Sulit: tepat satu Penghantam
+LULUS  M01 mode Sulit: slot di luar mode diterima
+LULUS  M01 pemicu belum ada: tak diizinkan (POS_DILEWATI)
+LULUS  M01 setelah pos dilewati: diizinkan
+LULUS  M01 Sulit-saja ditolak di Normal
+LULUS  M01 tandai hadir lalu mati
+LULUS  M01 yang mati tidak pernah kembali aktif
+LULUS  M01 INSIDEN_SELESAI menunggu perlindungan pembuka habis
+LULUS  M01 INSIDEN_SELESAI sesudah perlindungan habis
+LULUS  M01 batas aktif Normal = 3 (gabungan lintas sektor)
+LULUS  M01 penundaan tercatat dengan alasan
+LULUS  M01 pengejar maksimal 2 (Normal)
+LULUS  M01 muat ulang: status slot per ID bertahan, hak serang dikosongkan
+LULUS  M01 ID yang sama tidak lahir dua kali setelah muat
+LULUS  M03 Penghantam menunggu PINTU_BERAT
+LULUS  M03 KAMERA_MUAT menyiapkan penjaga dan PINTU_BERAT membuka Penghantam
+LULUS  M03 penjaga kecil hadir
+LULUS  M03 Penghantam ditunda selagi penjaga kecil aktif
+LULUS  M03 tarik penjaga: mundur lalu selesai (tak perlu dibunuh)
+LULUS  M03 Penghantam boleh aktif sesudah penjaga dinonaktifkan
+LULUS  M03 tidak ada makhluk lain selagi Penghantam aktif
+LULUS  M03 hanya satu Penghantam: tak bisa hadir dua kali
+LULUS  M03 di kabin: tak ada ancaman baru; setelah kabin penjaga kecil tak muncul
+LULUS  M01 DAYA_AKTIF ditunda selama jendela K-2 enam detik
+LULUS  M01 setelah enam detik penjaga DAYA_AKTIF boleh hadir
+-- M04 pengalihan B03 dan perintah tertunda
+LULUS  M04 pengalihan tanpa Penyelam: Jalur aman, jatah tidak terpakai
+LULUS  M04 saat menerjang: Menunggu lintasan bebas, jatah belum terpakai
+LULUS  M04 penekanan ganda ditolak/diabaikan (satu perintah tertunda)
+LULUS  M04 sesudah terjangan satu perintah diproses, jatah terpakai sekali
+LULUS  M04 tidak diproses dua kali; jatah sudah habis
+LULUS  M04 mati saat antrean: perintah gugur, jatah B03 tidak terpakai
+LULUS  M04 Penyelam mati sebelum bunyi: jatah tidak terpakai
+LULUS  M04 pilihan lampu: konsol pengalih tidak aktif
+-- M05 siklus pemukul C03
+LULUS  M05 tekan: MENUJU
+LULUS  M05 kedua pemukul berbagi satu siklus (ditolak saat MENUJU)
+LULUS  M05 jeda mempertahankan sisa waktu: MENUJU tak maju
+LULUS  M05 tiba: TERPIKAT 8 dtk sejak tiba
+LULUS  M05 membuka jurnal di tengah TERPIKAT tidak menghabiskan waktu
+LULUS  M05 ditolak saat TERPIKAT dengan sisa waktu
+LULUS  M05 masih TERPIKAT sedikit sebelum delapan detik
+LULUS  M05 PULIH setelah delapan detik sejak tiba
+LULUS  M05 PULIH minimal dua detik (belum SIAP di 1,5)
+LULUS  M05 SIAP setelah pemulihan
+LULUS  M05 berulang tanpa batas, tidak memakai jatah B03
+LULUS  M05 target gagal mencapai sumber: lepas penguncian, coba lagi
+LULUS  M04 C03 saat menerjang: satu perintah tertunda, sisi tidak diganti diam-diam
+LULUS  M04 diproses sekali sesudah terjangan, sisi pertama
+LULUS  M04 mati/muat: siklus C03 kembali SIAP, tak ada hantaman lama
+-- CP0..CP8,CP5B: simpan/muat/mati
+LULUS  CP CP0 tercapai (cp=CP0)
+LULUS  CP CP0: keluar aplikasi lalu muat dari menu
+LULUS  CP CP0: fakta penting sama sebelum dan sesudah muat
+LULUS  CP CP0: revisi tidak mundur, titik pulih tetap
+LULUS  CP CP0: tujuan pertama sesudah muat = T01
+LULUS  invarian status · muat CP0
+LULUS  tanpa pelanggaran transaksi · muat CP0
+LULUS  CP CP0: mati lalu pulih, HP >= 60%, tujuan sama, tanpa suplai ganda
+LULUS  CP CP0: pulih tidak menggandakan benda/jurnal/akhir
+LULUS  CP CP1 tercapai (cp=CP1)
+LULUS  CP CP1: keluar aplikasi lalu muat dari menu
+LULUS  CP CP1: fakta penting sama sebelum dan sesudah muat
+LULUS  CP CP1: revisi tidak mundur, titik pulih tetap
+LULUS  CP CP1: tujuan pertama sesudah muat = T04
+LULUS  invarian status · muat CP1
+LULUS  tanpa pelanggaran transaksi · muat CP1
+LULUS  CP CP1: mati lalu pulih, HP >= 60%, tujuan sama, tanpa suplai ganda
+LULUS  CP CP1: pulih tidak menggandakan benda/jurnal/akhir
+LULUS  CP CP2 tercapai (cp=CP2)
+LULUS  CP CP2: keluar aplikasi lalu muat dari menu
+LULUS  CP CP2: fakta penting sama sebelum dan sesudah muat
+LULUS  CP CP2: revisi tidak mundur, titik pulih tetap
+LULUS  CP CP2: tujuan pertama sesudah muat = T05
+LULUS  invarian status · muat CP2
+LULUS  tanpa pelanggaran transaksi · muat CP2
+LULUS  CP CP2: mati lalu pulih, HP >= 60%, tujuan sama, tanpa suplai ganda
+LULUS  CP CP2: pulih tidak menggandakan benda/jurnal/akhir
+LULUS  CP CP3 tercapai (cp=CP3)
+LULUS  CP CP3: keluar aplikasi lalu muat dari menu
+LULUS  CP CP3: fakta penting sama sebelum dan sesudah muat
+LULUS  CP CP3: revisi tidak mundur, titik pulih tetap
+LULUS  CP CP3: tujuan pertama sesudah muat = T10
+LULUS  invarian status · muat CP3
+LULUS  tanpa pelanggaran transaksi · muat CP3
+LULUS  CP CP3: mati lalu pulih, HP >= 60%, tujuan sama, tanpa suplai ganda
+LULUS  CP CP3: pulih tidak menggandakan benda/jurnal/akhir
+LULUS  CP CP4 tercapai (cp=CP4)
+LULUS  CP CP4: keluar aplikasi lalu muat dari menu
+LULUS  CP CP4: fakta penting sama sebelum dan sesudah muat
+LULUS  CP CP4: revisi tidak mundur, titik pulih tetap
+LULUS  CP CP4: tujuan pertama sesudah muat = T13
+LULUS  invarian status · muat CP4
+LULUS  tanpa pelanggaran transaksi · muat CP4
+LULUS  CP CP4: mati lalu pulih, HP >= 60%, tujuan sama, tanpa suplai ganda
+LULUS  CP CP4: pulih tidak menggandakan benda/jurnal/akhir
+LULUS  CP CP5 tercapai (cp=CP5)
+LULUS  CP CP5: keluar aplikasi lalu muat dari menu
+LULUS  CP CP5: fakta penting sama sebelum dan sesudah muat
+LULUS  CP CP5: revisi tidak mundur, titik pulih tetap
+LULUS  CP CP5: tujuan pertama sesudah muat = T19
+LULUS  invarian status · muat CP5
+LULUS  tanpa pelanggaran transaksi · muat CP5
+LULUS  CP CP5: mati lalu pulih, HP >= 60%, tujuan sama, tanpa suplai ganda
+LULUS  CP CP5: pulih tidak menggandakan benda/jurnal/akhir
+LULUS  CP CP5B tercapai (cp=CP5B)
+LULUS  CP CP5B: keluar aplikasi lalu muat dari menu
+LULUS  CP CP5B: fakta penting sama sebelum dan sesudah muat
+LULUS  CP CP5B: revisi tidak mundur, titik pulih tetap
+LULUS  CP CP5B: tujuan pertama sesudah muat = T24
+LULUS  invarian status · muat CP5B
+LULUS  tanpa pelanggaran transaksi · muat CP5B
+LULUS  CP CP5B: mati lalu pulih, HP >= 60%, tujuan sama, tanpa suplai ganda
+LULUS  CP CP5B: pulih tidak menggandakan benda/jurnal/akhir
+LULUS  CP CP6 tercapai (cp=CP6)
+LULUS  CP CP6: keluar aplikasi lalu muat dari menu
+LULUS  CP CP6: fakta penting sama sebelum dan sesudah muat
+LULUS  CP CP6: revisi tidak mundur, titik pulih tetap
+LULUS  CP CP6: tujuan pertama sesudah muat = T26
+LULUS  invarian status · muat CP6
+LULUS  tanpa pelanggaran transaksi · muat CP6
+LULUS  CP CP6: mati lalu pulih, HP >= 60%, tujuan sama, tanpa suplai ganda
+LULUS  CP CP6: pulih tidak menggandakan benda/jurnal/akhir
+LULUS  CP CP7 tercapai (cp=CP7)
+LULUS  CP CP7: keluar aplikasi lalu muat dari menu
+LULUS  CP CP7: fakta penting sama sebelum dan sesudah muat
+LULUS  CP CP7: revisi tidak mundur, titik pulih tetap
+LULUS  CP CP7: tujuan pertama sesudah muat = T29
+LULUS  invarian status · muat CP7
+LULUS  tanpa pelanggaran transaksi · muat CP7
+LULUS  CP CP7: mati lalu pulih, HP >= 60%, tujuan sama, tanpa suplai ganda
+LULUS  CP CP7: pulih tidak menggandakan benda/jurnal/akhir
+LULUS  CP CP8 tercapai (cp=CP8)
+LULUS  CP CP8: keluar aplikasi lalu muat dari menu
+LULUS  CP CP8: fakta penting sama sebelum dan sesudah muat
+LULUS  CP CP8: revisi tidak mundur, titik pulih tetap
+LULUS  CP CP8: tujuan pertama sesudah muat = T30
+LULUS  invarian status · muat CP8
+LULUS  tanpa pelanggaran transaksi · muat CP8
+LULUS  CP CP8: mati lalu pulih, HP >= 60%, tujuan sama, tanpa suplai ganda
+LULUS  CP CP8: pulih tidak menggandakan benda/jurnal/akhir
+-- S01..S07
+LULUS  S01 CP3, dua jejak, T10 tersisa, bantuan K-2 tetap, kartu di klip
+LULUS  S02 muat pertama: poros kering T24, kedua solusi tersedia, roda terpasang
+LULUS  S02 muat kedua: tidak meminta pelepas ulang, T25
+LULUS  S02 lorong siap: T26
+LULUS  S03 kembali ke CP7 dengan kait bebas, rel menutup tengah, T29, satu aktuator
+LULUS  S04 sebelum pembuka: CP8 dengan T30, niat dan konfirmasi tidak tersisa
+LULUS  S04 sesudah pembuka: CP8 dengan T32, niat dan konfirmasi tidak tersisa
+LULUS  S04c dialog darurat terbuka sebelum disimpan
+LULUS  S04c berkas simpanan tidak memuat dialog/token/fokus/tombol
+LULUS  S04c memuat dari CP8 tidak langsung ke konfirmasi darurat (T30, bukan T34)
+LULUS  S05 keluar dengan koper terkunci: T29, koper tetap di rak
+LULUS  S05 melewati CP lama: titik pulih tidak turun
+LULUS  S05 pulih CP8 T33, koper di rak, kait bebas, tanpa pilihan darurat
+LULUS  S05 tidak ada suplai ganda
+LULUS  S07 laporan gagal terbit: keputusan tetap pada layar tinjauan, tak ada keberangkatan diam-diam
+LULUS  S07 laporan tidak ada di berkas
+LULUS  S07 muat sebelum keputusan: CP8 T33, tanpa laporan
+LULUS  S07 keputusan sah dengan laporan tersimpan
+LULUS  S07 terputus sesudah keputusan: laporan yang sama dibuka sekali, tiga pilihan terpisah
+LULUS  S07 setelah laporan tersimpan, interupsi tidak memutar keputusan baru
+LULUS  S07 Muat sebelum berangkat: CP8 sengaja, percobaan baru, laporan lama diarsipkan
+LULUS  S07 percobaan baru menghasilkan laporan baru berbeda dari yang lama
+-- S06 gangguan simpanan
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Local/Temp/claude/s/662705538383/scratchpad/reg_1777/bukan_folder.txt/sub'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+   GDScript backtrace (most recent call first):
+       [0] siapkan_dir (res://scripts/nv2/simpan_nv2.gd:34)
+       [1] tulis (res://scripts/nv2/simpan_nv2.gd:161)
+       [2] _simpan_internal (res://scripts/nv2/session.gd:388)
+       [3] _selesai_tx (res://scripts/nv2/session.gd:986)
+       [4] _proses (res://scripts/nv2/session.gd:936)
+       [5] minta_interaksi (res://scripts/nv2/session.gd:906)
+       [6] I (res://tools/nv2/test_core.gd:111)
+       [7] uji_gangguan_simpan (res://tools/nv2/test_core.gd:1685)
+       [8] _init (res://tools/nv2/test_core.gd:47)
+LULUS  S06 simpan gagal: sinyal dengan pesan persis
+LULUS  S06 aksi tetap sah di memori walau simpan gagal, tidak ada laporan berhasil palsu
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Local/Temp/claude/s/662705538383/scratchpad/reg_1777/bukan_folder.txt/sub'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+   GDScript backtrace (most recent call first):
+       [0] siapkan_dir (res://scripts/nv2/simpan_nv2.gd:34)
+       [1] tulis (res://scripts/nv2/simpan_nv2.gd:161)
+       [2] _simpan_internal (res://scripts/nv2/session.gd:388)
+       [3] simpan (res://scripts/nv2/session.gd:380)
+       [4] uji_gangguan_simpan (res://tools/nv2/test_core.gd:1688)
+       [5] _init (res://tools/nv2/test_core.gd:47)
+LULUS  S06 simpan() melaporkan false
+LULUS  S06 coba lagi setelah direktori pulih berhasil
+LULUS  S06 simpanan valid terakhir dimuat (progres terbaru ikut tersimpan)
+LULUS  S06 putus 'tmp': simpan dilaporkan gagal (tidak ada keberhasilan palsu)
+LULUS  S06 putus 'tmp': revisi lama masih terbaca sampai yang baru sah
+LULUS  S06 putus 'validasi': simpan dilaporkan gagal (tidak ada keberhasilan palsu)
+LULUS  S06 putus 'validasi': revisi lama masih terbaca sampai yang baru sah
+LULUS  S06 putus 'ganti': simpan dilaporkan gagal (tidak ada keberhasilan palsu)
+LULUS  S06 putus setelah pergantian generasi: generasi baru sah terbaca
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:601)
+   GDScript backtrace (most recent call first):
+       [0] buka_teks (res://scripts/nv2/simpan_nv2.gd:81)
+       [1] baca_berkas (res://scripts/nv2/simpan_nv2.gd:103)
+       [2] baca_generasi (res://scripts/nv2/simpan_nv2.gd:112)
+       [3] pilih_terbaik (res://scripts/nv2/simpan_nv2.gd:134)
+       [4] muat (res://scripts/nv2/session.gd:307)
+       [5] uji_gangguan_simpan (res://tools/nv2/test_core.gd:1723)
+       [6] _init (res://tools/nv2/test_core.gd:47)
+LULUS  S06 generasi atas rusak: cadangan dimuat dengan pesan ke pemain
+LULUS  S06 cadangan = revisi sebelumnya, progres konsisten
+LULUS  invarian status · cadangan
+LULUS  tanpa pelanggaran transaksi · cadangan
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'sampah'
+   at: parse_string (core/io/json.cpp:601)
+   GDScript backtrace (most recent call first):
+       [0] buka_teks (res://scripts/nv2/simpan_nv2.gd:81)
+       [1] baca_berkas (res://scripts/nv2/simpan_nv2.gd:103)
+       [2] baca_generasi (res://scripts/nv2/simpan_nv2.gd:112)
+       [3] pilih_terbaik (res://scripts/nv2/simpan_nv2.gd:134)
+       [4] muat (res://scripts/nv2/session.gd:307)
+       [5] uji_gangguan_simpan (res://tools/nv2/test_core.gd:1744)
+       [6] _init (res://tools/nv2/test_core.gd:47)
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'sampah'
+   at: parse_string (core/io/json.cpp:601)
+   GDScript backtrace (most recent call first):
+       [0] buka_teks (res://scripts/nv2/simpan_nv2.gd:81)
+       [1] baca_berkas (res://scripts/nv2/simpan_nv2.gd:103)
+       [2] baca_generasi (res://scripts/nv2/simpan_nv2.gd:112)
+       [3] pilih_terbaik (res://scripts/nv2/simpan_nv2.gd:134)
+       [4] muat (res://scripts/nv2/session.gd:307)
+       [5] uji_gangguan_simpan (res://tools/nv2/test_core.gd:1744)
+       [6] _init (res://tools/nv2/test_core.gd:47)
+LULUS  S06 kedua generasi rusak: gagal dengan pesan, tidak dimulai ulang otomatis
+LULUS  S06 berkas rusak dipertahankan (tidak dihapus otomatis)
+LULUS  S06 menawarkan slot lain yang valid
+LULUS  validasi simpanan menolak: ID jurnal ganda
+LULUS     amplop checksum-sah tetap gagal validasi isi: ID jurnal ganda
+LULUS  validasi simpanan menolak: lokasi benda tak sah
+LULUS     amplop checksum-sah tetap gagal validasi isi: lokasi benda tak sah
+LULUS  validasi simpanan menolak: titik aman melampaui kemajuan
+LULUS     amplop checksum-sah tetap gagal validasi isi: titik aman melampaui kemajuan
+LULUS  validasi simpanan menolak: pintu tanpa mesin (daya tanpa modul)
+LULUS     amplop checksum-sah tetap gagal validasi isi: pintu tanpa mesin (daya tanpa modul)
+LULUS  validasi simpanan menolak: bukti tanpa kartu
+LULUS     amplop checksum-sah tetap gagal validasi isi: bukti tanpa kartu
+LULUS  validasi simpanan menolak: ekspor tanpa syarat
+LULUS     amplop checksum-sah tetap gagal validasi isi: ekspor tanpa syarat
+LULUS  validasi simpanan menolak: persediaan: perban 5
+LULUS     amplop checksum-sah tetap gagal validasi isi: persediaan: perban 5
+LULUS  validasi simpanan menolak: tipe salah (mode teks)
+LULUS     amplop checksum-sah tetap gagal validasi isi: tipe salah (mode teks)
+LULUS  validasi simpanan menolak: revisi negatif
+LULUS     amplop checksum-sah tetap gagal validasi isi: revisi negatif
+LULUS  validasi simpanan menolak: versi format salah
+LULUS     amplop checksum-sah tetap gagal validasi isi: versi format salah
+LULUS  validasi simpanan menolak: akhir tanpa pengikat (E01 tanpa koper terkunci)
+LULUS     amplop checksum-sah tetap gagal validasi isi: akhir tanpa pengikat (E01 tanpa koper terkunci)
+LULUS  validasi simpanan menolak: ID perjalanan kosong
+LULUS     amplop checksum-sah tetap gagal validasi isi: ID perjalanan kosong
+LULUS  validasi simpanan menolak: slot ancaman tak dikenal
+LULUS     amplop checksum-sah tetap gagal validasi isi: slot ancaman tak dikenal
+LULUS  validasi: status sehat lolos
+LULUS  simpan: hasil tulis lebih tua dari revisi terakhir ditolak
+LULUS  simpan: dua generasi bergiliran hadir
+LULUS  simpan: kedua generasi valid
+-- D04 interaksi ganda/ulang
+LULUS  D04 pesan sama diulang mengembalikan status tanpa mengonsumsi lagi
+LULUS  D04 klik ganda (pesan baru) tidak menggandakan modul
+LULUS  D04 pesan lama yang sama tetap hasil lama
+LULUS  D04 dua alirkan serentak: satu perpindahan, kondisi 2 sekali
+LULUS  D04 pesan lama setelah muat ulang (sesi lama) ditolak
+LULUS  D04 pesan sesi baru diterima
+LULUS  D04 tidak ada aksi ditolak yang mengubah status
+LULUS  D04 ulang B03_MOTOR: ok idempoten, tanpa duplikasi
+LULUS  D04 ulang B04_KOPER: ok idempoten, tanpa duplikasi
+LULUS  D04 ulang B05_AKTUATOR: ok idempoten, tanpa duplikasi
+LULUS  D04 ulang C04_KUNCI: ok idempoten, tanpa duplikasi
+LULUS  D04 ulang C03_AKTUATOR: ok idempoten, tanpa duplikasi
+LULUS  D04 ulang C04_KUNCI: ok idempoten, tanpa duplikasi
+LULUS  D04 jurnal tak ganda setelah semua pengulangan
+LULUS  invarian status · D04
+LULUS  tanpa pelanggaran transaksi · D04
+-- D03 penelusuran ruang status (BFS) dan jalan keluar
+   simpul=718 sisi=1868 terpotong=false (13.0 dtk)
+LULUS  D03 kedua akhir E01 dan E02 terjangkau dari status awal
+   status yang dapat mencapai E01: 716, E02: 680, terminal: 72
+LULUS  D03 setiap status stabil punya satu tujuan aktif (718 status)
+LULUS  D03 setiap status terjangkau punya rangkaian aksi menuju akhir (tanpa buntu)
+LULUS  D03 sebelum keputusan terkunci (di kabin, kait bebas, koper dibawa) kedua hasil terjangkau
+LULUS  D03 sesudah mengunci koper, E02 tidak pernah tersedia
+LULUS  D03 tidak ada aksi ditolak yang mengubah status di seluruh penelusuran
+LULUS  D03 setiap status terjangkau lolos validasi invarian simpanan (716 status)
+LULUS  D03 penelusuran lengkap tanpa pemotongan pada ruang aksi yang dipilih
+== RINGKASAN: LULUS=538 GAGAL=0 (48.1 dtk)
+exit 0

@@ -1,0 +1,194 @@
+{
+	"versi": "2.2",
+	"dek": "C",
+	"mekanisme": [
+		{
+			"id": "RODA_POROS",
+			"jenis": "visual",
+			"room": "C01",
+			"states": [
+				"kosong",
+				"lorong",
+				"bak"
+			],
+			"default": "kosong",
+			"node": "MECH_RODA_POROS",
+			"keterangan": "Roda katup P-03 pada poros barat (-20,4/14,8). kosong=belum dipasang (T20); lorong=BALIK KE LORONG; bak=KE BAK. Panah dan pita mengikuti arah."
+		},
+		{
+			"id": "UAP_C01",
+			"jenis": "bahaya",
+			"room": "C01",
+			"states": [
+				"off",
+				"on"
+			],
+			"default": "on",
+			"node": "MECH_UAP_C01",
+			"keterangan": "Dua celah uap di lantai jalur bawah. on = siklus aktif (runtime: 1,5 s peringatan, 2 s semburan, 5 s bebas; Cerita 7 s), geser setengah periode. Node Sweep_1/Sweep_2 = volume bahaya, Plume_n = tampilan semburan, Peringatan_n = lampu."
+		},
+		{
+			"id": "PELEPAS_ATAS",
+			"jenis": "pelepas",
+			"room": "C01",
+			"states": [
+				"terkunci",
+				"terbuka"
+			],
+			"default": "terkunci",
+			"node": "MECH_PELEPAS_ATAS",
+			"keterangan": "Bypass pada panel atas (-23,45/5,5). terkunci=sumbat bergaris, peredam bening; terbuka=bypass terhubung, kaca peredam berembun, TEKANAN LEPAS. Diagram siku adalah UI runtime."
+		},
+		{
+			"id": "PELEPAS_BAWAH",
+			"jenis": "pelepas",
+			"room": "C01",
+			"states": [
+				"tertahan",
+				"lepas"
+			],
+			"default": "tertahan",
+			"node": "MECH_PELEPAS_BAWAH",
+			"keterangan": "Tuas mekanis di (-9,5/7,5), jangkauan dari ceruk terakhir (-10,6/7,5). tertahan: tuas tegak, Gerbang_2/Gerbang_3 satu arah (dibuka runtime dari dalam ceruk lewat ZonaCeruk_n); lepas: tuas turun, gerbang terbuka dua arah, uap mati. Satu cara cukup; panel atas setara."
+		},
+		{
+			"id": "INDIKATOR_C01",
+			"jenis": "indikator",
+			"room": "C01",
+			"states": [
+				"awal",
+				"tertahan",
+				"lepas",
+				"nol"
+			],
+			"default": "awal",
+			"node": "MECH_INDIKATOR_C01",
+			"keterangan": "Teks/lampu status yang diduplikasi di jendela segel (-3,64/11), panel poros dan panel atas. awal=TEKANAN TINGGI; tertahan=TEKANAN TERTAHAN (garis putih); lepas=TEKANAN LEPAS • PENGURASAN BERJALAN; nol=BEDA TEKANAN NOL • KUNCI LEPAS."
+		},
+		{
+			"id": "AIR_C01",
+			"jenis": "air",
+			"room": "C02",
+			"states": [
+				"0",
+				"1",
+				"2",
+				"3"
+			],
+			"default": "0",
+			"node": "MECH_AIR_C01",
+			"keterangan": "Tinggi air di C02 (X -3..13, Z 9,5..12,5). 0=penuh Y -10,95; 1=-11,85; 2=garis putih Y -12,75 (TEKANAN TERTAHAN); 3=kering (hanya lantai lembap + garis lama). Permukaan hanya di dalam C02; tidak ada air di C01/C03. Atribut meta: y_permukaan."
+		},
+		{
+			"id": "SEGEL_C02",
+			"jenis": "pintu",
+			"room": "C02",
+			"states": [
+				"tertutup",
+				"terbuka"
+			],
+			"default": "tertutup",
+			"node": "MECH_SEGEL_C02",
+			"keterangan": "Dua daun segel C02 (X -3,45 dan X 13,45, lebar 2 m, tinggi 2,6 m, daun masuk ke dinding C01/C03 saat terbuka). Terbuka hanya saat air rendah + tekanan nol + kunci lepas. Garis putih timbul di jendela barat (Y -12,75). Sweep_barat/Sweep_timur = ambang yang harus kosong sebelum menutup."
+		},
+		{
+			"id": "REL_C03",
+			"jenis": "palang",
+			"room": "C03",
+			"states": [
+				"awal",
+				"maju"
+			],
+			"default": "awal",
+			"node": "MECH_REL_C03",
+			"keterangan": "Palang pengunci transfer X 26,6, Z 8,5..15,5 (lebar 0,8 m, naik 2,5 m). Tuas di (39,2/11,8). Sweep = volume sapuan untuk cek terhalang sebelum/selama gerak. Dua lintasan tepi tetap bebas pada kedua keadaan."
+		},
+		{
+			"id": "DUDUKAN_AKTUATOR_C03",
+			"jenis": "dudukan",
+			"room": "C03",
+			"states": [
+				"kosong",
+				"terpasang"
+			],
+			"default": "kosong",
+			"node": "MECH_DUDUKAN_AKTUATOR_C03",
+			"keterangan": "Soket kuning segi enam dengan dua pita hitam di (39,2/10,4), cocok dengan benda B05. kosong=gambar rahang; terpasang=model terpasang + lampu MOTOR TERHUBUNG."
+		},
+		{
+			"id": "KAIT_PETI2",
+			"jenis": "pembuka",
+			"room": "C03",
+			"states": [
+				"macet",
+				"bebas"
+			],
+			"default": "macet",
+			"node": "MECH_KAIT_PETI2",
+			"keterangan": "Pembuka kait pada muka selatan peti 2 (24/20,2). macet=tuas tegak, lampu merah KAIT MACET; bebas=tuas turun, KAIT BEBAS. Rak kabin ikut berubah di MECH_RAK_KABIN."
+		},
+		{
+			"id": "PALKA_C04",
+			"jenis": "pintu",
+			"room": "C03",
+			"states": [
+				"tertutup",
+				"terbuka",
+				"tersegel"
+			],
+			"default": "tertutup",
+			"node": "MECH_PALKA_C04",
+			"keterangan": "Pintu kedap C03->C04 di (18,6/22). tertutup=terkunci sampai PALKA SIAP (rel maju); terbuka=daun masuk ke dinding; tersegel=segel keberangkatan. Tidak ada jalan kaki ke laut."
+		},
+		{
+			"id": "PINTU_C05",
+			"jenis": "pintu_makhluk",
+			"room": "C03",
+			"states": [
+				"tertutup",
+				"melengkung",
+				"terbuka"
+			],
+			"default": "tertutup",
+			"node": "MECH_PINTU_C05",
+			"keterangan": "Bukaan C05 selebar 4,5 m (X 32,75..37,25, tinggi 4 m) di Z 1,4..2. Hanya untuk makhluk; pemain tidak pernah melewatinya. melengkung=pelat menggembung ke hanggar + dua baut jatuh; terbuka=daun masuk ke dinding; tutup kembali setelah ekor lewat."
+		},
+		{
+			"id": "PINTU_SERVIS_C03",
+			"jenis": "pintu_makhluk",
+			"room": "C03",
+			"states": [
+				"terbuka",
+				"terkunci"
+			],
+			"default": "terbuka",
+			"node": "MECH_PINTU_SERVIS_C03",
+			"keterangan": "Dua pintu servis kantong Perayap (X 15,7; Z 7,2 dan 16,6; lebar 1,8 m). terkunci setelah badan lewat (NV2 M04 §4.3)."
+		},
+		{
+			"id": "BAK_C03",
+			"jenis": "indikator",
+			"room": "C03",
+			"states": [
+				"kosong",
+				"naik",
+				"penuh"
+			],
+			"default": "kosong",
+			"node": "MECH_BAK_C03",
+			"keterangan": "Pelampung bak penampungan (kaca ukur di sisi timur bak dan kaca ukur jarak jauh di C01 dinding timur Z 13,6)."
+		},
+		{
+			"id": "RAK_KABIN",
+			"jenis": "rak",
+			"room": "C04",
+			"states": [
+				"terbuka",
+				"terkunci"
+			],
+			"default": "terbuka",
+			"node": "MECH_RAK_KABIN",
+			"keterangan": "Rak koper di kabin lokal (asal (19.6, -40.0, 27.6)). terbuka=lengan pengikat terbuka (macet/bebas mengikuti MECH_KAIT_PETI2, koper belum di rak); terkunci=dua kait rapat + dua tanda kunci, koper di rak. Hanya bebas bila kait peti 2 bebas."
+		}
+	]
+}

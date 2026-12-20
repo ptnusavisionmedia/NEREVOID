@@ -1,0 +1,4 @@
+C01_C02_C03                  pelan    bingkai=1521  kedipan: rata-rata 0.2773%  terburuk 3.490% (bingkai 364)  bingkai>0,2%: 816  kamera-dalam-benda: 0
+C01_C02_C03                  lari     bingkai= 351  kedipan: rata-rata 0.5335%  terburuk 3.910% (bingkai 107)  bingkai>0,2%: 271  kamera-dalam-benda: 0
+C01_C02_C03                  mundur   bingkai=1215  kedipan: rata-rata 0.3486%  terburuk 2.227% (bingkai 556)  bingkai>0,2%: 795  kamera-dalam-benda: 0
+C01_C02_C03                  menoleh  bingkai=1521  kedipan: rata-rata 0.5157%  terburuk 5.486% (bingkai 373)  bingkai>0,2%: 1217  kamera-dalam-benda: 0

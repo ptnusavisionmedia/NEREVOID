@@ -1,0 +1,935 @@
+[
+ {
+  "name": "B01_01_dari_CP2_bordes",
+  "pos": [
+   27.3,
+   -4.4,
+   11.0
+  ],
+  "look": [
+   17,
+   -4.6,
+   13.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B01_02_tinjau_rak_roda_modul",
+  "pos": [
+   24.0,
+   -4.4,
+   11.4
+  ],
+  "look": [
+   19.5,
+   -5.0,
+   18.7
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B01_03_rak_item_terisi",
+  "pos": [
+   19.45,
+   -4.4,
+   16.4
+  ],
+  "look": [
+   19.45,
+   -5.0,
+   18.9
+  ],
+  "fov": 60,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B01_04_rak_item_diambil",
+  "pos": [
+   19.45,
+   -4.4,
+   16.4
+  ],
+  "look": [
+   19.45,
+   -5.0,
+   18.9
+  ],
+  "fov": 60,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "DUDUKAN_MODUL": "kosong",
+   "DUDUKAN_RODA": "kosong"
+  }
+ },
+ {
+  "name": "B01_05_motor_sisi_barat",
+  "pos": [
+   11.6,
+   -4.4,
+   12.6
+  ],
+  "look": [
+   16,
+   -4.3,
+   14.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B01_06_pemukul_K2_diam",
+  "pos": [
+   12.0,
+   -4.4,
+   10.6
+  ],
+  "look": [
+   9.6,
+   -4.5,
+   10.0
+  ],
+  "fov": 65,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B01_07_pemukul_K2_ketuk_sakelar_hidup",
+  "pos": [
+   12.0,
+   -4.4,
+   10.6
+  ],
+  "look": [
+   9.6,
+   -4.5,
+   10.0
+  ],
+  "fov": 65,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PEMUKUL_K2_B01": "ketuk",
+   "SAKELAR_K2": "hidup"
+  }
+ },
+ {
+  "name": "B01_08_sakelar_J04",
+  "pos": [
+   22.3,
+   -4.4,
+   10.9
+  ],
+  "look": [
+   22.3,
+   -4.7,
+   9.7
+  ],
+  "fov": 60,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B01s_01_karet_menuju_pintu",
+  "pos": [
+   17.0,
+   -4.4,
+   17.3
+  ],
+  "look": [
+   9.5,
+   -5.0,
+   15.7
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B01s_02_karet_belok_ke_pintu_B02",
+  "pos": [
+   12.5,
+   -4.4,
+   16.2
+  ],
+  "look": [
+   8.5,
+   -4.8,
+   15.7
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B01_09_kisi_menuju_pintu_B02",
+  "pos": [
+   15.0,
+   -4.4,
+   11.2
+  ],
+  "look": [
+   8.5,
+   -4.8,
+   12.3
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B02_01_kisi_dan_pemisah_dari_timur",
+  "pos": [
+   8.4,
+   -4.4,
+   12.3
+  ],
+  "look": [
+   2.5,
+   -4.8,
+   12.8
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B02_02_karet_dan_pemisah",
+  "pos": [
+   8.4,
+   -4.4,
+   15.7
+  ],
+  "look": [
+   2.5,
+   -4.8,
+   14.8
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B02_03_area_gabung_kabinet_soket_kosong",
+  "pos": [
+   2.2,
+   -4.4,
+   13.2
+  ],
+  "look": [
+   2.2,
+   -4.6,
+   11.3
+  ],
+  "fov": 65,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B02_04_soket_terpasang_panel_teralir",
+  "pos": [
+   2.2,
+   -4.4,
+   13.2
+  ],
+  "look": [
+   2.2,
+   -4.6,
+   11.3
+  ],
+  "fov": 65,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "SOKET_B02": "terpasang",
+   "PANEL_B02": "teralir"
+  }
+ },
+ {
+  "name": "B02_05_pintu_lab_tertutup",
+  "pos": [
+   3.0,
+   -4.4,
+   14.0
+  ],
+  "look": [
+   0.5,
+   -4.8,
+   14.0
+  ],
+  "fov": 65,
+  "kond": 4,
+  "amb": 0.72
+ },
+ {
+  "name": "B02_06_pintu_lab_terbuka",
+  "pos": [
+   3.0,
+   -4.4,
+   14.0
+  ],
+  "look": [
+   0.5,
+   -4.8,
+   14.0
+  ],
+  "fov": 65,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka"
+  }
+ },
+ {
+  "name": "B03_01_galeri_CP3",
+  "pos": [
+   -2.5,
+   -4.4,
+   14.0
+  ],
+  "look": [
+   -9.0,
+   -4.6,
+   14.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B03_02_papan_jejak_dan_terminal",
+  "pos": [
+   -1.0,
+   -4.4,
+   12.8
+  ],
+  "look": [
+   -2.5,
+   -4.8,
+   10.5
+  ],
+  "fov": 65,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B03_03_tangki_pecah_dari_timur",
+  "pos": [
+   -6.4,
+   -4.4,
+   11.2
+  ],
+  "look": [
+   -11,
+   -4.8,
+   8.2
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B03_04_tangki_pecah_dari_selatan_J07",
+  "pos": [
+   -11.0,
+   -4.4,
+   11.6
+  ],
+  "look": [
+   -11,
+   -5.0,
+   8.6
+  ],
+  "fov": 65,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B03_05_pulau_alat_sekat_A",
+  "pos": [
+   -8.8,
+   -4.4,
+   15.2
+  ],
+  "look": [
+   -13.5,
+   -4.9,
+   13.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B03_06_pulau_alat_sekat_B",
+  "pos": [
+   -8.8,
+   -4.4,
+   15.2
+  ],
+  "look": [
+   -13.5,
+   -4.9,
+   13.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEKAT_LAB": "B"
+  }
+ },
+ {
+  "name": "B03_07_penahan_dan_garis_lintasan",
+  "pos": [
+   -19.0,
+   -4.4,
+   14.8
+  ],
+  "look": [
+   -7.5,
+   -5.0,
+   14.8
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B03_08_kaca_B06_J08",
+  "pos": [
+   -19.2,
+   -4.4,
+   18.0
+  ],
+  "look": [
+   -22.5,
+   -4.6,
+   18.0
+  ],
+  "fov": 70,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B03_09_kaca_B06_miring",
+  "pos": [
+   -20.6,
+   -4.4,
+   15.2
+  ],
+  "look": [
+   -22.4,
+   -4.4,
+   19.0
+  ],
+  "fov": 70,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B03_10_lampu_kerja_hidup",
+  "pos": [
+   -2.5,
+   -4.4,
+   14.0
+  ],
+  "look": [
+   -9.0,
+   -4.6,
+   14.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "LAMPU_KERJA_B03": "hidup"
+  }
+ },
+ {
+  "name": "B03_11_dari_kaca_ke_galeri",
+  "pos": [
+   -17.0,
+   -4.4,
+   17.0
+  ],
+  "look": [
+   -5,
+   -4.8,
+   12.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B04_01_dari_ambang_CP4",
+  "pos": [
+   -17.8,
+   -4.4,
+   4.6
+  ],
+  "look": [
+   -17.8,
+   -4.8,
+   -2.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B04_02_panel_pembaca_pemutar",
+  "pos": [
+   -17.7,
+   -4.4,
+   -0.6
+  ],
+  "look": [
+   -17.7,
+   -4.7,
+   -1.7
+  ],
+  "fov": 60,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B04_03_brankas_terbuka_koper_ada",
+  "pos": [
+   -16.5,
+   -4.4,
+   -0.4
+  ],
+  "look": [
+   -16.4,
+   -5.0,
+   -2.2
+  ],
+  "fov": 65,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "BRANKAS": "terbuka",
+   "KUNCI_KOPER": "terlepas"
+  }
+ },
+ {
+  "name": "B04_04_brankas_terbuka_koper_diambil",
+  "pos": [
+   -16.5,
+   -4.4,
+   -0.4
+  ],
+  "look": [
+   -16.4,
+   -5.0,
+   -2.2
+  ],
+  "fov": 65,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "BRANKAS": "terbuka",
+   "KUNCI_KOPER": "terlepas",
+   "DUDUKAN_KOPER": "kosong"
+  }
+ },
+ {
+  "name": "B04_05_ke_gudang",
+  "pos": [
+   -18.5,
+   -4.4,
+   2.8
+  ],
+  "look": [
+   -22.1,
+   -4.8,
+   2.8
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B05_01_dari_pintu_aktuator",
+  "pos": [
+   -23.0,
+   -4.4,
+   2.8
+  ],
+  "look": [
+   -26.2,
+   -5.0,
+   3.7
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B05_02_aktuator_diambil",
+  "pos": [
+   -26.2,
+   -4.4,
+   2.0
+  ],
+  "look": [
+   -26.2,
+   -5.0,
+   3.7
+  ],
+  "fov": 60,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "DUDUKAN_AKTUATOR": "kosong"
+  }
+ },
+ {
+  "name": "B05_03_P03_peti_dan_tangga_BC",
+  "pos": [
+   -26.5,
+   -4.4,
+   3.0
+  ],
+  "look": [
+   -25.0,
+   -5.0,
+   5.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B05_04_rak_utara_dua_lorong",
+  "pos": [
+   -24.0,
+   -4.4,
+   1.0
+  ],
+  "look": [
+   -29.5,
+   -4.8,
+   -0.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B05_05_pintu_BC_dari_aktuator",
+  "pos": [
+   -27.0,
+   -4.4,
+   3.4
+  ],
+  "look": [
+   -28.0,
+   -4.8,
+   5.7
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B06_01_lihat_lewat_kaca_dekat",
+  "pos": [
+   -20.3,
+   -4.4,
+   18.0
+  ],
+  "look": [
+   -28.5,
+   -4.5,
+   19.0
+  ],
+  "fov": 70,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "B06_02_jeruji_patah_dan_lubang_terowongan",
+  "pos": [
+   -20.3,
+   -4.4,
+   17.0
+  ],
+  "look": [
+   -32.0,
+   -4.5,
+   19.0
+  ],
+  "fov": 60,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "BC_01_CP5_bordes_atas",
+  "pos": [
+   -28.0,
+   -4.4,
+   7.2
+  ],
+  "look": [
+   -28.0,
+   -8.0,
+   11.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "BC_02_tangga_barat_tengah",
+  "pos": [
+   -29.05,
+   -6.4,
+   9.6
+  ],
+  "look": [
+   -27.5,
+   -8.5,
+   12.6
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "BC_03_bordes_tengah_jendela_inspeksi",
+  "pos": [
+   -28.0,
+   -6.4,
+   12.6
+  ],
+  "look": [
+   -26.2,
+   -6.3,
+   12.65
+  ],
+  "fov": 60,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "BC_04_tangga_timur_ke_catwalk",
+  "pos": [
+   -26.95,
+   -6.4,
+   10.8
+  ],
+  "look": [
+   -26.9,
+   -8.9,
+   8.2
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "BC_05_dari_bawah_naik",
+  "pos": [
+   -26.9,
+   -8.4,
+   7.4
+  ],
+  "look": [
+   -28.0,
+   -5.5,
+   9.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ },
+ {
+  "name": "BC_06_ambang_C01_catwalk",
+  "pos": [
+   -27.0,
+   -8.4,
+   7.2
+  ],
+  "look": [
+   -24.0,
+   -8.6,
+   7.2
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.72,
+  "mech": {
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka"
+  }
+ }
+]

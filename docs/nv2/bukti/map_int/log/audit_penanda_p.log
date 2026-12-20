@@ -1,0 +1,50 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[LULUS] Marcadores/NV2 ada 
+== penanda: 240 ==
+[LULUS] interaksi_nv2.json: 34 titik 34
+[LULUS] 34 penanda I_<titik> ada dengan stand/look/room/radius salah=0, punya _ALT=9
+[LULUS] semua I_*_ALT bermeta lengkap dan punya penanda utama salah=0
+[LULUS] CP0..CP8 + CP5B ada dengan meta room salah=0
+[LULUS] spawn_nv2.json: 26 slot 26
+[LULUS] 26 SP_<slot> dengan room, patrol>=2 (tujuan pertama patrol[1] bukan titik awal), escape salah=0
+[LULUS] penanda K-2 (5) + I_A03_SEKAT_JAUH + I_C04_AMBANG + ST_PINTU_LAB salah=0
+[LULUS] ST_PINTU_LAB bermeta radius 
+[LULUS] I_A03_SEKAT_JAUH bermeta stand/look/room/radius 
+[LULUS] I_C04_AMBANG bermeta stand/look/room/radius 
+[LULUS] ST_RUANG_<kode> untuk 23 ruang (min/max AABB dunia sah) salah=0
+[LULUS] kode ruang meta CP/SP/I_ konsisten dengan AABB ST_RUANG (margin 0,6 m) diperiksa=101 luar=0
+[LULUS] ST_TRIG_<pemicu ruang> (9) ada dengan meta radius salah=0
+[LULUS] tiap pemicu slot dipetakan ke zona peta atau peristiwa sesi 
+[LULUS] tempat berlindung ST_CERUK* (>=3) dan ST_LINDUNG* (>=3) CERUK=19 LINDUNG=4
+[LULUS] perlindungan ada di sektor ["A03", "A05", "B01", "B03", "B05", "C03"] kurang=[] ada={ "A05": 2, "B03": 1, "B04": 1, "C01": 3, "C03": 12, "A05a": 1, "A03": 1, "B01": 1, "B05": 1 }
+[LULUS] meta permukaan hanya karet|kisi|pelat 
+[LULUS] lantai karet, kisi dan pelat sama-sama ada (meta permukaan) { "karet": 4, "kisi": 6, "pelat": 26, "lain": 0 }
+[LULUS] badan kaca bermeta kaca jumlah=23
+[LULUS] setiap kaca Vidro* punya badan bermeta kaca tanpa=0
+[LULUS] MECH pintu/sekat/segel/rel/palka masuk grup 'sekat' (atau meta pintu) diperiksa=14 tanpa=0
+[LULUS] grup nv2_kamera_muat berisi Camera3D jumlah=1
+[LULUS] 18 ID NV2Session.daftar_mesin() punya simpul MECH di peta salah=0
+[LULUS] tiap MECH: states/default sah, S_<keadaan> ada, tepat satu tampak (default), kolisi lain mati, meta room MECH=41 salah=0
+[LULUS] MECH_SEKAT_A03A punya Sweep (Area3D) 
+[LULUS] MECH_SEKAT_KONTROL punya Sweep (Area3D) 
+[LULUS] MECH_SEKAT_LAB punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_LAB punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_B04 punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_GUDANG punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_BC punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_A04_TIMUR punya Sweep (Area3D) 
+[LULUS] MECH_REL_C03 punya Sweep (Area3D) 
+[LULUS] MECH_SEGEL_C02 punya Sweep (Area3D) 
+[LULUS] MECH_PINTU_C05 punya Sweep (Area3D) 
+[LULUS] MECH_SEGEL_C02 punya simpul bernama persis 'Sweep' 
+[LULUS] manifes mech_a/b/c.json cocok dua arah dengan MECH_* di scene entri=41 salah=0
+[LULUS] titik_*.json cocok dua arah dengan penanda scene entri=240 salah=0 tanpa_manifes=0
+== RINGKASAN audit_penanda: LULUS=39 GAGAL=0 ==
+exit=0

@@ -1,0 +1,236 @@
+{
+  "versi": "2.2",
+  "bahasa": "id",
+  "entri": [
+    {
+      "id": "J01",
+      "jenis": "utama",
+      "judul": "Perintah turun",
+      "lokasi": "A01",
+      "sumber": "Penjemput · radio langsung",
+      "pemicu": "mulai di dok",
+      "ringkas": "Ambil koper penelitian di B04.",
+      "teks": "Nadir, kami cuma menangkap empat kata dari pesan Ratih. “Koper di brankas B04.” Bawa pulang rekaman lengkapnya. Ada enam orang di daftar tugas. Kami belum bisa memastikan siapa yang keluar. Klem kami bergeser lagi. Begitu kau masuk, kami harus lepas."
+    },
+    {
+      "id": "J02",
+      "jenis": "utama",
+      "judul": "Jalur pulang putus",
+      "lokasi": "A03",
+      "sumber": "Prajurit",
+      "pemicu": "insiden pertama di simpang",
+      "ringkas": "Radio mati. Dok transfer kebanjiran.",
+      "teks": "Sambungan radio patah. Indikator dok menunjukkan ruang transfer sudah penuh air. Aku masih bisa berjalan ke ruang kontrol. Mudah-mudahan ada kapal lain."
+    },
+    {
+      "id": "J03",
+      "jenis": "utama",
+      "judul": "Satu kendaraan tersedia",
+      "lokasi": "A04",
+      "sumber": "Panel evakuasi",
+      "pemicu": "selesai melihat kendaraan",
+      "ringkas": "NADIR-2 masih di hanggar. Turun ke bengkel lewat AB.",
+      "teks": "DOK TRANSFER • Segel gagal. Radio lapangan terputus.\nKAPAL INSPEKSI • NADIR-2 tertambat di C03. Lorong masuk terendam.\nRUTE SERVIS • Ambil perlengkapan di bengkel B01. Arsip B04 berada di jalur yang sama."
+    },
+    {
+      "id": "J04",
+      "jenis": "utama",
+      "judul": "Dua bunyi yang sama",
+      "lokasi": "B01 / B02",
+      "sumber": "Prajurit",
+      "pemicu": "uji K-2 pertama atau uji otomatis saat modul masuk",
+      "ringkas": "K-2 menghasilkan ketukan dari dok. Sumber bunyinya dapat dipindahkan.",
+      "teks": "Begitu sakelar uji bergerak, bunyi di dok berhenti. Dua pemukul di depanku bergerak. Jeda yang sama, persis sampai ketukan kedua. Tadi aku menunggu jawaban dari sebuah mesin."
+    },
+    {
+      "id": "J05",
+      "jenis": "utama",
+      "judul": "Jangan tutup lemari ini",
+      "lokasi": "B01",
+      "sumber": "Jati · label servis dan salinan perintah",
+      "pemicu": "periksa label atau ambil barang pertama",
+      "ringkas": "Modul untuk B02. Roda untuk C01. Ratih memerintahkan uji terakhir.",
+      "teks": "Modul cadangan masuk ke panel B02. Roda P-03 masih di sini untuk diservis. Bawa ke C01 kalau lorong terendam.\n02.08 • Ratih menyetujui satu putaran lagi. Aku keberatan. Tiap pompa menyala, hewan di tangki besar menabrak sisi yang sama. — Jati"
+    },
+    {
+      "id": "J06",
+      "jenis": "utama",
+      "judul": "Jam pada pita motor",
+      "lokasi": "B03",
+      "sumber": "Pita P-03 · stiker servis",
+      "pemicu": "salin terminal motor dan ambil kartu",
+      "ringkas": "Pita P-03 memakai jam lokal yang maju tujuh menit.",
+      "teks": "02.18 LOKAL • Pelampung naik. P-03 hidup otomatis.\nStiker servis, 01.54 waktu stasiun • Jam motor ini tujuh menit lebih cepat. Hanya pita motor yang memakai jam ini. Cocokkan dengan jam stasiun sebelum menyalin."
+    },
+    {
+      "id": "J07",
+      "jenis": "utama",
+      "judul": "Kaca jatuh ke arahku",
+      "lokasi": "B03",
+      "sumber": "Perekam tangki · rekaman",
+      "pemicu": "salin perekam benturan",
+      "ringkas": "Tangki pecah dari dalam pukul 02.12 waktu stasiun.",
+      "teks": "02.12 STASIUN • Benturan dari dalam tangki. Penahan sisi pompa lepas. Kaca jatuh ke galeri observasi. Tiga pengunci tangki lain kehilangan tekanan."
+    },
+    {
+      "id": "J08",
+      "jenis": "utama",
+      "judul": "Perintah dari bengkel",
+      "lokasi": "B03",
+      "sumber": "Kotak peristiwa di kaca B06 · rekaman",
+      "pemicu": "salin kotak di sisi luar sel",
+      "ringkas": "Jati memindahkan ketukan ke dok pukul 02.16.",
+      "teks": "02.16 STASIUN • Operator Jati. K-2 dipindah ke lorong dok. Ulangi setiap enam detik.\n“Kalau mereka mengejar bunyi ini, tangga ke hanggar akan kosong. Lewat sana. Aku menyusul.”"
+    },
+    {
+      "id": "J09",
+      "jenis": "utama",
+      "judul": "Satu garis waktu",
+      "lokasi": "B04",
+      "sumber": "Pemutar arsip",
+      "pemicu": "ekspor tiga jejak yang selaras",
+      "ringkas": "Pompa menyala lebih dahulu. Jati berusaha membuka jalur evakuasi.",
+      "teks": "02.11 • Pompa menyala otomatis.\n02.12 • Tangki pecah di sisi dudukan pompa.\n02.16 • Jati memancing makhluk ke dok.\nEmpat menit setelah kaca pecah, Jati masih berusaha membuat jalan untuk teman-temannya."
+    },
+    {
+      "id": "J10",
+      "jenis": "utama",
+      "judul": "Pesan Ratih yang utuh",
+      "lokasi": "B04",
+      "sumber": "Dr. Ratih · rekaman",
+      "pemicu": "ambil koper dari dudukan",
+      "ringkas": "Ratih tetap menjalankan uji meski tahu risiko getaran.",
+      "teks": "02.21 • Koper di brankas B04. Jati sudah memperingatkan saya. Kami melatih mereka mencari getaran kecil di lambung. Saat P-03 hidup, seluruh tangki ikut bergetar.\nAir merembes di ruang transfer. Saya membiarkan pompa tetap otomatis. Seharusnya saya menghentikan pengujian. Saya yang menyuruh mereka melanjutkan. Tolong bawa pulang bagian ini juga."
+    },
+    {
+      "id": "J11",
+      "jenis": "utama",
+      "judul": "Pengganti motor gerbang",
+      "lokasi": "B05",
+      "sumber": "Label peti aktuator",
+      "pemicu": "ambil aktuator",
+      "ringkas": "Aktuator membuka pengunci rel di panel timur C03.",
+      "teks": "Cocokkan rahang aktuator dengan soket di seberang kapal. Setelah terpasang, tarik tuas rel. Palka bisa dibuka dari galeri kering. Gerbang laut tetap tertutup sampai semua segel rapat."
+    },
+    {
+      "id": "J12",
+      "jenis": "utama",
+      "judul": "Enam gelang",
+      "lokasi": "C01",
+      "sumber": "Daftar evakuasi",
+      "pemicu": "masuk catwalk dari BC",
+      "ringkas": "Keenam awak meninggal. Tidak ada kapal yang berangkat.",
+      "teks": "02.19 • Enam gelang terdeteksi di jalur hanggar.\n02.27 • Ratih, Jati, Mirna, Luki, Hana, Seno. Enam korban meninggal terkonfirmasi. Tidak ada peluncuran.\nPrajurit • Jadi itu sebabnya tak ada yang menjawab."
+    },
+    {
+      "id": "J13",
+      "jenis": "utama",
+      "judul": "Batas putih",
+      "lokasi": "C01",
+      "sumber": "Jati · kartu darurat",
+      "pemicu": "masuk catwalk dari BC",
+      "ringkas": "Arahkan air ke bak. Lepaskan tekanan jika air berhenti turun.",
+      "teks": "Pasang roda. Ikuti pipa kuning bercincin dua. Air harus masuk bak, jangan sampai berputar lagi ke lorong.\nKalau air berhenti di garis putih, lepaskan tekanan dari panel atas atau tuas bawah. Pilih salah satu. Tunggu lampu BEDA TEKANAN NOL.\nKedua jalur menuju peredam. Kalau tekanan sudah lepas, getaran rel akan melemah. Dua ketukan bisa terdengar lagi."
+    },
+    {
+      "id": "J14",
+      "jenis": "utama",
+      "judul": "Sesuatu bergerak di terowongan",
+      "lokasi": "C02",
+      "sumber": "Pemantau alat berat dan prajurit · rekaman",
+      "pemicu": "tekanan nol dan C02 terbuka",
+      "ringkas": "Subjek berat bergerak dari sel ke pintu alat di hanggar.",
+      "teks": "Penahan sel B06 turun saat tekanan dilepas. Kamera terowongan merekam satu tubuh besar bergerak ke C05. Bekas hantamannya sama dengan yang kulihat di balik kaca. Pintu itu menghadap galeri hanggar."
+    },
+    {
+      "id": "J15",
+      "jenis": "utama",
+      "judul": "Sebelas detik di rel",
+      "lokasi": "C02",
+      "sumber": "Kamera muat dan mikrofon rel · rekaman",
+      "pemicu": "capai kaca pengamat atau ambang C03",
+      "ringkas": "Getaran rel menarik makhluk kembali ke jalur awak.",
+      "teks": "02.19 • Relai darurat menyalakan kembali P-03. Rel peluncuran bergetar.\nJati • “Semua ke sisi peti! Bunyi rel lebih kuat. Dia berbalik!”\nGambar terputus. Pada detik terakhir, Penyelam melesat kembali ke arah lab. Di kejauhan, pemukul dok masih mengetuk dua kali."
+    },
+    {
+      "id": "J16",
+      "jenis": "utama",
+      "judul": "Rak pengikat",
+      "lokasi": "C04",
+      "sumber": "Panel kabin NADIR-2",
+      "pemicu": "masuk ke kabin",
+      "ringkas": "Periksa pengikat sebelum menutup palka.",
+      "teks": "Riwayat keberangkatan sejak insiden • 0. Daftar enam awak sudah disalin ke radio kapal.\nKoper harus terkunci sebelum peluncuran. Jika lengan pengikat macet, bebaskan kait di peti 2 pada sisi selatan hanggar. Kembali ke rak untuk mengunci koper."
+    },
+    {
+      "id": "J17",
+      "jenis": "utama",
+      "judul": "Konfirmasi darurat",
+      "lokasi": "C04",
+      "sumber": "Panel kabin NADIR-2",
+      "pemicu": "tinjau peluncuran tanpa pengikat",
+      "ringkas": "Arsip lengkap akan rusak bila koper tidak diikat.",
+      "teks": "Koper belum terkunci. Hentakan peluncuran akan merusak data sensor di dalamnya. Daftar awak dan transkrip di jurnal tetap tersimpan. Luncurkan tanpa pengikat?"
+    },
+    {
+      "id": "P01",
+      "jenis": "pribadi",
+      "judul": "Dua garis di gagang",
+      "lokasi": "A02",
+      "sumber": "Jati · kertas di bawah kunci pas",
+      "pemicu": "baca lembar di pos",
+      "ringkas": "Jati selalu menandai alat yang ingin ia bawa pulang.",
+      "teks": "Siapa pun yang meminjam kunci ini, taruh lagi di sini. Yang dua garis putih itu punyaku. Goresan kecil di angka dua belas sudah ada sejak Senin. Jangan merasa bersalah. — Jati"
+    },
+    {
+      "id": "P02",
+      "jenis": "pribadi",
+      "judul": "Ujian terakhir Nisa",
+      "lokasi": "B01",
+      "sumber": "Nisa · lembar balik kartu servis",
+      "pemicu": "baca sisi balik di rak",
+      "ringkas": "Nisa baru lulus magang dan pernah meminjam kunci kakaknya.",
+      "teks": "Mas, aku lulus magang! Pengujinya tanya kenapa aku bawa kunci pas yang catnya hampir habis. Kubilang, kalau pakai punya kakakku, tanganku nggak gemetar. Maaf soal goresan di angka dua belas. — Nisa"
+    },
+    {
+      "id": "P03",
+      "jenis": "pribadi",
+      "judul": "Titip satu pesan",
+      "lokasi": "B05",
+      "sumber": "Jati · kertas bergaris putih di peti",
+      "pemicu": "baca lembar di peti aktuator",
+      "ringkas": "Jati hendak menghadiahkan kunci itu kepada Nisa.",
+      "teks": "Kalau ketemu adikku duluan, bilang tak usah beli kunci baru. Aku cat lagi dua garisnya tadi malam. Mulai hari ini kunci itu punya dia. Goresannya sengaja kubiarkan. — Jati"
+    },
+    {
+      "id": "E01",
+      "jenis": "epilog",
+      "judul": "Dua kait tertutup",
+      "lokasi": "Permukaan",
+      "sumber": "Penjemput dan laporan penyelidikan",
+      "pemicu": "luncurkan dengan koper terkunci",
+      "ringkas": "Prajurit dan seluruh arsip berhasil diangkat.",
+      "teks": "Penjemput • Kami melihatmu, NADIR-2. Pengait terpasang. Kau dan koper sudah aman.\nLaporan • Penyelidik menerima rekaman Ratih dan data sensor lengkap. Pengujian Nereid dihentikan. Keluarga keenam awak menerima kabar beserta penjelasan tentang upaya penyelamatan Jati."
+    },
+    {
+      "id": "E02",
+      "jenis": "epilog",
+      "judul": "Yang masih bisa dibaca",
+      "lokasi": "Permukaan",
+      "sumber": "Penjemput dan laporan penyelidikan",
+      "pemicu": "konfirmasi darurat tanpa pengikat",
+      "ringkas": "Prajurit selamat. Penyelidikan berlanjut dengan bukti terbatas.",
+      "teks": "Penjemput • Kami sudah mengangkatmu. Sudut koper remuk. Kirim apa yang masih bisa dibaca.\nPrajurit • Ada enam nama dan pengakuan Ratih. Kukirim sekarang.\nLaporan • Data sensor lengkap hilang. Pengujian dibekukan selama penyelidikan. Keluarga keenam awak menerima kabar."
+    },
+    {
+      "id": "E03",
+      "jenis": "epilog",
+      "judul": "Untuk Nisa",
+      "lokasi": "Permukaan",
+      "sumber": "Prajurit dan penjemput",
+      "pemicu": "setelah E01 atau E02 bila P01, P02, P03 terbaca",
+      "ringkas": "Pesan terakhir Jati sampai kepada Nisa.",
+      "teks": "Prajurit • Ada satu pesan lagi, untuk Nisa. Kunci pas yang ada dua garis putihnya itu sekarang miliknya. Kakaknya tahu soal goresan itu.\nPenjemput • Kuteruskan.\nDua hari kemudian • Balasan Nisa diterima. “Terima kasih. Dulu saya takut sekali dia lihat goresannya. Ternyata dia sudah tahu sejak Senin.”"
+    }
+  ]
+}

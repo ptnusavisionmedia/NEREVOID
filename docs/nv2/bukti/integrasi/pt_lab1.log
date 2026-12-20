@@ -1,0 +1,170 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+======== bagian lab
+== R03: enam urutan J06-J08 x lampu/K-2, kartu mengikuti J06, sekat lab, pemindaian dini
+  OK  A02_POS                         Pos dikenali. J01 tersedia di jurnal.  -> T=T02 CP=CP0 k=0
+  OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
+  OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
+  OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
+  OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
+  OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      lampu            Lampu kerja ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
+  OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
+LULUS  prefiks ke galeri B03 (lampu) selesai
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 22, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+LULUS  lab lampu J06-J07-J08: semua penyalinan sah
+LULUS  lab lampu J06-J07-J08: tiga jejak, kartu ikut J06
+LULUS  lab lampu J06-J07-J08: tujuan sesudahnya T13
+LULUS  lab lampu J06-J07-J08: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 22, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+LULUS  lab lampu J06-J08-J07: semua penyalinan sah
+LULUS  lab lampu J06-J08-J07: tiga jejak, kartu ikut J06
+LULUS  lab lampu J06-J08-J07: tujuan sesudahnya T13
+LULUS  lab lampu J06-J08-J07: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 22, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+LULUS  lab lampu J07-J06-J08: semua penyalinan sah
+LULUS  lab lampu J07-J06-J08: tiga jejak, kartu ikut J06
+LULUS  lab lampu J07-J06-J08: tujuan sesudahnya T13
+LULUS  lab lampu J07-J06-J08: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 22, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T13 CP=CP3 k=2
+LULUS  lab lampu J07-J08-J06: semua penyalinan sah
+LULUS  lab lampu J07-J08-J06: tiga jejak, kartu ikut J06
+LULUS  lab lampu J07-J08-J06: tujuan sesudahnya T13
+LULUS  lab lampu J07-J08-J06: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 22, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+LULUS  lab lampu J08-J06-J07: semua penyalinan sah
+LULUS  lab lampu J08-J06-J07: tiga jejak, kartu ikut J06
+LULUS  lab lampu J08-J06-J07: tujuan sesudahnya T13
+LULUS  lab lampu J08-J06-J07: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 22, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+LULUS  S01: dua jejak tanpa J06
+  [MATI #1] cp=CP3 hp=0
+LULUS  S01 mati di B03: pulih setelah mati
+LULUS  S01 mati di B03: HP pulih >= 60%
+LULUS  S01 mati di B03: CP CP3
+LULUS  S01 mati di B03: tujuan T10
+LULUS  S01 mati di B03: pemain di titik CP3
+LULUS  S01 mati di B03: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  S01 mati di B03: lima benda tetap di lokasi yang sama
+LULUS  S01 mati di B03: satu tubuh per ID makhluk
+LULUS  S01 mati di B03: akhir tidak berubah/ganda
+LULUS  S01 mati di B03: simpanan sah
+LULUS  S01 mati di B03: tanpa pelanggaran transaksi
+LULUS  S01: kartu tetap di klip motor, bantuan daya dipertahankan
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T13 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 sudah tersalin. Baca ulang tersedia di catatan.  -> T=T13 CP=CP3 k=2 (tdk diterapkan)
+LULUS  lab lampu J08-J07-J06: semua penyalinan sah
+LULUS  lab lampu J08-J07-J06: tiga jejak, kartu ikut J06
+LULUS  lab lampu J08-J07-J06: tujuan sesudahnya T13
+LULUS  lab lampu J08-J07-J06: tanpa pelanggaran transaksi
+  OK  A02_POS                         Pos dikenali. J01 tersedia di jurnal.  -> T=T02 CP=CP0 k=0
+  OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
+  OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
+  OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
+  OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
+  OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      k2               Pemukul K-2 ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
+  OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
+LULUS  prefiks ke galeri B03 (k2) selesai
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 21, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+LULUS  lab k2 J06-J07-J08: semua penyalinan sah
+LULUS  lab k2 J06-J07-J08: tiga jejak, kartu ikut J06
+LULUS  lab k2 J06-J07-J08: tujuan sesudahnya T13
+LULUS  lab k2 J06-J07-J08: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 21, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+LULUS  lab k2 J06-J08-J07: semua penyalinan sah
+LULUS  lab k2 J06-J08-J07: tiga jejak, kartu ikut J06
+LULUS  lab k2 J06-J08-J07: tujuan sesudahnya T13
+LULUS  lab k2 J06-J08-J07: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 21, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+LULUS  lab k2 J07-J06-J08: semua penyalinan sah
+LULUS  lab k2 J07-J06-J08: tiga jejak, kartu ikut J06
+LULUS  lab k2 J07-J06-J08: tujuan sesudahnya T13
+LULUS  lab k2 J07-J06-J08: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 21, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T13 CP=CP3 k=2
+LULUS  lab k2 J07-J08-J06: semua penyalinan sah
+LULUS  lab k2 J07-J08-J06: tiga jejak, kartu ikut J06
+LULUS  lab k2 J07-J08-J06: tujuan sesudahnya T13
+LULUS  lab k2 J07-J08-J06: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 21, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+LULUS  lab k2 J08-J06-J07: semua penyalinan sah
+LULUS  lab k2 J08-J06-J07: tiga jejak, kartu ikut J06
+LULUS  lab k2 J08-J06-J07: tujuan sesudahnya T13
+LULUS  lab k2 J08-J06-J07: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 21, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T13 CP=CP3 k=2
+LULUS  lab k2 J08-J07-J06: semua penyalinan sah
+LULUS  lab k2 J08-J07-J06: tiga jejak, kartu ikut J06
+LULUS  lab k2 J08-J07-J06: tujuan sesudahnya T13
+LULUS  lab k2 J08-J07-J06: tanpa pelanggaran transaksi
+lanjutkan: { "ok": true, "pesan": "Simpanan dimuat.", "cadangan": false, "laporan": false, "pilihan": [], "slot_lain": [], "revisi": 22, "cp": "CP3", "galat_generasi": [] }
+  OK  B03_SEKAT                       Sekat berputar: Lindungi kaca sel.  -> T=T10 CP=CP3 k=2
+LULUS  sekat lab berputar ke sisi B (tahan)
+  TOLAK B03_SEKAT                         -> T=T10 CP=CP3 k=2 (tdk diterapkan)
+LULUS  sekat lab terhalang tubuh: ditolak, posisi tetap B
+  OK  B03_SEKAT                       Sekat berputar: Lindungi tangki.  -> T=T10 CP=CP3 k=2
+LULUS  sekat lab kembali ke sisi A setelah kosong
+  [MATI #2] cp=CP3 hp=0
+LULUS  mati setelah sekat: pulih setelah mati
+LULUS  mati setelah sekat: HP pulih >= 60%
+LULUS  mati setelah sekat: pemain di titik CP3
+LULUS  mati setelah sekat: fakta progres sama sesudah muat (tanpa barang/jurnal ganda)
+LULUS  mati setelah sekat: lima benda tetap di lokasi yang sama
+LULUS  mati setelah sekat: satu tubuh per ID makhluk
+LULUS  mati setelah sekat: akhir tidak berubah/ganda
+LULUS  mati setelah sekat: simpanan sah
+LULUS  mati setelah sekat: tanpa pelanggaran transaksi
+LULUS  posisi sekat lab dipulihkan setelah muat
+== gabungan seluruh run
+tujuan T01-T34 yang pernah aktif: 13/34 kurang: ["T14", "T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22", "T23", "T24", "T25", "T26", "T27", "T28", "T29", "T30", "T31", "T32", "T33", "T34"]
+jurnal terbuka: 8/23 kurang: ["J09", "J10", "J11", "J12", "J13", "J14", "J15", "J16", "J17", "P01", "P02", "P03", "E01", "E02", "E03"]
+--- LULUS=76 GAGAL=0 TERHALANG=0 BELUM=0 (91.0 dtk nyata)
+exit 0

@@ -1,0 +1,997 @@
+[
+ {
+  "name": "c01_01_catwalk_dari_BC",
+  "pos": [
+   -25.0,
+   -8.4,
+   7.1
+  ],
+  "look": [
+   -16,
+   -10.4,
+   10
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c01_02_lengan_utara_tangga_barat",
+  "pos": [
+   -24.4,
+   -8.4,
+   3.2
+  ],
+  "look": [
+   -12,
+   -10.0,
+   3.3
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c01_03_panel_atas",
+  "pos": [
+   -24.6,
+   -8.4,
+   5.5
+  ],
+  "look": [
+   -23.7,
+   -9.4,
+   5.5
+  ],
+  "fov": 70
+ },
+ {
+  "name": "c01_04_tangga_barat_dari_atas",
+  "pos": [
+   -20.4,
+   -8.4,
+   3.6
+  ],
+  "look": [
+   -20.4,
+   -12.5,
+   9.0
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c01_05_poros_kosong_cp5b",
+  "pos": [
+   -20.4,
+   -12.4,
+   13.4
+  ],
+  "look": [
+   -20.4,
+   -13.3,
+   14.8
+  ],
+  "fov": 70
+ },
+ {
+  "name": "c01_06_poros_roda_ke_bak",
+  "pos": [
+   -20.4,
+   -12.4,
+   13.4
+  ],
+  "look": [
+   -20.4,
+   -13.3,
+   14.8
+  ],
+  "fov": 70,
+  "mech": {
+   "RODA_POROS": "bak"
+  }
+ },
+ {
+  "name": "c01_07_poros_roda_ke_lorong",
+  "pos": [
+   -20.4,
+   -12.4,
+   13.4
+  ],
+  "look": [
+   -20.4,
+   -13.3,
+   14.8
+  ],
+  "fov": 70,
+  "mech": {
+   "RODA_POROS": "lorong"
+  }
+ },
+ {
+  "name": "c01_08_mulut_jalur_uap",
+  "pos": [
+   -19.2,
+   -12.4,
+   10.2
+  ],
+  "look": [
+   -13,
+   -13,
+   7.5
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c01_09_ceruk3_tuas_tertahan",
+  "pos": [
+   -10.6,
+   -12.4,
+   7.5
+  ],
+  "look": [
+   -9.4,
+   -13.1,
+   7.5
+  ],
+  "fov": 70
+ },
+ {
+  "name": "c01_10_tuas_lepas_gerbang_buka",
+  "pos": [
+   -10.6,
+   -12.4,
+   7.5
+  ],
+  "look": [
+   -9.4,
+   -13.1,
+   7.5
+  ],
+  "fov": 70,
+  "mech": {
+   "PELEPAS_BAWAH": "lepas",
+   "UAP_C01": "off"
+  }
+ },
+ {
+  "name": "c01_11_jalur_uap_dari_ceruk2",
+  "pos": [
+   -15.1,
+   -12.4,
+   7.5
+  ],
+  "look": [
+   -9.4,
+   -13.0,
+   7.5
+  ],
+  "fov": 80
+ },
+ {
+  "name": "c01_12_jalur_balik_kering",
+  "pos": [
+   -17.4,
+   -12.4,
+   5.2
+  ],
+  "look": [
+   -10,
+   -13,
+   5.2
+  ],
+  "fov": 80
+ },
+ {
+  "name": "c01_13_pompa_dari_selatan",
+  "pos": [
+   -12,
+   -12.4,
+   17.5
+  ],
+  "look": [
+   -14.6,
+   -10,
+   11
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c01_14_kolong_catwalk_tangga_timur",
+  "pos": [
+   -9,
+   -13.0,
+   14
+  ],
+  "look": [
+   -18,
+   -9.5,
+   18.5
+  ],
+  "fov": 80
+ },
+ {
+  "name": "c01_15_tangga_timur_ke_pelepas",
+  "pos": [
+   -9.3,
+   -8.4,
+   18.8
+  ],
+  "look": [
+   -9.3,
+   -12.0,
+   13.5
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c01_16_segel_air0",
+  "pos": [
+   -5.4,
+   -12.4,
+   11
+  ],
+  "look": [
+   -3.6,
+   -12.7,
+   11
+  ],
+  "fov": 70,
+  "mech": {
+   "AIR_C01": "0",
+   "INDIKATOR_C01": "awal"
+  }
+ },
+ {
+  "name": "c01_16_segel_air1",
+  "pos": [
+   -5.4,
+   -12.4,
+   11
+  ],
+  "look": [
+   -3.6,
+   -12.7,
+   11
+  ],
+  "fov": 70,
+  "mech": {
+   "AIR_C01": "1",
+   "INDIKATOR_C01": "awal"
+  }
+ },
+ {
+  "name": "c01_16_segel_air2",
+  "pos": [
+   -5.4,
+   -12.4,
+   11
+  ],
+  "look": [
+   -3.6,
+   -12.7,
+   11
+  ],
+  "fov": 70,
+  "mech": {
+   "AIR_C01": "2",
+   "INDIKATOR_C01": "tertahan"
+  }
+ },
+ {
+  "name": "c01_16_segel_air3",
+  "pos": [
+   -5.4,
+   -12.4,
+   11
+  ],
+  "look": [
+   -3.6,
+   -12.7,
+   11
+  ],
+  "fov": 70,
+  "mech": {
+   "AIR_C01": "3",
+   "INDIKATOR_C01": "nol"
+  }
+ },
+ {
+  "name": "c01_17_segel_terbuka_kering",
+  "pos": [
+   -5.4,
+   -12.4,
+   11
+  ],
+  "look": [
+   0,
+   -12.7,
+   11
+  ],
+  "fov": 75,
+  "mech": {
+   "AIR_C01": "3",
+   "SEGEL_C02": "terbuka",
+   "INDIKATOR_C01": "nol"
+  }
+ },
+ {
+  "name": "c02_01_dari_segel_penuh",
+  "pos": [
+   -5.4,
+   -12.4,
+   11
+  ],
+  "look": [
+   2,
+   -12.6,
+   11
+  ],
+  "fov": 75,
+  "mech": {
+   "AIR_C01": "0"
+  }
+ },
+ {
+  "name": "c02_02_kering_terbuka",
+  "pos": [
+   -1.5,
+   -12.4,
+   11
+  ],
+  "look": [
+   12,
+   -12.8,
+   11
+  ],
+  "fov": 75,
+  "mech": {
+   "AIR_C01": "3",
+   "SEGEL_C02": "terbuka"
+  }
+ },
+ {
+  "name": "c02_03_ujung_timur_kamera",
+  "pos": [
+   10.2,
+   -12.4,
+   11.6
+  ],
+  "look": [
+   11.4,
+   -12.5,
+   9.5
+  ],
+  "fov": 75,
+  "mech": {
+   "AIR_C01": "3",
+   "SEGEL_C02": "terbuka"
+  }
+ },
+ {
+  "name": "c02_04_kaca_timur_ke_hanggar",
+  "pos": [
+   11.2,
+   -12.4,
+   11
+  ],
+  "look": [
+   13.5,
+   -12.8,
+   11
+  ],
+  "fov": 70,
+  "mech": {
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "c03_01_ambang_barat",
+  "pos": [
+   12.2,
+   -12.4,
+   11
+  ],
+  "look": [
+   24,
+   -12.8,
+   11
+  ],
+  "fov": 75,
+  "mech": {
+   "SEGEL_C02": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "c03_02_ceruk_barat_denah",
+  "pos": [
+   14.8,
+   -12.4,
+   11
+  ],
+  "look": [
+   17.2,
+   -12.6,
+   11
+  ],
+  "fov": 75,
+  "mech": {
+   "SEGEL_C02": "terbuka"
+  }
+ },
+ {
+  "name": "c03_03_dari_ceruk_ke_selatan_palka",
+  "pos": [
+   16.6,
+   -12.4,
+   13.6
+  ],
+  "look": [
+   20,
+   -12.6,
+   21.5
+  ],
+  "fov": 75,
+  "mech": {
+   "SEGEL_C02": "terbuka"
+  }
+ },
+ {
+  "name": "c03_04_lintasan_utara",
+  "pos": [
+   17,
+   -12.4,
+   6
+  ],
+  "look": [
+   30,
+   -12.8,
+   5.5
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c03_05_bak_dan_pipa_p03",
+  "pos": [
+   17.6,
+   -12.4,
+   7.5
+  ],
+  "look": [
+   15.4,
+   -12.4,
+   4.2
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c03_06_k2_utara",
+  "pos": [
+   26.6,
+   -12.4,
+   6.5
+  ],
+  "look": [
+   26.6,
+   -12.8,
+   2.2
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c03_07_k2_selatan",
+  "pos": [
+   32,
+   -12.4,
+   16.5
+  ],
+  "look": [
+   32,
+   -12.8,
+   21.8
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c03_08_peti2_belakang_kait_macet",
+  "pos": [
+   24,
+   -12.4,
+   21.4
+  ],
+  "look": [
+   24,
+   -12.6,
+   19.3
+  ],
+  "fov": 70
+ },
+ {
+  "name": "c03_09_peti2_kait_bebas",
+  "pos": [
+   24,
+   -12.4,
+   21.4
+  ],
+  "look": [
+   24,
+   -12.6,
+   19.3
+  ],
+  "fov": 70,
+  "mech": {
+   "KAIT_PETI2": "bebas"
+  }
+ },
+ {
+  "name": "c03_10_palka_tertutup",
+  "pos": [
+   18.6,
+   -12.4,
+   19.5
+  ],
+  "look": [
+   18.6,
+   -12.8,
+   22
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c03_11_palka_terbuka_ke_c04",
+  "pos": [
+   18.6,
+   -12.4,
+   19.5
+  ],
+  "look": [
+   18.6,
+   -12.8,
+   22
+  ],
+  "fov": 75,
+  "mech": {
+   "PALKA_C04": "terbuka"
+  }
+ },
+ {
+  "name": "c03_12_pintu_c05_tertutup",
+  "pos": [
+   35,
+   -12.4,
+   9
+  ],
+  "look": [
+   35,
+   -12.0,
+   2
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c03_13_pintu_c05_melengkung",
+  "pos": [
+   35,
+   -12.4,
+   9
+  ],
+  "look": [
+   35,
+   -12.0,
+   2
+  ],
+  "fov": 75,
+  "mech": {
+   "PINTU_C05": "melengkung"
+  }
+ },
+ {
+  "name": "c03_14_pintu_c05_terbuka",
+  "pos": [
+   35,
+   -12.4,
+   9
+  ],
+  "look": [
+   35,
+   -12.0,
+   1
+  ],
+  "fov": 75,
+  "mech": {
+   "PINTU_C05": "terbuka"
+  }
+ },
+ {
+  "name": "c03_15_dari_timur_ke_barat_rel_awal",
+  "pos": [
+   37.0,
+   -12.4,
+   11
+  ],
+  "look": [
+   18,
+   -12.4,
+   11
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c03_16_panel_timur_dari_barat_pilar",
+  "pos": [
+   30,
+   -12.4,
+   11
+  ],
+  "look": [
+   39,
+   -12.4,
+   11
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c03_17_ceruk_timur_cp7",
+  "pos": [
+   35.5,
+   -12.4,
+   11.4
+  ],
+  "look": [
+   39,
+   -12.5,
+   11
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c03_18_aktuator_kosong",
+  "pos": [
+   38.0,
+   -12.4,
+   10.4
+  ],
+  "look": [
+   39.3,
+   -12.9,
+   10.4
+  ],
+  "fov": 65
+ },
+ {
+  "name": "c03_19_aktuator_terpasang",
+  "pos": [
+   38.0,
+   -12.4,
+   10.4
+  ],
+  "look": [
+   39.3,
+   -12.9,
+   10.4
+  ],
+  "fov": 65,
+  "mech": {
+   "DUDUKAN_AKTUATOR_C03": "terpasang"
+  }
+ },
+ {
+  "name": "c03_20_rel_awal_rata",
+  "pos": [
+   23.0,
+   -13.0,
+   13.2
+  ],
+  "look": [
+   27,
+   -13.9,
+   11
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c03_21_rel_maju_dari_barat",
+  "pos": [
+   24.5,
+   -12.4,
+   13.6
+  ],
+  "look": [
+   27,
+   -12.8,
+   11
+  ],
+  "fov": 75,
+  "mech": {
+   "REL_C03": "maju"
+  }
+ },
+ {
+  "name": "c03_22_rel_maju_sisi_rendah",
+  "pos": [
+   26.6,
+   -13.6,
+   18.0
+  ],
+  "look": [
+   26.6,
+   -13.2,
+   12
+  ],
+  "fov": 75,
+  "mech": {
+   "REL_C03": "maju"
+  }
+ },
+ {
+  "name": "c03_23_dari_timur_peti2_angka",
+  "pos": [
+   38.0,
+   -12.4,
+   10.4
+  ],
+  "look": [
+   25.2,
+   -13.0,
+   19.5
+  ],
+  "fov": 70
+ },
+ {
+  "name": "c03_24_tepi_selatan_pulang",
+  "pos": [
+   30,
+   -12.4,
+   17.2
+  ],
+  "look": [
+   19,
+   -12.4,
+   19
+  ],
+  "fov": 75,
+  "mech": {
+   "REL_C03": "maju"
+  }
+ },
+ {
+  "name": "c03_25_tepi_utara_pulang",
+  "pos": [
+   30,
+   -12.4,
+   5.8
+  ],
+  "look": [
+   19,
+   -12.4,
+   5.5
+  ],
+  "fov": 75,
+  "mech": {
+   "REL_C03": "maju"
+  }
+ },
+ {
+  "name": "c04_01_dari_palka",
+  "pos": [
+   18.6,
+   -12.4,
+   22.4
+  ],
+  "look": [
+   19.6,
+   -12.6,
+   27.6
+  ],
+  "fov": 75,
+  "mech": {
+   "PALKA_C04": "terbuka"
+  }
+ },
+ {
+  "name": "c04_02_ambang_kabin",
+  "pos": [
+   18.0,
+   -12.4,
+   23.4
+  ],
+  "look": [
+   18.0,
+   -12.2,
+   26.2
+  ],
+  "fov": 70,
+  "mech": {
+   "PALKA_C04": "terbuka"
+  }
+ },
+ {
+  "name": "c04_03_kapal_dari_barat_daya",
+  "pos": [
+   14.4,
+   -12.4,
+   31.4
+  ],
+  "look": [
+   20.5,
+   -12.4,
+   27.6
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c04_04_gerbang_laut_dari_kapal",
+  "pos": [
+   22.5,
+   -12.0,
+   31.5
+  ],
+  "look": [
+   19.6,
+   -12.2,
+   27.6
+  ],
+  "fov": 75
+ },
+ {
+  "name": "c04_05_gerbang_laut",
+  "pos": [
+   16.5,
+   -12.4,
+   24.2
+  ],
+  "look": [
+   25.3,
+   -12.2,
+   27.6
+  ],
+  "fov": 70
+ },
+ {
+  "name": "cabin_01_cp8_rak_terbuka",
+  "pos": [
+   19.4,
+   -38.4,
+   28.0
+  ],
+  "look": [
+   19.3,
+   -39.1,
+   28.8
+  ],
+  "fov": 70
+ },
+ {
+  "name": "cabin_02_rak_terkunci",
+  "pos": [
+   19.4,
+   -38.4,
+   28.0
+  ],
+  "look": [
+   19.3,
+   -39.1,
+   28.8
+  ],
+  "fov": 70,
+  "mech": {
+   "RAK_KABIN": "terkunci",
+   "KAIT_PETI2": "bebas"
+  }
+ },
+ {
+  "name": "cabin_03_panel_luncur",
+  "pos": [
+   20.1,
+   -38.4,
+   27.6
+  ],
+  "look": [
+   21.0,
+   -38.8,
+   27.6
+  ],
+  "fov": 75
+ },
+ {
+  "name": "cabin_04_pintu_balik",
+  "pos": [
+   19.6,
+   -38.4,
+   27.8
+  ],
+  "look": [
+   18.0,
+   -38.6,
+   27.6
+  ],
+  "fov": 75
+ },
+ {
+  "name": "denah_c01",
+  "pos": [
+   -14.6,
+   0,
+   11
+  ],
+  "look": [
+   -14.6,
+   -14,
+   11
+  ],
+  "ortho": 26,
+  "near": 7.05,
+  "amb": 0.9,
+  "nofog": 1,
+  "mech": {},
+  "occ_off": 1
+ },
+ {
+  "name": "denah_c03",
+  "pos": [
+   26.6,
+   0,
+   12
+  ],
+  "look": [
+   26.6,
+   -14,
+   12
+  ],
+  "ortho": 30,
+  "near": 7.05,
+  "amb": 0.9,
+  "nofog": 1,
+  "occ_off": 1
+ },
+ {
+  "name": "denah_c02c04",
+  "pos": [
+   8,
+   0,
+   20
+  ],
+  "look": [
+   8,
+   -14,
+   20
+  ],
+  "ortho": 46,
+  "near": 7.05,
+  "amb": 0.9,
+  "nofog": 1,
+  "occ_off": 1
+ },
+ {
+  "name": "denah_c02",
+  "pos": [
+   5,
+   0,
+   11
+  ],
+  "look": [
+   5,
+   -14,
+   11
+  ],
+  "ortho": 24,
+  "near": 10.9,
+  "amb": 0.9,
+  "nofog": 1,
+  "occ_off": 1
+ },
+ {
+  "name": "denah_c01_catwalk",
+  "pos": [
+   -14.6,
+   0,
+   11
+  ],
+  "look": [
+   -14.6,
+   -14,
+   11
+  ],
+  "ortho": 26,
+  "near": 9.6,
+  "amb": 0.9,
+  "nofog": 1,
+  "occ_off": 1
+ }
+]

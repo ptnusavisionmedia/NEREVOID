@@ -1,0 +1,78 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[nadir] modul prop...
+[nadir] 26 ruangan, 43 bukaan
+[nadir] manifes A: 4 mekanisme, 38 titik -> res://scenes/levels/nadir_v2/mapc/manifest/
+[nadir] lampu 133 | menempel 80 | dirapatkan 53 | tanpa permukaan 0
+   A00_TRANSFER/lamp_cage_red: melayang 0.03 m -> dirapatkan
+   A00_TRANSFER/lamp_cage_red2: melayang 0.03 m -> dirapatkan
+   A01_DOK/lamp_cage_red: melayang 0.05 m -> dirapatkan
+   A01_DOK/lamp_cage_red2: melayang 0.05 m -> dirapatkan
+   A03_SIMPANG/lamp_cage_red: melayang 0.05 m -> dirapatkan
+   A03s_CERUK_SERVIS/lamp_cage: melayang 0.05 m -> dirapatkan
+   A03r_LORONG_DOK/lamp_cage_red2: melayang 0.05 m -> dirapatkan
+   A03n_LEHER_A03R/lamp_cage: melayang 0.05 m -> dirapatkan
+   B01_BENGKEL/lamp_cage: melayang 0.05 m -> dirapatkan
+   B01_BENGKEL/lamp_cage2: melayang 0.05 m -> dirapatkan
+   B03_LABORATORIUM/lamp_cage_red: dipindah ke dinding terdekat -> (-5.69, -2.2, 11.8) yaw -90
+   B03_LABORATORIUM/lamp_cage_red2: dipindah ke dinding terdekat -> (-5.69, -2.2, 16.2) yaw -90
+   B04_ARSIP/lamp_cage: melayang 0.05 m -> dirapatkan
+   B05_GUDANG_AKTUATOR/lamp_cage: melayang 0.42 m -> dirapatkan
+   B06_SEL_SUBJEK_BERAT/lamp_cage_red: melayang 0.05 m -> dirapatkan
+   B06_SEL_SUBJEK_BERAT/lamp_cage_red2: melayang 0.05 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage: melayang 0.40 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage3: melayang 0.10 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage4: melayang 0.10 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage5: melayang 0.07 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage6: melayang 0.07 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage7: melayang 0.07 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage8: melayang 0.10 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage9: melayang 0.10 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage10: melayang 0.10 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage_red: melayang 0.10 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage11: melayang 0.10 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage12: melayang 0.10 m -> dirapatkan
+   C02_LORONG_DRAINASE/lamp_cage: melayang 0.03 m -> dirapatkan
+   C02_LORONG_DRAINASE/lamp_cage2: melayang 0.03 m -> dirapatkan
+   C03_HANGGAR/lamp_cage: melayang 0.10 m -> dirapatkan
+   C03_HANGGAR/lamp_cage3: melayang 0.10 m -> dirapatkan
+   C03_HANGGAR/lamp_cage4: melayang 0.10 m -> dirapatkan
+   C03_HANGGAR/lamp_cage5: melayang 0.10 m -> dirapatkan
+   C03_HANGGAR/lamp_cage6: melayang 0.10 m -> dirapatkan
+   C03_HANGGAR/lamp_cage7: melayang 0.10 m -> dirapatkan
+   C03_HANGGAR/lamp_cage8: melayang 0.10 m -> dirapatkan
+   C03_HANGGAR/lamp_cage9: melayang 0.10 m -> dirapatkan
+   C03_HANGGAR/lamp_cage_red: melayang 0.10 m -> dirapatkan
+   C03_HANGGAR/lamp_cage10: melayang 0.10 m -> dirapatkan
+   C04_RUANG_PELUNCURAN/lamp_cage: melayang 0.05 m -> dirapatkan
+   C04_RUANG_PELUNCURAN/lamp_cage2: melayang 0.05 m -> dirapatkan
+   C04_RUANG_PELUNCURAN/lamp_cage3: melayang 0.10 m -> dirapatkan
+   AB_TANGGA_AB/lamp_cage: melayang 0.05 m -> dirapatkan
+   AB_TANGGA_AB/lamp_cage2: melayang 0.05 m -> dirapatkan
+   AB_TANGGA_AB/lamp_cage3: melayang 0.03 m -> dirapatkan
+   AB_TANGGA_AB/lamp_cage4: melayang 0.05 m -> dirapatkan
+   AB_TANGGA_AB/lamp_cage5: melayang 0.05 m -> dirapatkan
+   BC_TANGGA_BC/lamp_cage: dipindah ke dinding terdekat -> (-28.0, -3.2, 6.06) yaw -180
+   BC_TANGGA_BC/lamp_cage2: melayang 0.23 m -> dirapatkan
+   BC_TANGGA_BC/lamp_cage3: melayang 0.05 m -> dirapatkan
+   BC_TANGGA_BC/lamp_cage4: melayang 0.05 m -> dirapatkan
+   BC_TANGGA_BC/lamp_cage5: melayang 0.05 m -> dirapatkan
+[nadir] pelapukan: 1206 decal, 46 detail dinding, 83 kertas
+[nadir] optimasi a: instance diratakan 90 | mesh 2857 -> 759 chunk | lampu 38 | maks lampu/chunk 8 | chunk >8 lampu: 0
+[nadir] optimasi b: instance diratakan 87 | mesh 2426 -> 788 chunk | lampu 40 | maks lampu/chunk 8 | chunk >8 lampu: 0
+   [batch] chunk floor_c.tres > 8 lampu (9) di [P: (16.45, -14.3, 27.6), S: (3.150002, 0.299999, 2.650002)]
+   [batch] chunk  > 8 lampu (9) di [P: (15.1, -13.976, 25.6), S: (5.0, 0.0, 4.0)]
+[nadir] optimasi c: instance diratakan 78 | mesh 2759 -> 1233 chunk | lampu 63 | maks lampu/chunk 9 | chunk >8 lampu: 2
+[nadir] optimasi poros: instance diratakan 13 | mesh 472 -> 122 chunk | lampu 13 | maks lampu/chunk 7 | chunk >8 lampu: 0
+[nadir] simpan res://scenes/levels/nadir_v2/mapc/dek_a.scn err=0 node=1594
+[nadir] simpan res://scenes/levels/nadir_v2/mapc/dek_b.scn err=0 node=1988
+[nadir] simpan res://scenes/levels/nadir_v2/mapc/dek_c.scn err=0 node=2389
+[nadir] simpan res://scenes/levels/nadir_v2/mapc/poros_tangga.scn err=0 node=228
+[nadir] simpan stasiun_nadir.tscn err=0
+[nadir] selesai dalam 20066 ms

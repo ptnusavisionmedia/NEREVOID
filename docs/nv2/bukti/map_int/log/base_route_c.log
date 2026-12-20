@@ -1,0 +1,80 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== C01: BC -> catwalk -> tangga ==
+  [BC -> catwalk barat -> cabang utara -> tangga BARAT • POROS -> CP5B] LULUS, y akhir -14.10, panjang 20.1 m, 6.7 s @3.0 m/s
+  [catwalk barat -> cabang selatan -> tangga TIMUR (kaki)] LULUS, y akhir -14.10, panjang 33.9 m, 11.3 s @3.0 m/s
+  [kaki tangga TIMUR -> jalur kering selatan -> poros (CP5B)] LULUS, y akhir -14.10, panjang 24.1 m, 8.0 s @3.0 m/s
+  [poros -> naik tangga BARAT -> catwalk -> BC] LULUS, y akhir -10.10, panjang 20.0 m, 7.5 s @3.0 m/s
+  [lantai -> naik tangga TIMUR -> catwalk selatan] LULUS, y akhir -10.10, panjang 7.4 m, 3.3 s @3.0 m/s
+  [kolong catwalk barat] LULUS, y akhir -14.10, panjang 6.3 m, 2.1 s @3.0 m/s
+  [kolong ramp tangga BARAT ditutup kisi] LULUS (terblokir sesuai harapan) di wp#1 (-20.40, 7.00) posisi (-21.68, -13.00, 7.06)
+  [kolong ramp tangga TIMUR ditutup kisi] LULUS (terblokir sesuai harapan) di wp#1 (-9.30, 14.50) posisi (-8.02, -13.00, 14.50)
+== C01: jalur uap, ceruk dan jalur balik ==
+  [poros -> mulut barat jalur uap -> ceruk 1,2,3 (kisi dilalui)] LULUS, y akhir -14.10, panjang 14.0 m, 5.2 s @2.7 m/s
+  -- Waktu antar pelindung: jalur uap C01 (maks 6.0 s; kecepatan 2,7 m/s dan 3,0 m/s)
+     awal                       -> ceruk 1 (-18.7)              6.1 m  2.2 s @2.7 | 2.0 s @3.0  cadangan 5.8 s dari 8 s  [OK]
+     ceruk 1 (-18.7)            -> ceruk 2 (-15.1)              3.4 m  1.3 s @2.7 | 1.1 s @3.0  cadangan 6.7 s dari 8 s  [OK]
+     ceruk 2 (-15.1)            -> ceruk 3 (-10.6)              4.5 m  1.7 s @2.7 | 1.5 s @3.0  cadangan 6.3 s dari 8 s  [OK]
+  [ceruk 2 -> gerbang tertutup dari dalam (terhalang bila belum dibuka)] LULUS (terblokir sesuai harapan) di wp#1 (-15.10, 5.40) posisi (-15.10, -13.00, 6.95)
+  [ceruk 2 -> gerbang satu arah dibuka dari dalam -> jalur balik -> mulut barat -> kaki tangga] LULUS, y akhir -14.10, panjang 10.9 m, 3.8 s @3.0 m/s
+  [ceruk 3 -> gerbang 3 -> jalur balik] LULUS, y akhir -14.10, panjang 9.2 m, 3.0 s @3.0 m/s
+  [jalur balik -> lorong uap dari luar ditolak (gerbang menutup)] LULUS (terblokir sesuai harapan) di wp#2 (-15.10, 7.50) posisi (-14.96, -13.00, 5.85)
+  [kaki tangga TIMUR tidak bisa memotong ke tuas (tembok belakang)] LULUS (terblokir sesuai harapan) di wp#1 (-10.00, 7.50) posisi (-8.40, -13.00, 7.50)
+  [jalur uap dari sisi selatan ditutup penghalang] LULUS (terblokir sesuai harapan) di wp#1 (-14.00, 7.50) posisi (-13.22, -12.41, 9.16)
+  [lepas: lorong uap dari jalur balik dua arah] LULUS, y akhir -14.10, panjang 14.8 m, 4.9 s @3.0 m/s
+== C01 -> C02 -> C03 ==
+  [C01 -> C02 (segel TERTUTUP)] LULUS (terblokir sesuai harapan) di wp#1 (-2.00, 11.00) posisi (-4.06, -13.00, 11.00)
+  [C01 -> C02 -> C03 -> ceruk barat (segel TERBUKA)] LULUS, y akhir -14.10, panjang 20.4 m, 6.8 s @3.0 m/s
+  [C03 ceruk barat -> C02 -> C01 (kembali)] LULUS, y akhir -14.10, panjang 20.4 m, 6.8 s @3.0 m/s
+== C03: tiga rute ke ceruk timur CP7 (keadaan rel awal) ==
+  [tengah (rel rata)] LULUS, y akhir -14.10, panjang 24.9 m, 9.2 s @2.7 m/s
+  -- Waktu antar pelindung: rute tengah (maks 6.0 s; kecepatan 2,7 m/s dan 3,0 m/s)
+     awal                       -> pilar barat rel             10.5 m  3.9 s @2.7 | 3.5 s @3.0  cadangan 4.1 s dari 8 s  [OK]
+     pilar barat rel            -> pelindung timur rel          4.4 m  1.6 s @2.7 | 1.5 s @3.0  cadangan 6.4 s dari 8 s  [OK]
+     pelindung timur rel        -> CP7 ceruk timur             10.0 m  3.7 s @2.7 | 3.3 s @3.0  cadangan 4.3 s dari 8 s  [OK]
+  [utara] LULUS, y akhir -14.10, panjang 55.3 m, 20.5 s @2.7 m/s
+  -- Waktu antar pelindung: rute utara (maks 6.0 s; kecepatan 2,7 m/s dan 3,0 m/s)
+     awal                       -> x                            7.7 m  2.8 s @2.7 | 2.6 s @3.0  cadangan 5.2 s dari 8 s  [OK]
+     x                          -> utara: timur bak             5.3 m  2.0 s @2.7 | 1.8 s @3.0  cadangan 6.0 s dari 8 s  [OK]
+     utara: timur bak           -> utara: pelindung barat       4.5 m  1.7 s @2.7 | 1.5 s @3.0  cadangan 6.3 s dari 8 s  [OK]
+     utara: pelindung barat     -> lewat K-2 utara              8.9 m  3.3 s @2.7 | 3.0 s @3.0  cadangan 4.7 s dari 8 s  [OK]
+     lewat K-2 utara            -> utara: pelindung timur       6.7 m  2.5 s @2.7 | 2.2 s @3.0  cadangan 5.5 s dari 8 s  [OK]
+     utara: pelindung timur     -> utara: kaki dinding timur   11.8 m  4.4 s @2.7 | 3.9 s @3.0  cadangan 3.6 s dari 8 s  [OK]
+     utara: kaki dinding timur  -> CP7 ceruk timur             10.4 m  3.8 s @2.7 | 3.5 s @3.0  cadangan 4.2 s dari 8 s  [OK]
+  [selatan] LULUS, y akhir -14.10, panjang 53.4 m, 19.8 s @2.7 m/s
+  -- Waktu antar pelindung: rute selatan (maks 6.0 s; kecepatan 2,7 m/s dan 3,0 m/s)
+     awal                       -> selatan: palka              10.4 m  3.9 s @2.7 | 3.5 s @3.0  cadangan 4.1 s dari 8 s  [OK]
+     selatan: palka             -> selatan: belakang peti 2     5.4 m  2.0 s @2.7 | 1.8 s @3.0  cadangan 6.0 s dari 8 s  [OK]
+     selatan: belakang peti 2   -> selatan: setelah peti       11.5 m  4.2 s @2.7 | 3.8 s @3.0  cadangan 3.8 s dari 8 s  [OK]
+     selatan: setelah peti      -> selatan: sisi dalam K-2     11.5 m  4.2 s @2.7 | 3.8 s @3.0  cadangan 3.8 s dari 8 s  [OK]
+     selatan: sisi dalam K-2    -> CP7 ceruk timur             14.7 m  5.4 s @2.7 | 4.9 s @3.0  cadangan 2.6 s dari 8 s  [OK]
+  [ke titik umpan: K-2 utara (26,6/4,4) dan selatan (32/19,6)] LULUS, y akhir -14.10, panjang 18.1 m, 6.5 s @3.0 m/s
+== C03: rel MAJU (palang naik 2,5 m): jalur tengah tertutup, dua tepi tetap ==
+  [tengah sesudah rel maju terblokir] LULUS (terblokir sesuai harapan) di wp#1 (29.00, 11.00) posisi (25.70, -13.00, 11.00)
+  [pulang utara (CP7 -> ceruk barat) setelah rel] LULUS, y akhir -14.10, panjang 55.3 m, 20.5 s @2.7 m/s
+  [pulang selatan (CP7 -> ceruk barat) setelah rel] LULUS, y akhir -14.10, panjang 53.3 m, 19.8 s @2.7 m/s
+  [tepi utara melintasi garis rel (X 26,6) di Z 5,4] LULUS, y akhir -14.10, panjang 8.8 m, 2.9 s @3.0 m/s
+  [tepi selatan melintasi garis rel (X 26,6) di Z 17,2] LULUS, y akhir -14.10, panjang 8.8 m, 2.9 s @3.0 m/s
+  [jalur tepi ke palka barat daya (dari CP7)] LULUS, y akhir -14.10, panjang 27.7 m, 10.3 s @2.7 m/s
+== C03 -> palka -> C04 ==
+  [palka TERTUTUP menahan] LULUS (terblokir sesuai harapan) di wp#1 (18.60, 23.40) posisi (18.60, -13.00, 21.55)
+  [palka terbuka -> C04 -> ambang kabin (platform)] LULUS, y akhir -13.20, panjang 4.4 m, 3.0 s @3.0 m/s
+  [C04 -> kembali ke C03 (dua arah)] LULUS, y akhir -14.10, panjang 4.4 m, 1.5 s @3.0 m/s
+  [tidak ada jalan kaki ke laut (gerbang timur)] LULUS (terblokir sesuai harapan) di wp#2 (26.50, 27.60) posisi (24.63, -13.00, 27.75)
+  [tidak menembus lambung kapal] LULUS (terblokir sesuai harapan) di wp#1 (18.00, 27.60) posisi (18.00, -12.10, 26.05)
+  [C05 tertutup bagi pemain] LULUS (terblokir sesuai harapan) di wp#1 (35.00, 0.00) posisi (35.00, -13.00, 2.45)
+== Penghantam (kapsul r 0,65 t 2,3): C05 -> hanggar, rel maju ==
+  [Penghantam C05 -> pita utara -> lingkar barat -> K-2 utara target] LULUS, y akhir -14.10, panjang 17.0 m, 5.7 s @3.0 m/s
+  [Penghantam C05 -> lingkar timur (32/12) -> K-2 selatan target via pita selatan] LULUS, y akhir -14.10, panjang 23.1 m, 7.7 s @3.0 m/s
+  [Penghantam lingkar timur -> pita utara -> lingkar barat (21/12) -> pita selatan -> lingkar timur] LULUS, y akhir -14.10, panjang 37.5 m, 12.5 s @3.0 m/s
+  [Penghantam lurus dari lingkar barat ke ceruk barat berakhir pada muka penahan miring] LULUS (terblokir sesuai harapan) di wp#1 (15.60, 11.00) posisi (18.15, -12.85, 11.13)
+  [Penghantam lurus dari lingkar timur ke CP7 berakhir pada muka penahan timur] LULUS (terblokir sesuai harapan) di wp#1 (38.00, 11.00) posisi (33.67, -12.85, 11.72)
+  [Penghantam tidak masuk ke C02 (segel tertutup)] LULUS (terblokir sesuai harapan) di wp#1 (10.00, 11.00) posisi (14.21, -12.85, 11.00)
+== Ringkasan: 0 kegagalan ==
+exit=0

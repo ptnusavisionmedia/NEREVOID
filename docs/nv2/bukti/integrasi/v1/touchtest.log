@@ -1,0 +1,128 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+jendela (64, 64) viewport (1152.0, 1152.0)
+== MODE SENTUH ==
+  ok    mode sentuh aktif
+  ok    tembak tidak lagi dipetakan ke tombol mouse
+  ok    kursor tidak ditangkap di mode sentuh
+  ok    lapisan sentuh aktif dan tampil
+  ok    area aman di dalam viewport (1152.0, 1152.0) [P: (0.0, 0.0), S: (1152.0, 1152.0)]
+  ok    sentuhan kiri-bawah memulai joystick
+  ok    joystick ke kanan: aksi kanan 0.62
+  ok    pemain bergerak (kecepatan 3.00)
+  ok    joystick ke atas: maju 0.47, kanan dilepas
+  ok    dorong penuh memicu lari
+  ok    pemain berlari
+  ok    histeresis: lari berhenti saat ditarik balik
+  ok    lepas jari: semua aksi gerak nol
+  ok    geser kanan memutar kamera (yaw -0.210)
+  ok    geser vertikal memiringkan kamera
+  ok    joystick dan geser bekerja bersamaan
+  ok    lonjakan geser dibatasi (0.59 rad)
+  ok    tombol tembak di kanan bawah (1048.0, 1044.0)
+  ok    tombol tembak menahan aksi
+  ok    menembak mengurangi peluru (8 -> 6)
+  ok    geser dari tombol tembak ikut membidik
+  ok    lepas tombol tembak
+  ok    tombol interaksi tersembunyi tanpa target
+  ok    pemain menatap objek interaktif
+  ok    tombol interaksi muncul saat menatap objek
+  ok    tombol interaksi menahan aksi E
+  ok    lepas tombol interaksi
+  ok    interaksi senter dapat diselesaikan lewat tahan
+  ok    ketuk jongkok: jongkok terkunci
+  ok    ketuk lagi: berdiri
+  ok    jongkok lagi
+  ok    dorong penuh joystick membatalkan jongkok
+  ok    perban tersembunyi tanpa persediaan
+  ok    perban muncul saat terluka dan punya perban
+  ok    perban tersembunyi saat sehat
+  ok    pemancar tersembunyi tanpa persediaan
+  ok    pemancar muncul
+  ok    senter muncul setelah diambil
+  ok    isi ulang tersembunyi saat magasin penuh
+  ok    isi ulang muncul saat magasin kurang
+  ok    tidak ada tombol saling tumpang tindih
+  ok    joystick ditahan sebelum jeda
+  ok    tombol jeda membuka menu jeda
+  ok    kontrol sentuh nonaktif dan aksi dilepas saat jeda
+  ok    kontrol aktif lagi setelah lanjut
+  GAGAL kontrol nonaktif saat catatan terbuka
+  ok    kontrol aktif lagi setelah catatan ditutup
+  ok    kabin: hanya tombol kunci koper dan putar palka
+  ok    tombol palka menahan E
+  ok    tombol kunci koper menahan R
+  ok    kabin: joystick dan geser tidak aktif
+  ok    _ammo di dalam layar (1152, 648): [P: (426.0, 14.0), S: (300.0, 42.0)]
+  ok    _chips di dalam layar (1152, 648): [P: (366.0, 54.0), S: (420.0, 28.0)]
+  ok    _objective di dalam layar (1152, 648): [P: (28.0, 42.0), S: (353.0, 28.0)]
+  ok    _subtitle di dalam layar (1152, 648): [P: (156.0, 538.0), S: (580.0, 70.0)]
+  ok    subtitle tidak menabrak tombol sentuh pada (1152, 648)
+  ok    tombol tembak di dalam layar (1152, 648)
+  ok    tombol interaksi di dalam layar (1152, 648)
+  ok    tombol isi_ulang di dalam layar (1152, 648)
+  ok    tombol lompat di dalam layar (1152, 648)
+  ok    tombol jongkok di dalam layar (1152, 648)
+  ok    tombol lempar di dalam layar (1152, 648)
+  ok    tombol perban di dalam layar (1152, 648)
+  ok    tombol pemancar di dalam layar (1152, 648)
+  ok    tombol senter di dalam layar (1152, 648)
+  ok    tombol jeda di dalam layar (1152, 648)
+  ok    tombol tujuan di dalam layar (1152, 648)
+  ok    tombol peta di dalam layar (1152, 648)
+  ok    tombol kunci_koper di dalam layar (1152, 648)
+  ok    tombol palka di dalam layar (1152, 648)
+  ok    _ammo di dalam layar (1560, 720): [P: (552.0, 14.0), S: (300.0, 42.0)]
+  ok    _chips di dalam layar (1560, 720): [P: (492.0, 54.0), S: (420.0, 28.0)]
+  ok    _objective di dalam layar (1560, 720): [P: (28.0, 42.0), S: (353.0, 28.0)]
+  ok    _subtitle di dalam layar (1560, 720): [P: (282.0, 538.0), S: (580.0, 70.0)]
+  ok    subtitle tidak menabrak tombol sentuh pada (1560, 720)
+  ok    tombol tembak di dalam layar (1560, 720)
+  ok    tombol interaksi di dalam layar (1560, 720)
+  ok    tombol isi_ulang di dalam layar (1560, 720)
+  ok    tombol lompat di dalam layar (1560, 720)
+  ok    tombol jongkok di dalam layar (1560, 720)
+  ok    tombol lempar di dalam layar (1560, 720)
+  ok    tombol perban di dalam layar (1560, 720)
+  ok    tombol pemancar di dalam layar (1560, 720)
+  ok    tombol senter di dalam layar (1560, 720)
+  ok    tombol jeda di dalam layar (1560, 720)
+  ok    tombol tujuan di dalam layar (1560, 720)
+  ok    tombol peta di dalam layar (1560, 720)
+  ok    tombol kunci_koper di dalam layar (1560, 720)
+  ok    tombol palka di dalam layar (1560, 720)
+  ok    _ammo di dalam layar (1280, 800): [P: (426.0, 14.0), S: (300.0, 42.0)]
+  ok    _chips di dalam layar (1280, 800): [P: (366.0, 54.0), S: (420.0, 28.0)]
+  ok    _objective di dalam layar (1280, 800): [P: (28.0, 42.0), S: (353.0, 28.0)]
+  ok    _subtitle di dalam layar (1280, 800): [P: (156.0, 610.0), S: (580.0, 70.0)]
+  ok    subtitle tidak menabrak tombol sentuh pada (1280, 800)
+  ok    tombol tembak di dalam layar (1280, 800)
+  ok    tombol interaksi di dalam layar (1280, 800)
+  ok    tombol isi_ulang di dalam layar (1280, 800)
+  ok    tombol lompat di dalam layar (1280, 800)
+  ok    tombol jongkok di dalam layar (1280, 800)
+  ok    tombol lempar di dalam layar (1280, 800)
+  ok    tombol perban di dalam layar (1280, 800)
+  ok    tombol pemancar di dalam layar (1280, 800)
+  ok    tombol senter di dalam layar (1280, 800)
+  ok    tombol jeda di dalam layar (1280, 800)
+  ok    tombol tujuan di dalam layar (1280, 800)
+  ok    tombol peta di dalam layar (1280, 800)
+  ok    tombol kunci_koper di dalam layar (1280, 800)
+  ok    tombol palka di dalam layar (1280, 800)
+  ok    mode sentuh dimatikan saat bermain: kontrol hilang
+  ok    mode sentuh dinyalakan lagi
+  ok    kontrol nonaktif saat gugur
+  ok    simpan pengaturan tidak error
+== REGRESI DESKTOP ==
+  ok    desktop: tembak dipetakan ke mouse
+  ok    desktop: kontrol sentuh tidak aktif
+  ok    desktop: sentuhan diabaikan
+== hasil touchtest: 1 GAGAL
+exit 1

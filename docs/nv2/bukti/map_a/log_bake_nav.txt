@@ -1,0 +1,27 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/nadir_v2/bake_nav.gd:38)
+kondisi 0: poligon=1105 vertex=1189 (67 ms)
+WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/nadir_v2/bake_nav.gd:38)
+kondisi 1: poligon=1105 vertex=1189 (89 ms)
+WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/nadir_v2/bake_nav.gd:38)
+kondisi 2: poligon=1105 vertex=1189 (77 ms)
+WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/nadir_v2/bake_nav.gd:38)
+kondisi 3: poligon=1105 vertex=1189 (70 ms)
+WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/nadir_v2/bake_nav.gd:38)
+kondisi 4: poligon=1105 vertex=1189 (68 ms)

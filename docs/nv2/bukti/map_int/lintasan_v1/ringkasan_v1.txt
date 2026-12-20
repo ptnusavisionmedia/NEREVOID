@@ -1,0 +1,16 @@
+A01_A02_A03                  lari     bingkai=  88  kedipan: rata-rata 0.8960%  terburuk 2.974% (bingkai 48)  bingkai>0,2%: 86  kamera-dalam-benda: 0
+A01_A02_A03                  menoleh  bingkai= 383  kedipan: rata-rata 0.8068%  terburuk 2.234% (bingkai 139)  bingkai>0,2%: 371  kamera-dalam-benda: 0
+A01_A02_A03                  mundur   bingkai= 305  kedipan: rata-rata 0.3799%  terburuk 1.677% (bingkai 110)  bingkai>0,2%: 219  kamera-dalam-benda: 0
+A01_A02_A03                  pelan    bingkai= 383  kedipan: rata-rata 0.5933%  terburuk 1.997% (bingkai 57)  bingkai>0,2%: 358  kamera-dalam-benda: 0
+A03_A04                      lari     bingkai=  92  kedipan: rata-rata 0.8770%  terburuk 4.227% (bingkai 22)  bingkai>0,2%: 89  kamera-dalam-benda: 0
+A03_A04                      menoleh  bingkai= 409  kedipan: rata-rata 0.7802%  terburuk 1.887% (bingkai 95)  bingkai>0,2%: 383  kamera-dalam-benda: 0
+A03_A04                      mundur   bingkai= 327  kedipan: rata-rata 0.3603%  terburuk 0.847% (bingkai 212)  bingkai>0,2%: 264  kamera-dalam-benda: 0
+A03_A04                      pelan    bingkai= 409  kedipan: rata-rata 0.2638%  terburuk 0.896% (bingkai 94)  bingkai>0,2%: 231  kamera-dalam-benda: 0
+B02_B03                      lari     bingkai= 117  kedipan: rata-rata 0.7688%  terburuk 6.436% (bingkai 50)  bingkai>0,2%: 108  kamera-dalam-benda: 3
+B02_B03                      menoleh  bingkai= 526  kedipan: rata-rata 0.5346%  terburuk 2.250% (bingkai 213)  bingkai>0,2%: 389  kamera-dalam-benda: 15
+B02_B03                      mundur   bingkai= 421  kedipan: rata-rata 0.3461%  terburuk 2.622% (bingkai 194)  bingkai>0,2%: 227  kamera-dalam-benda: 12
+B02_B03                      pelan    bingkai= 526  kedipan: rata-rata 0.2531%  terburuk 2.333% (bingkai 203)  bingkai>0,2%: 198  kamera-dalam-benda: 15
+C01_C02_C03                  lari     bingkai= 351  kedipan: rata-rata 0.5335%  terburuk 3.910% (bingkai 107)  bingkai>0,2%: 271  kamera-dalam-benda: 0
+C01_C02_C03                  menoleh  bingkai=1521  kedipan: rata-rata 0.5157%  terburuk 5.486% (bingkai 373)  bingkai>0,2%: 1217  kamera-dalam-benda: 0
+C01_C02_C03                  mundur   bingkai=1215  kedipan: rata-rata 0.3486%  terburuk 2.227% (bingkai 556)  bingkai>0,2%: 795  kamera-dalam-benda: 0
+C01_C02_C03                  pelan    bingkai=1521  kedipan: rata-rata 0.2773%  terburuk 3.490% (bingkai 364)  bingkai>0,2%: 816  kamera-dalam-benda: 0

@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir_v2/materials/yellow.tres" id="1_sal3y"]
+[ext_resource type="Material" path="res://assets/nadir_v2/materials/metal_dark.tres" id="2_rsgrb"]
+[ext_resource type="Material" path="res://assets/nadir_v2/materials/black.tres" id="3_ayxti"]
+[ext_resource type="Material" path="res://assets/nadir_v2/materials/metal.tres" id="4_r8l0m"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vkemn"]
+height = 0.9
+radius = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sfviu"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.9
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_uhcgf"]
+top_radius = 0.31
+bottom_radius = 0.31
+height = 0.035
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yvrdj"]
+top_radius = 0.26
+bottom_radius = 0.26
+height = 0.03
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5vt87"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.04
+radial_segments = 8
+rings = 1
+
+[node name="barrel" type="Node3D" unique_id=297153782]
+
+[node name="Col" type="StaticBody3D" parent="." unique_id=1619141700]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=57208247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_vkemn")
+
+[node name="Corpo" type="MeshInstance3D" parent="." unique_id=1414398939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+material_override = ExtResource("1_sal3y")
+mesh = SubResource("CylinderMesh_sfviu")
+
+[node name="Aro" type="MeshInstance3D" parent="." unique_id=899167853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+material_override = ExtResource("2_rsgrb")
+mesh = SubResource("CylinderMesh_uhcgf")
+
+[node name="Aro2" type="MeshInstance3D" parent="." unique_id=1256984261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+material_override = ExtResource("2_rsgrb")
+mesh = SubResource("CylinderMesh_uhcgf")
+
+[node name="Aro3" type="MeshInstance3D" parent="." unique_id=523346314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+material_override = ExtResource("2_rsgrb")
+mesh = SubResource("CylinderMesh_uhcgf")
+
+[node name="Tampa" type="MeshInstance3D" parent="." unique_id=1156762799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, 0)
+material_override = ExtResource("3_ayxti")
+mesh = SubResource("CylinderMesh_yvrdj")
+
+[node name="Sumbat" type="MeshInstance3D" parent="." unique_id=686574474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.94, 0.05)
+material_override = ExtResource("4_r8l0m")
+mesh = SubResource("CylinderMesh_5vt87")

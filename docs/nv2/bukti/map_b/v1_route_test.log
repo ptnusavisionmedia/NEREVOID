@@ -1,0 +1,30 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== Kondisi 4: Inspeksi penuh ==
+  [rute utama dok -> palka] LULUS, y akhir -14.15 (85 waypoint)
+  [rute balik palka -> dok] LULUS, y akhir -0.15 (85 waypoint)
+  [B02 jalur karet] LULUS, y akhir -6.15 (8 waypoint)
+  [lab: jalur utara pulau alat] LULUS, y akhir -6.15 (7 waypoint)
+  [pompa: tangga selatan] LULUS, y akhir -14.15 (10 waypoint)
+  [pompa: naik dari lantai ke catwalk (tangga utara)] LULUS, y akhir -10.15 (10 waypoint)
+  [hanggar: rute pinggir utara] LULUS, y akhir -14.15 (10 waypoint)
+  [hanggar: rute pinggir selatan] LULUS, y akhir -14.15 (9 waypoint)
+== Kondisi 0: Kedatangan (lab terkunci) ==
+  [B02 -> lab] diblokir di (1.1, -5.0, 14.0) saat menuju (-1.0, 14.0)  [sesuai harapan]
+  [C01 -> C02] diblokir di (-3.9, -13.0, 11.0) saat menuju (0.0, 11.0)  [sesuai harapan]
+  [dok -> kontrol tetap terbuka] LULUS, y akhir -0.15 (22 waypoint)
+== Kondisi 1: Setelah serangan ==
+  [B02 -> lab] diblokir di (1.1, -5.0, 14.0) saat menuju (-1.0, 14.0)  [sesuai harapan]
+== Kondisi 2: Daya pulih (lab terbuka, gudang terkunci) ==
+  [B02 -> lab terbuka] LULUS, y akhir -6.15 (2 waypoint)
+  [arsip -> gudang] diblokir di (-21.5, -5.0, 0.2) saat menuju (-24.0, 0.2)  [sesuai harapan]
+== Kondisi 3: Arsip diamankan (gudang terbuka, drainase terisolasi) ==
+  [arsip -> gudang] LULUS, y akhir -6.15 (2 waypoint)
+  [C01 -> C02] diblokir di (-3.9, -13.0, 11.0) saat menuju (0.0, 11.0)  [sesuai harapan]
+== Ringkasan: 0 kegagalan ==

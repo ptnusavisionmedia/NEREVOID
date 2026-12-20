@@ -1,0 +1,75 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== TAHAP 0: CP0 > CP1 (A: dok, pos, A03a sekat terbuka, simpang, kontrol) ==
+  [CP0 > CP1 lewat A03a] LULUS  y akhir 0.00  11.4 s @3.0 m/s  
+  [CP0 > CP1 lewat A03r (jalur servis)] LULUS  y akhir 0.00  14.7 s @3.0 m/s  
+  [CP1 > CP0 lewat A03r (kembali ke dok)] LULUS  y akhir 0.00  14.7 s @3.0 m/s  
+  [CP1 > CP0 lewat A03a (kembali)] LULUS  y akhir 0.00  11.4 s @3.0 m/s  
+  [sekat A03a TERTUTUP menahan jalur langsung] LULUS (terblokir sesuai harapan)  wp#1 (-7.20, 15.00) posisi (-8.80, 0.00, 15.00)
+  [sekat A03a tertutup: jalur servis A03r tetap bisa (CP0 > CP1)] LULUS  y akhir 0.00  14.7 s @3.0 m/s  
+== TAHAP 1: CP1 > CP2 (A04 > A05a > A05b > AB) ==
+  [pintu A04 timur TERKUNCI menahan] LULUS (terblokir sesuai harapan)  wp#1 (8.00, 5.50) posisi (3.05, 0.00, 5.50)
+  [CP1 > CP2 (tangga AB turun)] LULUS  y akhir -6.00  14.3 s @3.0 m/s  
+  [CP2 > CP1 (tangga AB naik)] LULUS  y akhir 0.00  15.7 s @3.0 m/s  
+  [CP0 > CP2 sambung (A lengkap)] LULUS  y akhir -6.00  25.7 s @3.0 m/s  
+== TAHAP 2: CP2 > CP3 (B01 > B02 > galeri B03); kedua rute B01 ==
+  [pintu lab TERTUTUP menahan di B02] LULUS (terblokir sesuai harapan)  wp#1 (-1.00, 14.00) posisi (1.10, -6.00, 14.00)
+  [CP2 > CP3 rute KISI] LULUS  y akhir -6.00  10.3 s @3.0 m/s  
+  [CP2 > CP3 rute KARET] LULUS  y akhir -6.00  11.5 s @3.0 m/s  
+  [CP3 > CP2 rute KISI (kembali)] LULUS  y akhir -6.00  10.3 s @3.0 m/s  
+  [CP3 > CP2 rute KARET (kembali)] LULUS  y akhir -6.00  11.6 s @3.0 m/s  
+== TAHAP 3: CP3 > CP4 (lab > arsip), balik ==
+  [pintu arsip TERTUTUP menahan] LULUS (terblokir sesuai harapan)  wp#1 (-17.80, 4.50) posisi (-17.80, -6.00, 6.30)
+  [CP3 > CP4] LULUS  y akhir -5.99  7.5 s @3.0 m/s  
+  [CP4 > CP3 (B04 > B03)] LULUS  y akhir -6.00  7.5 s @3.0 m/s  
+== TAHAP 4: CP4 > CP5 (gudang > BC) ==
+  [pintu gudang TERTUTUP menahan] LULUS (terblokir sesuai harapan)  wp#1 (-24.00, 2.80) posisi (-21.50, -6.00, 2.80)
+  [pintu BC TERTUTUP menahan] LULUS (terblokir sesuai harapan)  wp#1 (-28.00, 7.00) posisi (-28.00, -6.00, 5.10)
+  [CP4 > CP5] LULUS  y akhir -6.00  4.6 s @3.0 m/s  
+  [CP5 > CP4] LULUS  y akhir -5.98  4.6 s @3.0 m/s  
+== TAHAP 5: CP5 > catwalk C01 > CP5B (BC turun, tangga barat) ==
+  [CP5 > catwalk C01 (BC turun)] LULUS  y akhir -10.00  4.6 s @3.0 m/s  
+  [catwalk C01 > CP5B] LULUS  y akhir -14.00  5.8 s @3.0 m/s  
+  [CP5B > catwalk > BC > CP5 (naik)] LULUS  y akhir -6.00  12.2 s @3.0 m/s  
+== TAHAP 6: CP5B > CP6 > CP7 (C02 segel, hanggar rel awal) ==
+  [segel C02 TERTUTUP menahan] LULUS (terblokir sesuai harapan)  wp#1 (-2.00, 11.00) posisi (-4.06, -14.00, 11.00)
+  [CP5B > CP6 > ceruk barat C03] LULUS  y akhir -14.00  14.9 s @3.0 m/s  
+  [ceruk barat > CP6 > C01 (kembali)] LULUS  y akhir -14.00  15.0 s @3.0 m/s  
+  [C03 tengah: ceruk barat > CP7] LULUS  y akhir -14.00  9.2 s @2.7 m/s   antar-pelindung maks 3.8 s (batas 6.0) 
+  [C03 utara: ceruk barat > CP7] LULUS  y akhir -14.00  19.8 s @2.7 m/s   antar-pelindung maks 4.7 s (batas 6.0) 
+  [C03 selatan: ceruk barat > CP7] LULUS  y akhir -14.00  19.3 s @2.7 m/s   antar-pelindung maks 5.3 s (batas 6.0) 
+  [rel AWAL: CP7 > palka barat daya lewat jalur tepi] LULUS  y akhir -14.00  10.1 s @2.7 m/s  
+== TAHAP 7: rel MAJU; kembali lewat kedua tepi; jalur tepi ke palka ==
+  [rel maju: tengah terblokir] LULUS (terblokir sesuai harapan)  wp#1 (29.00, 11.00) posisi (25.70, -14.00, 11.00)
+  [rel maju: CP7 > ceruk barat lewat tepi utara] LULUS  y akhir -14.00  19.9 s @2.7 m/s  
+  [rel maju: CP7 > ceruk barat lewat tepi selatan] LULUS  y akhir -14.00  19.2 s @2.7 m/s  
+  [rel maju: CP7 > palka barat daya lewat jalur tepi] LULUS  y akhir -14.00  10.1 s @2.7 m/s  
+  [palka TERTUTUP menahan] LULUS (terblokir sesuai harapan)  wp#1 (18.60, 23.40) posisi (18.60, -14.00, 21.55)
+  [palka terbuka > C04 > ambang kabin (CP8 lewat perpindahan runtime)] LULUS  y akhir -13.10  1.6 s @3.0 m/s  
+  [ambang kabin > palka > C03 (kembali)] LULUS  y akhir -14.00  1.4 s @3.0 m/s  
+  [CP8 (kabin lokal) bebas kapsul] LULUS
+== BUKTI NEGATIF: A00, B06, C05 tidak bisa dimasuki pemain ==
+  [A00: dari dok ke arah visor (dinding kedap)] LULUS (terblokir sesuai harapan)  wp#1 (-38.00, 12.00) posisi (-33.50, 0.00, 12.00)
+  [A00: dari sisi utara visor] LULUS (terblokir sesuai harapan)  wp#1 (-37.00, 10.60) posisi (-33.50, 0.00, 10.60)
+  [A00: dari sisi selatan visor] LULUS (terblokir sesuai harapan)  wp#1 (-37.00, 13.40) posisi (-33.50, 0.00, 13.40)
+  [B06: dari B03 lewat kaca (J08)] LULUS (terblokir sesuai harapan)  wp#1 (-26.00, 18.00) posisi (-20.93, -6.00, 18.00)
+  [B06: dari B03 celah selatan] LULUS (terblokir sesuai harapan)  wp#1 (-26.00, 16.60) posisi (-21.30, -6.00, 16.60)
+  [B06: dari B03 celah utara] LULUS (terblokir sesuai harapan)  wp#1 (-26.00, 19.40) posisi (-21.30, -6.00, 19.40)
+  [C05: pintu berat tertutup bagi pemain] LULUS (terblokir sesuai harapan)  wp#1 (35.00, 0.00) posisi (35.00, -14.00, 2.45)
+  [C05: pintu 'melengkung' (jalur makhluk) tetap menahan pemain] LULUS (terblokir sesuai harapan)  wp#1 (35.00, 0.00) posisi (35.00, -14.00, 2.65)
+== sambungan antar-dek (uji kapsul pada tiap bukaan, dua arah) ==
+  [B01 timur (X 25,4) <-> AB: kapsul lewat sisi utara dan selatan bukaan bersama Z 10,1..11,9 (jarak jamb 0,52 m)] LULUS  y akhir -5.98  2.0 s @3.0 m/s  
+  [B01 timur: bukaan sempit bukan di luar Z 10,1..11,9] LULUS (terblokir sesuai harapan)  wp#1 (26.50, 9.40) posisi (24.35, -6.00, 9.40)
+  [BC <-> C01 ambang catwalk Z 7,2 (dua arah)] LULUS  y akhir -10.00  1.1 s @3.0 m/s  
+== RINGKASAN route_all: LULUS=51 GAGAL=0 (107 dtk nyata) ==
+   waktu antar-pelindung terburuk per rute C03:
+     C03 tengah: ceruk barat > CP7: 3.8 s @2.7 m/s (batas 6.0)
+     C03 utara: ceruk barat > CP7: 4.7 s @2.7 m/s (batas 6.0)
+     C03 selatan: ceruk barat > CP7: 5.3 s @2.7 m/s (batas 6.0)
+exit=0

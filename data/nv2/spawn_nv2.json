@@ -1,0 +1,332 @@
+{
+  "versi": "2.2",
+  "tipe": "rancangan",
+  "mode": [
+    {
+      "id": "Cerita",
+      "total": 12,
+      "aktif": 2,
+      "mengejar": 1,
+      "kontak": 1
+    },
+    {
+      "id": "Normal",
+      "total": 20,
+      "aktif": 3,
+      "mengejar": 2,
+      "kontak": 1
+    },
+    {
+      "id": "Sulit",
+      "total": 26,
+      "aktif": 4,
+      "mengejar": 3,
+      "kontak": 1
+    }
+  ],
+  "pengecualian": {
+    "aman": [
+      "A00",
+      "A01",
+      "A02",
+      "A04",
+      "A05",
+      "AB",
+      "B04",
+      "BC",
+      "C01",
+      "C02",
+      "C04"
+    ],
+    "maks_penghantam": 1,
+    "aktif_saat_penghantam": 1
+  },
+  "slot": [
+    {
+      "id": "A03-01",
+      "sektor": "A03",
+      "mulai": "Cerita",
+      "jenis": "Perayap",
+      "asal": "A03s",
+      "pemicu": "POS_DILEWATI",
+      "tanda": "Cakar pada pelat pilar",
+      "patroli": "Ceruk → pilar → kisi dok",
+      "respons": "Putari pilar atau uji dinding. Satu insiden radio untuk semua rute."
+    },
+    {
+      "id": "A03-02",
+      "sektor": "A03",
+      "mulai": "Normal",
+      "jenis": "Perayap",
+      "asal": "A03r · relung sisi kisi",
+      "pemicu": "INSIDEN_SELESAI",
+      "tanda": "Kisi luar melenting",
+      "patroli": "Dinding dok → siku lorong",
+      "respons": "Kembali lewat A03a. Tunggu sampai perlindungan pembuka habis sebelum mendekat."
+    },
+    {
+      "id": "A03-03",
+      "sektor": "A03",
+      "mulai": "Sulit",
+      "jenis": "Perayap",
+      "asal": "A03 · balik pilar selatan",
+      "pemicu": "SIMPANG_DITINGGALKAN",
+      "tanda": "Bayangan kedua menyilang lantai",
+      "patroli": "Sisi selatan → kisi timur",
+      "respons": "Jaga pintu kontrol bebas. Jangan masuk A04."
+    },
+    {
+      "id": "A05a-01",
+      "sektor": "A05a",
+      "mulai": "Cerita",
+      "jenis": "Perayap",
+      "asal": "A05a · balik ambang timur",
+      "pemicu": "KAPAL_DITANDAI",
+      "tanda": "Siluet di jendela",
+      "patroli": "Jendela → tekukan A05b",
+      "respons": "Tunggu di ceruk A05 atau lempar ke belakang."
+    },
+    {
+      "id": "A05a-02",
+      "sektor": "A05a",
+      "mulai": "Normal",
+      "jenis": "Perayap",
+      "asal": "A05a · balik saluran barat",
+      "pemicu": "LORONG_DIMASUKI",
+      "tanda": "Air jatuh dari saluran",
+      "patroli": "Dinding barat → jendela",
+      "respons": "Lanjut ke ceruk. Tahan di barat bila jalur depan terhalang."
+    },
+    {
+      "id": "A05a-03",
+      "sektor": "A05a",
+      "mulai": "Normal",
+      "jenis": "Pendengar",
+      "asal": "A05b · luar bordes",
+      "pemicu": "CERUK_DILEWATI",
+      "tanda": "Kepala mengikuti bunyi mur",
+      "patroli": "Kisi tikungan → sisi luar jendela",
+      "respons": "Lempar di sepanjang lorong. Beri jalan ke AB saat pemain diam."
+    },
+    {
+      "id": "A05a-04",
+      "sektor": "A05a",
+      "mulai": "Sulit",
+      "jenis": "Perayap",
+      "asal": "A05a · kisi tengah",
+      "pemicu": "CERUK_DILEWATI",
+      "tanda": "Pintu inspeksi bergetar",
+      "patroli": "Sisi jendela → arah barat",
+      "respons": "Bergerak menjauh dari AB. Tidak pernah masuk ceruk A05."
+    },
+    {
+      "id": "B01-01",
+      "sektor": "B01",
+      "mulai": "Cerita",
+      "jenis": "Pendengar",
+      "asal": "B01 · sisi barat motor",
+      "pemicu": "BENGKEL_TERLIHAT",
+      "tanda": "Mur jatuh dan kepala berputar",
+      "patroli": "Motor → kepala K-2 barat",
+      "respons": "Amati dari AB. Arahkan dengan dua ketukan."
+    },
+    {
+      "id": "B01-02",
+      "sektor": "B01",
+      "mulai": "Cerita",
+      "jenis": "Pendengar",
+      "asal": "B01 · belakang rak",
+      "pemicu": "BENGKEL_TERLIHAT",
+      "tanda": "Tangan meraba sela rak",
+      "patroli": "Rak → kaki bangku",
+      "respons": "Lewati karet di B01s. Dua Pendengar menilai bunyi sendiri-sendiri."
+    },
+    {
+      "id": "B01-03",
+      "sektor": "B01",
+      "mulai": "Normal",
+      "jenis": "Perayap",
+      "asal": "B01 · relung perkakas utara",
+      "pemicu": "BARANG_PERTAMA",
+      "tanda": "Kait rak berdenting, kaki turun dari ceruk",
+      "patroli": "Bangku utara → blok motor",
+      "respons": "Putari motor sebelum mengambil barang kedua."
+    },
+    {
+      "id": "B01-04",
+      "sektor": "B01",
+      "mulai": "Normal",
+      "jenis": "Pendengar",
+      "asal": "B02 · balik kisi distribusi",
+      "pemicu": "MODUL_TERPASANG",
+      "tanda": "Kisi mengerang dekat kabinet",
+      "patroli": "Kisi → kabel balik ke B01",
+      "respons": "Lempar ke kisi. Sisakan jalur kembali ke roda."
+    },
+    {
+      "id": "B01-05",
+      "sektor": "B01",
+      "mulai": "Cerita",
+      "jenis": "Perayap",
+      "asal": "B01 · relung rel angkat",
+      "pemicu": "DAYA_AKTIF",
+      "tanda": "Rel angkat bergeser",
+      "patroli": "Rel utara → ujung bangku",
+      "respons": "Tinggalkan lewat sisi selatan. Jangan batalkan enam detik bantuan K-2."
+    },
+    {
+      "id": "B01-06",
+      "sektor": "B01",
+      "mulai": "Sulit",
+      "jenis": "Pendengar",
+      "asal": "B02 · kisi luar rak",
+      "pemicu": "DAYA_AKTIF",
+      "tanda": "Lampu kabinet bergetar",
+      "patroli": "Kisi → sumber bunyi barat",
+      "respons": "Jangan melintasi akses lab selama jendela K-2."
+    },
+    {
+      "id": "B03-01",
+      "sektor": "B03",
+      "mulai": "Cerita",
+      "jenis": "Penyelam",
+      "asal": "B03 · lintasan tangki",
+      "pemicu": "GALERI_AMAN",
+      "tanda": "Riak lurus lalu bahu merendah",
+      "patroli": "Pelat selatan ↔ pembatas utara",
+      "respons": "Amati dari galeri. Mengelak ke siku saat arah sudah terkunci."
+    },
+    {
+      "id": "B03-02",
+      "sektor": "B03",
+      "mulai": "Cerita",
+      "jenis": "Perayap",
+      "asal": "B03 · belakang tangki utuh",
+      "pemicu": "LAB_DILALUI",
+      "tanda": "Goresan di lantai basah",
+      "patroli": "Tangki utuh → luar pulau",
+      "respons": "Putar sekat. Pilih sisi lain saat ia memeriksa pelat."
+    },
+    {
+      "id": "B03-03",
+      "sektor": "B03",
+      "mulai": "Normal",
+      "jenis": "Pendengar",
+      "asal": "B03 · balik rak sampel",
+      "pemicu": "JEJAK_SATU",
+      "tanda": "Gelas kecil beradu",
+      "patroli": "Rak → pelat kosong",
+      "respons": "Pancing ke pelat, lalu salin bukti yang bebas."
+    },
+    {
+      "id": "B03-04",
+      "sektor": "B03",
+      "mulai": "Normal",
+      "jenis": "Perayap",
+      "asal": "B03 · saluran tepi barat",
+      "pemicu": "JEJAK_DUA",
+      "tanda": "Embun tersapu di belakang pipa",
+      "patroli": "Pipa barat → tangki sedang",
+      "respons": "Pancing menjauh dari J08. Pelat sekat mencegah terjangan."
+    },
+    {
+      "id": "B03-05",
+      "sektor": "B03",
+      "mulai": "Cerita",
+      "jenis": "Pendengar",
+      "asal": "B03 · ceruk alat timur",
+      "pemicu": "JEJAK_TIGA",
+      "tanda": "Rak besi bergoyang",
+      "patroli": "Timur → tengah lab",
+      "respons": "Bergerak ke B04. Jangan jaga ambang arsip."
+    },
+    {
+      "id": "B03-06",
+      "sektor": "B03",
+      "mulai": "Sulit",
+      "jenis": "Perayap",
+      "asal": "B03 · balik kabinet luar",
+      "pemicu": "JEJAK_SATU",
+      "tanda": "Kabel tertarik di tepi pulau",
+      "patroli": "Kabinet → sisi luar pulau",
+      "respons": "Kendalikan sekat dari sisi yang bebas."
+    },
+    {
+      "id": "B03-07",
+      "sektor": "B03",
+      "mulai": "Sulit",
+      "jenis": "Penyelam",
+      "asal": "B03 · penahan cadangan",
+      "pemicu": "JEJAK_DUA",
+      "tanda": "Gelombang kedua di balik tangki",
+      "patroli": "Gantikan lintasan utama yang sudah kosong",
+      "respons": "Hanya satu Penyelam boleh menguasai lintasan. Jangan paksakan kemunculan pengganti."
+    },
+    {
+      "id": "B05-01",
+      "sektor": "B05",
+      "mulai": "Cerita",
+      "jenis": "Perayap",
+      "asal": "B05 · balik rak utara",
+      "pemicu": "KOPER_DIAMBIL",
+      "tanda": "Jejak melintas di bawah rak",
+      "patroli": "Utara → sela peti",
+      "respons": "Pantau dari B04. Prioritaskan jalan ke aktuator."
+    },
+    {
+      "id": "B05-02",
+      "sektor": "B05",
+      "mulai": "Normal",
+      "jenis": "Pendengar",
+      "asal": "B05 · ceruk motor servis",
+      "pemicu": "GUDANG_DIMASUKI",
+      "tanda": "Rantai beradu dua kali tidak beraturan",
+      "patroli": "Motor servis → rak utara",
+      "respons": "Arahkan ke sisi jauh, hindari menyentuh tubuhnya."
+    },
+    {
+      "id": "B05-03",
+      "sektor": "B05",
+      "mulai": "Cerita",
+      "jenis": "Perayap",
+      "asal": "B05 · balik peti suku cadang",
+      "pemicu": "AKTUATOR_DIAMBIL",
+      "tanda": "Pegas dudukan terlepas",
+      "patroli": "Peti → dinding timur",
+      "respons": "Keluar lewat BC. Jangan menutup akses P03 atau perban."
+    },
+    {
+      "id": "C03-01",
+      "sektor": "C03",
+      "mulai": "Cerita",
+      "jenis": "Perayap",
+      "asal": "C03 · kantong awal utara",
+      "pemicu": "KAMERA_MUAT",
+      "tanda": "Cakar terlihat melalui kaca C02",
+      "patroli": "Pinggir pilar → lubang servis",
+      "respons": "Amati dari balik kaca. Mundur saat baut C05 lepas."
+    },
+    {
+      "id": "C03-02",
+      "sektor": "C03",
+      "mulai": "Sulit",
+      "jenis": "Perayap",
+      "asal": "C03 · kantong awal selatan",
+      "pemicu": "KAMERA_MUAT",
+      "tanda": "Bayangan di balik peti pertama",
+      "patroli": "Tepi peti → lubang servis selatan",
+      "respons": "Beri ruang ke ceruk barat. Mundur sebelum Penghantam aktif."
+    },
+    {
+      "id": "C03-03",
+      "sektor": "C03",
+      "mulai": "Cerita",
+      "jenis": "Penghantam",
+      "asal": "B06 → C05 → C03",
+      "pemicu": "PINTU_BERAT",
+      "tanda": "Dua baut jatuh, bayangan menutup rel",
+      "patroli": "Tengah → pemukul utara atau selatan",
+      "respons": "Gunakan pemukul atau pancing seruduk ke kolom. Tidak dapat dibunuh."
+    }
+  ]
+}

@@ -1,0 +1,1008 @@
+[
+ {
+  "name": "A00_visor_k0",
+  "pos": [
+   -32.5,
+   1.6,
+   12.0
+  ],
+  "look": [
+   -34.3,
+   1.45,
+   12.0
+  ],
+  "fov": 75,
+  "kond": 0,
+  "amb": 0.55
+ },
+ {
+  "name": "A00_visor_k1",
+  "pos": [
+   -32.5,
+   1.6,
+   12.0
+  ],
+  "look": [
+   -34.3,
+   1.45,
+   12.0
+  ],
+  "fov": 75,
+  "kond": 1,
+  "amb": 0.55
+ },
+ {
+  "name": "A01_CP0_timur",
+  "pos": [
+   -27.0,
+   1.6,
+   12.0
+  ],
+  "look": [
+   -18,
+   1.4,
+   12.0
+  ],
+  "fov": 75,
+  "kond": 0,
+  "amb": 0.55
+ },
+ {
+  "name": "A01_cincin_dok_dekat",
+  "pos": [
+   -31.5,
+   1.5,
+   12.0
+  ],
+  "look": [
+   -33.9,
+   1.5,
+   12.0
+  ],
+  "fov": 75,
+  "kond": 1,
+  "amb": 0.55
+ },
+ {
+  "name": "A02_pos",
+  "pos": [
+   -22.5,
+   1.6,
+   10.0
+  ],
+  "look": [
+   -19,
+   1.2,
+   12.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55
+ },
+ {
+  "name": "A03a_sekat_dari_barat",
+  "pos": [
+   -17.1,
+   1.6,
+   14.75
+  ],
+  "look": [
+   -8,
+   1.4,
+   15.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55
+ },
+ {
+  "name": "A03_simpang",
+  "pos": [
+   -8.0,
+   1.6,
+   14.8
+  ],
+  "look": [
+   -2,
+   1.4,
+   17.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55
+ },
+ {
+  "name": "A03r_lorong",
+  "pos": [
+   -28.0,
+   1.6,
+   20.1
+  ],
+  "look": [
+   -18,
+   1.4,
+   20.1
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55
+ },
+ {
+  "name": "A04_kontrol_dari_pintu",
+  "pos": [
+   -4.5,
+   1.6,
+   10.5
+  ],
+  "look": [
+   -4,
+   1.4,
+   3.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55
+ },
+ {
+  "name": "A05a_koridor",
+  "pos": [
+   4.5,
+   1.6,
+   5.5
+  ],
+  "look": [
+   24,
+   1.4,
+   5.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka"
+  }
+ },
+ {
+  "name": "AB_atas_turun",
+  "pos": [
+   26.75,
+   1.6,
+   11.6
+  ],
+  "look": [
+   26.75,
+   -1.5,
+   15.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "AB_bordes_tengah",
+  "pos": [
+   27.6,
+   -1.4,
+   17.4
+  ],
+  "look": [
+   28.85,
+   -4.5,
+   13.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "AB_B01_sambungan_dari_AB",
+  "pos": [
+   27.8,
+   -4.4,
+   11.0
+  ],
+  "look": [
+   22,
+   -4.6,
+   11.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "AB_B01_sambungan_dari_B01",
+  "pos": [
+   24.0,
+   -4.4,
+   11.2
+  ],
+  "look": [
+   28.5,
+   -4.6,
+   11.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "B01_dari_bordes",
+  "pos": [
+   24.0,
+   -4.4,
+   11.4
+  ],
+  "look": [
+   14,
+   -4.6,
+   14.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "B01_karet_rak",
+  "pos": [
+   21.0,
+   -4.4,
+   17.2
+  ],
+  "look": [
+   11,
+   -4.8,
+   16.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "B02_kisi",
+  "pos": [
+   6.0,
+   -4.4,
+   12.5
+  ],
+  "look": [
+   1,
+   -4.4,
+   14.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "B02_pintu_lab",
+  "pos": [
+   3.0,
+   -4.4,
+   14.0
+  ],
+  "look": [
+   -2,
+   -4.4,
+   14.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "B03_galeri",
+  "pos": [
+   -0.5,
+   -4.4,
+   14.0
+  ],
+  "look": [
+   -14,
+   -4.4,
+   14.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "B03_tangki",
+  "pos": [
+   -8.0,
+   -4.4,
+   15.0
+  ],
+  "look": [
+   -12,
+   -3.0,
+   18.6
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "B03_kaca_B06",
+  "pos": [
+   -18.0,
+   -4.4,
+   17.5
+  ],
+  "look": [
+   -28,
+   -4.5,
+   19.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "B03_pulau_sekat_A",
+  "pos": [
+   -10.0,
+   -4.4,
+   10.5
+  ],
+  "look": [
+   -14.5,
+   -4.6,
+   13.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "B03_pulau_sekat_B",
+  "pos": [
+   -10.0,
+   -4.4,
+   10.5
+  ],
+  "look": [
+   -14.5,
+   -4.6,
+   13.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3",
+   "SEKAT_LAB": "B"
+  }
+ },
+ {
+  "name": "B04_arsip",
+  "pos": [
+   -17.8,
+   -4.4,
+   4.6
+  ],
+  "look": [
+   -17.8,
+   -4.6,
+   -2.4
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "B05_gudang",
+  "pos": [
+   -23.0,
+   -4.4,
+   2.8
+  ],
+  "look": [
+   -27,
+   -5.0,
+   3.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "BC_atas",
+  "pos": [
+   -28.0,
+   -4.4,
+   7.2
+  ],
+  "look": [
+   -28.5,
+   -8.0,
+   11.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "BC_jendela_C01",
+  "pos": [
+   -28.3,
+   -6.4,
+   11.0
+  ],
+  "look": [
+   -25.9,
+   -7.5,
+   12.65
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "BC_ambang_C01",
+  "pos": [
+   -27.0,
+   -8.4,
+   7.1
+  ],
+  "look": [
+   -24.5,
+   -10.0,
+   7.1
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "C01_catwalk",
+  "pos": [
+   -24.6,
+   -8.4,
+   7.2
+  ],
+  "look": [
+   -14.6,
+   -10.5,
+   11.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "C01_poros_roda",
+  "pos": [
+   -20.4,
+   -12.4,
+   13.4
+  ],
+  "look": [
+   -20.4,
+   -12.3,
+   16.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "C01_uap_ceruk",
+  "pos": [
+   -18.7,
+   -12.4,
+   9.2
+  ],
+  "look": [
+   -12,
+   -12.4,
+   7.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "C01_ke_C02_segel_tertutup",
+  "pos": [
+   -5.0,
+   -12.4,
+   11.0
+  ],
+  "look": [
+   2,
+   -12.4,
+   11.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "SEGEL_C02": "tertutup"
+  }
+ },
+ {
+  "name": "C02_segel_terbuka_kering",
+  "pos": [
+   -1.5,
+   -12.4,
+   11.0
+  ],
+  "look": [
+   12,
+   -12.4,
+   11.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "C03_dari_ceruk_barat",
+  "pos": [
+   15.6,
+   -12.4,
+   11.0
+  ],
+  "look": [
+   29,
+   -12.2,
+   12.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "C03_ceruk_timur",
+  "pos": [
+   38.0,
+   -12.4,
+   11.0
+  ],
+  "look": [
+   25,
+   -12.2,
+   11.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "C03_rel_maju",
+  "pos": [
+   22.0,
+   -12.4,
+   11.0
+  ],
+  "look": [
+   30,
+   -12.0,
+   11.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3",
+   "REL_C03": "maju"
+  }
+ },
+ {
+  "name": "C03_palka",
+  "pos": [
+   18.6,
+   -12.4,
+   20.9
+  ],
+  "look": [
+   18.6,
+   -12.2,
+   24.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "C04_ambang_kapal",
+  "pos": [
+   18.0,
+   -12.2,
+   23.4
+  ],
+  "look": [
+   19.6,
+   -12.3,
+   27.6
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "C05_pintu_berat",
+  "pos": [
+   35.0,
+   -12.4,
+   6.0
+  ],
+  "look": [
+   35.0,
+   -12.2,
+   0.5
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "kabin_CP8",
+  "pos": [
+   19.6,
+   -38.4,
+   28.2
+  ],
+  "look": [
+   19.4,
+   -38.6,
+   27.0
+  ],
+  "fov": 75,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "landai_A_lantai",
+  "pos": [
+   -20.0,
+   0.5,
+   12.0
+  ],
+  "look": [
+   -8,
+   0.5,
+   15.0
+  ],
+  "fov": 60,
+  "kond": 4,
+  "amb": 0.55
+ },
+ {
+  "name": "landai_B_lantai",
+  "pos": [
+   22.0,
+   -5.4,
+   11.4
+  ],
+  "look": [
+   10,
+   -5.4,
+   13.0
+  ],
+  "fov": 60,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ },
+ {
+  "name": "landai_C_lantai",
+  "pos": [
+   16.0,
+   -13.5,
+   11.0
+  ],
+  "look": [
+   30,
+   -13.5,
+   12.0
+  ],
+  "fov": 60,
+  "kond": 4,
+  "amb": 0.55,
+  "mech": {
+   "PINTU_A04_TIMUR": "terbuka",
+   "PINTU_LAB": "terbuka",
+   "PINTU_B04": "terbuka",
+   "PINTU_GUDANG": "terbuka",
+   "PINTU_BC": "terbuka",
+   "SEGEL_C02": "terbuka",
+   "PALKA_C04": "terbuka",
+   "AIR_C01": "3"
+  }
+ }
+]

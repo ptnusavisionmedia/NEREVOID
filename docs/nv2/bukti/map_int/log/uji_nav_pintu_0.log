@@ -1,0 +1,118 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[LULUS] navmesh 4 dimuat poligon=2276
+[LULUS] navmesh 4_berat dimuat poligon=5100
+[LULUS] ada MECH bertautan navigasi jumlah=12
+[LULUS] SEKAT_A03A/NavLink_1 terbuka [biasa] HARUS melewati jalur=6 titik, panjang 3.2 m, sampai=true, melewati daun=true
+[LULUS] SEKAT_A03A/NavLink_2 terbuka [biasa] HARUS melewati jalur=6 titik, panjang 3.2 m, sampai=true, melewati daun=true
+[LULUS] SEKAT_A03A/NavLink_1_berat terbuka [berat] HARUS melewati jalur=8 titik, panjang 3.5 m, sampai=true, melewati daun=true
+[LULUS] SEKAT_A03A/NavLink_2_berat terbuka [berat] HARUS melewati jalur=9 titik, panjang 3.5 m, sampai=true, melewati daun=true
+[LULUS] SEKAT_A03A/NavLink_1 tertutup [biasa] TIDAK boleh melewati jalur=30 titik, panjang 31.7 m, sampai=true, melewati daun=false
+[LULUS] SEKAT_A03A/NavLink_2 tertutup [biasa] TIDAK boleh melewati jalur=30 titik, panjang 30.7 m, sampai=true, melewati daun=false
+[LULUS] SEKAT_A03A/NavLink_1_berat tertutup [berat] TIDAK boleh melewati jalur=5 titik, panjang 0.4 m, sampai=false, melewati daun=false
+[LULUS] SEKAT_A03A/NavLink_2_berat tertutup [berat] TIDAK boleh melewati jalur=3 titik, panjang 0.2 m, sampai=false, melewati daun=false
+[LULUS] SEKAT_KONTROL/NavLink_1 terbuka [biasa] HARUS melewati jalur=9 titik, panjang 3.8 m, sampai=true, melewati daun=true
+[LULUS] SEKAT_KONTROL/NavLink_2 terbuka [biasa] HARUS melewati jalur=5 titik, panjang 3.1 m, sampai=true, melewati daun=true
+[LULUS] SEKAT_KONTROL/NavLink_1_berat terbuka [berat] HARUS melewati jalur=6 titik, panjang 4.2 m, sampai=true, melewati daun=true
+[LULUS] SEKAT_KONTROL/NavLink_2_berat terbuka [berat] HARUS melewati jalur=7 titik, panjang 3.8 m, sampai=true, melewati daun=true
+[LULUS] SEKAT_KONTROL/NavLink_1 tertutup [biasa] TIDAK boleh melewati jalur=2 titik, panjang 2.1 m, sampai=false, melewati daun=false
+[LULUS] SEKAT_KONTROL/NavLink_2 tertutup [biasa] TIDAK boleh melewati jalur=2 titik, panjang 1.1 m, sampai=false, melewati daun=false
+[LULUS] SEKAT_KONTROL/NavLink_1_berat tertutup [berat] TIDAK boleh melewati jalur=7 titik, panjang 1.8 m, sampai=false, melewati daun=false
+[LULUS] SEKAT_KONTROL/NavLink_2_berat tertutup [berat] TIDAK boleh melewati jalur=8 titik, panjang 1.8 m, sampai=false, melewati daun=false
+[LULUS] PINTU_A04_TIMUR/NavLink_1 terkunci [biasa] TIDAK boleh melewati jalur=2 titik, panjang 1.1 m, sampai=false, melewati daun=false
+[LULUS] PINTU_A04_TIMUR/NavLink_2 terkunci [biasa] TIDAK boleh melewati jalur=3 titik, panjang 1.2 m, sampai=false, melewati daun=false
+[LULUS] PINTU_A04_TIMUR/NavLink_1_berat terkunci [berat] TIDAK boleh melewati jalur=9 titik, panjang 1.0 m, sampai=false, melewati daun=false
+[LULUS] PINTU_A04_TIMUR/NavLink_2_berat terkunci [berat] TIDAK boleh melewati jalur=4 titik, panjang 0.7 m, sampai=false, melewati daun=false
+[LULUS] PINTU_A04_TIMUR/NavLink_1 terbuka [biasa] HARUS melewati jalur=4 titik, panjang 3.4 m, sampai=true, melewati daun=true
+[LULUS] PINTU_A04_TIMUR/NavLink_2 terbuka [biasa] HARUS melewati jalur=5 titik, panjang 3.6 m, sampai=true, melewati daun=true
+[LULUS] PINTU_A04_TIMUR/NavLink_1_berat terbuka [berat] HARUS melewati jalur=6 titik, panjang 3.6 m, sampai=true, melewati daun=true
+[LULUS] PINTU_A04_TIMUR/NavLink_2_berat terbuka [berat] HARUS melewati jalur=5 titik, panjang 3.8 m, sampai=true, melewati daun=true
+[LULUS] PINTU_LAB/NavLink_1 tertutup [biasa] TIDAK boleh melewati jalur=4 titik, panjang 1.4 m, sampai=false, melewati daun=false
+[LULUS] PINTU_LAB/NavLink_1_berat tertutup [berat] TIDAK boleh melewati jalur=5 titik, panjang 0.2 m, sampai=false, melewati daun=false
+[LULUS] PINTU_LAB/NavLink_1 terbuka [biasa] HARUS melewati jalur=5 titik, panjang 4.1 m, sampai=true, melewati daun=true
+[LULUS] PINTU_LAB/NavLink_1_berat terbuka [berat] HARUS melewati jalur=5 titik, panjang 3.3 m, sampai=true, melewati daun=true
+[LULUS] PINTU_B04/NavLink_1 tertutup [biasa] TIDAK boleh melewati jalur=3 titik, panjang 1.3 m, sampai=false, melewati daun=false
+[LULUS] PINTU_B04/NavLink_1_berat tertutup [berat] TIDAK boleh melewati jalur=4 titik, panjang 0.8 m, sampai=false, melewati daun=false
+[LULUS] PINTU_B04/NavLink_1 terbuka [biasa] HARUS melewati jalur=6 titik, panjang 3.7 m, sampai=true, melewati daun=true
+[LULUS] PINTU_B04/NavLink_1_berat terbuka [berat] HARUS melewati jalur=7 titik, panjang 3.8 m, sampai=true, melewati daun=true
+[LULUS] PINTU_GUDANG/NavLink_1 tertutup [biasa] TIDAK boleh melewati jalur=3 titik, panjang 0.9 m, sampai=false, melewati daun=false
+[LULUS] PINTU_GUDANG/NavLink_1_berat tertutup [berat] TIDAK boleh melewati jalur=4 titik, panjang 0.7 m, sampai=false, melewati daun=false
+[LULUS] PINTU_GUDANG/NavLink_1 terbuka [biasa] HARUS melewati jalur=4 titik, panjang 3.8 m, sampai=true, melewati daun=true
+[LULUS] PINTU_GUDANG/NavLink_1_berat terbuka [berat] HARUS melewati jalur=7 titik, panjang 3.4 m, sampai=true, melewati daun=true
+[LULUS] PINTU_BC/NavLink_1 tertutup [biasa] TIDAK boleh melewati jalur=6 titik, panjang 1.2 m, sampai=false, melewati daun=false
+[LULUS] PINTU_BC/NavLink_1_berat tertutup [berat] TIDAK boleh melewati jalur=7 titik, panjang 0.8 m, sampai=false, melewati daun=false
+[LULUS] PINTU_BC/NavLink_1 terbuka [biasa] HARUS melewati jalur=5 titik, panjang 3.2 m, sampai=true, melewati daun=true
+[LULUS] PINTU_BC/NavLink_1_berat terbuka [berat] HARUS melewati jalur=7 titik, panjang 3.4 m, sampai=true, melewati daun=true
+[LULUS] SEGEL_C02/NavLink_1 tertutup [biasa] TIDAK boleh melewati jalur=2 titik, panjang 1.4 m, sampai=false, melewati daun=false
+[LULUS] SEGEL_C02/NavLink_2 tertutup [biasa] TIDAK boleh melewati jalur=2 titik, panjang 1.3 m, sampai=false, melewati daun=false
+[LULUS] SEGEL_C02/NavLink_3 tertutup [biasa] TIDAK boleh melewati jalur=2 titik, panjang 0.3 m, sampai=false, melewati daun=false
+[LULUS] SEGEL_C02/NavLink_4 tertutup [biasa] TIDAK boleh melewati jalur=3 titik, panjang 0.4 m, sampai=false, melewati daun=false
+[LULUS] SEGEL_C02/NavLink_1_berat tertutup [berat] TIDAK boleh melewati jalur=2 titik, panjang 0.9 m, sampai=false, melewati daun=false
+[LULUS] SEGEL_C02/NavLink_2_berat tertutup [berat] TIDAK boleh melewati jalur=3 titik, panjang 1.0 m, sampai=false, melewati daun=false
+[INFO ] SEGEL_C02/NavLink_3_berat tertutup [berat] titik uji di luar navmesh (P=false Q=true): tidak dinilai
+[LULUS] SEGEL_C02/NavLink_4_berat tertutup [berat] TIDAK boleh melewati jalur=2 titik, panjang 2.4 m, sampai=false, melewati daun=false
+[LULUS] SEGEL_C02/NavLink_1 terbuka [biasa] HARUS melewati jalur=6 titik, panjang 4.4 m, sampai=true, melewati daun=true
+[LULUS] SEGEL_C02/NavLink_2 terbuka [biasa] HARUS melewati jalur=7 titik, panjang 4.1 m, sampai=true, melewati daun=true
+[LULUS] SEGEL_C02/NavLink_3 terbuka [biasa] HARUS melewati jalur=7 titik, panjang 4.1 m, sampai=true, melewati daun=true
+[LULUS] SEGEL_C02/NavLink_4 terbuka [biasa] HARUS melewati jalur=6 titik, panjang 3.6 m, sampai=true, melewati daun=true
+[LULUS] SEGEL_C02/NavLink_1_berat terbuka [berat] HARUS melewati jalur=7 titik, panjang 3.3 m, sampai=true, melewati daun=true
+[LULUS] SEGEL_C02/NavLink_2_berat terbuka [berat] HARUS melewati jalur=8 titik, panjang 4.0 m, sampai=true, melewati daun=true
+[INFO ] SEGEL_C02/NavLink_3_berat terbuka [berat] titik uji di luar navmesh (P=false Q=true): tidak dinilai
+[LULUS] SEGEL_C02/NavLink_4_berat terbuka [berat] HARUS melewati jalur=4 titik, panjang 5.3 m, sampai=true, melewati daun=true
+[LULUS] REL_C03/NavLink_1 awal [biasa] HARUS melewati jalur=6 titik, panjang 3.9 m, sampai=true, melewati daun=true
+[LULUS] REL_C03/NavLink_2 awal [biasa] HARUS melewati jalur=4 titik, panjang 2.5 m, sampai=true, melewati daun=true
+[LULUS] REL_C03/NavLink_3 awal [biasa] HARUS melewati jalur=4 titik, panjang 4.2 m, sampai=true, melewati daun=true
+[LULUS] REL_C03/NavLink_4 awal [biasa] HARUS melewati jalur=9 titik, panjang 5.2 m, sampai=true, melewati daun=true
+[LULUS] REL_C03/NavLink_1_berat awal [berat] HARUS melewati jalur=4 titik, panjang 4.1 m, sampai=true, melewati daun=true
+[LULUS] REL_C03/NavLink_2_berat awal [berat] HARUS melewati jalur=6 titik, panjang 4.9 m, sampai=true, melewati daun=true
+[LULUS] REL_C03/NavLink_3_berat awal [berat] HARUS melewati jalur=5 titik, panjang 4.3 m, sampai=true, melewati daun=true
+[LULUS] REL_C03/NavLink_4_berat awal [berat] HARUS melewati jalur=6 titik, panjang 3.5 m, sampai=true, melewati daun=true
+[LULUS] REL_C03/NavLink_1 maju [biasa] TIDAK boleh melewati jalur=7 titik, panjang 5.7 m, sampai=true, melewati daun=false
+[LULUS] REL_C03/NavLink_2 maju [biasa] TIDAK boleh melewati jalur=13 titik, panjang 9.2 m, sampai=true, melewati daun=false
+[LULUS] REL_C03/NavLink_3 maju [biasa] TIDAK boleh melewati jalur=11 titik, panjang 8.3 m, sampai=true, melewati daun=false
+[LULUS] REL_C03/NavLink_4 maju [biasa] TIDAK boleh melewati jalur=8 titik, panjang 6.1 m, sampai=true, melewati daun=false
+[LULUS] REL_C03/NavLink_1_berat maju [berat] TIDAK boleh melewati jalur=28 titik, panjang 6.7 m, sampai=true, melewati daun=false
+[LULUS] REL_C03/NavLink_2_berat maju [berat] TIDAK boleh melewati jalur=29 titik, panjang 11.3 m, sampai=true, melewati daun=false
+[LULUS] REL_C03/NavLink_3_berat maju [berat] TIDAK boleh melewati jalur=29 titik, panjang 10.1 m, sampai=true, melewati daun=false
+[LULUS] REL_C03/NavLink_4_berat maju [berat] TIDAK boleh melewati jalur=23 titik, panjang 7.3 m, sampai=true, melewati daun=false
+[LULUS] PALKA_C04/NavLink_1 tertutup [biasa] TIDAK boleh melewati jalur=4 titik, panjang 1.3 m, sampai=false, melewati daun=false
+[GAGAL] PALKA_C04/NavLink_1 terbuka [biasa] HARUS melewati jalur=4 titik, panjang 3.2 m, sampai=false, melewati daun=true
+[LULUS] PALKA_C04/NavLink_1 tersegel [biasa] TIDAK boleh melewati jalur=4 titik, panjang 1.3 m, sampai=false, melewati daun=false
+[LULUS] PINTU_C05/NavLink_1 tertutup [biasa] TIDAK boleh melewati jalur=2 titik, panjang 1.5 m, sampai=false, melewati daun=false
+[LULUS] PINTU_C05/NavLink_2 tertutup [biasa] TIDAK boleh melewati jalur=2 titik, panjang 1.2 m, sampai=false, melewati daun=false
+[LULUS] PINTU_C05/NavLink_3 tertutup [biasa] TIDAK boleh melewati jalur=3 titik, panjang 1.2 m, sampai=false, melewati daun=false
+[LULUS] PINTU_C05/NavLink_1_berat tertutup [berat] TIDAK boleh melewati jalur=5 titik, panjang 1.2 m, sampai=false, melewati daun=false
+[LULUS] PINTU_C05/NavLink_2_berat tertutup [berat] TIDAK boleh melewati jalur=3 titik, panjang 0.8 m, sampai=false, melewati daun=false
+[LULUS] PINTU_C05/NavLink_3_berat tertutup [berat] TIDAK boleh melewati jalur=6 titik, panjang 0.8 m, sampai=false, melewati daun=false
+[LULUS] PINTU_C05/NavLink_1 melengkung [biasa] HARUS melewati jalur=5 titik, panjang 4.2 m, sampai=true, melewati daun=true
+[LULUS] PINTU_C05/NavLink_2 melengkung [biasa] HARUS melewati jalur=4 titik, panjang 3.3 m, sampai=true, melewati daun=true
+[LULUS] PINTU_C05/NavLink_3 melengkung [biasa] HARUS melewati jalur=7 titik, panjang 3.7 m, sampai=true, melewati daun=true
+[LULUS] PINTU_C05/NavLink_1_berat melengkung [berat] HARUS melewati jalur=7 titik, panjang 4.5 m, sampai=true, melewati daun=true
+[LULUS] PINTU_C05/NavLink_2_berat melengkung [berat] HARUS melewati jalur=4 titik, panjang 3.7 m, sampai=true, melewati daun=true
+[LULUS] PINTU_C05/NavLink_3_berat melengkung [berat] HARUS melewati jalur=7 titik, panjang 3.8 m, sampai=true, melewati daun=true
+[LULUS] PINTU_C05/NavLink_1 terbuka [biasa] HARUS melewati jalur=5 titik, panjang 4.2 m, sampai=true, melewati daun=true
+[LULUS] PINTU_C05/NavLink_2 terbuka [biasa] HARUS melewati jalur=4 titik, panjang 3.3 m, sampai=true, melewati daun=true
+[LULUS] PINTU_C05/NavLink_3 terbuka [biasa] HARUS melewati jalur=7 titik, panjang 3.7 m, sampai=true, melewati daun=true
+[LULUS] PINTU_C05/NavLink_1_berat terbuka [berat] HARUS melewati jalur=7 titik, panjang 4.5 m, sampai=true, melewati daun=true
+[LULUS] PINTU_C05/NavLink_2_berat terbuka [berat] HARUS melewati jalur=4 titik, panjang 3.7 m, sampai=true, melewati daun=true
+[LULUS] PINTU_C05/NavLink_3_berat terbuka [berat] HARUS melewati jalur=7 titik, panjang 3.8 m, sampai=true, melewati daun=true
+[LULUS] PINTU_SERVIS_C03/NavLink_1 terbuka [biasa] HARUS melewati jalur=4 titik, panjang 3.6 m, sampai=true, melewati daun=true
+[LULUS] PINTU_SERVIS_C03/NavLink_2 terbuka [biasa] HARUS melewati jalur=4 titik, panjang 4.0 m, sampai=true, melewati daun=true
+[INFO ] PINTU_SERVIS_C03/NavLink_1_berat terbuka [berat] titik uji di luar navmesh (P=false Q=true): tidak dinilai
+[INFO ] PINTU_SERVIS_C03/NavLink_2_berat terbuka [berat] titik uji di luar navmesh (P=false Q=true): tidak dinilai
+[LULUS] PINTU_SERVIS_C03/NavLink_1 terkunci [biasa] TIDAK boleh melewati jalur=3 titik, panjang 0.8 m, sampai=false, melewati daun=false
+[LULUS] PINTU_SERVIS_C03/NavLink_2 terkunci [biasa] TIDAK boleh melewati jalur=3 titik, panjang 0.8 m, sampai=false, melewati daun=false
+[INFO ] PINTU_SERVIS_C03/NavLink_1_berat terkunci [berat] titik uji di luar navmesh (P=false Q=true): tidak dinilai
+[INFO ] PINTU_SERVIS_C03/NavLink_2_berat terkunci [berat] titik uji di luar navmesh (P=false Q=true): tidak dinilai
+[LULUS] ujung semua tautan (47) dekat navmesh (<= 0,75 m) jauh=0
+== RINGKASAN uji_nav_pintu (kondisi 4): LULUS=98 GAGAL=1 ==
+ERROR: 1 RID allocations of type '11NavRegion3D' were leaked at exit.
+ERROR: 1 RID allocations of type '8NavMap3D' were leaked at exit.
+ERROR: 23 RID allocations of type '9NavLink3D' were leaked at exit.
+exit=1

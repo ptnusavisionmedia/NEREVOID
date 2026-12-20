@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir_v2/materials/yellow.tres" id="1_wgnvo"]
+[ext_resource type="Material" path="res://assets/nadir_v2/materials/metal.tres" id="2_1qq4j"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_8it7y"]
+inner_radius = 0.272
+outer_radius = 0.328
+rings = 32
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6v0fq"]
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.1
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_fdmot"]
+size = Vector3(0.58, 0.024, 0.024)
+
+[node name="valve_wheel" type="Node3D" unique_id=1016230024]
+
+[node name="Aro" type="MeshInstance3D" parent="." unique_id=1106472372]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("1_wgnvo")
+mesh = SubResource("TorusMesh_8it7y")
+
+[node name="Cubo" type="MeshInstance3D" parent="." unique_id=2031902136]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("2_1qq4j")
+mesh = SubResource("CylinderMesh_6v0fq")
+
+[node name="Raio" type="MeshInstance3D" parent="." unique_id=240048215]
+material_override = ExtResource("1_wgnvo")
+mesh = SubResource("BoxMesh_fdmot")
+
+[node name="Raio2" type="MeshInstance3D" parent="." unique_id=1939790648]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("1_wgnvo")
+mesh = SubResource("BoxMesh_fdmot")
+
+[node name="Raio3" type="MeshInstance3D" parent="." unique_id=1430775550]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("1_wgnvo")
+mesh = SubResource("BoxMesh_fdmot")
+
+[node name="Raio4" type="MeshInstance3D" parent="." unique_id=1253759605]
+transform = Transform3D(-0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("1_wgnvo")
+mesh = SubResource("BoxMesh_fdmot")

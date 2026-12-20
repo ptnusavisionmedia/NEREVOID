@@ -1,0 +1,414 @@
+{
+  "versi": "2.2",
+  "bahasa": "id",
+  "tujuan": [
+    {
+      "id": "T01",
+      "bab": 1,
+      "ruang": "A02",
+      "kondisi": "awal, belum melewati pos",
+      "tujuan": "Lewati pos jaga A02.",
+      "bantuan": [
+        "Koper ada di dek riset. Cari jalan keluar dari dok.",
+        "Dari cincin dok, lihat pintu dengan lambang perisai.",
+        "Masuk pos di depan dok. Peta dan senter boleh diambil."
+      ]
+    },
+    {
+      "id": "T02",
+      "bab": 1,
+      "ruang": "A03",
+      "kondisi": "pos dilewati, insiden belum terjadi",
+      "tujuan": "Cari simpang A03.",
+      "bantuan": [
+        "Arah KONTROL menuju bagian dalam stasiun.",
+        "Ikuti papan melewati pos atau lorong servis.",
+        "Bergerak ke pilar besar A03 dari salah satu sisi."
+      ]
+    },
+    {
+      "id": "T03",
+      "bab": 1,
+      "ruang": "A04",
+      "kondisi": "insiden terjadi, kendaraan belum ditandai",
+      "tujuan": "Periksa panel kontrol A04.",
+      "bantuan": [
+        "Dok tergenang. Cari kendaraan lain.",
+        "Lewati pilar ke arah KONTROL. Sekat bisa ditutup di belakangmu.",
+        "Buka panel tapal kuda A04 atau terminal di pintu timur. Pilih Tampilkan kendaraan tersedia."
+      ]
+    },
+    {
+      "id": "T04",
+      "bab": 2,
+      "ruang": "AB",
+      "kondisi": "kendaraan ditandai, belum mencapai bordes AB untuk pertama kali",
+      "tujuan": "Turun lewat tangga AB.",
+      "bantuan": [
+        "Kapal masih tertambat. Peralatan untuk mencapainya ada di bengkel.",
+        "Ikuti tanda BENGKEL di sisi timur kontrol.",
+        "Lewati lorong timur A05a. Turun sampai papan bergambar roda dan modul."
+      ]
+    },
+    {
+      "id": "T05",
+      "bab": 2,
+      "ruang": "B01",
+      "kondisi": "belum punya modul dan belum terpasang",
+      "tujuan": "Ambil modul di B01.",
+      "bantuan": [
+        "Pintu lab perlu daya.",
+        "Lihat dua dudukan di selatan blok motor. Karet meredam langkah.",
+        "Pancing Pendengar ke dinding barat, lalu ambil modul persegi dari rak selatan."
+      ]
+    },
+    {
+      "id": "T06",
+      "bab": 2,
+      "ruang": "B01",
+      "kondisi": "modul dibawa atau terpasang, roda belum diambil",
+      "tujuan": "Ambil roda katup di B01.",
+      "bantuan": [
+        "Roda itu akan membuka jalur yang kebanjiran.",
+        "Label P-03 ada di samping dudukan modul.",
+        "Periksa dudukan bundar di rak selatan. Modul yang sudah dipasang boleh ditinggal."
+      ]
+    },
+    {
+      "id": "T07",
+      "bab": 2,
+      "ruang": "B02",
+      "kondisi": "roda dan modul dibawa, modul belum terpasang",
+      "tujuan": "Pasang modul di B02.",
+      "bantuan": [
+        "Hidupkan panel untuk membuka pintu lab.",
+        "Ikuti kabel di balik motor. Jalur karet lebih senyap.",
+        "Gunakan soket persegi di panel setelah kedua jalur bertemu."
+      ]
+    },
+    {
+      "id": "T08",
+      "bab": 2,
+      "ruang": "B02",
+      "kondisi": "modul terpasang dan roda dibawa, daya belum dikonfirmasi",
+      "tujuan": "Alirkan daya ke lab di B02.",
+      "bantuan": [
+        "Panel punya tiga petak. Pintu membutuhkan dua.",
+        "Sisakan satu petak untuk menarik makhluk atau menerangi jalur.",
+        "Pilih Pintu lab dan salah satu dari K-2 atau Lampu kerja. Tekan Alirkan daya."
+      ]
+    },
+    {
+      "id": "T09",
+      "bab": 2,
+      "ruang": "B03",
+      "kondisi": "daya aktif, galeri belum dimasuki",
+      "tujuan": "Masuk ke galeri B03.",
+      "bantuan": [
+        "Arsip ada di seberang laboratorium.",
+        "Perhatikan arah kepala Pendengar sebelum melintas.",
+        "Lewati pintu LAB di samping panel menuju balkon berkaca. Tak perlu menunggu dengung berhenti."
+      ]
+    },
+    {
+      "id": "T10",
+      "bab": 3,
+      "ruang": "B03",
+      "kondisi": "J06 belum disalin",
+      "tujuan": "Salin pita motor di B03.",
+      "bantuan": [
+        "Pita pertama terhubung ke pipa bercincin dua.",
+        "Cari terminal kecil di dekat pintu masuk lab.",
+        "Tekan Salin pada terminal P-03. Kartu di klip ikut terambil."
+      ]
+    },
+    {
+      "id": "T11",
+      "bab": 3,
+      "ruang": "B03",
+      "kondisi": "J07 belum disalin",
+      "tujuan": "Periksa tangki pecah di B03.",
+      "bantuan": [
+        "Jejak benturan ada di pangkal tangki yang bergeser.",
+        "Putar pelindung ke arah tangki atau tunggu serangan lurus lewat.",
+        "Buka perekam pada pelat tertekuk di sisi galeri dan pilih Salin."
+      ]
+    },
+    {
+      "id": "T12",
+      "bab": 3,
+      "ruang": "B03",
+      "kondisi": "J08 belum disalin",
+      "tujuan": "Salin rekaman di kaca sel B03.",
+      "bantuan": [
+        "Satu perekam menghadap sel subjek berat.",
+        "Ikuti papan KACA B06 ke dinding barat. Kotaknya ada di luar sel.",
+        "Tetap di B03. Tekan Salin di kotak hitam sebelah jendela B06."
+      ]
+    },
+    {
+      "id": "T13",
+      "bab": 3,
+      "ruang": "B04",
+      "kondisi": "tiga jejak lengkap, kartu belum dipindai",
+      "tujuan": "Pindai kartu di B04.",
+      "bantuan": [
+        "Kartu Ratih ikut terambil dari terminal motor.",
+        "Pintu ke ruang arsip ada di ujung pulau alat.",
+        "Gunakan pembaca kartu di samping brankas B04. Pintu ruangannya sudah terbuka."
+      ]
+    },
+    {
+      "id": "T14",
+      "bab": 3,
+      "ruang": "B04",
+      "kondisi": "tiga jejak lengkap, kartu dipindai, jam belum selaras",
+      "tujuan": "Samakan jam rekaman di B04.",
+      "bantuan": [
+        "Satu cap waktu memakai jam berbeda.",
+        "Bandingkan stiker pada pita motor dengan dua cap STASIUN.",
+        "Pilih pita motor, lalu Pakai jam stasiun. Pukul 02.18 lokal berubah menjadi 02.11."
+      ]
+    },
+    {
+      "id": "T15",
+      "bab": 3,
+      "ruang": "B04",
+      "kondisi": "jam selaras, rekonstruksi belum benar",
+      "tujuan": "Tentukan pemicu benturan di B04.",
+      "bantuan": [
+        "Cari sumber getaran yang aktif sebelum kaca pecah.",
+        "Bandingkan waktu pecahnya tangki dengan dua sumber getaran.",
+        "Pilih pompa P-03. Pompa menyala 02.11, benturan 02.12, ketukan 02.16."
+      ]
+    },
+    {
+      "id": "T16",
+      "bab": 3,
+      "ruang": "B04",
+      "kondisi": "rekonstruksi benar, ekspor belum selesai",
+      "tujuan": "Salin arsip ke koper di B04.",
+      "bantuan": [
+        "Koper masih tertahan dudukan penyalin.",
+        "Tiga pita sekarang harus berada di satu garis waktu.",
+        "Pada pemutar brankas pilih Salin ke koper. Periksa lampu pengunci."
+      ]
+    },
+    {
+      "id": "T17",
+      "bab": 3,
+      "ruang": "B04",
+      "kondisi": "ekspor selesai, koper belum dibawa",
+      "tujuan": "Ambil koper di B04.",
+      "bantuan": [
+        "Kait brankas sudah lepas.",
+        "Lihat dudukan di balik pintu brankas.",
+        "Ambil koper keras dari rak penyalin. Pintu gudang akan terbuka."
+      ]
+    },
+    {
+      "id": "T18",
+      "bab": 3,
+      "ruang": "B05",
+      "kondisi": "koper dibawa, aktuator belum diambil",
+      "tujuan": "Ambil aktuator di B05.",
+      "bantuan": [
+        "Gerbang kapal perlu penggerak cadangan.",
+        "Cari gambar rahang logam pada peti dekat tangga BC.",
+        "Di gudang setelah arsip, ambil motor dari dudukan sebelum turun ke pompa."
+      ]
+    },
+    {
+      "id": "T19",
+      "bab": 4,
+      "ruang": "C01",
+      "kondisi": "aktuator dibawa, belum masuk catwalk",
+      "tujuan": "Turun ke ruang pompa C01.",
+      "bantuan": [
+        "Lorong ke hanggar masih terendam.",
+        "Pipa kuning dari lab berlanjut di tangga barat.",
+        "Turun lewat BC di belakang dudukan aktuator menuju catwalk berbentuk U."
+      ]
+    },
+    {
+      "id": "T20",
+      "bab": 4,
+      "ruang": "C01",
+      "kondisi": "catwalk dicapai, roda belum terpasang",
+      "tujuan": "Pasang roda di C01.",
+      "bantuan": [
+        "Cari poros yang kehilangan pegangan.",
+        "Dari bordes BC, ambil cabang utara menuju papan BARAT • POROS.",
+        "Turuni tangga BARAT • POROS dan pasang roda pada poros berlabel P-03. Dari bawah tangga timur, susuri jalur kering selatan."
+      ]
+    },
+    {
+      "id": "T21",
+      "bab": 4,
+      "ruang": "C01",
+      "kondisi": "roda terpasang, arah belum ke bak",
+      "tujuan": "Arahkan air ke bak di C01.",
+      "bantuan": [
+        "Air perlu meninggalkan lorong.",
+        "Ikuti panah di dua pipa keluar. Periksa pita pada kaca uji.",
+        "Putar roda ke posisi KE BAK. Pilih Uji aliran untuk memeriksa arahnya."
+      ]
+    },
+    {
+      "id": "T22",
+      "bab": 4,
+      "ruang": "C01",
+      "kondisi": "arah ke bak, pompa belum mulai",
+      "tujuan": "Nyalakan P-03 di C01.",
+      "bantuan": [
+        "Pelampung harus turun melewati garis putih.",
+        "Kendali motor ada di dekat roda dan di panel atas.",
+        "Tekan Nyalakan P-03 di poros atau panel atas. Amati ketinggian air."
+      ]
+    },
+    {
+      "id": "T23",
+      "bab": 4,
+      "ruang": "C01",
+      "kondisi": "pompa mulai, air belum mencapai garis putih",
+      "tujuan": "Amati garis putih di C01.",
+      "bantuan": [
+        "Air sedang turun.",
+        "Lihat jarum tekanan atau jendela pintu hanggar.",
+        "Tidak perlu menekan lagi. Saat air menyentuh garis putih, periksa indikator tekanan."
+      ]
+    },
+    {
+      "id": "T24",
+      "bab": 4,
+      "ruang": "C01",
+      "kondisi": "air di garis putih, pelepas belum aktif",
+      "tujuan": "Lepaskan tekanan di C01.",
+      "bantuan": [
+        "Satu pelepas cukup. Ada jalur atas dan bawah.",
+        "Atas memakai panel. Di bawah, bergerak setelah uap berhenti.",
+        "Di panel atas, alirkan dari kiri ke atas lalu ke kanan dan buka bypass. Atau ikuti jalur uap di utara, lewati dua semburan dan tarik tuas di timur."
+      ]
+    },
+    {
+      "id": "T25",
+      "bab": 4,
+      "ruang": "C02",
+      "kondisi": "tekanan dilepas, pintu belum terbuka",
+      "tujuan": "Periksa segel C02.",
+      "bantuan": [
+        "Tunggu hingga tekanan seimbang.",
+        "Ikuti jendela di balik mesin menuju tanda HANGGAR.",
+        "Lihat indikator BEDA TEKANAN NOL. Kunci akan membuka sendiri setelah air turun."
+      ]
+    },
+    {
+      "id": "T26",
+      "bab": 4,
+      "ruang": "C02",
+      "kondisi": "lorong kering, belum mencapai pengamatan hanggar",
+      "tujuan": "Lewati lorong C02.",
+      "bantuan": [
+        "Kapal ada di balik galeri kering.",
+        "Ikuti bekas batas air sampai jendela muat.",
+        "Lewati sekat yang terbuka dan lihat denah di kaca sebelum memasuki hanggar."
+      ]
+    },
+    {
+      "id": "T27",
+      "bab": 5,
+      "ruang": "C03",
+      "kondisi": "pengamatan dicapai, aktuator belum dipasang",
+      "tujuan": "Pasang aktuator di timur C03.",
+      "bantuan": [
+        "Panel rel berada di seberang palka.",
+        "Pancing makhluk ke satu sisi dan ambil sisi sebaliknya. Kait kargo ada di selatan.",
+        "Dari ceruk barat, aktifkan pemukul utara. Setelah jalur aman, susuri peti selatan hingga soket panel timur."
+      ]
+    },
+    {
+      "id": "T28",
+      "bab": 5,
+      "ruang": "C03",
+      "kondisi": "aktuator terpasang, rel belum lepas",
+      "tujuan": "Tarik tuas rel di C03.",
+      "bantuan": [
+        "Motor sudah terhubung ke pengunci.",
+        "Lihat tuas panjang di samping soket.",
+        "Kosongkan jalur rel dengan umpan bila perlu. Tarik tuas dari ceruk timur."
+      ]
+    },
+    {
+      "id": "T29",
+      "bab": 5,
+      "ruang": "C04",
+      "kondisi": "rel lepas, di luar kabin, tanpa pilihan kembali ke kait atau kait telah dibebaskan",
+      "tujuan": "Masuk ke NADIR-2 di C04.",
+      "bantuan": [
+        "Palka ada di barat daya. Jalan tengah sudah tertutup.",
+        "Gunakan pemukul di ceruk timur, lalu kembali lewat sisi yang berlawanan.",
+        "Ikuti peti atau pilar ke palka barat daya. Jika kait macet, pembuka di peti 2 selatan bisa dipakai sekarang."
+      ]
+    },
+    {
+      "id": "T30",
+      "bab": 5,
+      "ruang": "C04",
+      "kondisi": "di kabin, kait macet, belum memilih kembali",
+      "tujuan": "Periksa rak koper di C04.",
+      "bantuan": [
+        "Lengan pengikat masih tertahan.",
+        "Kamu bisa kembali ke hanggar sebelum menutup palka.",
+        "Pilih Kembali ke peti 2 untuk menyelamatkan seluruh arsip. Tinjau darurat untuk membaca risikonya."
+      ]
+    },
+    {
+      "id": "T31",
+      "bab": 5,
+      "ruang": "C03",
+      "kondisi": "memilih kembali ke peti 2, kait masih macet",
+      "tujuan": "Bebaskan kait di selatan C03.",
+      "bantuan": [
+        "Cari peti bernomor dua.",
+        "Alihkan Penghantam ke utara sebelum menuju peti selatan.",
+        "Tunggu di ceruk barat sampai jalur aman. Tarik pembuka di peti 2, lalu kembali ke palka."
+      ]
+    },
+    {
+      "id": "T32",
+      "bab": 5,
+      "ruang": "C04",
+      "kondisi": "di kabin, kait bebas, koper belum dikunci",
+      "tujuan": "Kunci koper di C04.",
+      "bantuan": [
+        "Dua kait menahan koper saat kapal terangkat.",
+        "Lihat rak di samping kursi. Kedua gambar kait harus menutup.",
+        "Pilih Kunci koper. Pastikan dua indikator terkunci sebelum memilih peluncuran."
+      ]
+    },
+    {
+      "id": "T33",
+      "bab": 5,
+      "ruang": "C04",
+      "kondisi": "di kabin, koper terkunci, belum berangkat",
+      "tujuan": "Tutup palka NADIR-2 di C04.",
+      "bantuan": [
+        "Arsip sudah aman. Periksa apakah kamu siap pergi.",
+        "Peluncuran menutup akses ke stasiun.",
+        "Jika siap, pilih Tutup palka dan luncurkan. Pilih Batal untuk meninjau catatan."
+      ]
+    },
+    {
+      "id": "T34",
+      "bab": 5,
+      "ruang": "C04",
+      "kondisi": "layar konfirmasi darurat sedang terbuka",
+      "tujuan": "Tinjau risiko peluncuran di C04.",
+      "bantuan": [
+        "Tanpa pengikat, data sensor lengkap akan rusak.",
+        "Batal mengembalikanmu ke kabin dengan semua barang.",
+        "Untuk menjaga data, pilih Batal lalu kunci koper. Jika pengikat macet, bebaskan kait peti 2 terlebih dahulu."
+      ]
+    }
+  ]
+}

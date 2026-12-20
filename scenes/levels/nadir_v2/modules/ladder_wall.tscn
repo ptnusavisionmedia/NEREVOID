@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/nadir_v2/materials/metal.tres" id="1_u8tne"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gw0iv"]
+size = Vector3(0.05, 2, 0.05)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_glgce"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.44
+radial_segments = 6
+rings = 1
+
+[node name="ladder_wall" type="Node3D" unique_id=1727219373]
+
+[node name="Trilho" type="MeshInstance3D" parent="." unique_id=1320496832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1, 0)
+material_override = ExtResource("1_u8tne")
+mesh = SubResource("BoxMesh_gw0iv")
+
+[node name="Trilho2" type="MeshInstance3D" parent="." unique_id=1735103936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1, 0)
+material_override = ExtResource("1_u8tne")
+mesh = SubResource("BoxMesh_gw0iv")
+
+[node name="Degrau" type="MeshInstance3D" parent="." unique_id=1151009027]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.15, 0)
+material_override = ExtResource("1_u8tne")
+mesh = SubResource("CylinderMesh_glgce")
+
+[node name="Degrau2" type="MeshInstance3D" parent="." unique_id=951641417]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.45, 0)
+material_override = ExtResource("1_u8tne")
+mesh = SubResource("CylinderMesh_glgce")
+
+[node name="Degrau3" type="MeshInstance3D" parent="." unique_id=763522221]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.75, 0)
+material_override = ExtResource("1_u8tne")
+mesh = SubResource("CylinderMesh_glgce")
+
+[node name="Degrau4" type="MeshInstance3D" parent="." unique_id=1535846365]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.05, 0)
+material_override = ExtResource("1_u8tne")
+mesh = SubResource("CylinderMesh_glgce")
+
+[node name="Degrau5" type="MeshInstance3D" parent="." unique_id=1838703100]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.35, 0)
+material_override = ExtResource("1_u8tne")
+mesh = SubResource("CylinderMesh_glgce")
+
+[node name="Degrau6" type="MeshInstance3D" parent="." unique_id=1335578553]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.65, 0)
+material_override = ExtResource("1_u8tne")
+mesh = SubResource("CylinderMesh_glgce")
+
+[node name="Degrau7" type="MeshInstance3D" parent="." unique_id=1167036765]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.95, 0)
+material_override = ExtResource("1_u8tne")
+mesh = SubResource("CylinderMesh_glgce")

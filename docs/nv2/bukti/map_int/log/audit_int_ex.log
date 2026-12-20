@@ -1,0 +1,67 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== audit_int: ruang pemain = 26 AABB ST_RUANG (margin 0.35 m) ==
+== G01 ringkas (seluruh stasiun) ==
+   mesh 9600, segitiga bermakna 443026 | tak terhingga 0 | tanpa material 0 | skala terbalik 0 | normal terbalik (non-impor) 0 | luas nol 8924
+== G02 segitiga duplikat dan lapisan sebidang ==
+      EX DekA/A04_KONTROL/Friso13 | DekA/A04_KONTROL/Rusuk4  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0008  A=[(-8.200001, 0.2, 1.4) (-8.200001, 0.2, 11.4) (-8.200001, 0.0, 1.4)]  B=[(-8.200001, 3.95, 3.26) (-8.200001, 3.95, 3.54) (-8.200001, 0.05, 3.26)]
+      EX DekA/A04_KONTROL/Friso13 | DekA/A04_KONTROL/Rusuk4  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0412  A=[(-8.200001, 0.2, 1.4) (-8.200001, 0.2, 11.4) (-8.200001, 0.0, 1.4)]  B=[(-8.200001, 3.95, 3.54) (-8.200001, 0.05, 3.54) (-8.200001, 0.05, 3.26)]
+      EX DekA/A04_KONTROL/Friso13 | DekA/A04_KONTROL/Rusuk5  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0006  A=[(-8.200001, 0.2, 1.4) (-8.200001, 0.2, 11.4) (-8.200001, 0.0, 1.4)]  B=[(-8.200001, 3.95, 7.26) (-8.200001, 3.95, 7.54) (-8.200001, 0.05, 7.26)]
+      EX DekA/A04_KONTROL/Friso13 | DekA/A04_KONTROL/Rusuk5  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0218  A=[(-8.200001, 0.2, 1.4) (-8.200001, 0.2, 11.4) (-8.200001, 0.0, 1.4)]  B=[(-8.200001, 3.95, 7.54) (-8.200001, 0.05, 7.54) (-8.200001, 0.05, 7.26)]
+      EX DekA/A04_KONTROL/Friso13 | DekA/A04_KONTROL/Rusuk5  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0194  A=[(-8.200001, 0.2, 11.4) (-8.200001, 0.0, 11.4) (-8.200001, 0.0, 1.4)]  B=[(-8.200001, 3.95, 7.54) (-8.200001, 0.05, 7.54) (-8.200001, 0.05, 7.26)]
+      EX DekA/A04_KONTROL/Friso14 | DekA/A04_KONTROL/Rusuk4  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0063  A=[(-8.200001, 1.17, 1.4) (-8.200001, 1.17, 11.4) (-8.200001, 1.07, 1.4)]  B=[(-8.200001, 3.95, 3.26) (-8.200001, 3.95, 3.54) (-8.200001, 0.05, 3.26)]
+      EX DekA/A04_KONTROL/Friso14 | DekA/A04_KONTROL/Rusuk4  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0161  A=[(-8.200001, 1.17, 1.4) (-8.200001, 1.17, 11.4) (-8.200001, 1.07, 1.4)]  B=[(-8.200001, 3.95, 3.54) (-8.200001, 0.05, 3.54) (-8.200001, 0.05, 3.26)]
+      EX DekA/A04_KONTROL/Friso14 | DekA/A04_KONTROL/Rusuk5  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0032  A=[(-8.200001, 1.17, 1.4) (-8.200001, 1.17, 11.4) (-8.200001, 1.07, 1.4)]  B=[(-8.200001, 3.95, 7.26) (-8.200001, 3.95, 7.54) (-8.200001, 0.05, 7.26)]
+      EX DekA/A04_KONTROL/Friso14 | DekA/A04_KONTROL/Rusuk5  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0080  A=[(-8.200001, 1.17, 1.4) (-8.200001, 1.17, 11.4) (-8.200001, 1.07, 1.4)]  B=[(-8.200001, 3.95, 7.54) (-8.200001, 0.05, 7.54) (-8.200001, 0.05, 7.26)]
+      EX DekA/A04_KONTROL/Friso14 | DekA/A04_KONTROL/Rusuk4  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0014  A=[(-8.200001, 1.17, 11.4) (-8.200001, 1.07, 11.4) (-8.200001, 1.07, 1.4)]  B=[(-8.200001, 3.95, 3.26) (-8.200001, 3.95, 3.54) (-8.200001, 0.05, 3.26)]
+      EX DekA/A04_KONTROL/Friso14 | DekA/A04_KONTROL/Rusuk4  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0042  A=[(-8.200001, 1.17, 11.4) (-8.200001, 1.07, 11.4) (-8.200001, 1.07, 1.4)]  B=[(-8.200001, 3.95, 3.54) (-8.200001, 0.05, 3.54) (-8.200001, 0.05, 3.26)]
+      EX DekA/A04_KONTROL/Friso14 | DekA/A04_KONTROL/Rusuk5  n=(1.0, 0.0, 0.0) gap=0.0mm ov=0.0044  A=[(-8.200001, 1.17, 11.4) (-8.200001, 1.07, 11.4) (-8.200001, 1.07, 1.4)]  B=[(-8.200001, 3.95, 7.26) (-8.200001, 3.95, 7.54) (-8.200001, 0.05, 7.26)]
+   segitiga 443026, pasangan kandidat 5217254, duplikat 238, sebidang searah di ruang pemain 13605 | dikecualikan: berlawanan arah (kontak solid) 21327, di luar ruang pemain 299, terkubur 3442, dekal/transparan sah 1741
+      sebidang gap 2.0 mm tumpang 0.055 m2: Reforco <-> FaixaBahaya @(-8.3, 2.57, 16.4)
+      sebidang gap 2.0 mm tumpang 0.275 m2: Reforco <-> FaixaBahaya @(-8.3, 2.57, 18.6)
+      sebidang gap 2.0 mm tumpang 0.330 m2: Reforco <-> FaixaBahaya @(-8.3, 2.57, 18.6)
+      sebidang gap 0.0 mm tumpang 0.002 m2: Calha <-> CalhaB @(-9.099999, 2.93, 16.28)
+      sebidang gap 0.0 mm tumpang 0.002 m2: Calha <-> CalhaB @(-9.099999, 2.93, 21.38)
+      sebidang gap 0.0 mm tumpang 0.002 m2: BatenteE <-> Verga @(-8.349999, 2.92, 14.0)
+      sebidang gap 0.0 mm tumpang 0.044 m2: BatenteE <-> Verga @(-8.349999, 2.92, 14.0)
+      sebidang gap 0.0 mm tumpang 0.002 m2: BatenteE <-> Friso10 @(-8.349999, 2.92, 14.0)
+      sebidang gap 0.0 mm tumpang 0.002 m2: BatenteE <-> Verga @(-8.349999, 2.92, 13.78)
+      sebidang gap 0.0 mm tumpang 0.040 m2: BatenteE <-> Friso10 @(-8.349999, 2.92, 13.78)
+      sebidang gap 0.0 mm tumpang 0.002 m2: BatenteE <-> Friso10 @(-8.349999, 2.92, 13.78)
+      sebidang gap 0.0 mm tumpang 0.045 m2: BatenteD <-> Verga @(-8.349999, 2.92, 16.22)
+      sebidang gap 0.0 mm tumpang 0.002 m2: BatenteD <-> Verga @(-8.349999, 2.92, 16.22)
+      sebidang gap 0.0 mm tumpang 0.001 m2: BatenteD <-> Friso13 @(-8.349999, 2.92, 16.22)
+      duplikat FlangeDuto12 <-> FlangeDuto13 @(-8.17, -7.01, 19.99)
+      duplikat FlangeDuto12 <-> FlangeDuto13 @(-8.17, -7.01, 19.01)
+      duplikat FlangeDuto12 <-> FlangeDuto13 @(-8.23, -7.01, 19.01)
+      duplikat FlangeDuto12 <-> FlangeDuto13 @(-8.23, -7.01, 19.99)
+      duplikat FlangeDuto3 <-> FlangeDuto4 @(-20.83, -7.79, 19.99)
+      duplikat FlangeDuto3 <-> FlangeDuto4 @(-20.77, -7.79, 19.99)
+      duplikat FlangeDuto6 <-> FlangeDuto7 @(-16.63, -7.79, 19.99)
+      duplikat FlangeDuto6 <-> FlangeDuto7 @(-16.57, -7.79, 19.99)
+      duplikat FlangeDuto9 <-> FlangeDuto10 @(-12.43, -7.79, 19.99)
+      duplikat FlangeDuto9 <-> FlangeDuto10 @(-12.37, -7.79, 19.99)
+   pasangan bahan sebidang terbanyak:
+      Friso ~ Friso (searah): 1739
+      Dinding ~ Teto (searah): 1268
+      Dinding ~ Piso (searah): 1227
+   pasangan SUMBER (jalur simpul) terbanyak:
+      DekC/C01_RUANG_POMPA/KlemTee ~ DekC/C01_RUANG_POMPA/AnelP27: 24
+      DekA/A03r_LORONG_DOK/PipaPlafon ~ DekA/A03r_LORONG_DOK/PipaPlafon2: 14
+      DekA/A03a_PENDEKATAN/PipaPlafon ~ DekA/A03a_PENDEKATAN/PipaPlafon2: 14
+      DekB/B01_BENGKEL/PipaPlafon5 ~ DekB/B01_BENGKEL/PipaPlafon6: 14
+      DekB/B01_BENGKEL/PipaPlafon6 ~ DekB/B01_BENGKEL/PipaPlafon7: 14
+      DekB/B01_BENGKEL/PipaPlafon7 ~ DekB/B01_BENGKEL/PipaPlafon8: 14
+   klaster sebidang terbesar (X|Z|Y dibulatkan 2 m: jumlah):
+      16.0|10.0|2.0: 103
+      -34.0|12.0|2.0: 99
+      20.0|22.0|-12.0: 93
+   GAGAL: G02: 238 duplikat, 13605 sebidang tidak sah (lihat contoh)
+== RINGKASAN audit_int: 1 kegagalan ==
+exit=1

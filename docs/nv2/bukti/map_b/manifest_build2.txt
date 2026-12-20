@@ -1,0 +1,425 @@
+MECH DUDUKAN_MODUL B01 ["terisi", "kosong"] default=terisi node=DekB/B01_BENGKEL/MECH_DUDUKAN_MODUL
+MECH DUDUKAN_RODA B01 ["terisi", "kosong"] default=terisi node=DekB/B01_BENGKEL/MECH_DUDUKAN_RODA
+MECH SAKELAR_K2 B01 ["mati", "hidup"] default=mati node=DekB/B01_BENGKEL/MECH_SAKELAR_K2
+MECH PEMUKUL_K2_B01 B01 ["diam", "ketuk"] default=diam node=DekB/B01_BENGKEL/MECH_PEMUKUL_K2_B01
+MECH SOKET_B02 B02 ["kosong", "terpasang"] default=kosong node=DekB/B02_DISTRIBUSI_DAYA/MECH_SOKET_B02
+MECH PANEL_B02 B02 ["padam", "siap", "teralir"] default=padam node=DekB/B02_DISTRIBUSI_DAYA/MECH_PANEL_B02
+MECH DUDUKAN_KARTU B03 ["terisi", "kosong"] default=terisi node=DekB/B03_LABORATORIUM/MECH_DUDUKAN_KARTU
+MECH PEREKAM_MOTOR B03 ["belum", "tersalin"] default=belum node=DekB/B03_LABORATORIUM/MECH_PEREKAM_MOTOR
+MECH PEREKAM_TANGKI B03 ["tertutup", "terbuka", "tersalin"] default=tertutup node=DekB/B03_LABORATORIUM/MECH_PEREKAM_TANGKI
+MECH SEKAT_LAB B03 ["A", "B"] default=A node=DekB/B03_LABORATORIUM/MECH_SEKAT_LAB
+MECH PEREKAM_KACA B03 ["belum", "tersalin"] default=belum node=DekB/B03_LABORATORIUM/MECH_PEREKAM_KACA
+MECH LAMPU_KERJA_B03 B03 ["mati", "hidup"] default=mati node=DekB/B03_LABORATORIUM/MECH_LAMPU_KERJA_B03
+MECH PEMBACA_KARTU B04 ["menunggu", "dikenali"] default=menunggu node=DekB/B04_ARSIP/MECH_PEMBACA_KARTU
+MECH JAM_B04 B04 ["cetak", "stasiun"] default=cetak node=DekB/B04_ARSIP/MECH_JAM_B04
+MECH BRANKAS B04 ["tertutup", "terbuka"] default=tertutup node=DekB/B04_ARSIP/MECH_BRANKAS
+MECH DUDUKAN_KOPER B04 ["terisi", "kosong"] default=terisi node=DekB/B04_ARSIP/MECH_DUDUKAN_KOPER
+MECH KUNCI_KOPER B04 ["terkunci", "terlepas"] default=terkunci node=DekB/B04_ARSIP/MECH_KUNCI_KOPER
+MECH DUDUKAN_AKTUATOR B05 ["terisi", "kosong"] default=terisi node=DekB/B05_GUDANG_AKTUATOR/MECH_DUDUKAN_AKTUATOR
+MECH PINTU_LAB B02 ["tertutup", "terbuka"] default=tertutup node=DekB/B02_DISTRIBUSI_DAYA/MECH_PINTU_LAB
+MECH PINTU_B04 B03 ["tertutup", "terbuka"] default=tertutup node=DekB/B03_LABORATORIUM/MECH_PINTU_B04
+MECH PINTU_GUDANG B04 ["tertutup", "terbuka"] default=tertutup node=DekB/B04_ARSIP/MECH_PINTU_GUDANG
+MECH PINTU_BC B05 ["tertutup", "terbuka"] default=tertutup node=DekB/B05_GUDANG_AKTUATOR/MECH_PINTU_BC
+TITIK CP3 [-2.5, -6.0, 14.0] stand=[-2.5, -6.0, 14.0] look=[-5.5, -4.5, 14.0] room=B03
+TITIK CP4 [-17.8, -6.0, 2.8] stand=[-17.8, -6.0, 2.8] look=[-17.8, -4.5, -0.2] room=B04
+TITIK CP5 [-28.0, -6.0, 7.2] stand=[-28.0, -6.0, 7.2] look=[-28.0, -4.5, 10.2] room=BC
+TITIK I_B01_LABEL [19.45, -4.5, 18.47] stand=[19.45, -6.0, 17.2] look=[19.45, -4.5, 18.47] room=B01
+TITIK I_B01_MODUL [20.5, -4.9, 18.85] stand=[20.5, -6.0, 17.2] look=[20.5, -4.9, 18.5] room=B01
+TITIK I_B01_RODA [18.4, -4.75, 18.85] stand=[18.4, -6.0, 17.2] look=[18.4, -4.75, 18.5] room=B01
+TITIK I_B01_SAKELAR [22.3, -4.75, 9.7] stand=[22.3, -6.0, 10.9] look=[22.3, -4.75, 9.7] room=B01
+TITIK I_B02_PANEL [2.2, -3.55, 11.07] stand=[2.2, -6.0, 12.5] look=[2.2, -3.55, 11.07] room=B02
+TITIK I_B02_SOKET [2.2, -4.85, 11.62] stand=[2.2, -6.0, 12.5] look=[2.2, -4.85, 11.6] room=B02
+TITIK I_B03_GALERI [-1.8, -5.0, 14.0] stand=[-1.8, -6.0, 14.0] look=[-4.0, -4.5, 14.0] room=B03
+TITIK I_B03_KACA [-21.6, -4.62, 18.0] stand=[-20.3, -6.0, 18.0] look=[-21.6, -4.62, 18.0] room=B03
+TITIK I_B03_MOTOR [-2.5, -4.8, 10.5] stand=[-2.5, -6.0, 11.8] look=[-2.5, -4.8, 10.6] room=B03
+TITIK I_B03_PULAU [-14.25, -4.9, 12.7] stand=[-11.0, -6.0, 10.8] look=[-14.25, -4.9, 12.7] room=B03
+TITIK I_B03_SEKAT [-14.6, -4.9, 11.6] stand=[-14.6, -6.0, 10.85] look=[-14.6, -4.9, 11.6] room=B03
+TITIK I_B03_SEKAT_ALT [-14.6, -4.9, 13.8] stand=[-14.6, -6.0, 14.5] look=[-14.6, -4.9, 13.8] room=B03
+TITIK I_B03_TANGKI [-11.0, -5.25, 9.86] stand=[-11.0, -6.0, 10.8] look=[-11.0, -5.25, 9.86] room=B03
+TITIK I_B03_TRANSDUSER [-8.8, -4.7, 16.4] stand=[-8.8, -6.0, 17.45] look=[-8.8, -4.7, 16.4] room=B03
+TITIK I_B04_AMBANG [-17.8, -5.0, 5.0] stand=[-17.8, -6.0, 4.6] look=[-17.8, -4.8, 3.0] room=B04
+TITIK I_B04_EKSPOR [-17.7, -4.75, -1.66] stand=[-17.7, -6.0, -0.9] look=[-17.7, -4.75, -1.66] room=B04
+TITIK I_B04_JAM [-17.7, -4.6, -1.66] stand=[-17.7, -6.0, -0.9] look=[-17.7, -4.6, -1.66] room=B04
+TITIK I_B04_KARTU [-18.9, -4.6, -1.66] stand=[-18.9, -6.0, -0.9] look=[-18.9, -4.6, -1.66] room=B04
+TITIK I_B04_KOPER [-16.5, -4.84, -2.2] stand=[-16.5, -6.0, -0.9] look=[-16.5, -4.84, -2.2] room=B04
+TITIK I_B04_SEBAB [-17.7, -4.45, -1.66] stand=[-17.7, -6.0, -0.9] look=[-17.7, -4.5, -1.66] room=B04
+TITIK I_B05_AKTUATOR [-26.2, -4.8, 3.7] stand=[-26.2, -6.0, 2.4] look=[-26.2, -4.8, 3.7] room=B05
+TITIK I_B05_AKTUATOR_ALT [-26.2, -4.8, 3.7] stand=[-27.6, -6.0, 3.7] look=[-26.2, -4.8, 3.7] room=B05
+TITIK I_B05_AMBANG [-22.1, -5.0, 2.8] stand=[-23.0, -6.0, 2.8] look=[-26.0, -4.8, 3.0] room=B05
+TITIK I_B05_PERBAN [-22.4, -4.7, 0.2] stand=[-23.4, -6.0, 0.2] look=[-22.4, -4.7, 0.2] room=B05
+TITIK I_B05_SURAT [-24.82, -5.1, 4.5] stand=[-25.5, -6.0, 4.7] look=[-24.82, -5.1, 4.5] room=B05
+TITIK SP_B01-01 [12.4, -6.0, 14.0] stand=[12.4, -6.0, 14.0] look=[12.4, -6.0, 14.0] room=B01
+TITIK SP_B01-02 [13.8, -6.0, 19.2] stand=[13.8, -6.0, 19.2] look=[13.8, -6.0, 19.2] room=B01
+TITIK SP_B01-03 [11.3, -6.0, 9.0] stand=[11.3, -6.0, 9.0] look=[11.3, -6.0, 9.0] room=B01
+TITIK SP_B01-04 [6.2, -6.0, 11.9] stand=[6.2, -6.0, 11.9] look=[6.2, -6.0, 11.9] room=B02
+TITIK SP_B01-05 [17.4, -6.0, 8.95] stand=[17.4, -6.0, 8.95] look=[17.4, -6.0, 8.95] room=B01
+TITIK SP_B01-06 [7.9, -6.0, 16.4] stand=[7.9, -6.0, 16.4] look=[7.9, -6.0, 16.4] room=B02
+TITIK SP_B03-01 [-20.4, -6.0, 14.8] stand=[-20.4, -6.0, 14.8] look=[-20.4, -6.0, 14.8] room=B03
+TITIK SP_B03-02 [-15.2, -6.0, 20.9] stand=[-15.2, -6.0, 20.9] look=[-15.2, -6.0, 20.9] room=B03
+TITIK SP_B03-03 [-20.6, -6.0, 7.4] stand=[-20.6, -6.0, 7.4] look=[-20.6, -6.0, 7.4] room=B03
+TITIK SP_B03-04 [-21.2, -6.0, 13.0] stand=[-21.2, -6.0, 13.0] look=[-21.2, -6.0, 13.0] room=B03
+TITIK SP_B03-05 [-8.4, -6.0, 12.6] stand=[-8.4, -6.0, 12.6] look=[-8.4, -6.0, 12.6] room=B03
+TITIK SP_B03-06 [-10.0, -6.0, 20.5] stand=[-10.0, -6.0, 20.5] look=[-10.0, -6.0, 20.5] room=B03
+TITIK SP_B03-07 [-8.2, -6.0, 17.6] stand=[-8.2, -6.0, 17.6] look=[-8.2, -6.0, 17.6] room=B03
+TITIK SP_B05-01 [-27.8, -6.0, -1.2] stand=[-27.8, -6.0, -1.2] look=[-27.8, -6.0, -1.2] room=B05
+TITIK SP_B05-02 [-30.5, -6.0, -1.4] stand=[-30.5, -6.0, -1.4] look=[-30.5, -6.0, -1.4] room=B05
+TITIK SP_B05-03 [-22.8, -6.0, 4.7] stand=[-22.8, -6.0, 4.7] look=[-22.8, -6.0, 4.7] room=B05
+TITIK ST_B01_J05 [19.45, -4.5, 18.47] stand=[19.45, -6.0, 17.2] look=[19.45, -4.5, 18.47] room=B01
+TITIK ST_B01_JEJAK_MENUNGGU [25.0, -6.0, 11.0] stand=[25.0, -6.0, 11.0] look=[25.0, -6.0, 11.0] room=B01
+TITIK ST_B01_P02 [21.4, -4.6, 18.5] stand=[21.4, -6.0, 17.2] look=[21.4, -4.6, 18.5] room=B01
+TITIK ST_B01_SAKELAR_K2 [22.3, -4.75, 9.7] stand=[22.3, -6.0, 10.9] look=[22.3, -4.75, 9.7] room=B01
+TITIK ST_B01_TINJAU [24.0, -6.0, 11.4] stand=[24.0, -6.0, 11.4] look=[15.0, -4.8, 18.5] room=B01
+TITIK ST_B02_AREA_GABUNG [2.2, -6.0, 12.5] stand=[2.2, -6.0, 12.5] look=[2.2, -6.0, 12.5] room=B02
+TITIK ST_B03_CERUK_AMAN [-2.5, -6.0, 14.0] stand=[-2.5, -6.0, 14.0] look=[-2.5, -6.0, 14.0] room=B03
+TITIK ST_B03_ENGSEL_SEKAT [-13.0, -6.0, 13.7] stand=[-13.0, -6.0, 13.7] look=[-13.0, -6.0, 13.7] room=B03
+TITIK ST_B03_INVESTIGASI_KACA [-20.3, -6.0, 18.0] stand=[-20.3, -6.0, 18.0] look=[-22.1, -4.2, 18.0] room=B03
+TITIK ST_B03_INVESTIGASI_TANGKI [-11.0, -6.0, 10.8] stand=[-11.0, -6.0, 10.8] look=[-11.0, -6.0, 10.8] room=B03
+TITIK ST_B03_LINTASAN_BARAT [-21.0, -6.0, 14.8] stand=[-21.0, -6.0, 14.8] look=[-21.0, -6.0, 14.8] room=B03
+TITIK ST_B03_LINTASAN_TIMUR [-6.0, -6.0, 14.8] stand=[-6.0, -6.0, 14.8] look=[-6.0, -6.0, 14.8] room=B03
+TITIK ST_B03_PENAHAN [-6.5, -6.0, 14.8] stand=[-6.5, -6.0, 14.8] look=[-6.5, -6.0, 14.8] room=B03
+TITIK ST_B03_SASARAN_PENAHAN [-7.9, -6.0, 14.8] stand=[-7.9, -6.0, 14.8] look=[-7.9, -6.0, 14.8] room=B03
+TITIK ST_B03_TRANSDUSER [-8.8, -4.7, 16.4] stand=[-8.8, -6.0, 16.4] look=[-8.8, -4.7, 16.4] room=B03
+TITIK ST_B03_TUAS_SELATAN [-14.6, -4.9, 13.8] stand=[-14.6, -6.0, 14.5] look=[-14.6, -4.9, 13.8] room=B03
+TITIK ST_B03_TUAS_UTARA [-14.6, -4.9, 11.6] stand=[-14.6, -6.0, 10.85] look=[-14.6, -4.9, 11.6] room=B03
+TITIK ST_B04_CERUK_AMAN [-17.8, -6.0, 2.8] stand=[-17.8, -6.0, 2.8] look=[-17.8, -6.0, 2.8] room=B04
+TITIK ST_B05_P03 [-24.82, -5.1, 4.5] stand=[-25.5, -6.0, 4.7] look=[-24.82, -5.1, 4.5] room=B05
+TITIK ST_B05_PERBAN [-22.9, -6.0, 0.2] stand=[-22.9, -6.0, 0.2] look=[-22.9, -6.0, 0.2] room=B05
+TITIK ST_B06_PANDANGAN [-20.3, -4.4, 18.0] stand=[-20.3, -4.4, 18.0] look=[-28.0, -4.5, 19.0] room=B03
+TITIK ST_B06_TEROWONGAN [-34.0, -6.0, 19.0] stand=[-34.0, -6.0, 19.0] look=[-34.0, -6.0, 19.0] room=B06T
+TITIK ST_K2_B01 [9.6, -4.5, 10.0] stand=[10.6, -6.0, 10.0] look=[9.6, -4.5, 10.0] room=B01
+BUKAAN { "a": "B01", "b": "B02", "c": 12.3, "w": 2.0, "h": 2.6, "y0": -6.0, "kind": "arch", "plane": "x", "gx": 9.1, "gz": 0.0 }
+BUKAAN { "a": "B01", "b": "B02", "c": 15.7, "w": 2.0, "h": 2.6, "y0": -6.0, "kind": "arch", "plane": "x", "gx": 9.1, "gz": 0.0 }
+BUKAAN { "a": "B02", "b": "B03", "c": 14.0, "w": 2.0, "h": 2.6, "y0": -6.0, "kind": "arch", "plane": "x", "gx": 0.5, "gz": 0.0 }
+BUKAAN { "a": "B03", "b": "B04", "c": -17.8, "w": 2.0, "h": 2.6, "y0": -6.0, "kind": "arch", "plane": "z", "gx": 0.0, "gz": 5.7 }
+BUKAAN { "a": "B04", "b": "B05", "c": 2.8, "w": 2.0, "h": 2.6, "y0": -6.0, "kind": "arch", "plane": "x", "gx": -22.1, "gz": 0.0 }
+BUKAAN { "a": "B03", "b": "B06", "c": 18.0, "w": 4.0, "h": 2.3, "y0": -5.1, "kind": "window", "plane": "x", "gx": -22.1, "gz": 0.0 }
+BUKAAN { "a": "B06", "b": "B06T", "c": 19.0, "w": 3.0, "h": 2.6, "y0": -6.0, "kind": "arch", "plane": "x", "gx": -32.7, "gz": 0.0 }
+BUKAAN { "a": "B03", "b": "", "c": -4.0, "w": 3.2, "h": 1.6, "y0": -4.9, "kind": "window", "plane": "z", "gx": 0.0, "gz": 0.0 }
+BUKAAN { "a": "B06", "b": "", "c": -27.4, "w": 2.4, "h": 1.2, "y0": -4.8, "kind": "window", "plane": "z", "gx": 0.0, "gz": 0.0 }
+BUKAAN { "a": "B01", "b": "AB", "c": 11.0, "w": 1.8, "h": 2.6, "y0": -6.0, "kind": "door", "plane": "x", "gx": 25.7, "gz": 0.0 }
+BUKAAN { "a": "B05", "b": "BC", "c": -28.0, "w": 1.8, "h": 2.6, "y0": -6.0, "kind": "arch", "plane": "z", "gx": 0.0, "gz": 5.7 }
+BUKAAN { "a": "BC", "b": "C01", "c": 7.2, "w": 1.8, "h": 2.6, "y0": -10.0, "kind": "door", "plane": "x", "gx": -25.9, "gz": 0.0 }
+BUKAAN { "a": "BC", "b": "C01", "c": 12.65, "w": 2.6, "h": 1.4, "y0": -7.1, "kind": "window", "plane": "x", "gx": -25.9, "gz": 0.0 }
+GEO B01|black.tres|242429ff|panel_a.png tri=1420 hash=3083451426587
+GEO B01|ceil.tres|c7d1dbff|ceiling_a.png tri=300 hash=678518104069
+GEO B01|cloth.tres|262b1fff| tri=36 hash=83175353001
+GEO B01|concrete.tres|f2f7ffff|concrete_a.png tri=6 hash=14382380069
+GEO B01|dek_b.scn::StandardMaterial3D_11ewf|ffffffbf|crack_a.png tri=4 hash=5268733362
+GEO B01|dek_b.scn::StandardMaterial3D_6npmv|ffffffff|rustpatch_a.png tri=14 hash=28972741259
+GEO B01|dek_b.scn::StandardMaterial3D_6wsov|ffffffcc|streak_a.png tri=2 hash=5536583672
+GEO B01|dek_b.scn::StandardMaterial3D_8akax|80808099|stain_a.png tri=16 hash=41173215698
+GEO B01|dek_b.scn::StandardMaterial3D_b3rgd|ffffff80|peel_a.png tri=2 hash=3821060547
+GEO B01|dek_b.scn::StandardMaterial3D_bgjgw|526b7abf|streak_a.png tri=8 hash=20099216374
+GEO B01|dek_b.scn::StandardMaterial3D_cy36i|0a0a0ae6|stain_a.png tri=8 hash=19804840205
+GEO B01|dek_b.scn::StandardMaterial3D_d0ols|8c806b99|stain_a.png tri=16 hash=37283317941
+GEO B01|dek_b.scn::StandardMaterial3D_dg63m|d9b38cbf|streak_a.png tri=20 hash=49541521669
+GEO B01|dek_b.scn::StandardMaterial3D_gwy5n|ffffffcc|streak_a.png tri=2 hash=4158558179
+GEO B01|dek_b.scn::StandardMaterial3D_lcmxi|80736680|streak_a.png tri=6 hash=10297872533
+GEO B01|dek_b.scn::StandardMaterial3D_nvgb3|0a1a24e6|stain_a.png tri=20 hash=41487567882
+GEO B01|dek_b.scn::StandardMaterial3D_q633s|ffffffff|peel_a.png tri=10 hash=30257372237
+GEO B01|dek_b.scn::StandardMaterial3D_sft7q|ffffffbf|dirt_a.png tri=42 hash=84673195702
+GEO B01|dek_b.scn::StandardMaterial3D_yaqm2|0a1a24eb|stain_a.png tri=2 hash=7135259618
+GEO B01|dek_b.scn::StandardMaterial3D_yjwc4|ffffffbf|peel_a.png tri=8 hash=16505275039
+GEO B01|floor_b.tres|ffffffff|plate_a.png tri=294 hash=618582650378
+GEO B01|grate.tres|ffffffff|grate_a.png tri=72 hash=176553010662
+GEO B01|hazard.tres|ffffffff|hazard_a.png tri=120 hash=260506243826
+GEO B01|lamp_red.tres|ff1a0dff| tri=72 hash=158511954456
+GEO B01|lamp_warm.tres|ffbf66ff| tri=216 hash=462753490020
+GEO B01|led_a.tres|e6991aff| tri=48 hash=102958159426
+GEO B01|led_g.tres|1acc33ff| tri=72 hash=154786926138
+GEO B01|led_r.tres|e61a1aff| tri=12 hash=24495237604
+GEO B01|metal.tres|ffffffff|metal_a.png tri=3906 hash=8273576046865
+GEO B01|metal_dark.tres|575c66ff|panel_a.png tri=6030 hash=12857331775136
+GEO B01|metal_light.tres|8c99a8ff|panel_a.png tri=4578 hash=9877472861318
+GEO B01|paper.tres|bfb89eff| tri=396 hash=815701031913
+GEO B01|rubber.tres|ffffffff|rubber_a.png tri=60 hash=111724774664
+GEO B01|rust.tres|ffffffff|rust_a.png tri=360 hash=802342552478
+GEO B01|stripe_b.tres|e09429ff| tri=228 hash=469898032608
+GEO B01|wall_b.tres|ebbd7aff|panel_a.png tri=644 hash=1396917631198
+GEO B01|wall_c.tres|80c7b3ff|panel_a.png tri=168 hash=368678178064
+GEO B01|wall_dark.tres|5c6673ff|panel_a.png tri=380 hash=836649838359
+GEO B01|yellow.tres|ffffffff|yellow_a.png tri=1430 hash=3096674675156
+GEO B02|black.tres|242429ff|panel_a.png tri=2204 hash=4777212091888
+GEO B02|ceil.tres|c7d1dbff|ceiling_a.png tri=106 hash=228387166835
+GEO B02|dek_b.scn::StandardMaterial3D_11ewf|ffffffbf|crack_a.png tri=6 hash=13365714979
+GEO B02|dek_b.scn::StandardMaterial3D_6npmv|ffffffff|rustpatch_a.png tri=4 hash=10563286190
+GEO B02|dek_b.scn::StandardMaterial3D_bgjgw|526b7abf|streak_a.png tri=8 hash=17455273223
+GEO B02|dek_b.scn::StandardMaterial3D_d0ols|8c806b99|stain_a.png tri=4 hash=2591183558
+GEO B02|dek_b.scn::StandardMaterial3D_dg63m|d9b38cbf|streak_a.png tri=6 hash=9776571497
+GEO B02|dek_b.scn::StandardMaterial3D_lcmxi|80736680|streak_a.png tri=2 hash=3221440860
+GEO B02|dek_b.scn::StandardMaterial3D_nvgb3|0a1a24e6|stain_a.png tri=8 hash=22691194195
+GEO B02|dek_b.scn::StandardMaterial3D_q633s|ffffffff|peel_a.png tri=4 hash=6492691946
+GEO B02|dek_b.scn::StandardMaterial3D_sft7q|ffffffbf|dirt_a.png tri=16 hash=29566555196
+GEO B02|floor_b.tres|ffffffff|plate_a.png tri=106 hash=219933123375
+GEO B02|glass_dirty.tres|7394994d| tri=12 hash=22328921712
+GEO B02|grate.tres|ffffffff|grate_a.png tri=24 hash=55707658926
+GEO B02|hazard.tres|ffffffff|hazard_a.png tri=36 hash=65444203154
+GEO B02|lamp_cyan.tres|80f2d9ff| tri=24 hash=49655117718
+GEO B02|lamp_red.tres|ff1a0dff| tri=12 hash=28850329866
+GEO B02|lamp_warm.tres|ffbf66ff| tri=36 hash=85451133950
+GEO B02|led_a.tres|e6991aff| tri=120 hash=246335295250
+GEO B02|led_g.tres|1acc33ff| tri=324 hash=702416009094
+GEO B02|led_r.tres|e61a1aff| tri=72 hash=163599469914
+GEO B02|metal.tres|ffffffff|metal_a.png tri=982 hash=2094479595434
+GEO B02|metal_dark.tres|575c66ff|panel_a.png tri=1889 hash=3998243840366
+GEO B02|metal_light.tres|8c99a8ff|panel_a.png tri=526 hash=1089683037409
+GEO B02|paper.tres|bfb89eff| tri=48 hash=99433345878
+GEO B02|rubber.tres|ffffffff|rubber_a.png tri=24 hash=51759176362
+GEO B02|screen_a.tres|4d330dff| tri=36 hash=82355232680
+GEO B02|stripe_b.tres|e09429ff| tri=132 hash=288891295200
+GEO B02|wall_b.tres|ebbd7aff|panel_a.png tri=308 hash=651811408167
+GEO B02|wall_dark.tres|5c6673ff|panel_a.png tri=96 hash=215938393264
+GEO B02|yellow.tres|ffffffff|yellow_a.png tri=710 hash=1512121071753
+GEO B03|black.tres|242429ff|panel_a.png tri=3276 hash=6822683474817
+GEO B03|case.tres|1a1c1fff| tri=36 hash=91068795156
+GEO B03|ceil.tres|c7d1dbff|ceiling_a.png tri=584 hash=1244739057417
+GEO B03|cloth.tres|262b1fff| tri=36 hash=69988515487
+GEO B03|dek_b.scn::StandardMaterial3D_11ewf|ffffffbf|crack_a.png tri=12 hash=36137300872
+GEO B03|dek_b.scn::StandardMaterial3D_2uj4h|268066e6|streak_a.png tri=2 hash=5061015606
+GEO B03|dek_b.scn::StandardMaterial3D_6npmv|ffffffff|rustpatch_a.png tri=18 hash=40249309621
+GEO B03|dek_b.scn::StandardMaterial3D_6phcx|ffffffcc|streak_a.png tri=4 hash=8141946231
+GEO B03|dek_b.scn::StandardMaterial3D_8akax|80808099|stain_a.png tri=18 hash=32692605353
+GEO B03|dek_b.scn::StandardMaterial3D_axm5b|ffffffd9|crack_a.png tri=2 hash=2291638180
+GEO B03|dek_b.scn::StandardMaterial3D_bgjgw|526b7abf|streak_a.png tri=16 hash=31559467424
+GEO B03|dek_b.scn::StandardMaterial3D_d0ols|8c806b99|stain_a.png tri=16 hash=42569517790
+GEO B03|dek_b.scn::StandardMaterial3D_dg63m|d9b38cbf|streak_a.png tri=26 hash=46054146105
+GEO B03|dek_b.scn::StandardMaterial3D_lcmxi|80736680|streak_a.png tri=8 hash=19159553341
+GEO B03|dek_b.scn::StandardMaterial3D_nvgb3|0a1a24e6|stain_a.png tri=18 hash=41295832452
+GEO B03|dek_b.scn::StandardMaterial3D_q633s|ffffffff|peel_a.png tri=2 hash=593467536
+GEO B03|dek_b.scn::StandardMaterial3D_sft7q|ffffffbf|dirt_a.png tri=52 hash=118929490007
+GEO B03|dek_b.scn::StandardMaterial3D_wnffc|268c73d9|stain_a.png tri=14 hash=26027034273
+GEO B03|dek_b.scn::StandardMaterial3D_yaqm2|0a1a24eb|stain_a.png tri=4 hash=13050228188
+GEO B03|dek_b.scn::StandardMaterial3D_yjwc4|ffffffbf|peel_a.png tri=24 hash=52830770798
+GEO B03|floor_b.tres|ffffffff|plate_a.png tri=584 hash=1210719105045
+GEO B03|floor_wet.tres|8ca6b3ff|plate_a.png tri=72 hash=138743281036
+GEO B03|glass.tres|8cbfd129| tri=744 hash=1594835608560
+GEO B03|glass_dirty.tres|7394994d| tri=1512 hash=3204823931424
+GEO B03|hazard.tres|ffffffff|hazard_a.png tri=144 hash=313311909606
+GEO B03|lamp_cyan.tres|80f2d9ff| tri=108 hash=227102971120
+GEO B03|lamp_red.tres|ff1a0dff| tri=168 hash=371679470928
+GEO B03|led_a.tres|e6991aff| tri=228 hash=502603657014
+GEO B03|led_g.tres|1acc33ff| tri=516 hash=1098705359796
+GEO B03|led_r.tres|e61a1aff| tri=1084 hash=2272304494406
+GEO B03|liquid.tres|268c738c| tri=1160 hash=2550905857308
+GEO B03|metal.tres|ffffffff|metal_a.png tri=13022 hash=27893210006921
+GEO B03|metal_dark.tres|575c66ff|panel_a.png tri=8751 hash=18950673586581
+GEO B03|metal_light.tres|8c99a8ff|panel_a.png tri=1266 hash=2757209150129
+GEO B03|paper.tres|bfb89eff| tri=144 hash=287396622153
+GEO B03|pipe_p03.tres|ebb80fff| tri=776 hash=1724593080539
+GEO B03|rust.tres|ffffffff|rust_a.png tri=156 hash=316781508818
+GEO B03|screen_a.tres|4d330dff| tri=12 hash=23539537414
+GEO B03|screen_b.tres|0d264dff| tri=36 hash=81312298860
+GEO B03|screen_g.tres|1a4d26ff| tri=48 hash=98485581692
+GEO B03|stripe_b.tres|e09429ff| tri=288 hash=637972410654
+GEO B03|wall_b.tres|ebbd7aff|panel_a.png tri=840 hash=1782554962552
+GEO B03|wall_c.tres|80c7b3ff|panel_a.png tri=120 hash=269800193600
+GEO B03|wall_dark.tres|5c6673ff|panel_a.png tri=456 hash=969520412052
+GEO B03|yellow.tres|ffffffff|yellow_a.png tri=1832 hash=3976423671646
+GEO B04|black.tres|242429ff|panel_a.png tri=1596 hash=3387757407608
+GEO B04|case.tres|1a1c1fff| tri=12 hash=22741994863
+GEO B04|ceil.tres|c7d1dbff|ceiling_a.png tri=108 hash=224376271043
+GEO B04|cloth.tres|262b1fff| tri=36 hash=75602595808
+GEO B04|dek_b.scn::StandardMaterial3D_11ewf|ffffffbf|crack_a.png tri=8 hash=14797799034
+GEO B04|dek_b.scn::StandardMaterial3D_6npmv|ffffffff|rustpatch_a.png tri=4 hash=11225633930
+GEO B04|dek_b.scn::StandardMaterial3D_8akax|80808099|stain_a.png tri=10 hash=18031077742
+GEO B04|dek_b.scn::StandardMaterial3D_bgjgw|526b7abf|streak_a.png tri=4 hash=7944195637
+GEO B04|dek_b.scn::StandardMaterial3D_d0ols|8c806b99|stain_a.png tri=6 hash=12170629488
+GEO B04|dek_b.scn::StandardMaterial3D_dg63m|d9b38cbf|streak_a.png tri=10 hash=19743728301
+GEO B04|dek_b.scn::StandardMaterial3D_lcmxi|80736680|streak_a.png tri=2 hash=6678220775
+GEO B04|dek_b.scn::StandardMaterial3D_nvgb3|0a1a24e6|stain_a.png tri=2 hash=1579317736
+GEO B04|dek_b.scn::StandardMaterial3D_q633s|ffffffff|peel_a.png tri=4 hash=10738906734
+GEO B04|dek_b.scn::StandardMaterial3D_sft7q|ffffffbf|dirt_a.png tri=26 hash=61080524606
+GEO B04|dek_b.scn::StandardMaterial3D_yjwc4|ffffffbf|peel_a.png tri=10 hash=22462972570
+GEO B04|floor_b.tres|ffffffff|plate_a.png tri=108 hash=252264938526
+GEO B04|glass_dirty.tres|7394994d| tri=24 hash=44195321156
+GEO B04|hazard.tres|ffffffff|hazard_a.png tri=24 hash=51809592064
+GEO B04|lamp_warm.tres|ffbf66ff| tri=108 hash=229035129116
+GEO B04|led_a.tres|e6991aff| tri=60 hash=144283593890
+GEO B04|led_g.tres|1acc33ff| tri=96 hash=200465989018
+GEO B04|led_r.tres|e61a1aff| tri=84 hash=193693625036
+GEO B04|metal.tres|ffffffff|metal_a.png tri=3584 hash=7650828323971
+GEO B04|metal_dark.tres|575c66ff|panel_a.png tri=1908 hash=4138165561408
+GEO B04|metal_light.tres|8c99a8ff|panel_a.png tri=420 hash=901587278690
+GEO B04|paper.tres|bfb89eff| tri=108 hash=212344125372
+GEO B04|pipe_p03.tres|ebb80fff| tri=608 hash=1281376054352
+GEO B04|rubber.tres|ffffffff|rubber_a.png tri=12 hash=27615792190
+GEO B04|rust.tres|ffffffff|rust_a.png tri=144 hash=284494573335
+GEO B04|screen_b.tres|0d264dff| tri=12 hash=29248416126
+GEO B04|stripe_b.tres|e09429ff| tri=132 hash=276510949474
+GEO B04|wall_b.tres|ebbd7aff|panel_a.png tri=354 hash=778959686928
+GEO B04|wall_dark.tres|5c6673ff|panel_a.png tri=180 hash=388059020954
+GEO B04|wood.tres|38261aff| tri=12 hash=22938084444
+GEO B04|yellow.tres|ffffffff|yellow_a.png tri=1424 hash=3062625254800
+GEO B05|black.tres|242429ff|panel_a.png tri=1656 hash=3607319721576
+GEO B05|ceil.tres|c7d1dbff|ceiling_a.png tri=142 hash=304138013364
+GEO B05|concrete.tres|f2f7ffff|concrete_a.png tri=4 hash=9842948242
+GEO B05|dek_b.scn::StandardMaterial3D_11ewf|ffffffbf|crack_a.png tri=12 hash=22739907332
+GEO B05|dek_b.scn::StandardMaterial3D_6npmv|ffffffff|rustpatch_a.png tri=4 hash=13585524496
+GEO B05|dek_b.scn::StandardMaterial3D_6phcx|ffffffcc|streak_a.png tri=2 hash=8106540589
+GEO B05|dek_b.scn::StandardMaterial3D_6wsov|ffffffcc|streak_a.png tri=4 hash=5543402278
+GEO B05|dek_b.scn::StandardMaterial3D_8akax|80808099|stain_a.png tri=6 hash=20379890779
+GEO B05|dek_b.scn::StandardMaterial3D_b3rgd|ffffff80|peel_a.png tri=2 hash=4174837596
+GEO B05|dek_b.scn::StandardMaterial3D_bgjgw|526b7abf|streak_a.png tri=6 hash=9489126775
+GEO B05|dek_b.scn::StandardMaterial3D_d0ols|8c806b99|stain_a.png tri=8 hash=15389640546
+GEO B05|dek_b.scn::StandardMaterial3D_dg63m|d9b38cbf|streak_a.png tri=14 hash=29665708743
+GEO B05|dek_b.scn::StandardMaterial3D_lcmxi|80736680|streak_a.png tri=8 hash=15227243030
+GEO B05|dek_b.scn::StandardMaterial3D_nvgb3|0a1a24e6|stain_a.png tri=10 hash=21511729907
+GEO B05|dek_b.scn::StandardMaterial3D_q633s|ffffffff|peel_a.png tri=4 hash=9942144363
+GEO B05|dek_b.scn::StandardMaterial3D_sft7q|ffffffbf|dirt_a.png tri=26 hash=58707174899
+GEO B05|dek_b.scn::StandardMaterial3D_tdo6m|ffffffcc|streak_a.png tri=2 hash=3520299157
+GEO B05|dek_b.scn::StandardMaterial3D_yjwc4|ffffffbf|peel_a.png tri=6 hash=8535705628
+GEO B05|floor_b.tres|ffffffff|plate_a.png tri=138 hash=306183139425
+GEO B05|glass_dirty.tres|7394994d| tri=24 hash=44425111626
+GEO B05|hazard.tres|ffffffff|hazard_a.png tri=36 hash=80403298596
+GEO B05|lamp_red.tres|ff1a0dff| tri=24 hash=37771540016
+GEO B05|lamp_warm.tres|ffbf66ff| tri=144 hash=304706102223
+GEO B05|led_a.tres|e6991aff| tri=24 hash=63840898714
+GEO B05|led_g.tres|1acc33ff| tri=24 hash=62754622514
+GEO B05|led_r.tres|e61a1aff| tri=48 hash=112985876594
+GEO B05|metal.tres|ffffffff|metal_a.png tri=3086 hash=6614287125714
+GEO B05|metal_dark.tres|575c66ff|panel_a.png tri=2984 hash=6455135644687
+GEO B05|metal_light.tres|8c99a8ff|panel_a.png tri=828 hash=1723878721235
+GEO B05|paper.tres|bfb89eff| tri=144 hash=278037786306
+GEO B05|pipe_p03.tres|ebb80fff| tri=608 hash=1320635975428
+GEO B05|rust.tres|ffffffff|rust_a.png tri=336 hash=718338394300
+GEO B05|stripe_b.tres|e09429ff| tri=168 hash=383519539350
+GEO B05|wall_b.tres|ebbd7aff|panel_a.png tri=328 hash=722873202651
+GEO B05|wall_dark.tres|5c6673ff|panel_a.png tri=222 hash=452009488716
+GEO B05|yellow.tres|ffffffff|yellow_a.png tri=1856 hash=4002584900485
+GEO B06T|black.tres|242429ff|panel_a.png tri=60 hash=119729908710
+GEO B06T|ceil.tres|c7d1dbff|ceiling_a.png tri=44 hash=109178827736
+GEO B06T|dek_b.scn::StandardMaterial3D_11ewf|ffffffbf|crack_a.png tri=2 hash=4161304690
+GEO B06T|dek_b.scn::StandardMaterial3D_4s5nt|331a14e6|stain_a.png tri=2 hash=6747171516
+GEO B06T|dek_b.scn::StandardMaterial3D_8akax|80808099|stain_a.png tri=2 hash=6660551536
+GEO B06T|dek_b.scn::StandardMaterial3D_b3rgd|ffffff80|peel_a.png tri=2 hash=2282625763
+GEO B06T|dek_b.scn::StandardMaterial3D_bgjgw|526b7abf|streak_a.png tri=2 hash=4499964635
+GEO B06T|dek_b.scn::StandardMaterial3D_d0ols|8c806b99|stain_a.png tri=2 hash=4372640806
+GEO B06T|dek_b.scn::StandardMaterial3D_dg63m|d9b38cbf|streak_a.png tri=6 hash=13131453401
+GEO B06T|dek_b.scn::StandardMaterial3D_lcmxi|80736680|streak_a.png tri=2 hash=6496584602
+GEO B06T|dek_b.scn::StandardMaterial3D_nvgb3|0a1a24e6|stain_a.png tri=2 hash=1923002793
+GEO B06T|dek_b.scn::StandardMaterial3D_sft7q|ffffffbf|dirt_a.png tri=12 hash=28120176880
+GEO B06T|dek_b.scn::StandardMaterial3D_yjwc4|ffffffbf|peel_a.png tri=2 hash=1231622263
+GEO B06T|floor_b.tres|ffffffff|plate_a.png tri=44 hash=108002022430
+GEO B06T|hazard.tres|ffffffff|hazard_a.png tri=12 hash=29010876356
+GEO B06T|lamp_red.tres|ff1a0dff| tri=12 hash=27529697370
+GEO B06T|metal.tres|ffffffff|metal_a.png tri=26 hash=61669201596
+GEO B06T|metal_dark.tres|575c66ff|panel_a.png tri=252 hash=499527650494
+GEO B06T|metal_light.tres|8c99a8ff|panel_a.png tri=6 hash=13456242897
+GEO B06T|paper.tres|bfb89eff| tri=12 hash=31639566912
+GEO B06T|stripe_b.tres|e09429ff| tri=96 hash=215160305372
+GEO B06T|wall_b.tres|ebbd7aff|panel_a.png tri=172 hash=397375233827
+GEO B06|black.tres|242429ff|panel_a.png tri=168 hash=396112868592
+GEO B06|ceil.tres|c7d1dbff|ceiling_a.png tri=146 hash=307756450417
+GEO B06|concrete.tres|f2f7ffff|concrete_a.png tri=4 hash=8664617042
+GEO B06|dek_b.scn::StandardMaterial3D_11ewf|ffffffbf|crack_a.png tri=6 hash=11451925673
+GEO B06|dek_b.scn::StandardMaterial3D_6npmv|ffffffff|rustpatch_a.png tri=2 hash=1199899474
+GEO B06|dek_b.scn::StandardMaterial3D_8akax|80808099|stain_a.png tri=8 hash=15096660526
+GEO B06|dek_b.scn::StandardMaterial3D_bgjgw|526b7abf|streak_a.png tri=6 hash=13082216247
+GEO B06|dek_b.scn::StandardMaterial3D_d0ols|8c806b99|stain_a.png tri=8 hash=15264912221
+GEO B06|dek_b.scn::StandardMaterial3D_dg63m|d9b38cbf|streak_a.png tri=14 hash=29980879514
+GEO B06|dek_b.scn::StandardMaterial3D_dv3uj|807366e6|streak_a.png tri=12 hash=21276816914
+GEO B06|dek_b.scn::StandardMaterial3D_hj47q|4d1f1acc|stain_a.png tri=2 hash=3851508646
+GEO B06|dek_b.scn::StandardMaterial3D_lcmxi|80736680|streak_a.png tri=4 hash=5516732506
+GEO B06|dek_b.scn::StandardMaterial3D_nvgb3|0a1a24e6|stain_a.png tri=8 hash=18980513535
+GEO B06|dek_b.scn::StandardMaterial3D_sft7q|ffffffbf|dirt_a.png tri=22 hash=45216330347
+GEO B06|dek_b.scn::StandardMaterial3D_yjwc4|ffffffbf|peel_a.png tri=12 hash=22985588997
+GEO B06|floor_b.tres|ffffffff|plate_a.png tri=142 hash=328770903165
+GEO B06|glass.tres|8cbfd129| tri=12 hash=31946332222
+GEO B06|glass_dirty.tres|7394994d| tri=228 hash=508873056886
+GEO B06|hazard.tres|ffffffff|hazard_a.png tri=24 hash=56275817846
+GEO B06|lamp_red.tres|ff1a0dff| tri=168 hash=368962987956
+GEO B06|metal.tres|ffffffff|metal_a.png tri=3002 hash=6452656066330
+GEO B06|metal_dark.tres|575c66ff|panel_a.png tri=2652 hash=5738231455804
+GEO B06|metal_light.tres|8c99a8ff|panel_a.png tri=414 hash=876570445447
+GEO B06|paper.tres|bfb89eff| tri=36 hash=77662840672
+GEO B06|rust.tres|ffffffff|rust_a.png tri=72 hash=159549061633
+GEO B06|stripe_b.tres|e09429ff| tri=144 hash=322118096354
+GEO B06|wall_b.tres|ebbd7aff|panel_a.png tri=378 hash=829540996299
+GEO B06|wall_dark.tres|5c6673ff|panel_a.png tri=108 hash=240003467170
+GEO B06|yellow.tres|ffffffff|yellow_a.png tri=84 hash=155616732637
+GEO BC|black.tres|242429ff|panel_a.png tri=1500 hash=3144684867692
+GEO BC|ceil.tres|c7d1dbff|ceiling_a.png tri=64 hash=129234708640
+GEO BC|concrete.tres|f2f7ffff|concrete_a.png tri=64 hash=130952506016
+GEO BC|dek_b.scn::StandardMaterial3D_6phcx|ffffffcc|streak_a.png tri=2 hash=5422122605
+GEO BC|glass.tres|8cbfd129| tri=12 hash=27950594022
+GEO BC|glass_dirty.tres|7394994d| tri=12 hash=23309034356
+GEO BC|grate.tres|ffffffff|grate_a.png tri=72 hash=162113955070
+GEO BC|lamp_cyan.tres|80f2d9ff| tri=12 hash=26333566116
+GEO BC|lamp_warm.tres|ffbf66ff| tri=324 hash=720840937087
+GEO BC|led_a.tres|e6991aff| tri=12 hash=20197927252
+GEO BC|led_g.tres|1acc33ff| tri=24 hash=42367397948
+GEO BC|led_r.tres|e61a1aff| tri=24 hash=39975240390
+GEO BC|metal.tres|ffffffff|metal_a.png tri=6960 hash=15061344141124
+GEO BC|metal_dark.tres|575c66ff|panel_a.png tri=1062 hash=2330605479398
+GEO BC|metal_light.tres|8c99a8ff|panel_a.png tri=486 hash=1075269533461
+GEO BC|paper.tres|bfb89eff| tri=12 hash=29295902689
+GEO BC|pipe_p03.tres|ebb80fff| tri=1656 hash=3633841212944
+GEO BC|poros_tangga.scn::StandardMaterial3D_11ewf|ffffffbf|crack_a.png tri=6 hash=13267360255
+GEO BC|poros_tangga.scn::StandardMaterial3D_6npmv|ffffffff|rustpatch_a.png tri=2 hash=3238450411
+GEO BC|poros_tangga.scn::StandardMaterial3D_8akax|80808099|stain_a.png tri=4 hash=3690503670
+GEO BC|poros_tangga.scn::StandardMaterial3D_a6l2l|1a3340e6|stain_a.png tri=2 hash=5894313858
+GEO BC|poros_tangga.scn::StandardMaterial3D_bgjgw|526b7abf|streak_a.png tri=8 hash=23413903734
+GEO BC|poros_tangga.scn::StandardMaterial3D_d0ols|8c806b99|stain_a.png tri=2 hash=6630047101
+GEO BC|poros_tangga.scn::StandardMaterial3D_dg63m|d9b38cbf|streak_a.png tri=2 hash=7722611486
+GEO BC|poros_tangga.scn::StandardMaterial3D_l110y|66b3cce6|streak_a.png tri=2 hash=1435801162
+GEO BC|poros_tangga.scn::StandardMaterial3D_lcmxi|80736680|streak_a.png tri=4 hash=9102166975
+GEO BC|poros_tangga.scn::StandardMaterial3D_nvgb3|0a1a24e6|stain_a.png tri=2 hash=3965016785
+GEO BC|poros_tangga.scn::StandardMaterial3D_q633s|ffffffff|peel_a.png tri=2 hash=3765386315
+GEO BC|poros_tangga.scn::StandardMaterial3D_sft7q|ffffffbf|dirt_a.png tri=12 hash=27897806864
+GEO BC|poros_tangga.scn::StandardMaterial3D_yjwc4|ffffffbf|peel_a.png tri=4 hash=9950198536
+GEO BC|stripe_a.tres|9eccfaff| tri=120 hash=242231304072
+GEO BC|wall_dark.tres|5c6673ff|panel_a.png tri=450 hash=944351249306
+GEO BC|yellow.tres|ffffffff|yellow_a.png tri=1600 hash=3427931889924
+GEO lain|black.tres|242429ff|panel_a.png tri=204 hash=424957834444
+GEO lain|ceil.tres|c7d1dbff|ceiling_a.png tri=66 hash=119504598295
+GEO lain|concrete.tres|f2f7ffff|concrete_a.png tri=66 hash=135284129439
+GEO lain|grate.tres|ffffffff|grate_a.png tri=48 hash=111849431964
+GEO lain|lamp_w.tres|e6f2ffff| tri=12 hash=30394118276
+GEO lain|lamp_warm.tres|ffbf66ff| tri=360 hash=766730198664
+GEO lain|led_a.tres|e6991aff| tri=36 hash=81313719070
+GEO lain|led_g.tres|1acc33ff| tri=24 hash=42146129380
+GEO lain|metal.tres|ffffffff|metal_a.png tri=7452 hash=16108003717884
+GEO lain|metal_dark.tres|575c66ff|panel_a.png tri=1188 hash=2543468779806
+GEO lain|metal_light.tres|8c99a8ff|panel_a.png tri=584 hash=1208992659172
+GEO lain|paper.tres|bfb89eff| tri=12 hash=28974323833
+GEO lain|poros_tangga.scn::StandardMaterial3D_11ewf|ffffffbf|crack_a.png tri=4 hash=8848805202
+GEO lain|poros_tangga.scn::StandardMaterial3D_6npmv|ffffffff|rustpatch_a.png tri=4 hash=12553055256
+GEO lain|poros_tangga.scn::StandardMaterial3D_6phcx|ffffffcc|streak_a.png tri=2 hash=3759199875
+GEO lain|poros_tangga.scn::StandardMaterial3D_8akax|80808099|stain_a.png tri=4 hash=4708268120
+GEO lain|poros_tangga.scn::StandardMaterial3D_b3rgd|ffffff80|peel_a.png tri=2 hash=4897851153
+GEO lain|poros_tangga.scn::StandardMaterial3D_bgjgw|526b7abf|streak_a.png tri=6 hash=11332942438
+GEO lain|poros_tangga.scn::StandardMaterial3D_d0ols|8c806b99|stain_a.png tri=2 hash=3014229090
+GEO lain|poros_tangga.scn::StandardMaterial3D_dg63m|d9b38cbf|streak_a.png tri=8 hash=17251539370
+GEO lain|poros_tangga.scn::StandardMaterial3D_gipx6|807366b3|stain_a.png tri=2 hash=6885695357
+GEO lain|poros_tangga.scn::StandardMaterial3D_lcmxi|80736680|streak_a.png tri=2 hash=7229598002
+GEO lain|poros_tangga.scn::StandardMaterial3D_nvgb3|0a1a24e6|stain_a.png tri=2 hash=5463468671
+GEO lain|poros_tangga.scn::StandardMaterial3D_q633s|ffffffff|peel_a.png tri=2 hash=3355415485
+GEO lain|poros_tangga.scn::StandardMaterial3D_sft7q|ffffffbf|dirt_a.png tri=18 hash=35391854049
+GEO lain|poros_tangga.scn::StandardMaterial3D_yjwc4|ffffffbf|peel_a.png tri=4 hash=6469598592
+GEO lain|stripe_a.tres|9eccfaff| tri=120 hash=292089747732
+GEO lain|wall_dark.tres|5c6673ff|panel_a.png tri=520 hash=1112581871671
+GEO lain|yellow.tres|ffffffff|yellow_a.png tri=1952 hash=4234738449473
+NODE /root/StasiunNadir/DekB/B01_BENGKEL/MECH_DUDUKAN_MODUL (20.5, -6.0, 18.85)
+NODE /root/StasiunNadir/DekB/B01_BENGKEL/MECH_DUDUKAN_RODA (18.4, -6.0, 18.85)
+NODE /root/StasiunNadir/DekB/B01_BENGKEL/MECH_PEMUKUL_K2_B01 (10.35, -4.5, 10.0)
+NODE /root/StasiunNadir/DekB/B01_BENGKEL/MECH_SAKELAR_K2 (22.3, -4.75, 9.7)
+NODE /root/StasiunNadir/DekB/B02_DISTRIBUSI_DAYA/MECH_PANEL_B02 (2.2, -3.55, 11.07)
+NODE /root/StasiunNadir/DekB/B02_DISTRIBUSI_DAYA/MECH_PINTU_LAB (0.5, -6.0, 14.0)
+NODE /root/StasiunNadir/DekB/B02_DISTRIBUSI_DAYA/MECH_SOKET_B02 (2.2, -4.85, 11.62)
+NODE /root/StasiunNadir/DekB/B03_LABORATORIUM/MECH_DUDUKAN_KARTU (-2.28, -4.86, 10.72)
+NODE /root/StasiunNadir/DekB/B03_LABORATORIUM/MECH_LAMPU_KERJA_B03 (0.0, 0.0, 0.0)
+NODE /root/StasiunNadir/DekB/B03_LABORATORIUM/MECH_PEREKAM_KACA (-21.6, -4.62, 18.0)
+NODE /root/StasiunNadir/DekB/B03_LABORATORIUM/MECH_PEREKAM_MOTOR (-2.5, -4.88, 10.76)
+NODE /root/StasiunNadir/DekB/B03_LABORATORIUM/MECH_PEREKAM_TANGKI (-11.0, -5.25, 9.86)
+NODE /root/StasiunNadir/DekB/B03_LABORATORIUM/MECH_PINTU_B04 (-17.8, -6.0, 5.7)
+NODE /root/StasiunNadir/DekB/B03_LABORATORIUM/MECH_SEKAT_LAB (-13.0, -6.0, 13.7)
+NODE /root/StasiunNadir/DekB/B04_ARSIP/MECH_BRANKAS (0.0, 0.0, 0.0)
+NODE /root/StasiunNadir/DekB/B04_ARSIP/MECH_DUDUKAN_KOPER (-16.5, -4.98, -2.2)
+NODE /root/StasiunNadir/DekB/B04_ARSIP/MECH_JAM_B04 (-17.7, -4.54, -1.62)
+NODE /root/StasiunNadir/DekB/B04_ARSIP/MECH_KUNCI_KOPER (-16.5, -4.98, -2.2)
+NODE /root/StasiunNadir/DekB/B04_ARSIP/MECH_PEMBACA_KARTU (-18.9, -4.6, -1.62)
+NODE /root/StasiunNadir/DekB/B04_ARSIP/MECH_PINTU_GUDANG (-22.1, -6.0, 2.8)
+NODE /root/StasiunNadir/DekB/B05_GUDANG_AKTUATOR/MECH_DUDUKAN_AKTUATOR (-26.2, -6.0, 3.7)
+NODE /root/StasiunNadir/DekB/B05_GUDANG_AKTUATOR/MECH_PINTU_BC (-28.0, -6.0, 5.7)
+LAMPU DekB omni=40 spot=3
+LAMPU PorosTangga omni=13 spot=0

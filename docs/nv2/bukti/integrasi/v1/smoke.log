@@ -1,0 +1,54 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+  ok   level terpasang
+  ok   pemain terdaftar
+marker: 29  interaktif: 33  makhluk: 9
+  ok   29 marker terbaca
+  ok   interaktif sekat_simpang
+  ok   interaktif sekat_kontrol
+  ok   interaktif panel_dok
+  ok   interaktif panel_kontrol
+  ok   interaktif panel_daya
+  ok   interaktif terminal
+  ok   interaktif brankas
+  ok   interaktif tuas_gudang
+  ok   interaktif katup
+  ok   interaktif pompa
+  ok   interaktif soket
+  ok   interaktif tuas
+  ok   interaktif palka
+  ok   biasa_a03s dekat navmesh (0.27 m) di (1.7, 0.0, 17.5)
+  ok   biasa_a05 dekat navmesh (0.25 m) di (14.0, 0.0, 5.5)
+  ok   pend_b01 dekat navmesh (0.25 m) di (12.0, -6.0, 17.0)
+  ok   pend_b01b dekat navmesh (0.25 m) di (20.0, -6.0, 12.0)
+  ok   cepat_lab dekat navmesh (0.25 m) di (-20.0, -6.0, 14.2)
+  ok   biasa_b05 dekat navmesh (0.25 m) di (-27.0, -6.0, 1.5)
+  ok   biasa_c03 dekat navmesh (0.30 m) di (15.4, -14.0, 6.0)
+  ok   cepat_c03 dekat navmesh (0.30 m) di (27.0, -14.0, 18.0)
+  ok   tank dekat navmesh (0.25 m) di (-27.4, -6.0, 18.8)
+  ok   jalur navmesh TitikMulai -> SimpangSerangan (23 titik)
+  ok   jalur navmesh TitikMulai -> PanelKontrol (27 titik)
+  ok   jalur navmesh TitikMulai -> ModulDaya (54 titik)
+  ok   jalur navmesh TitikMulai -> PanelDaya (68 titik)
+  ok   kond 3: jalur TitikMulai -> TuasPeluncuran (54 titik, akhir 11.7 m dari target)
+  ok   kond 3: jalur TitikMulai -> SoketAktuator (50 titik, akhir 11.7 m dari target)
+  ok   kond 3: jalur TitikMulai -> Palka (49 titik, akhir 8.3 m dari target)
+  ok   kond 3: jalur TitikMulai -> KapalSelam (48 titik, akhir 9.8 m dari target)
+  ok   kond 3: jalur TitikMulai -> Pompa (140 titik, akhir 1.0 m dari target)
+  ok   kond 4: jalur TitikMulai -> TuasPeluncuran (160 titik, akhir 1.0 m dari target)
+  ok   kond 4: jalur TitikMulai -> SoketAktuator (159 titik, akhir 0.8 m dari target)
+  ok   kond 4: jalur TitikMulai -> Palka (155 titik, akhir 0.3 m dari target)
+  ok   kond 4: jalur TitikMulai -> KapalSelam (158 titik, akhir 1.4 m dari target)
+  ok   kond 4: jalur TitikMulai -> Pompa (140 titik, akhir 1.0 m dari target)
+  ok   jalur Kisi inspeksi -> Pompa
+  ok   jalur Tank_Jalur -> Palka hanggar
+== hasil: LULUS
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+exit 0
