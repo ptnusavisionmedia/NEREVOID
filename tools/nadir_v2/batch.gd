@@ -134,7 +134,7 @@ static func _own_rec(n: Node, deck: Node) -> void:
 
 # ---------------------------------------------------------------- koleksi
 static func _eligible(mi: MeshInstance3D) -> bool:
-	if not mi.visible or mi.mesh == null or not (mi.mesh is PrimitiveMesh):
+	if not mi.visible or mi.mesh == null or not (mi.mesh is PrimitiveMesh or mi.has_meta("gabung")):
 		return false
 	var m := mi.material_override
 	if m == null or not (m is BaseMaterial3D):

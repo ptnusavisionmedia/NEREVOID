@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/p_cat_a.png" id="1_tuty3"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/p_cat_n.png" id="2_rn1qd"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/p_cat_r.png" id="3_ofikt"]
+
+[resource]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_tuty3")
+metallic = 0.25
+roughness_texture = ExtResource("3_ofikt")
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_rn1qd")
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

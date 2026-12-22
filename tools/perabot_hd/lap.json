@@ -1,0 +1,755 @@
+{
+ "barrel": {
+  "tri": 1816,
+  "tri_sebelum_dekimasi": 1816,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.31,
+   -0.0,
+   -0.31
+  ],
+  "ukuran": [
+   0.62,
+   0.94,
+   0.62
+  ]
+ },
+ "bunk_stool": {
+  "tri": 2308,
+  "tri_sebelum_dekimasi": 2308,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.22,
+   -0.0,
+   -0.22
+  ],
+  "ukuran": [
+   0.44,
+   0.48,
+   0.45
+  ]
+ },
+ "cabinet_power": {
+  "tri": 3280,
+  "tri_sebelum_dekimasi": 3280,
+  "mesh": [
+   "bake",
+   "glass",
+   "led_a",
+   "led_g",
+   "led_r"
+  ],
+  "bawah": [
+   -0.5,
+   -0.0,
+   -0.25
+  ],
+  "ukuran": [
+   1.0,
+   2.6,
+   0.6
+  ]
+ },
+ "cart": {
+  "tri": 6644,
+  "tri_sebelum_dekimasi": 6644,
+  "mesh": [
+   "bake",
+   "glass"
+  ],
+  "bawah": [
+   -0.59,
+   0.0,
+   -0.36
+  ],
+  "ukuran": [
+   1.17,
+   1.3,
+   0.72
+  ]
+ },
+ "case_hard": {
+  "tri": 725,
+  "tri_sebelum_dekimasi": 725,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.31,
+   0.0,
+   -0.22
+  ],
+  "ukuran": [
+   0.63,
+   0.28,
+   0.5
+  ]
+ },
+ "chair": {
+  "tri": 3216,
+  "tri_sebelum_dekimasi": 3216,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.3,
+   0.0,
+   -0.32
+  ],
+  "ukuran": [
+   0.6,
+   1.06,
+   0.56
+  ]
+ },
+ "console_seg": {
+  "tri": 5173,
+  "tri_sebelum_dekimasi": 5173,
+  "mesh": [
+   "bake",
+   "glass",
+   "led_a",
+   "led_g",
+   "led_r"
+  ],
+  "bawah": [
+   -0.82,
+   -0.0,
+   -0.37
+  ],
+  "ukuran": [
+   1.64,
+   1.42,
+   0.83
+  ]
+ },
+ "crate_l": {
+  "tri": 3048,
+  "tri_sebelum_dekimasi": 3048,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -1.23,
+   0.0,
+   -0.81
+  ],
+  "ukuran": [
+   2.46,
+   1.6,
+   1.63
+  ]
+ },
+ "crate_m": {
+  "tri": 2473,
+  "tri_sebelum_dekimasi": 2473,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.82,
+   -0.0,
+   -0.62
+  ],
+  "ukuran": [
+   1.64,
+   1.22,
+   1.25
+  ]
+ },
+ "crate_s": {
+  "tri": 2427,
+  "tri_sebelum_dekimasi": 2427,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.54,
+   -0.0,
+   -0.51
+  ],
+  "ukuran": [
+   1.07,
+   1.01,
+   1.02
+  ]
+ },
+ "debris_pile": {
+  "tri": 10662,
+  "tri_sebelum_dekimasi": 10662,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.72,
+   -0.18,
+   -0.53
+  ],
+  "ukuran": [
+   1.36,
+   0.94,
+   1.08
+  ]
+ },
+ "desk_guard": {
+  "tri": 3702,
+  "tri_sebelum_dekimasi": 3702,
+  "mesh": [
+   "bake",
+   "lamp_warm",
+   "led_g",
+   "led_r",
+   "screen_g"
+  ],
+  "bawah": [
+   -1.1,
+   -0.0,
+   -0.4
+  ],
+  "ukuran": [
+   2.2,
+   1.42,
+   0.8
+  ]
+ },
+ "diving_suit": {
+  "tri": 15104,
+  "tri_sebelum_dekimasi": 15104,
+  "mesh": [
+   "bake",
+   "glass_dirty"
+  ],
+  "bawah": [
+   -0.48,
+   -0.0,
+   -0.35
+  ],
+  "ukuran": [
+   0.96,
+   1.98,
+   0.64
+  ]
+ },
+ "fire_ext": {
+  "tri": 1653,
+  "tri_sebelum_dekimasi": 1653,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.1,
+   0.05,
+   -0.0
+  ],
+  "ukuran": [
+   0.19,
+   0.6,
+   0.2
+  ]
+ },
+ "ladder_wall": {
+  "tri": 4900,
+  "tri_sebelum_dekimasi": 5804,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.25,
+   -0.01,
+   -0.03
+  ],
+  "ukuran": [
+   0.5,
+   2.01,
+   0.07
+  ]
+ },
+ "lamp_cage": {
+  "tri": 1268,
+  "tri_sebelum_dekimasi": 1268,
+  "mesh": [
+   "bake",
+   "lamp_warm"
+  ],
+  "bawah": [
+   -0.1,
+   -0.15,
+   -0.04
+  ],
+  "ukuran": [
+   0.2,
+   0.24,
+   0.31
+  ]
+ },
+ "lamp_cage_red": {
+  "tri": 1268,
+  "tri_sebelum_dekimasi": 1268,
+  "mesh": [
+   "bake",
+   "lamp_red"
+  ],
+  "bawah": [
+   -0.1,
+   -0.15,
+   -0.04
+  ],
+  "ukuran": [
+   0.2,
+   0.24,
+   0.31
+  ]
+ },
+ "lamp_strip": {
+  "tri": 884,
+  "tri_sebelum_dekimasi": 884,
+  "mesh": [
+   "bake",
+   "lamp_w"
+  ],
+  "bawah": [
+   -1.03,
+   -0.13,
+   -0.1
+  ],
+  "ukuran": [
+   2.05,
+   0.23,
+   0.2
+  ]
+ },
+ "lamp_strip_cyan": {
+  "tri": 884,
+  "tri_sebelum_dekimasi": 884,
+  "mesh": [
+   "bake",
+   "lamp_cyan"
+  ],
+  "bawah": [
+   -1.03,
+   -0.13,
+   -0.1
+  ],
+  "ukuran": [
+   2.05,
+   0.23,
+   0.2
+  ]
+ },
+ "lamp_strip_red": {
+  "tri": 884,
+  "tri_sebelum_dekimasi": 884,
+  "mesh": [
+   "bake",
+   "lamp_red"
+  ],
+  "bawah": [
+   -1.03,
+   -0.13,
+   -0.1
+  ],
+  "ukuran": [
+   2.05,
+   0.23,
+   0.2
+  ]
+ },
+ "lamp_strip_warm": {
+  "tri": 884,
+  "tri_sebelum_dekimasi": 884,
+  "mesh": [
+   "bake",
+   "lamp_warm"
+  ],
+  "bawah": [
+   -1.03,
+   -0.13,
+   -0.1
+  ],
+  "ukuran": [
+   2.05,
+   0.23,
+   0.2
+  ]
+ },
+ "locker_row": {
+  "tri": 3269,
+  "tri_sebelum_dekimasi": 3269,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.77,
+   -0.0,
+   -0.27
+  ],
+  "ukuran": [
+   1.54,
+   1.96,
+   0.98
+  ]
+ },
+ "med_box": {
+  "tri": 1096,
+  "tri_sebelum_dekimasi": 1096,
+  "mesh": [
+   "bake",
+   "glass",
+   "glass_dirty"
+  ],
+  "bawah": [
+   -0.21,
+   -0.15,
+   -0.01
+  ],
+  "ukuran": [
+   0.41,
+   0.31,
+   0.14
+  ]
+ },
+ "motor_block": {
+  "tri": 8655,
+  "tri_sebelum_dekimasi": 8655,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -2.6,
+   0.79,
+   -0.58
+  ],
+  "ukuran": [
+   5.21,
+   2.51,
+   1.07
+  ]
+ },
+ "nv2_shards": {
+  "tri": 284,
+  "tri_sebelum_dekimasi": 284,
+  "mesh": [
+   "glass_dirty"
+  ],
+  "bawah": [
+   -0.61,
+   -0.0,
+   -0.67
+  ],
+  "ukuran": [
+   1.31,
+   0.01,
+   1.26
+  ]
+ },
+ "pump_main": {
+  "tri": 13432,
+  "tri_sebelum_dekimasi": 33289,
+  "mesh": [
+   "bake",
+   "glass",
+   "led_a",
+   "led_g",
+   "led_r"
+  ],
+  "bawah": [
+   -5.57,
+   -0.05,
+   -2.19
+  ],
+  "ukuran": [
+   11.14,
+   6.96,
+   7.26
+  ]
+ },
+ "rack_equip": {
+  "tri": 7004,
+  "tri_sebelum_dekimasi": 7004,
+  "mesh": [
+   "bake",
+   "glass",
+   "lamp_cyan",
+   "led_a",
+   "led_g",
+   "screen_g"
+  ],
+  "bawah": [
+   -0.35,
+   -0.0,
+   -0.34
+  ],
+  "ukuran": [
+   0.71,
+   2.45,
+   0.78
+  ]
+ },
+ "radio_charger": {
+  "tri": 3006,
+  "tri_sebelum_dekimasi": 3006,
+  "mesh": [
+   "bake",
+   "led_g",
+   "led_r",
+   "screen_g"
+  ],
+  "bawah": [
+   -0.65,
+   -0.03,
+   -0.01
+  ],
+  "ukuran": [
+   1.3,
+   0.44,
+   0.22
+  ]
+ },
+ "safe_body": {
+  "tri": 4403,
+  "tri_sebelum_dekimasi": 4403,
+  "mesh": [
+   "bake",
+   "glass_dirty",
+   "lamp_warm"
+  ],
+  "bawah": [
+   -1.02,
+   -0.0,
+   -0.45
+  ],
+  "ukuran": [
+   2.04,
+   2.21,
+   0.9
+  ]
+ },
+ "safe_door_closed": {
+  "tri": 3243,
+  "tri_sebelum_dekimasi": 3243,
+  "mesh": [
+   "bake",
+   "led_r"
+  ],
+  "bawah": [
+   -0.95,
+   0.1,
+   0.43
+  ],
+  "ukuran": [
+   1.89,
+   2.0,
+   0.25
+  ]
+ },
+ "safe_door_open": {
+  "tri": 3391,
+  "tri_sebelum_dekimasi": 3391,
+  "mesh": [
+   "bake",
+   "led_g"
+  ],
+  "bawah": [
+   -1.43,
+   0.1,
+   0.44
+  ],
+  "ukuran": [
+   0.55,
+   2.0,
+   1.83
+  ]
+ },
+ "shards": {
+  "tri": 320,
+  "tri_sebelum_dekimasi": 320,
+  "mesh": [
+   "glass_dirty"
+  ],
+  "bawah": [
+   -0.77,
+   -0.01,
+   -0.75
+  ],
+  "ukuran": [
+   1.5,
+   0.02,
+   1.23
+  ]
+ },
+ "shelf_unit": {
+  "tri": 7885,
+  "tri_sebelum_dekimasi": 7885,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -1.01,
+   0.0,
+   -0.32
+  ],
+  "ukuran": [
+   2.02,
+   2.33,
+   0.63
+  ]
+ },
+ "tank_l": {
+  "tri": 7623,
+  "tri_sebelum_dekimasi": 7623,
+  "mesh": [
+   "bake",
+   "glass",
+   "led_a",
+   "led_g",
+   "liquid"
+  ],
+  "bawah": [
+   -2.25,
+   -0.0,
+   -2.25
+  ],
+  "ukuran": [
+   4.5,
+   4.6,
+   4.65
+  ]
+ },
+ "tank_l_broken": {
+  "tri": 8883,
+  "tri_sebelum_dekimasi": 8883,
+  "mesh": [
+   "bake",
+   "glass",
+   "glass_dirty",
+   "led_a",
+   "led_g"
+  ],
+  "bawah": [
+   -2.85,
+   -0.01,
+   -2.25
+  ],
+  "ukuran": [
+   5.88,
+   4.61,
+   5.42
+  ]
+ },
+ "tank_m": {
+  "tri": 7469,
+  "tri_sebelum_dekimasi": 7469,
+  "mesh": [
+   "bake",
+   "glass",
+   "led_a",
+   "led_g",
+   "liquid"
+  ],
+  "bawah": [
+   -1.55,
+   -0.0,
+   -1.55
+  ],
+  "ukuran": [
+   3.1,
+   4.6,
+   3.25
+  ]
+ },
+ "tank_s": {
+  "tri": 7226,
+  "tri_sebelum_dekimasi": 7226,
+  "mesh": [
+   "bake",
+   "glass",
+   "led_a",
+   "led_g",
+   "liquid"
+  ],
+  "bawah": [
+   -1.05,
+   -0.0,
+   -1.05
+  ],
+  "ukuran": [
+   2.1,
+   4.6,
+   2.25
+  ]
+ },
+ "terminal_rec": {
+  "tri": 3785,
+  "tri_sebelum_dekimasi": 3785,
+  "mesh": [
+   "bake",
+   "led_a"
+  ],
+  "bawah": [
+   -0.38,
+   -0.0,
+   -0.28
+  ],
+  "ukuran": [
+   0.76,
+   1.65,
+   0.56
+  ]
+ },
+ "valve_stem": {
+  "tri": 5734,
+  "tri_sebelum_dekimasi": 5734,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.3,
+   -0.02,
+   -0.27
+  ],
+  "ukuran": [
+   0.6,
+   1.46,
+   0.54
+  ]
+ },
+ "valve_wheel": {
+  "tri": 692,
+  "tri_sebelum_dekimasi": 692,
+  "mesh": [
+   "bake"
+  ],
+  "bawah": [
+   -0.33,
+   -0.32,
+   -0.04
+  ],
+  "ukuran": [
+   0.65,
+   0.64,
+   0.09
+  ]
+ },
+ "workbench": {
+  "tri": 10124,
+  "tri_sebelum_dekimasi": 10124,
+  "mesh": [
+   "bake",
+   "lamp_warm"
+  ],
+  "bawah": [
+   -1.1,
+   0.0,
+   -0.4
+  ],
+  "ukuran": [
+   2.21,
+   2.2,
+   0.8
+  ]
+ }
+}

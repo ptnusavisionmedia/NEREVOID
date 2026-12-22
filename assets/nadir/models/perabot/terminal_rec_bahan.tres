@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/terminal_rec_a.jpg" id="1_q4lrl"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/terminal_rec_o.jpg" id="2_icroh"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/terminal_rec_n.jpg" id="3_fvvtt"]
+
+[resource]
+resource_name = "p_terminal_rec"
+albedo_texture = ExtResource("1_q4lrl")
+metallic = 1.0
+metallic_texture = ExtResource("2_icroh")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_icroh")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_fvvtt")
+texture_filter = 5

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/bunk_stool_a.jpg" id="1_yigk4"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/bunk_stool_o.jpg" id="2_5axou"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/bunk_stool_n.jpg" id="3_ggel6"]
+
+[resource]
+resource_name = "p_bunk_stool"
+albedo_texture = ExtResource("1_yigk4")
+metallic = 1.0
+metallic_texture = ExtResource("2_5axou")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_5axou")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_ggel6")
+texture_filter = 5

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/motor_block_a.jpg" id="1_x6kmc"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/motor_block_o.jpg" id="2_18er4"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/motor_block_n.jpg" id="3_4wlcp"]
+
+[resource]
+resource_name = "p_motor_block"
+albedo_texture = ExtResource("1_x6kmc")
+metallic = 1.0
+metallic_texture = ExtResource("2_18er4")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_18er4")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_4wlcp")
+texture_filter = 5

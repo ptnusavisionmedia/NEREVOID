@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/p_karat_a.png" id="1_mteax"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/p_karat_n.png" id="2_bai8a"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/p_karat_r.png" id="3_05rfi"]
+
+[resource]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_mteax")
+metallic = 0.3
+roughness_texture = ExtResource("3_05rfi")
+normal_enabled = true
+normal_scale = 0.9
+normal_texture = ExtResource("2_bai8a")
+uv1_scale = Vector3(1.2, 1.2, 1.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

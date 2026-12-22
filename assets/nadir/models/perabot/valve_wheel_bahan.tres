@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/valve_wheel_a.jpg" id="1_o8wvq"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/valve_wheel_o.jpg" id="2_brjor"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/valve_wheel_n.jpg" id="3_1oja6"]
+
+[resource]
+resource_name = "p_valve_wheel"
+albedo_texture = ExtResource("1_o8wvq")
+metallic = 1.0
+metallic_texture = ExtResource("2_brjor")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_brjor")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_1oja6")
+texture_filter = 5

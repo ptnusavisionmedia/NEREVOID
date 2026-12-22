@@ -22,7 +22,100 @@ static func _new(nm: String, body := true) -> Node3D:
 	return r
 
 
+## Kulit Blender: tampilan modul diganti mesh dari ASSET/PERABOT/nerevoid_perabot.blend (satu GLB per modul).
+## Tabrakan, lampu, decal dan label dari kode modul tetap dipakai. Tanpa GLB, bentuk kotak lama tetap terpasang.
+const KULIT := "res://assets/nadir_v2/models/perabot/"
+
+
+static func _kulit(r: Node3D) -> void:
+	var glb := KULIT + String(r.name).to_lower() + ".glb"
+	if not ResourceLoader.exists(glb):
+		return
+	_buang_mesh(r)
+	var src := (load(glb) as PackedScene).instantiate()
+	for mi: MeshInstance3D in src.find_children("*", "MeshInstance3D", true, false):
+		for bagian: Mesh in _potong(mi.mesh):
+			var n := MeshInstance3D.new()
+			n.name = mi.name
+			n.mesh = bagian
+			var bahan := String(mi.name).get_slice("__", 1)
+			n.material_override = _bahan_panggang(String(r.name).to_lower()) if bahan == "bake" else M(bahan)
+			n.transform = mi.transform
+			n.set_meta("gabung", true)   # boleh digabung oleh Batch walau bukan PrimitiveMesh
+			r.add_child(n, true)
+			n.owner = r
+	src.free()
+
+
+## bahan hasil panggang dari Blender (albedo, ORM, normal) disimpan sekali sebagai .tres lalu dipakai bersama
+static func _bahan_panggang(nama: String) -> StandardMaterial3D:
+	var tex := "res://assets/nadir/textures/perabot/" + nama
+	var path := KULIT + nama + "_bahan.tres"
+	var m := StandardMaterial3D.new()
+	m.resource_name = "p_" + nama
+	m.albedo_texture = load(tex + "_a.jpg")
+	var orm: Texture2D = load(tex + "_o.jpg")
+	m.roughness = 1.0
+	m.roughness_texture = orm
+	m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+	m.metallic = 1.0
+	m.metallic_texture = orm
+	m.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
+	m.normal_enabled = true
+	m.normal_texture = load(tex + "_n.jpg")
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	ResourceSaver.save(m, path)
+	return ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_REPLACE)
+
+
+## mesh panjang/lebar dipotong per sel 1,5 m supaya Batch bisa membagi chunk menurut batas 8 lampu per mesh
+const SEL := 1.5
+
+
+static func _potong(mesh: Mesh) -> Array:
+	var bb := mesh.get_aabb()
+	if maxf(bb.size.x, maxf(bb.size.y, bb.size.z)) <= SEL * 1.2:
+		return [mesh.duplicate()]
+	var arr := mesh.surface_get_arrays(0)
+	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var sel := {}
+	for t in ix.size() / 3:
+		var c := (vs[ix[t * 3]] + vs[ix[t * 3 + 1]] + vs[ix[t * 3 + 2]]) / 3.0
+		var k := Vector3i((c / SEL).floor())
+		if not sel.has(k):
+			sel[k] = []
+		sel[k].append(t)
+	var hasil: Array = []
+	for k in sel:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for t: int in sel[k]:
+			for j in 3:
+				var i := ix[t * 3 + j]
+				st.set_normal(arr[Mesh.ARRAY_NORMAL][i])
+				st.set_uv(arr[Mesh.ARRAY_TEX_UV][i])
+				if arr[Mesh.ARRAY_COLOR] != null:
+					st.set_color(arr[Mesh.ARRAY_COLOR][i])
+				var g: PackedFloat32Array = arr[Mesh.ARRAY_TANGENT]
+				st.set_tangent(Plane(g[i * 4], g[i * 4 + 1], g[i * 4 + 2], g[i * 4 + 3]))
+				st.add_vertex(vs[i])
+		st.index()
+		hasil.append(st.commit())
+	return hasil
+
+
+static func _buang_mesh(n: Node) -> void:
+	for c in n.get_children():
+		_buang_mesh(c)
+		if c is MeshInstance3D and c.get_child_count() == 0:
+			# termasuk decal kotor lama: kotor/aus sekarang sudah ada di tekstur dan warna vertex
+			n.remove_child(c)
+			c.free()
+
+
 static func _save(r: Node3D) -> void:
+	_kulit(r)
 	var col := r.get_node_or_null("Col")
 	if col != null and col.get_child_count() == 0:
 		r.remove_child(col)

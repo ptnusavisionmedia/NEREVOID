@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/lamp_strip_a.jpg" id="1_ei060"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/lamp_strip_o.jpg" id="2_ame1c"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/lamp_strip_n.jpg" id="3_fcpou"]
+
+[resource]
+resource_name = "p_lamp_strip"
+albedo_texture = ExtResource("1_ei060")
+metallic = 1.0
+metallic_texture = ExtResource("2_ame1c")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ame1c")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_fcpou")
+texture_filter = 5

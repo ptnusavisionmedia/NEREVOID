@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/cabinet_power_a.jpg" id="1_i6u7p"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/cabinet_power_o.jpg" id="2_mblcy"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/cabinet_power_n.jpg" id="3_a845j"]
+
+[resource]
+resource_name = "p_cabinet_power"
+albedo_texture = ExtResource("1_i6u7p")
+metallic = 1.0
+metallic_texture = ExtResource("2_mblcy")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_mblcy")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_a845j")
+texture_filter = 5

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/workbench_a.jpg" id="1_squwa"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/workbench_o.jpg" id="2_28iwt"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/workbench_n.jpg" id="3_2c07i"]
+
+[resource]
+resource_name = "p_workbench"
+albedo_texture = ExtResource("1_squwa")
+metallic = 1.0
+metallic_texture = ExtResource("2_28iwt")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_28iwt")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_2c07i")
+texture_filter = 5

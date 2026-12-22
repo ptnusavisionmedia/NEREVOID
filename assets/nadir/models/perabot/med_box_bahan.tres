@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/med_box_a.jpg" id="1_xqc2t"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/med_box_o.jpg" id="2_fk0jx"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/med_box_n.jpg" id="3_dwtlu"]
+
+[resource]
+resource_name = "p_med_box"
+albedo_texture = ExtResource("1_xqc2t")
+metallic = 1.0
+metallic_texture = ExtResource("2_fk0jx")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_fk0jx")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_dwtlu")
+texture_filter = 5

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/chair_a.jpg" id="1_txs28"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/chair_o.jpg" id="2_176qc"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/chair_n.jpg" id="3_spdsy"]
+
+[resource]
+resource_name = "p_chair"
+albedo_texture = ExtResource("1_txs28")
+metallic = 1.0
+metallic_texture = ExtResource("2_176qc")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_176qc")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_spdsy")
+texture_filter = 5

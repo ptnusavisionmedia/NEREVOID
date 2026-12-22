@@ -36,6 +36,12 @@ const TEXMATS := {
 	"hazard": ["hazard", Color(1, 1, 1), 0.7, 0.1, 0.5, 0.5],
 	"black": ["panel", Color(0.14, 0.14, 0.16), 0.6, 0.4, 0.5, 0.5],
 	# kapal selam: warna vertex (kotoran, karat, alga) dikali tekstur; elemen ke-7 = pakai warna vertex
+	# perabot Blender: warna datang dari warna vertex (termasuk bayangan sudut); elemen ke-8 = peta roughness
+	"p_cat": ["p_cat", Color(1, 1, 1), 1.0, 0.25, 0.9, 0.7, true, true],
+	"p_baja": ["p_baja", Color(1, 1, 1), 1.0, 0.75, 1.1, 0.6, true, true],
+	"p_karat": ["p_karat", Color(1, 1, 1), 1.0, 0.3, 1.2, 0.9, true, true],
+	"p_kayu": ["p_kayu", Color(1, 1, 1), 1.0, 0.0, 1.0, 0.8, true, true],
+	"p_lunak": ["p_lunak", Color(1, 1, 1), 1.0, 0.0, 1.5, 0.7, true, true],
 	"sub_cat": ["yellow", Color(0.92, 0.88, 0.8), 0.7, 0.05, 0.5, 1.0, true],
 	"sub_karat": ["rust", Color(1, 1, 1), 0.88, 0.45, 0.5, 1.0, true],
 	"sub_baja": ["panel", Color(0.34, 0.36, 0.40), 0.58, 0.8, 0.5, 0.8, true],
@@ -93,6 +99,9 @@ static func mat(key: String) -> Material:
 			m.normal_enabled = true
 			m.normal_texture = nt
 			m.normal_scale = d[5]
+		if d.size() > 7 and d[7]:
+			m.roughness_texture = load(TEX + d[0] + "_r.png")
+			m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
 		if d.size() > 6 and d[6]:
 			m.vertex_color_use_as_albedo = true
 		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC

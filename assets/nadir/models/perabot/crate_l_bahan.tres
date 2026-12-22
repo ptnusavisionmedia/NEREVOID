@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/crate_l_a.jpg" id="1_r5po3"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/crate_l_o.jpg" id="2_7x6vc"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/crate_l_n.jpg" id="3_gfa25"]
+
+[resource]
+resource_name = "p_crate_l"
+albedo_texture = ExtResource("1_r5po3")
+metallic = 1.0
+metallic_texture = ExtResource("2_7x6vc")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_7x6vc")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_gfa25")
+texture_filter = 5

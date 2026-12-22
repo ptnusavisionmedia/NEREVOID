@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/fire_ext_a.jpg" id="1_4t4pk"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/fire_ext_o.jpg" id="2_j1fxs"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/fire_ext_n.jpg" id="3_1ldxj"]
+
+[resource]
+resource_name = "p_fire_ext"
+albedo_texture = ExtResource("1_4t4pk")
+metallic = 1.0
+metallic_texture = ExtResource("2_j1fxs")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_j1fxs")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_1ldxj")
+texture_filter = 5

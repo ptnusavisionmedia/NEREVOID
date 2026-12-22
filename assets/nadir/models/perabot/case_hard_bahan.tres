@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/case_hard_a.jpg" id="1_mtouu"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/case_hard_o.jpg" id="2_pm2i0"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/perabot/case_hard_n.jpg" id="3_eoxij"]
+
+[resource]
+resource_name = "p_case_hard"
+albedo_texture = ExtResource("1_mtouu")
+metallic = 1.0
+metallic_texture = ExtResource("2_pm2i0")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_pm2i0")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_eoxij")
+texture_filter = 5

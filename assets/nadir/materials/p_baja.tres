@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/p_baja_a.png" id="1_3cc33"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/p_baja_n.png" id="2_pg23j"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/p_baja_r.png" id="3_okiun"]
+
+[resource]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_3cc33")
+metallic = 0.75
+roughness_texture = ExtResource("3_okiun")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("2_pg23j")
+uv1_scale = Vector3(1.1, 1.1, 1.1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
