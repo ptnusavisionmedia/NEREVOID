@@ -63,107 +63,107 @@ height = 0.1
 radial_segments = 20
 rings = 1
 
-[node name="desk_guard" type="Node3D" unique_id=211986508]
+[node name="desk_guard" type="Node3D" unique_id=607769490]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1068076540]
+[node name="Col" type="StaticBody3D" parent="." unique_id=18289239]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1577334202]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1873377465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
 shape = SubResource("BoxShape3D_8vau8")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=1823599700]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=750791279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.37)
 shape = SubResource("BoxShape3D_maq68")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Col" unique_id=1449458469]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Col" unique_id=704484102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0.46, 0)
 shape = SubResource("BoxShape3D_4x77m")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Col" unique_id=363882810]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Col" unique_id=177155168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.46, -0.02)
 shape = SubResource("BoxShape3D_fyw8r")
 
-[node name="Meja" type="MeshInstance3D" parent="." unique_id=1230672381]
+[node name="Meja" type="MeshInstance3D" parent="." unique_id=1226041142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
 material_override = ExtResource("1_4lktp")
 mesh = SubResource("BoxMesh_2x25f")
 
-[node name="Depan" type="MeshInstance3D" parent="." unique_id=882966470]
+[node name="Depan" type="MeshInstance3D" parent="." unique_id=444879126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.37)
 material_override = ExtResource("2_7kios")
 mesh = SubResource("BoxMesh_ud08f")
 
-[node name="SisiA" type="MeshInstance3D" parent="." unique_id=1427731539]
+[node name="SisiA" type="MeshInstance3D" parent="." unique_id=6450768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0.46, 0)
 material_override = ExtResource("2_7kios")
 mesh = SubResource("BoxMesh_h6gmm")
 
-[node name="Laci" type="MeshInstance3D" parent="." unique_id=1331076466]
+[node name="Laci" type="MeshInstance3D" parent="." unique_id=1400133869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.46, -0.02)
 material_override = ExtResource("3_0nhrb")
 mesh = SubResource("BoxMesh_77rrp")
 
-[node name="LaciMuka" type="MeshInstance3D" parent="." unique_id=2108938151]
+[node name="LaciMuka" type="MeshInstance3D" parent="." unique_id=778076894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.2, 0.335)
 material_override = ExtResource("1_4lktp")
 mesh = SubResource("BoxMesh_nb6jl")
 
-[node name="Gagang" type="MeshInstance3D" parent="." unique_id=684595902]
+[node name="Gagang" type="MeshInstance3D" parent="." unique_id=1356462056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.2, 0.355)
 material_override = ExtResource("4_xx3wk")
 mesh = SubResource("BoxMesh_ddaf8")
 
-[node name="LaciMuka2" type="MeshInstance3D" parent="." unique_id=1170889210]
+[node name="LaciMuka2" type="MeshInstance3D" parent="." unique_id=1013895650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.46, 0.335)
 material_override = ExtResource("1_4lktp")
 mesh = SubResource("BoxMesh_nb6jl")
 
-[node name="Gagang2" type="MeshInstance3D" parent="." unique_id=1291789167]
+[node name="Gagang2" type="MeshInstance3D" parent="." unique_id=939838286]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.46, 0.355)
 material_override = ExtResource("4_xx3wk")
 mesh = SubResource("BoxMesh_ddaf8")
 
-[node name="LaciMuka3" type="MeshInstance3D" parent="." unique_id=1899816530]
+[node name="LaciMuka3" type="MeshInstance3D" parent="." unique_id=1705499644]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.72, 0.335)
 material_override = ExtResource("1_4lktp")
 mesh = SubResource("BoxMesh_nb6jl")
 
-[node name="Gagang3" type="MeshInstance3D" parent="." unique_id=1777672283]
+[node name="Gagang3" type="MeshInstance3D" parent="." unique_id=1938215723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.72, 0.355)
 material_override = ExtResource("4_xx3wk")
 mesh = SubResource("BoxMesh_ddaf8")
 
-[node name="Monitor" type="MeshInstance3D" parent="." unique_id=745653009]
+[node name="Monitor" type="MeshInstance3D" parent="." unique_id=233905204]
 transform = Transform3D(1, 0, 0, 0, 0.99026805, 0.1391731, 0, -0.1391731, 0.99026805, -0.5, 1.2, -0.15)
 material_override = ExtResource("5_rbsdl")
 mesh = SubResource("BoxMesh_k7nnw")
 
-[node name="Layar" type="MeshInstance3D" parent="." unique_id=1436491942]
+[node name="Layar" type="MeshInstance3D" parent="." unique_id=732706226]
 transform = Transform3D(1, 0, 0, 0, 0.99026805, 0.1391731, 0, -0.1391731, 0.99026805, -0.5, 1.2, -0.125)
 material_override = ExtResource("6_alg03")
 mesh = SubResource("BoxMesh_iq4n7")
 
-[node name="Dudukan" type="MeshInstance3D" parent="." unique_id=1511349083]
+[node name="Dudukan" type="MeshInstance3D" parent="." unique_id=431445222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.02, -0.15)
 material_override = ExtResource("5_rbsdl")
 mesh = SubResource("BoxMesh_eb2gw")
 
-[node name="Papan" type="MeshInstance3D" parent="." unique_id=654860764]
+[node name="Papan" type="MeshInstance3D" parent="." unique_id=96150100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.995, 0.15)
 material_override = ExtResource("5_rbsdl")
 mesh = SubResource("BoxMesh_igj81")
 
-[node name="Kertas" type="MeshInstance3D" parent="." unique_id=763584946]
+[node name="Kertas" type="MeshInstance3D" parent="." unique_id=1964828291]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0.2, 1, 0.05)
 material_override = ExtResource("7_3w0w2")
 mesh = SubResource("BoxMesh_v1wyv")
 
-[node name="Kertas2" type="MeshInstance3D" parent="." unique_id=163256442]
+[node name="Kertas2" type="MeshInstance3D" parent="." unique_id=678469187]
 transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, 0.28, 1.02, 0.08)
 material_override = ExtResource("7_3w0w2")
 mesh = SubResource("BoxMesh_7uni2")
 
-[node name="Gelas" type="MeshInstance3D" parent="." unique_id=102154335]
+[node name="Gelas" type="MeshInstance3D" parent="." unique_id=1097895083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.03, 0.2)
 material_override = ExtResource("4_xx3wk")
 mesh = SubResource("CylinderMesh_u0qvh")

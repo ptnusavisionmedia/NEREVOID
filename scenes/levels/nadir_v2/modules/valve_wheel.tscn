@@ -19,33 +19,33 @@ rings = 1
 [sub_resource type="BoxMesh" id="BoxMesh_fdmot"]
 size = Vector3(0.58, 0.024, 0.024)
 
-[node name="valve_wheel" type="Node3D" unique_id=1016230024]
+[node name="valve_wheel" type="Node3D" unique_id=1961745972]
 
-[node name="Aro" type="MeshInstance3D" parent="." unique_id=1106472372]
+[node name="Aro" type="MeshInstance3D" parent="." unique_id=268366255]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 material_override = ExtResource("1_wgnvo")
 mesh = SubResource("TorusMesh_8it7y")
 
-[node name="Cubo" type="MeshInstance3D" parent="." unique_id=2031902136]
+[node name="Cubo" type="MeshInstance3D" parent="." unique_id=1965628244]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 material_override = ExtResource("2_1qq4j")
 mesh = SubResource("CylinderMesh_6v0fq")
 
-[node name="Raio" type="MeshInstance3D" parent="." unique_id=240048215]
+[node name="Raio" type="MeshInstance3D" parent="." unique_id=504846127]
 material_override = ExtResource("1_wgnvo")
 mesh = SubResource("BoxMesh_fdmot")
 
-[node name="Raio2" type="MeshInstance3D" parent="." unique_id=1939790648]
+[node name="Raio2" type="MeshInstance3D" parent="." unique_id=2095624558]
 transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("1_wgnvo")
 mesh = SubResource("BoxMesh_fdmot")
 
-[node name="Raio3" type="MeshInstance3D" parent="." unique_id=1430775550]
+[node name="Raio3" type="MeshInstance3D" parent="." unique_id=885755088]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("1_wgnvo")
 mesh = SubResource("BoxMesh_fdmot")
 
-[node name="Raio4" type="MeshInstance3D" parent="." unique_id=1253759605]
+[node name="Raio4" type="MeshInstance3D" parent="." unique_id=340720278]
 transform = Transform3D(-0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("1_wgnvo")
 mesh = SubResource("BoxMesh_fdmot")

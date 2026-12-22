@@ -19,33 +19,33 @@ rings = 1
 [sub_resource type="BoxMesh" id="BoxMesh_h1jox"]
 size = Vector3(0.58, 0.024, 0.024)
 
-[node name="valve_wheel" type="Node3D" unique_id=846745368]
+[node name="valve_wheel" type="Node3D" unique_id=604308519]
 
-[node name="Aro" type="MeshInstance3D" parent="." unique_id=1099183588]
+[node name="Aro" type="MeshInstance3D" parent="." unique_id=1043402893]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 material_override = ExtResource("1_02cxn")
 mesh = SubResource("TorusMesh_w6jk7")
 
-[node name="Cubo" type="MeshInstance3D" parent="." unique_id=1993625684]
+[node name="Cubo" type="MeshInstance3D" parent="." unique_id=1768927503]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 material_override = ExtResource("2_4nfxx")
 mesh = SubResource("CylinderMesh_qnocm")
 
-[node name="Raio" type="MeshInstance3D" parent="." unique_id=855535228]
+[node name="Raio" type="MeshInstance3D" parent="." unique_id=1858625334]
 material_override = ExtResource("1_02cxn")
 mesh = SubResource("BoxMesh_h1jox")
 
-[node name="Raio2" type="MeshInstance3D" parent="." unique_id=1816260115]
+[node name="Raio2" type="MeshInstance3D" parent="." unique_id=195005012]
 transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("1_02cxn")
 mesh = SubResource("BoxMesh_h1jox")
 
-[node name="Raio3" type="MeshInstance3D" parent="." unique_id=2120497336]
+[node name="Raio3" type="MeshInstance3D" parent="." unique_id=834641019]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("1_02cxn")
 mesh = SubResource("BoxMesh_h1jox")
 
-[node name="Raio4" type="MeshInstance3D" parent="." unique_id=122519464]
+[node name="Raio4" type="MeshInstance3D" parent="." unique_id=1521196426]
 transform = Transform3D(-0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("1_02cxn")
 mesh = SubResource("BoxMesh_h1jox")

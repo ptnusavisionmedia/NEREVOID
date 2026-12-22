@@ -166,5 +166,5 @@ SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
 LULUS  penjaga C03 ditarik saat Penghantam hadir
 LULUS  status ancaman ada di dalam simpanan sesi
 LULUS  blok ancaman di simpanan lolos validasi (status dunia uji sengaja tidak utuh, diabaikan)
---- LULUS=125 GAGAL=0 (23.1 dtk)
+--- LULUS=125 GAGAL=0 (22.7 dtk)
 exit 0

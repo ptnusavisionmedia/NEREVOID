@@ -12,29 +12,61 @@ peta kanonik, mode Sulit; renderer=; headless=true
   OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
   OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
   OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  kaleng dilempar untuk memancing A05a-02: { "ok": true, "jatuh": (6.795175, 2.786274, 7.0), "kaleng": @RigidBody3D@150:<RigidBody3D#442113208403> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (4.4, 2.881795, 4.301834), "kaleng": @RigidBody3D@163:<RigidBody3D#507594682882> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (4.400001, 2.932665, 4.328115), "kaleng": @RigidBody3D@170:<RigidBody3D#554285674929> }
+  [MATI #1] cp=CP1 hp=0
+GAGAL JALAN A04_PERBAN/ambil: mati
   OK  A04_PERBAN     ambil            Perban diambil (1/2).  -> T=T04 CP=CP1 k=1
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 0.856106, 5.157031), "kaleng": @RigidBody3D@243:<RigidBody3D#643020370387> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (17.43226, 3.040414, 7.0), "kaleng": @RigidBody3D@249:<RigidBody3D#708787057245> }
+  [MATI #2] cp=CP1 hp=0
+GAGAL JALAN AB_BAWAH/: mati
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.302681, 5.237707), "kaleng": @RigidBody3D@304:<RigidBody3D#820321989094> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.138907, 5.409122), "kaleng": @RigidBody3D@309:<RigidBody3D#873086333468> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.349714, 5.31634), "kaleng": @RigidBody3D@315:<RigidBody3D#926538543562> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.350822, 5.264933), "kaleng": @RigidBody3D@321:<RigidBody3D#980393407012> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.344784, 5.250384), "kaleng": @RigidBody3D@327:<RigidBody3D#1034634146250> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.326217, 5.268412), "kaleng": @RigidBody3D@333:<RigidBody3D#1088572895769> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.34164, 5.236893), "kaleng": @RigidBody3D@339:<RigidBody3D#1142847189539> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.352345, 5.277184), "kaleng": @RigidBody3D@345:<RigidBody3D#1197004042777> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.342752, 5.248538), "kaleng": @RigidBody3D@351:<RigidBody3D#1251613880881> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.332289, 5.244958), "kaleng": @RigidBody3D@357:<RigidBody3D#1305250640479> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.358343, 5.246457), "kaleng": @RigidBody3D@363:<RigidBody3D#1359675929137> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.329527, 5.255478), "kaleng": @RigidBody3D@369:<RigidBody3D#1413765673447> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.332264, 5.25755), "kaleng": @RigidBody3D@375:<RigidBody3D#1468358734282> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.348448, 5.252672), "kaleng": @RigidBody3D@381:<RigidBody3D#1522079373662> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.339206, 5.245514), "kaleng": @RigidBody3D@387:<RigidBody3D#1576404005322> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.333626, 5.247059), "kaleng": @RigidBody3D@393:<RigidBody3D#1630594413149> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.325199, 5.264128), "kaleng": @RigidBody3D@399:<RigidBody3D#1684986147354> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.370447, 5.268709), "kaleng": @RigidBody3D@405:<RigidBody3D#1738757124701> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.341806, 5.244699), "kaleng": @RigidBody3D@411:<RigidBody3D#1793266299418> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.34288, 5.271028), "kaleng": @RigidBody3D@417:<RigidBody3D#1847372821027> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.350641, 5.250049), "kaleng": @RigidBody3D@423:<RigidBody3D#1901563228692> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.331464, 5.258865), "kaleng": @RigidBody3D@429:<RigidBody3D#1955350983186> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.330284, 5.256869), "kaleng": @RigidBody3D@435:<RigidBody3D#2009809826340> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.343089, 5.258481), "kaleng": @RigidBody3D@441:<RigidBody3D#2063765352984> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.345237, 5.249534), "kaleng": @RigidBody3D@447:<RigidBody3D#2117972537892> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.329897, 5.266821), "kaleng": @RigidBody3D@453:<RigidBody3D#2171911287391> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 2.319025, 5.24507), "kaleng": @RigidBody3D@459:<RigidBody3D#2226319798813> }
+GAGAL JALAN AB_BAWAH/: waktu habis
+  taktik: mundur ke titik aman (1.0, 0.0, 5.5) lalu menunggu 9 dtk
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (19.85789, 0.0, 5.72013), "kaleng": @RigidBody3D@469:<RigidBody3D#2364262068711> }
   OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
   OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
   OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  kaleng dilempar untuk memancing B01-01: { "ok": true, "jatuh": (9.4, -3.230819, 11.66933), "kaleng": @RigidBody3D@516:<RigidBody3D#2503110308419> }
   OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
   OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
   OK  B02_PANEL      lampu            Lampu kerja ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
   OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
   OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
-  TOLAK B03_SEKAT                       Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
-  taktik: mundur ke titik aman (-2.5, -6.0, 14.0) lalu menunggu 9 dtk
   OK  B03_SEKAT                       Sekat berputar: Lindungi kaca sel.  -> T=T10 CP=CP3 k=2
-  TOLAK B03_SEKAT                         -> T=T10 CP=CP3 k=2 (tdk diterapkan)
-  taktik: mundur ke titik aman (-2.5, -6.0, 14.0) lalu menunggu 9 dtk
   OK  B03_SEKAT                       Sekat berputar: Lindungi tangki.  -> T=T10 CP=CP3 k=2
   OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
   OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
-  [MATI #1] cp=CP3 hp=0
-GAGAL JALAN B03_KACA/salin: mati
   OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
-  [MATI #2] cp=CP3 hp=0
-  modal terbuka (mati): pemain menutupnya
-UKUR B03 galeri lab | aktif=4 (batas 4) | frame rata 7.06 ms (142 fps) p95 8.42 maks 326.89 | TIME_PROCESS 4.75 ms TIME_PHYSICS 9.91 ms | skrip ancaman: pengelola 0.180 ms + makhluk 0.250 ms per langkah fisika | memori statis 380.9 MB, objek 12800, simpul 6762 | gambar 0, video mem 0.0 MB | tertinggi RAM 381.6 MB
+UKUR B03 galeri lab | aktif=4 (batas 4) | frame rata 6.90 ms (145 fps) p95 8.35 maks 9.53 | TIME_PROCESS 0.43 ms TIME_PHYSICS 2.21 ms | skrip ancaman: pengelola 0.131 ms + makhluk 0.192 ms per langkah fisika | memori statis 389.1 MB, objek 12829, simpul 6762 | gambar 0, video mem 0.0 MB | tertinggi RAM 390.4 MB
   OK  B04_AMBANG                        -> T=T13 CP=CP4 k=2
   OK  B04_KARTU                       Teks Ratih dikenali tetap menyala.  -> T=T14 CP=CP4 k=2
   OK  B04_JAM        pakai_stasiun    Pita motor pindah ke 02.11. Cap asli tetap terlihat.  -> T=T15 CP=CP4 k=2
@@ -42,14 +74,14 @@ UKUR B03 galeri lab | aktif=4 (batas 4) | frame rata 7.06 ms (142 fps) p95 8.42 
   OK  B04_EKSPOR     salin            Tiga pita diberi centang. J09 tersimpan. Pengikat dudukan te  -> T=T17 CP=CP4 k=2
   OK  B04_KOPER                       J10 tersimpan. Akses gudang terbuka.  -> T=T18 CP=CP4 k=3
   OK  B05_AMBANG                        -> T=T18 CP=CP4 k=3
-  OK  B05_PERBAN     ambil            Perban diambil (2/2).  -> T=T18 CP=CP4 k=3
+  OK  B05_PERBAN     ambil            Perban diambil (1/2).  -> T=T18 CP=CP4 k=3
   OK  B05_AKTUATOR                    J11 tersimpan. Akses BC aktif.  -> T=T19 CP=CP4 k=3
   OK  BC_BORDES                       Bordes atas BC dicapai.  -> T=T19 CP=CP5 k=3
   OK  C01_CATWALK                     J12 dan J13 tersimpan. Tanda roda menyala di cabang utara.  -> T=T20 CP=CP5 k=3
   OK  C01_POROS                       Roda terlihat pada poros. Panah aliran siap diputar.  -> T=T21 CP=CP5 k=3
   OK  C01_ALIRAN     ke_bak           Pita pada kaca bergerak ke bak. Tombol motor siap.  -> T=T22 CP=CP5 k=3
   OK  C01_MOTOR                       Motor bergerak. Arah dikunci. Permukaan air mulai turun.  -> T=T23 CP=CP5 k=3
-UKUR C01 pompa | aktif=4 (batas 4) | frame rata 6.91 ms (145 fps) p95 8.22 maks 49.04 | TIME_PROCESS 1.32 ms TIME_PHYSICS 8.15 ms | skrip ancaman: pengelola 0.141 ms + makhluk 0.056 ms per langkah fisika | memori statis 380.9 MB, objek 12707, simpul 6706 | gambar 0, video mem 0.0 MB | tertinggi RAM 382.2 MB
+UKUR C01 pompa | aktif=4 (batas 4) | frame rata 6.91 ms (145 fps) p95 8.14 maks 39.32 | TIME_PROCESS 1.10 ms TIME_PHYSICS 6.17 ms | skrip ancaman: pengelola 0.133 ms + makhluk 0.037 ms per langkah fisika | memori statis 389.1 MB, objek 12736, simpul 6707 | gambar 0, video mem 0.0 MB | tertinggi RAM 390.6 MB
   OK  C01_LEPAS      siku1            Siku 1 diputar.  -> T=T24 CP=CP5B k=3
   OK  C01_LEPAS      siku2            Siku 2 diputar.  -> T=T24 CP=CP5B k=3
   OK  C01_LEPAS      bypass           TEKANAN LEPAS, uap mati, air turun lagi.  -> T=T25 CP=CP5B k=3
@@ -60,13 +92,63 @@ UKUR C01 pompa | aktif=4 (batas 4) | frame rata 6.91 ms (145 fps) p95 8.22 maks 
   OK  C03_KAIT                        Lengan rak terbuka. Kait bebas. Koper masih harus dikunci di  -> T=T28 CP=CP6 k=4
   OK  C03_PEMUKUL    utara            Pemukul utara berdenyut dua kali. Tidak ada yang menanggapi.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
   OK  C03_REL                         Rel mulai bergerak. Garis belang menandai zona sapuan.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
-UKUR Hanggar C03 | aktif=3 (batas 4) | frame rata 6.90 ms (145 fps) p95 8.29 maks 22.28 | TIME_PROCESS 1.22 ms TIME_PHYSICS 3.55 ms | skrip ancaman: pengelola 0.121 ms + makhluk 0.211 ms per langkah fisika | memori statis 381.5 MB, objek 12822, simpul 6763 | gambar 0, video mem 0.0 MB | tertinggi RAM 382.2 MB
+UKUR Hanggar C03 | aktif=4 (batas 4) | frame rata 6.90 ms (145 fps) p95 8.30 maks 20.09 | TIME_PROCESS 1.31 ms TIME_PHYSICS 6.31 ms | skrip ancaman: pengelola 0.129 ms + makhluk 0.210 ms per langkah fisika | memori statis 389.7 MB, objek 12851, simpul 6764 | gambar 0, video mem 0.0 MB | tertinggi RAM 391.7 MB
   OK  C03_PALKA                       Kait bebas • Kunci koper di rak kabin. Belum berangkat.  -> T=T32 CP=CP8 k=4
-  OK  C04_AMBANG                      Kamu sudah di kabin NADIR-2.  -> T=T32 CP=CP8 k=4 (tdk diterapkan)
-  OK  C04_KUNCI      kunci            Dua kait tertutup dan dua tanda kunci muncul.  -> T=T33 CP=CP8 k=4
-  OK  C04_LUNCUR     luncurkan        Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T33 CP=CP8 k=4 (tdk diterapkan)
-== RINGKASAN PERF
-B03 galeri lab | aktif=4 (batas 4) | frame rata 7.06 ms (142 fps) p95 8.42 maks 326.89 | TIME_PROCESS 4.75 ms TIME_PHYSICS 9.91 ms | skrip ancaman: pengelola 0.180 ms + makhluk 0.250 ms per langkah fisika | memori statis 380.9 MB, objek 12800, simpul 6762 | gambar 0, video mem 0.0 MB | tertinggi RAM 381.6 MB
-C01 pompa | aktif=4 (batas 4) | frame rata 6.91 ms (145 fps) p95 8.22 maks 49.04 | TIME_PROCESS 1.32 ms TIME_PHYSICS 8.15 ms | skrip ancaman: pengelola 0.141 ms + makhluk 0.056 ms per langkah fisika | memori statis 380.9 MB, objek 12707, simpul 6706 | gambar 0, video mem 0.0 MB | tertinggi RAM 382.2 MB
-Hanggar C03 | aktif=3 (batas 4) | frame rata 6.90 ms (145 fps) p95 8.29 maks 22.28 | TIME_PROCESS 1.22 ms TIME_PHYSICS 3.55 ms | skrip ancaman: pengelola 0.121 ms + makhluk 0.211 ms per langkah fisika | memori statis 381.5 MB, objek 12822, simpul 6763 | gambar 0, video mem 0.0 MB | tertinggi RAM 382.2 MB
-exit 0
+  kaleng dilempar untuk memancing C03-02: { "ok": true, "jatuh": (19.02191, -11.20717, 22.0), "kaleng": @RigidBody3D@855:<RigidBody3D#4428128069582> }
+  kaleng dilempar untuk memancing C03-02: { "ok": true, "jatuh": (19.01856, -11.6, 22.11459), "kaleng": @RigidBody3D@861:<RigidBody3D#4474869395557> }
+  [MATI #3] cp=CP8 hp=0
+GAGAL JALAN C04_AMBANG/: mati
+GAGAL JALAN C04_AMBANG/: waktu habis
+GAGAL JALAN C04_AMBANG/: waktu habis
+GAGAL JALAN C04_AMBANG/: waktu habis
+GAGAL JALAN C04_AMBANG/: waktu habis
+GAGAL JALAN C04_AMBANG/: waktu habis
+GAGAL JALAN C04_AMBANG/: waktu habis
+GAGAL JALAN C04_AMBANG/: waktu habis
+GAGAL JALAN C04_AMBANG/: waktu habis
+ERROR: BUG: Unreferenced static string to 0: link_exit_position
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: link_entry_position
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: RVOAvoidanceAgents2D
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: NavMapBuilder3D
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: NavRegionBuilder3D
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: _request_gizmo_for_id
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: ..
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: .
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: servers
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: Variant
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: @warning_ignore_restore
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: @warning_ignore_start
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: @warning_ignore
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: @export_range
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: @export_multiline
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: @export
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: @abstract
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: @icon
+   at: unref (core/string/string_name.cpp:135)
+ERROR: BUG: Unreferenced static string to 0: @tool
+   at: unref (core/string/string_name.cpp:135)
+WARNING: A Thread object is being destroyed without its completion having been realized.
+Please call wait_to_finish() on it to ensure correct cleanup.
+   at: ~Thread (core/os/thread.cpp:116)
+ERROR: 7 RID allocations of type '23NavMeshGeometryParser2D' were leaked at exit.
+ERROR: 6 RID allocations of type '23NavMeshGeometryParser3D' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+exit 124

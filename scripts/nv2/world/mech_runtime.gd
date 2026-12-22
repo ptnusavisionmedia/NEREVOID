@@ -10,6 +10,7 @@ signal terhalang(id: String)
 signal tiba(id: String, keadaan: String)
 
 const NAV_PATH := "res://data/nav_v2/nadir_v2_nav_%d.res"
+const NavBerat := preload("res://scripts/nv2/world/nav_berat.gd")
 const MASK_TUBUH := 4 | 8 | 16        # makhluk, pemain, benda lepas
 const T_KURAS := 12.0                 # = NV2Session.T_KURAS
 const T_SURUT := 10.0                 # = NV2Session.T_SURUT
@@ -41,6 +42,7 @@ var nav_dasar: NavigationMesh = null      # navmesh kondisi aktif sebelum dipoto
 var nav_terpotong: int = 0               # jumlah poligon yang dibuang oleh penghalang tertutup
 var nav_dilewati_besar: int = 0          # poligon besar yang sengaja tidak dipotong (peringatan)
 var nav_kotor: bool = false
+var nav_berat: Dictionary = {}              # peta navigasi kedua (agen berat/Penghantam), lihat nav_berat.gd
 const NAV_LUAS_MAKS := 12.0              # m2: poligon lebih besar tidak dipotong utuh (bisa memutus lantai di sekitarnya)
 var skala_waktu: float = 1.0              # uji: <1 mempercepat gerak dan jam pompa
 var peringatan: Array[String] = []
@@ -263,6 +265,7 @@ func _navigasi_mech(rec: Dictionary, state: String) -> void:
 			link.enabled = state in aktif
 		else:
 			link.enabled = state in kosong_buka
+	NavBerat.sinkron(nav_berat)
 	var nb: Dictionary = rec["navblock"]
 	for st in nb.keys():
 		var n: Node = nb[st]
@@ -274,6 +277,15 @@ func _navigasi_mech(rec: Dictionary, state: String) -> void:
 		elif n is NavigationObstacle3D:
 			(n as NavigationObstacle3D).avoidance_enabled = on
 			(n as NavigationObstacle3D).radius = (n as NavigationObstacle3D).radius
+
+
+func peta_berat_rid() -> RID:
+	return nav_berat["map"] if not nav_berat.is_empty() else RID()
+
+
+func _exit_tree() -> void:
+	NavBerat.bebaskan(nav_berat)
+	nav_berat = {}
 
 
 func durasi_untuk(id: String) -> float:
@@ -387,6 +399,16 @@ func terapkan_kondisi(k: int) -> void:
 		else:
 			peringatan.append("navmesh kondisi %d tidak ada" % k)
 	kondisi_nav = k
+	# sel peta harus sama dengan sel bake jaring (INT-PETA P2): ketidakcocokan menimbulkan galat penggabungan tepi
+	if nav_dasar != null and nav_region != null and nav_region.is_inside_tree():
+		var peta_id: RID = nav_region.get_world_3d().navigation_map
+		NavigationServer3D.map_set_cell_size(peta_id, nav_dasar.cell_size)
+		NavigationServer3D.map_set_cell_height(peta_id, nav_dasar.cell_height)
+	if nav_override == null and akar != null:
+		if nav_berat.is_empty():
+			nav_berat = NavBerat.buat(akar, k)
+		else:
+			NavBerat.ganti_kondisi(nav_berat, k)
 	susun_navigasi()
 
 

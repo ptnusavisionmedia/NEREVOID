@@ -1,7 +1,7 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://sdf0op0i7bff"]
+[gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" uid="uid://dqgfaaal7bp0g" path="res://assets/nadir/textures/rust_a.png" id="1_mo5d4"]
-[ext_resource type="Texture2D" uid="uid://dcef43t8sjp42" path="res://assets/nadir/textures/rust_n.png" id="2_coch3"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/rust_a.png" id="1_mo5d4"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/rust_n.png" id="2_coch3"]
 
 [resource]
 vertex_color_use_as_albedo = true

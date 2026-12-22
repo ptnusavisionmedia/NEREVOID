@@ -42,60 +42,60 @@ height = 1.2579746
 radial_segments = 14
 rings = 1
 
-[node name="debris_pile" type="Node3D" unique_id=1684420681]
+[node name="debris_pile" type="Node3D" unique_id=1459214118]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=41717214]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1299650012]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1386405674]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1303728500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 shape = SubResource("BoxShape3D_r8yk1")
 
-[node name="Peca" type="MeshInstance3D" parent="." unique_id=1873374888]
+[node name="Peca" type="MeshInstance3D" parent="." unique_id=858230057]
 transform = Transform3D(-0.054848295, -0.3029739, 0.9514192, 0.3390109, 0.8906017, 0.3031505, -0.9391823, 0.33916876, 0.053863462, -0.1405065, 0.06, -0.12772909)
 material_override = ExtResource("1_071fs")
 mesh = SubResource("BoxMesh_hbhfr")
 
-[node name="Peca2" type="MeshInstance3D" parent="." unique_id=1664453292]
+[node name="Peca2" type="MeshInstance3D" parent="." unique_id=1480973900]
 transform = Transform3D(0.66037893, 0.09331846, 0.74511164, -0.03268893, 0.9948802, -0.09562811, -0.7502207, 0.03879389, 0.6600484, 0.21765131, 0.115, 0.009677559)
 material_override = ExtResource("2_4d0nc")
 mesh = SubResource("BoxMesh_78qqb")
 
-[node name="Peca3" type="MeshInstance3D" parent="." unique_id=86437470]
+[node name="Peca3" type="MeshInstance3D" parent="." unique_id=736319813]
 transform = Transform3D(0.35285527, -0.31812894, 0.87993586, 0.3183514, 0.9251384, 0.20681204, -0.8798554, 0.2071541, 0.4277168, -0.34265, 0.17, 0.29659992)
 material_override = ExtResource("2_4d0nc")
 mesh = SubResource("BoxMesh_lk4kx")
 
-[node name="Peca4" type="MeshInstance3D" parent="." unique_id=387543428]
+[node name="Peca4" type="MeshInstance3D" parent="." unique_id=1312511541]
 transform = Transform3D(0.929709, 0.12809204, 0.34530213, -0.12247915, 0.9917386, -0.0381227, -0.3473327, -0.0068492964, 0.93771696, -0.10077727, 0.225, -0.18769307)
 material_override = ExtResource("3_qblud")
 mesh = SubResource("BoxMesh_dixe8")
 
-[node name="Peca5" type="MeshInstance3D" parent="." unique_id=2118183065]
+[node name="Peca5" type="MeshInstance3D" parent="." unique_id=1890188953]
 transform = Transform3D(0.90441346, -0.27378535, 0.32722756, 0.18077584, 0.940611, 0.28735176, -0.38646653, -0.20072994, 0.900195, 0.23209316, 0.28, 0.1197266)
 material_override = ExtResource("3_qblud")
 mesh = SubResource("BoxMesh_msvtb")
 
-[node name="Peca6" type="MeshInstance3D" parent="." unique_id=742949311]
+[node name="Peca6" type="MeshInstance3D" parent="." unique_id=880124106]
 transform = Transform3D(0.20144999, 0.012566611, 0.9794182, -0.23225768, 0.97201353, 0.035299923, -0.95156413, -0.23458856, 0.19873081, 0.4397837, 0.335, -0.29949722)
 material_override = ExtResource("2_4d0nc")
 mesh = SubResource("BoxMesh_eh8ap")
 
-[node name="Peca7" type="MeshInstance3D" parent="." unique_id=1892284090]
+[node name="Peca7" type="MeshInstance3D" parent="." unique_id=732033605]
 transform = Transform3D(0.23929743, -0.114390664, 0.9641844, -0.119171776, 0.9820673, 0.14608909, -0.9636051, -0.1498623, 0.22137405, 0.38146204, 0.39, 0.03452322)
 material_override = ExtResource("2_4d0nc")
 mesh = SubResource("BoxMesh_wx61l")
 
-[node name="Peca8" type="MeshInstance3D" parent="." unique_id=1265031409]
+[node name="Peca8" type="MeshInstance3D" parent="." unique_id=415789205]
 transform = Transform3D(0.68290013, 0.15997061, 0.7127811, 0.12626405, 0.93519527, -0.33085826, -0.7195171, 0.31594175, 0.6184464, -0.25107622, 0.445, 0.14162007)
 material_override = ExtResource("1_071fs")
 mesh = SubResource("BoxMesh_5r2o6")
 
-[node name="Peca9" type="MeshInstance3D" parent="." unique_id=1259545603]
+[node name="Peca9" type="MeshInstance3D" parent="." unique_id=1198290622]
 transform = Transform3D(0.85834605, 0.14458257, 0.4922783, -0.15658607, 0.98751783, -0.017008357, -0.48859274, -0.062484868, 0.8702717, -0.3524071, 0.5, 0.22899842)
 material_override = ExtResource("2_4d0nc")
 mesh = SubResource("BoxMesh_jahb0")
 
-[node name="Cano" type="MeshInstance3D" parent="." unique_id=2006884427]
+[node name="Cano" type="MeshInstance3D" parent="." unique_id=532198365]
 transform = Transform3D(0.4018166, 0.87442154, -0.27190155, -0.8744215, 0.27822497, -0.39746433, -0.27190155, 0.39746433, 0.8764084, 0.050000012, 0.375, 0.050000004)
 material_override = ExtResource("4_ojlrp")
 mesh = SubResource("CylinderMesh_m0q68")

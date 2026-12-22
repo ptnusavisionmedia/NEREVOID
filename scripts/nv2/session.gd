@@ -512,7 +512,7 @@ func _keadaan_c05() -> String:
 
 ## Mesin K2 untuk UI: tahap saja (detik dikirim lewat mesin_berubah oleh penghubung).
 func _keadaan_k2() -> String:
-	if not _antri.is_empty() or (pemilik_ancaman != null and bool(pemilik_ancaman.get("b03_antre"))):
+	if not _antri.is_empty() or (pemilik_ancaman != null and pemilik_ancaman.get("b03_antre") == true):
 		return "menunggu"
 	return str(_k2["tahap"]).to_lower()
 

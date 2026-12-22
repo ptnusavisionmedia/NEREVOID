@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://v8o0k37674oa"]
+[gd_resource type="StandardMaterial3D" format=3]
 
 [resource]
 cull_mode = 1

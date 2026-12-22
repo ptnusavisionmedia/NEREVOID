@@ -17,39 +17,39 @@ size = Vector3(0.06, 0.14, 0.26)
 [sub_resource type="BoxMesh" id="BoxMesh_fsmas"]
 size = Vector3(0.08, 0.1, 0.08)
 
-[node name="lamp_strip_red" type="Node3D" unique_id=1840268853]
+[node name="lamp_strip_red" type="Node3D" unique_id=1367570386]
 
-[node name="Carcasa" type="MeshInstance3D" parent="." unique_id=1728787727]
+[node name="Carcasa" type="MeshInstance3D" parent="." unique_id=926105791]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 material_override = ExtResource("1_jbxkd")
 mesh = SubResource("BoxMesh_d0mi5")
 
-[node name="Diff" type="MeshInstance3D" parent="." unique_id=831847506]
+[node name="Diff" type="MeshInstance3D" parent="." unique_id=781241712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
 material_override = ExtResource("2_h22bd")
 mesh = SubResource("BoxMesh_uke8s")
 
-[node name="TutupA" type="MeshInstance3D" parent="." unique_id=2007803917]
+[node name="TutupA" type="MeshInstance3D" parent="." unique_id=1205437371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.06, 0)
 material_override = ExtResource("3_mpyaj")
 mesh = SubResource("BoxMesh_y5vkx")
 
-[node name="TutupB" type="MeshInstance3D" parent="." unique_id=1141642021]
+[node name="TutupB" type="MeshInstance3D" parent="." unique_id=1883763403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.06, 0)
 material_override = ExtResource("3_mpyaj")
 mesh = SubResource("BoxMesh_y5vkx")
 
-[node name="BrakA" type="MeshInstance3D" parent="." unique_id=1567036935]
+[node name="BrakA" type="MeshInstance3D" parent="." unique_id=1398671791]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.05, 0)
 material_override = ExtResource("4_tijwr")
 mesh = SubResource("BoxMesh_fsmas")
 
-[node name="BrakB" type="MeshInstance3D" parent="." unique_id=2135997700]
+[node name="BrakB" type="MeshInstance3D" parent="." unique_id=1089693263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.05, 0)
 material_override = ExtResource("4_tijwr")
 mesh = SubResource("BoxMesh_fsmas")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=6837225]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=2134707612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
 light_color = Color(1, 0.1, 0.06, 1)
 light_energy = 1.7

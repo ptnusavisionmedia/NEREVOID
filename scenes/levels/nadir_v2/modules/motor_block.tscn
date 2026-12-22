@@ -79,120 +79,120 @@ roughness = 0.4
 [sub_resource type="QuadMesh" id="QuadMesh_lwv2h"]
 size = Vector2(1, 0.6)
 
-[node name="motor_block" type="Node3D" unique_id=1451442583]
+[node name="motor_block" type="Node3D" unique_id=2093561554]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1173486502]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1375577112]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1509961486]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=939611811]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.45, 0)
 shape = SubResource("CylinderShape3D_qku06")
 
-[node name="Trilho" type="MeshInstance3D" parent="." unique_id=1001641069]
+[node name="Trilho" type="MeshInstance3D" parent="." unique_id=64258617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 material_override = ExtResource("1_7hhou")
 mesh = SubResource("BoxMesh_21fyn")
 
-[node name="Troli" type="MeshInstance3D" parent="." unique_id=142064701]
+[node name="Troli" type="MeshInstance3D" parent="." unique_id=298385651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 material_override = ExtResource("2_ogelb")
 mesh = SubResource("BoxMesh_lkslb")
 
-[node name="Rante" type="MeshInstance3D" parent="." unique_id=833441506]
+[node name="Rante" type="MeshInstance3D" parent="." unique_id=20689417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
 material_override = ExtResource("3_doid8")
 mesh = SubResource("CylinderMesh_vef4d")
 
-[node name="Rante2" type="MeshInstance3D" parent="." unique_id=1939168595]
+[node name="Rante2" type="MeshInstance3D" parent="." unique_id=1816900091]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.4, 0)
 material_override = ExtResource("3_doid8")
 mesh = SubResource("CylinderMesh_vef4d")
 
-[node name="Corpo" type="MeshInstance3D" parent="." unique_id=1180632544]
+[node name="Corpo" type="MeshInstance3D" parent="." unique_id=672574561]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.45, 0)
 material_override = ExtResource("4_q56nw")
 mesh = SubResource("CylinderMesh_bpch4")
 
-[node name="Sirip" type="MeshInstance3D" parent="." unique_id=1572363879]
+[node name="Sirip" type="MeshInstance3D" parent="." unique_id=816425452]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.64, 1.45, 0)
 material_override = ExtResource("5_8ahl0")
 mesh = SubResource("CylinderMesh_acwrq")
 
-[node name="Sirip2" type="MeshInstance3D" parent="." unique_id=267280487]
+[node name="Sirip2" type="MeshInstance3D" parent="." unique_id=709210257]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.48, 1.45, 0)
 material_override = ExtResource("5_8ahl0")
 mesh = SubResource("CylinderMesh_acwrq")
 
-[node name="Sirip3" type="MeshInstance3D" parent="." unique_id=14820957]
+[node name="Sirip3" type="MeshInstance3D" parent="." unique_id=1558798612]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.32, 1.45, 0)
 material_override = ExtResource("5_8ahl0")
 mesh = SubResource("CylinderMesh_acwrq")
 
-[node name="Sirip4" type="MeshInstance3D" parent="." unique_id=780690552]
+[node name="Sirip4" type="MeshInstance3D" parent="." unique_id=1996044633]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.16, 1.45, 0)
 material_override = ExtResource("5_8ahl0")
 mesh = SubResource("CylinderMesh_acwrq")
 
-[node name="Sirip5" type="MeshInstance3D" parent="." unique_id=1458820018]
+[node name="Sirip5" type="MeshInstance3D" parent="." unique_id=897074783]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.45, 0)
 material_override = ExtResource("5_8ahl0")
 mesh = SubResource("CylinderMesh_acwrq")
 
-[node name="Sirip6" type="MeshInstance3D" parent="." unique_id=1780494211]
+[node name="Sirip6" type="MeshInstance3D" parent="." unique_id=646305585]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.16, 1.45, 0)
 material_override = ExtResource("5_8ahl0")
 mesh = SubResource("CylinderMesh_acwrq")
 
-[node name="Sirip7" type="MeshInstance3D" parent="." unique_id=854027126]
+[node name="Sirip7" type="MeshInstance3D" parent="." unique_id=1804389881]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.32, 1.45, 0)
 material_override = ExtResource("5_8ahl0")
 mesh = SubResource("CylinderMesh_acwrq")
 
-[node name="Sirip8" type="MeshInstance3D" parent="." unique_id=1250252802]
+[node name="Sirip8" type="MeshInstance3D" parent="." unique_id=481861873]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.48, 1.45, 0)
 material_override = ExtResource("5_8ahl0")
 mesh = SubResource("CylinderMesh_acwrq")
 
-[node name="Sirip9" type="MeshInstance3D" parent="." unique_id=978060636]
+[node name="Sirip9" type="MeshInstance3D" parent="." unique_id=1797908099]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.64, 1.45, 0)
 material_override = ExtResource("5_8ahl0")
 mesh = SubResource("CylinderMesh_acwrq")
 
-[node name="TutupA" type="MeshInstance3D" parent="." unique_id=676851962]
+[node name="TutupA" type="MeshInstance3D" parent="." unique_id=309126874]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.9, 1.45, 0)
 material_override = ExtResource("5_8ahl0")
 mesh = SubResource("CylinderMesh_6ftyi")
 
-[node name="Poros" type="MeshInstance3D" parent="." unique_id=1257343984]
+[node name="Poros" type="MeshInstance3D" parent="." unique_id=1798953545]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.05, 1.45, 0)
 material_override = ExtResource("1_7hhou")
 mesh = SubResource("CylinderMesh_b5mfb")
 
-[node name="Caixa" type="MeshInstance3D" parent="." unique_id=1617325710]
+[node name="Caixa" type="MeshInstance3D" parent="." unique_id=1948281775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 material_override = ExtResource("3_doid8")
 mesh = SubResource("BoxMesh_ut4sp")
 
-[node name="Placa" type="MeshInstance3D" parent="." unique_id=855419578]
+[node name="Placa" type="MeshInstance3D" parent="." unique_id=1296469414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
 material_override = ExtResource("5_8ahl0")
 mesh = SubResource("BoxMesh_ow68p")
 
-[node name="Pe1" type="MeshInstance3D" parent="." unique_id=2101097473]
+[node name="Pe1" type="MeshInstance3D" parent="." unique_id=1961261707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.12, 0.3)
 material_override = ExtResource("1_7hhou")
 mesh = SubResource("CylinderMesh_m32ym")
 
-[node name="Pe2" type="MeshInstance3D" parent="." unique_id=1228444526]
+[node name="Pe2" type="MeshInstance3D" parent="." unique_id=176590262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.12, -0.3)
 material_override = ExtResource("1_7hhou")
 mesh = SubResource("CylinderMesh_m32ym")
 
-[node name="Etiket" type="MeshInstance3D" parent="." unique_id=617951084]
+[node name="Etiket" type="MeshInstance3D" parent="." unique_id=1420770781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.57)
 material_override = ExtResource("2_ogelb")
 mesh = SubResource("BoxMesh_tn13n")
 
-[node name="Noda" type="MeshInstance3D" parent="." unique_id=1197205350]
+[node name="Noda" type="MeshInstance3D" parent="." unique_id=1100669158]
 transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 0, 1, 0.2, 1, 0.554)
 material_override = SubResource("StandardMaterial3D_teyo5")
 cast_shadow = 0

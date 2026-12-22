@@ -1,7 +1,7 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://dnwibkquw8afi"]
+[gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" uid="uid://caw7els5qdbgy" path="res://assets/nadir/textures/concrete_a.png" id="1_cghsq"]
-[ext_resource type="Texture2D" uid="uid://bxud3sl1nhj0k" path="res://assets/nadir/textures/concrete_n.png" id="2_0ret5"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/concrete_a.png" id="1_cghsq"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/concrete_n.png" id="2_0ret5"]
 
 [resource]
 albedo_color = Color(0.95, 0.97, 1, 1)

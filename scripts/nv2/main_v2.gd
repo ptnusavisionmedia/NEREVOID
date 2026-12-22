@@ -247,6 +247,7 @@ func _bangun_dunia() -> void:
 	ancaman = NV2Threat.new()
 	ancaman.name = "NV2Threat"
 	add_child(ancaman)
+	ancaman.peta_berat = runtime.peta_berat_rid()
 	ancaman.siapkan(sesi, peta, pemain)
 	pemain.ancaman = ancaman
 	ida = InteraksiScript.new()

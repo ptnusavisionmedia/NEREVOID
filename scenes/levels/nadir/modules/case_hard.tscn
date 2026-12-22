@@ -23,40 +23,40 @@ size = Vector3(0.22, 0.03, 0.05)
 [sub_resource type="BoxMesh" id="BoxMesh_766td"]
 size = Vector3(0.12, 0.06, 0.004)
 
-[node name="case_hard" type="Node3D" unique_id=640470293]
+[node name="case_hard" type="Node3D" unique_id=287176011]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=47333034]
+[node name="Col" type="StaticBody3D" parent="." unique_id=393651064]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1028391596]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1020302847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
 shape = SubResource("BoxShape3D_r8cbw")
 
-[node name="Corpo" type="MeshInstance3D" parent="." unique_id=391833380]
+[node name="Corpo" type="MeshInstance3D" parent="." unique_id=1344760641]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
 material_override = ExtResource("1_qm37e")
 mesh = SubResource("BoxMesh_ntsuy")
 
-[node name="Canto" type="MeshInstance3D" parent="." unique_id=1795845017]
+[node name="Canto" type="MeshInstance3D" parent="." unique_id=225380159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
 material_override = ExtResource("2_lr33y")
 mesh = SubResource("BoxMesh_mdqnk")
 
-[node name="Trava" type="MeshInstance3D" parent="." unique_id=1946364073]
+[node name="Trava" type="MeshInstance3D" parent="." unique_id=1494160679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.18, 0.215)
 material_override = ExtResource("2_lr33y")
 mesh = SubResource("BoxMesh_ol23r")
 
-[node name="Trava2" type="MeshInstance3D" parent="." unique_id=1006032985]
+[node name="Trava2" type="MeshInstance3D" parent="." unique_id=666213192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.18, 0.215)
 material_override = ExtResource("2_lr33y")
 mesh = SubResource("BoxMesh_ol23r")
 
-[node name="Alca" type="MeshInstance3D" parent="." unique_id=948096009]
+[node name="Alca" type="MeshInstance3D" parent="." unique_id=259260115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 material_override = ExtResource("3_7fuo2")
 mesh = SubResource("BoxMesh_tnhfu")
 
-[node name="Etiket" type="MeshInstance3D" parent="." unique_id=1652324539]
+[node name="Etiket" type="MeshInstance3D" parent="." unique_id=1925223692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.2, 0.22)
 material_override = ExtResource("4_0w6r8")
 mesh = SubResource("BoxMesh_766td")

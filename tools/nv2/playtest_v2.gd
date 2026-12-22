@@ -174,10 +174,15 @@ func jalankan_langkah(daftar: Array, nama: String, batas_ulang: int = 10) -> boo
 	var i: int = 0
 	var ulang: int = 0
 	var mundur_ct: int = 0
+	var mati_langkah: int = 0
 	while i < daftar.size():
 		var st: Array = daftar[i]
 		var jenis: String = str(st[0])
 		if bot.mati_flag:
+			mati_langkah += 1
+			if mati_langkah > 30:
+				print("GAGAL rute %s: pemain mati %d kali berturut-turut pada langkah %d (%s); rute dihentikan (tanpa kebal/pelemahan)" % [nama, mati_langkah, i, str(st)])
+				return false
 			await _tunggu_pulih()
 		if jenis.begins_with("@"):
 			var ok_k: bool = await _khusus(st)
@@ -195,6 +200,7 @@ func jalankan_langkah(daftar: Array, nama: String, batas_ulang: int = 10) -> boo
 		if bool(r.get("ok", false)) or bool(opsi.get("boleh_tolak", false)):
 			i += 1
 			ulang = 0
+			mati_langkah = 0
 		else:
 			if bot.mati_flag:
 				continue
@@ -257,6 +263,7 @@ func _khusus(st: Array) -> bool:
 				if str(bot.sesi.S["rel"]) == "maju":
 					return true
 				bot.catat("  rel belum maju (%s); tarik tuas lagi" % str(bot.sesi.S["rel"]))
+				await tunggu_sapuan_kosong("REL_C03")
 				await bot.langkah("C03_REL", "", {"boleh_tolak": true})
 				await bot.detik(4.0)
 			return str(bot.sesi.S["rel"]) == "maju"
@@ -521,6 +528,16 @@ func t_lab() -> void:
 		cek(str(bot.sesi.S["sekat_lab"]) == "A", "posisi sekat lab dipulihkan setelah muat")
 
 
+func tunggu_sapuan_kosong(id: String, maks_dtk: float = 40.0) -> void:
+	## makhluk (mis. Penghantam/penjaga) bisa berdiri di zona sapuan: menunggu kosong seperti pemain (kebijakan "tarik perhatian ke sisi luar")
+	var n: int = 0
+	while not bot.rt.sweep_kosong(id) and n < int(maks_dtk * 60.0) and not bot.mati_flag:
+		await bot.frames(20)
+		n += 20
+	if n > 0:
+		print("  menunggu sapuan %s kosong: %.1f dtk" % [id, float(n) / 60.0])
+
+
 func tubuh_uji(area: Variant) -> Node3D:
 	## benda padat pada lapisan "benda lepas/pemain" tepat di volume sapuan (mewakili tubuh lain yang menghalangi)
 	var b := StaticBody3D.new()
@@ -708,6 +725,7 @@ func t_kendali() -> void:
 		cek(str(s3.S["rel"]) == "awal" and str(s3.S["barang"]["aktuator"]) == "C03_soket", "rel terhalang awal: ditolak, aktuator tetap terpasang", str(r3.get("hasil", {}).get("alasan", "")))
 		benda3.queue_free()
 		await bot.frames(10)
+		await tunggu_sapuan_kosong("REL_C03")
 		# tarik; saat bergerak, benda masuk ke sapuan -> rel gagal dan kembali
 		await bot.detik(0.4)
 		await bot.langkah("C03_REL", "")
@@ -718,8 +736,13 @@ func t_kendali() -> void:
 		cek(str(s3.S["barang"]["aktuator"]) == "C03_soket", "aktuator tetap terpasang setelah rel gagal")
 		benda4.queue_free()
 		await bot.frames(10)
-		await bot.langkah("C03_REL", "")
-		await bot.detik(5.0)
+		for coba in 5:
+			# makhluk di sapuan membuat rel kembali (benar); pemain mencoba lagi sesudah kosong
+			await tunggu_sapuan_kosong("REL_C03")
+			await bot.langkah("C03_REL", "", {"boleh_tolak": true})
+			await bot.detik(5.0)
+			if str(s3.S["rel"]) == "maju":
+				break
 		cek(str(s3.S["rel"]) == "maju" and str(s3.S["palka"]) == "terbuka", "rel maju sesudah kosong; palka terbuka", str(s3.S["rel"]))
 		akumulasi()
 	# 4. keputusan akhir: klik basi, hilang fokus, tombol darurat tidak bekerja tanpa konfirmasi
@@ -825,7 +848,9 @@ func t_sentuh() -> void:
 	bot.hud.touch.aktif_diizinkan = true
 	bot.mode_sentuh = true
 	await bot.frames(10)
-	cek(bot.hud.touch.sedang_aktif(), "kontrol sentuh aktif (dunia berjalan, tanpa panel)")
+	await process_frame    # status sentuh dihitung di _process; frame fisika saja belum tentu menjalankannya
+	await process_frame
+	cek(bot.hud.touch.sedang_aktif(), "kontrol sentuh aktif (dunia berjalan, tanpa panel)", "paused=%s modal=%s hidup=%s izin=%s" % [paused, bot.hud.is_modal(), bot.pemain.alive, bot.hud.touch.aktif_diizinkan])
 	cek(bot.hud.touch.tombol_terlihat().size() >= 4, "tombol sentuh tampil", str(bot.hud.touch.tombol_terlihat().size()))
 	var peluru0: int = s.peluru
 	var ok: bool = await jalankan_langkah(Rute.rute("A"), "sentuh")

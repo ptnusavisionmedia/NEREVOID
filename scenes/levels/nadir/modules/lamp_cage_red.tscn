@@ -34,54 +34,54 @@ outer_radius = 0.142
 rings = 32
 ring_segments = 10
 
-[node name="lamp_cage_red" type="Node3D" unique_id=766097327]
+[node name="lamp_cage_red" type="Node3D" unique_id=1256119782]
 
-[node name="Placa" type="MeshInstance3D" parent="." unique_id=2100763315]
+[node name="Placa" type="MeshInstance3D" parent="." unique_id=1602894460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.02)
 material_override = ExtResource("1_aem76")
 mesh = SubResource("BoxMesh_av50i")
 
-[node name="Brazo" type="MeshInstance3D" parent="." unique_id=1706916211]
+[node name="Brazo" type="MeshInstance3D" parent="." unique_id=1567932475]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.12)
 material_override = ExtResource("2_6wvr3")
 mesh = SubResource("CylinderMesh_gq8qj")
 
-[node name="Diff" type="MeshInstance3D" parent="." unique_id=813520532]
+[node name="Diff" type="MeshInstance3D" parent="." unique_id=1372744005]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.3)
 material_override = ExtResource("3_id6pm")
 mesh = SubResource("CylinderMesh_rnl25")
 
-[node name="Barra" type="MeshInstance3D" parent="." unique_id=389220850]
+[node name="Barra" type="MeshInstance3D" parent="." unique_id=443706728]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.084852815, 0.084852815, 0.3)
 material_override = ExtResource("2_6wvr3")
 mesh = SubResource("CylinderMesh_ca4im")
 
-[node name="Barra2" type="MeshInstance3D" parent="." unique_id=1005667685]
+[node name="Barra2" type="MeshInstance3D" parent="." unique_id=552677507]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.084852815, 0.084852815, 0.3)
 material_override = ExtResource("2_6wvr3")
 mesh = SubResource("CylinderMesh_ca4im")
 
-[node name="Barra3" type="MeshInstance3D" parent="." unique_id=1542758850]
+[node name="Barra3" type="MeshInstance3D" parent="." unique_id=1678900038]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.084852815, -0.084852815, 0.3)
 material_override = ExtResource("2_6wvr3")
 mesh = SubResource("CylinderMesh_ca4im")
 
-[node name="Barra4" type="MeshInstance3D" parent="." unique_id=1956786501]
+[node name="Barra4" type="MeshInstance3D" parent="." unique_id=914346296]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.084852815, -0.084852815, 0.3)
 material_override = ExtResource("2_6wvr3")
 mesh = SubResource("CylinderMesh_ca4im")
 
-[node name="AroA" type="MeshInstance3D" parent="." unique_id=31087780]
+[node name="AroA" type="MeshInstance3D" parent="." unique_id=1891171897]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.19)
 material_override = ExtResource("2_6wvr3")
 mesh = SubResource("TorusMesh_gbfpm")
 
-[node name="AroB" type="MeshInstance3D" parent="." unique_id=1575351586]
+[node name="AroB" type="MeshInstance3D" parent="." unique_id=1983442600]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.41)
 material_override = ExtResource("2_6wvr3")
 mesh = SubResource("TorusMesh_gbfpm")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=990948263]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=407089055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7)
 light_color = Color(1, 0.1, 0.06, 1)
 light_energy = 1.43

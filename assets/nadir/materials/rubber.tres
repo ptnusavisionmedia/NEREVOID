@@ -1,7 +1,7 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://bacntfhgo03rd"]
+[gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" uid="uid://bl58imnyjfcjm" path="res://assets/nadir/textures/rubber_a.png" id="1_6ugjk"]
-[ext_resource type="Texture2D" uid="uid://06ccn67jod2i" path="res://assets/nadir/textures/rubber_n.png" id="2_xpq65"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/rubber_a.png" id="1_6ugjk"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/rubber_n.png" id="2_xpq65"]
 
 [resource]
 albedo_color = Color(2.4, 2.4, 2.4, 1)

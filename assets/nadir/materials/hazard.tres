@@ -1,7 +1,7 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://fa0ehc3jcnls"]
+[gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" uid="uid://dprl6cor1hbpq" path="res://assets/nadir/textures/hazard_a.png" id="1_mwfbr"]
-[ext_resource type="Texture2D" uid="uid://qyplckq2dxmr" path="res://assets/nadir/textures/hazard_n.png" id="2_mg1c0"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/hazard_a.png" id="1_mwfbr"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/hazard_n.png" id="2_mg1c0"]
 
 [resource]
 albedo_texture = ExtResource("1_mwfbr")

@@ -367,6 +367,92 @@ static func pipe(parent: Node, nm: String, a: Vector3, b: Vector3, r: float, m: 
 	return mi
 
 
+## pipa bersiku halus: ruas lurus dipotong di tiap belokan lalu disambung busur (bukan bola), dengan flensa di kedua ujung siku
+static func pipe_path(parent: Node, nm: String, pts: Array, r: float, m: Material, clamps := false, kb := 2.2) -> void:
+	var t_masuk: Array = []
+	var t_keluar: Array = []
+	for i in pts.size():
+		t_masuk.append(0.0)
+		t_keluar.append(0.0)
+	for i in range(1, pts.size() - 1):
+		var u: Vector3 = (pts[i] - pts[i - 1]).normalized()
+		var v: Vector3 = (pts[i + 1] - pts[i]).normalized()
+		var sudut := u.angle_to(v)
+		if sudut < 0.02:
+			continue
+		var l1: float = pts[i].distance_to(pts[i - 1]) * (0.9 if i == 1 else 0.48)
+		var l2: float = pts[i].distance_to(pts[i + 1]) * (0.9 if i == pts.size() - 2 else 0.48)
+		var tg := tan(sudut * 0.5)
+		var rb := minf(maxf(r * kb, 0.12), minf(l1, l2) / tg)
+		t_masuk[i] = rb * tg
+		t_keluar[i] = rb * tg
+		_siku(parent, nm, pts[i], u, v, r, rb, sudut, m)
+	for i in pts.size() - 1:
+		var d: Vector3 = (pts[i + 1] - pts[i]).normalized()
+		var a: Vector3 = pts[i] + d * float(t_keluar[i])
+		var b: Vector3 = pts[i + 1] - d * float(t_masuk[i + 1])
+		if a.distance_to(b) > 0.01:
+			var q := Quaternion(Vector3.UP, d) if absf(d.y) < 0.9999 else Quaternion()
+			var eul := Basis(q).get_euler() * (180.0 / PI)
+			cyl(parent, nm, (a + b) * 0.5, r, a.distance_to(b), m, false, eul, 28 if r > 0.4 else 20)
+			if clamps and a.distance_to(b) > 2.4:
+				var n := int(a.distance_to(b) / 2.4)
+				for k in n:
+					flange(parent, a.lerp(b, (k + 0.5) / n), d, r)
+
+
+static func flange(parent: Node, at: Vector3, arah: Vector3, r: float) -> void:
+	var d := arah.normalized()
+	var q := Quaternion(Vector3.UP, d) if absf(d.y) < 0.9999 else Quaternion()
+	var eul := Basis(q).get_euler() * (180.0 / PI)
+	var tebal := clampf(r * 0.28, 0.03, 0.14)
+	var rf := r + clampf(r * 0.2, 0.014, 0.12)
+	cyl(parent, "FlensaPipa", at, rf, tebal, mat("metal_dark"), false, eul, 28)
+	if r < 0.25:
+		return
+	# baut di kedua muka flensa untuk pipa besar
+	var basis := Basis(q)
+	for i in 10:
+		var f := TAU * i / 10.0
+		var pos := at + basis * Vector3(cos(f), 0.0, sin(f)) * (r + (rf - r) * 0.5)
+		cyl(parent, "BautFlensa", pos, clampf(r * 0.055, 0.018, 0.04), tebal + 0.04, mat("metal"), false, eul, 6)
+
+
+static func _siku(parent: Node, nm: String, p: Vector3, u: Vector3, v: Vector3, r: float, rb: float, sudut: float, m: Material) -> void:
+	const RUAS := 10
+	var SISI := 28 if r > 0.4 else 20
+	var t := rb * tan(sudut * 0.5)
+	var n := (v - u * u.dot(v)).normalized()
+	var bi := u.cross(n)
+	var pusat := p - u * t + n * rb
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in RUAS + 1:
+		var a := sudut * float(i) / RUAS
+		var luar := -n * cos(a) + u * sin(a)
+		for j in SISI + 1:
+			var f := TAU * float(j) / SISI
+			var nor := luar * cos(f) + bi * sin(f)
+			st.set_normal(nor)
+			st.set_uv(Vector2(float(j) / SISI, rb * a))
+			st.add_vertex(luar * rb + nor * r)
+	for i in RUAS:
+		for j in SISI:
+			var k := i * (SISI + 1) + j
+			var k2 := k + SISI + 1
+			for idx in [k, k2 + 1, k2, k, k + 1, k2 + 1]:
+				st.add_index(idx)
+	st.generate_tangents()
+	var mi := MeshInstance3D.new()
+	mi.name = nm + "_siku"
+	mi.mesh = st.commit()
+	mi.material_override = m
+	mi.position = pusat
+	_own(mi, parent)
+	flange(parent, p - u * t, u, r)
+	flange(parent, p + v * t, v, r)
+
+
 static func sign_plate(parent: Node, text: String, pos: Vector3, yaw_deg: float, w := 0.9, h := 0.28, col := Color(0.9, 0.95, 1.0), plate := "black", px := 0.0035) -> Node3D:
 	var g := node3d(parent, "Sinyal_" + text.substr(0, 8).replace(" ", "_"), pos, Vector3(0, yaw_deg, 0))
 	box(g, "Pelat", Vector3.ZERO, Vector3(w, h, 0.03), mat(plate))

@@ -409,6 +409,13 @@ func _random_nav_point(center: Vector3, r: float) -> Vector3:
 	return NavigationServer3D.map_get_closest_point(map, center)
 
 
+## Penghantam memakai peta kedua (jaring agen berat, layer 2); peta ini punya tautan pintu sendiri.
+func pakai_peta_berat(rid: RID) -> void:
+	if _agent != null:
+		_agent.set_navigation_map(rid)
+		_agent.navigation_layers = 2
+
+
 func _go(target: Vector3) -> void:
 	_agent.target_position = target
 

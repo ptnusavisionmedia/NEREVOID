@@ -37,7 +37,7 @@ LULUS  A2  mode 2: penundaan batas_aktif tercatat (kandidat menunggu, tidak munc
 LULUS  A3  mode 0: pengejar bersamaan tidak melebihi 1 — maks=1
 LULUS  A4  mode 0: batas pengejar dipakai penuh (1) dan sisanya mengamati/menyelidik/berpatroli — maks=1 bukan=1
 LULUS  A3  mode 1: pengejar bersamaan tidak melebihi 2 — maks=2
-LULUS  A4  mode 1: batas pengejar dipakai penuh (2) dan sisanya mengamati/menyelidik/berpatroli — maks=2 bukan=2
+LULUS  A4  mode 1: batas pengejar dipakai penuh (2) dan sisanya mengamati/menyelidik/berpatroli — maks=2 bukan=3
 LULUS  A3  mode 2: pengejar bersamaan tidak melebihi 3 — maks=3
 LULUS  A4  mode 2: batas pengejar dipakai penuh (3) dan sisanya mengamati/menyelidik/berpatroli — maks=3 bukan=3
 === bagian: kontak
@@ -100,19 +100,19 @@ LULUS  H2  peluru memantul: teks 'Peluru memantul • Cari perlindungan'
 LULUS  H3  teks pantulan tidak membanjiri (dibatasi per 6 dtk) — n=1
 LULUS  H4  Penghantam: ancang 1,8 dtk dengan serbuk pertanda — ancang=1.82
 LULUS  H5  Penghantam menerjang lurus (simpangan 0.000 m) 
-LULUS  H6  Penghantam: jeda >= 3 dtk setelah benturan — jeda=5.12
+LULUS  H6  Penghantam: jeda >= 3 dtk setelah benturan — jeda=6.00
 === bagian: c03
 LULUS  C1  KAMERA_MUAT: penjaga C03-01 hadir (Normal tanpa C03-02) 
 ERROR: Parameter "space" is null.
    at: body_test_motion (modules/jolt_physics/jolt_physics_server_3d.cpp:963)
    GDScript backtrace (most recent call first):
-       [0] _langkah_fisika (res://scripts/nv2/monster_v2.gd:725)
-       [1] _physics_process (res://scripts/nv2/monster_v2.gd:639)
+       [0] _langkah_fisika (res://scripts/nv2/monster_v2.gd:732)
+       [1] _physics_process (res://scripts/nv2/monster_v2.gd:646)
 ERROR: Parameter "space" is null.
    at: body_test_motion (modules/jolt_physics/jolt_physics_server_3d.cpp:963)
    GDScript backtrace (most recent call first):
-       [0] _langkah_fisika (res://scripts/nv2/monster_v2.gd:725)
-       [1] _physics_process (res://scripts/nv2/monster_v2.gd:639)
+       [0] _langkah_fisika (res://scripts/nv2/monster_v2.gd:732)
+       [1] _physics_process (res://scripts/nv2/monster_v2.gd:646)
 LULUS  C2  penjaga ditarik (mundur) sebelum Penghantam aktif — tank_muncul=3.1 dtk
 LULUS  C3  Penghantam tidak aktif sebelum penjaga dinonaktifkan; saat aktif hanya 1 aktif — aktif=1 status=selesai
 LULUS  C4  penjaga yang ditarik tidak menyerang selama mundur 
@@ -225,7 +225,7 @@ TERHALANG  W6  rute nyata CP0→C04 dengan peta V2 (A03r, kedua rute B01, kaca B
 LULUS  MK1  fixture sintetis lengkap: tak ada penanda SP_/ST_K2 yang hilang — []
 TERHALANG  MK2  scene peta V2 kanonik (res://scenes/levels/nadir_v2/nadir_v2.tscn) belum ada: rute nyata tak dapat diuji 
 === bagian: buntu
-LULUS  U1  makhluk yang terhalang memantau kemajuan dan menyatakan buntu (3 kali) 
+LULUS  U1  makhluk yang terhalang memantau kemajuan dan menyatakan buntu (4 kali) 
 LULUS  U2  tidak menembus dinding (x maks 21.90 < sisi dinding 22.30) 
 LULUS  U3  tidak teleport saat buntu (langkah fisika maks 0.000 m) 
 LULUS  U4  tetap berfungsi (tidak diam permanen): tidak berstatus mati/dormant 
@@ -256,10 +256,10 @@ LULUS  Y2  jalur mundur terlihat/macet: Penghantam tetap aktif setelah penjaga d
 LULUS  Y3  penjaga tetap ada dan diam (tidak teleport, tidak mati paksa) 
 LULUS  Y4  hanya Penghantam yang boleh mengejar pada fase ini 
 === bagian: perf
-  info perf: aktif=4 langkah=1201 | skrip ancaman rata/langkah: pengelola 107 us + makhluk 186 us = 0.293 ms; puncak pengelola 908 us, puncak 1 makhluk 616 us
-  info perf (informasi, mesin+OS bersama proses lain): TIME_PHYSICS_PROCESS rata=30.88 ms puncak=270.65 ms memori statis=94.2 MB objek=1897
-LULUS  F1  biaya rata-rata skrip ancaman 0.293 ms/langkah (4 aktif) < 1,5 ms (9% anggaran 16,6 ms) 
-LULUS  F2  puncak langkah pengelola 0.91 ms < 8 ms 
-LULUS  F3  puncak satu makhluk 0.62 ms < 4 ms 
-=== RINGKASAN: LULUS=216 GAGAL=0 TERHALANG=2 (214.6 dtk nyata)
+  info perf: aktif=4 langkah=1201 | skrip ancaman rata/langkah: pengelola 107 us + makhluk 197 us = 0.305 ms; puncak pengelola 786 us, puncak 1 makhluk 695 us
+  info perf (informasi, mesin+OS bersama proses lain): TIME_PHYSICS_PROCESS rata=21.44 ms puncak=228.41 ms memori statis=94.2 MB objek=1897
+LULUS  F1  biaya rata-rata skrip ancaman 0.305 ms/langkah (4 aktif) < 1,5 ms (9% anggaran 16,6 ms) 
+LULUS  F2  puncak langkah pengelola 0.79 ms < 8 ms 
+LULUS  F3  puncak satu makhluk 0.69 ms < 4 ms 
+=== RINGKASAN: LULUS=216 GAGAL=0 TERHALANG=2 (214.9 dtk nyata)
 exit 0

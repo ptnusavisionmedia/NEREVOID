@@ -159,6 +159,7 @@ static func _pipes(n: Node3D) -> void:
 	var yy := -7.6
 	# BC -> persimpangan T1 -> motor
 	Rm.p03(n, [Vector3(-25.9, yy, 14.0), Vector3(-21.2, yy, 14.0), Vector3(-14.6, yy, 14.0), Vector3(-14.6, yy, 12.1)])
+	Kit.flange(n, Vector3(-21.2, yy, 14.18), Vector3.BACK, 0.12)    # sambungan T cabang katup
 	# cabang ke katup poros: turun tepat di atas tepi barat pelat poros (tidak memotong lorong), masuk badan katup dari barat
 	Rm.p03(n, [Vector3(-21.2, yy, 14.0), Vector3(-21.2, yy, 14.8), Vector3(-21.2, Y + 0.75, 14.8), Vector3(-21.0, Y + 0.75, 14.8)])
 	Kit.cyl(n, "TiangRiserP03", Vector3(-21.2, Y + 0.5, 14.8), 0.15, 1.0, Kit.mat("pipe_p03"), true, Vector3.ZERO, 12)
@@ -170,9 +171,7 @@ static func _pipes(n: Node3D) -> void:
 	Dress.sleeve(n, Vector3(-3.6, -11.25, 9.75), 0.12, false)
 	# pipa kecil kaca ukur bak -> bergabung ke pipa turun P-03
 	var sm := Kit.mat("metal_light")
-	Kit.pipe(n, "PipaUkur", Vector3(-3.95, -11.4, 13.6), Vector3(-3.95, -9.3, 13.6), 0.04, sm, false, false)
-	Kit.pipe(n, "PipaUkur", Vector3(-3.95, -9.3, 13.6), Vector3(-3.95, -9.3, 9.75), 0.04, sm, false, true)
-	Kit.pipe(n, "PipaUkur", Vector3(-3.95, -9.3, 9.75), Vector3(-5.6, -9.3, 9.75), 0.04, sm, false, false)
+	Kit.pipe_path(n, "PipaUkur", [Vector3(-3.95, -11.4, 13.6), Vector3(-3.95, -9.3, 13.6), Vector3(-3.95, -9.3, 9.75), Vector3(-5.6, -9.3, 9.75)], 0.04, sm)
 	Kit.cyl(n, "KlemTee", Vector3(-5.6, -9.3, 9.75), 0.19, 0.13, Kit.mat("metal_dark"), false, Vector3.ZERO, 12)
 
 

@@ -21,19 +21,19 @@ rings = 1
 [sub_resource type="BoxMesh" id="BoxMesh_twurp"]
 size = Vector3(0.2, 0.5, 0.03)
 
-[node name="fire_ext" type="Node3D" unique_id=695272052]
+[node name="fire_ext" type="Node3D" unique_id=226023526]
 
-[node name="Corpo" type="MeshInstance3D" parent="." unique_id=1251169704]
+[node name="Corpo" type="MeshInstance3D" parent="." unique_id=536998924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.1)
 material_override = ExtResource("1_ntalc")
 mesh = SubResource("CylinderMesh_wekxf")
 
-[node name="Valvula" type="MeshInstance3D" parent="." unique_id=1081215571]
+[node name="Valvula" type="MeshInstance3D" parent="." unique_id=1063646162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.1)
 material_override = ExtResource("2_g5iff")
 mesh = SubResource("CylinderMesh_ay3x6")
 
-[node name="Suporte" type="MeshInstance3D" parent="." unique_id=21928253]
+[node name="Suporte" type="MeshInstance3D" parent="." unique_id=2022135067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 material_override = ExtResource("3_nmo1r")
 mesh = SubResource("BoxMesh_twurp")

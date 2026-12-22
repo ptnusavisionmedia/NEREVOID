@@ -555,12 +555,11 @@ static func p03(parent: Node3D, pts: Array, r := 0.12) -> void:
 	for i in pts.size() - 1:
 		var a: Vector3 = pts[i]
 		var b: Vector3 = pts[i + 1]
-		Kit.pipe(parent, "P03", a, b, r, ym)
 		var d := b - a
 		var l := d.length()
 		var q := Quaternion(Vector3.UP, d.normalized()) if absf(d.normalized().dot(Vector3.UP)) < 0.9999 else Quaternion()
 		var eul := Basis(q).get_euler() * (180.0 / PI)
-		var cnt := maxi(1, int(l / 2.6))
+		var cnt := 0 if l < 1.6 else maxi(1, int(l / 2.6))    # ruas pendek tanpa cincin agar tidak menembus siku
 		for k in cnt:
 			var t := (k + 0.5) / cnt
 			var p := a + d * t
@@ -572,8 +571,7 @@ static func p03(parent: Node3D, pts: Array, r := 0.12) -> void:
 					perp = Vector3.RIGHT
 				perp = perp.normalized()
 				Kit.label(parent, "P-03", p + perp * (r + 0.02) + Vector3(0, 0, 0), rad_to_deg(atan2(perp.x, perp.z)), 0.0045, Color(0.05, 0.05, 0.05), 48)
-	for i in range(1, pts.size() - 1):
-		Kit.sph(parent, "CotoveloP03", pts[i], r * 1.15, ym)
+	Kit.pipe_path(parent, "P03", pts, r, ym)
 
 
 static func duct(parent: Node3D, a: Vector3, b: Vector3, w: float, h: float, matkey := "metal_light") -> void:

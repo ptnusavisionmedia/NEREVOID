@@ -395,6 +395,7 @@ func jalan_ke(tujuan: Vector3, toleransi: float = 0.35, opsi: Dictionary = {}) -
 			t_mode = 0.0
 			if trace:
 				catat("    . taktik: makhluk %s menutup jalan; mundur memancing" % str(tutup.id))
+			await lempar_umpan(tutup)
 		if mode_t == 0 and (f % 6 == 0):
 			if jejak.is_empty() or jejak[jejak.size() - 1].distance_to(p) > 0.6:
 				jejak.append(p)
@@ -722,12 +723,13 @@ func tunggu_nyata(detik_nyata: float) -> void:
 
 func klik(c: Control) -> void:
 	## klik kiri sungguhan pada pusat kontrol: gerak mouse, tekan, lepas (jalur masukan GUI yang sama dengan pemain)
+	# koordinat kanvas -> piksel jendela (stretch canvas_items): kebalikan transformasi akhir viewport; dihitung SEKALI (kontrol bisa dibebaskan oleh klik)
+	var pos: Vector2 = c.get_viewport().get_final_transform() * c.get_global_rect().get_center()
 	if mode_sentuh:
 		# sentuhan nyata pada kontrol GUI; Godot headless tidak meniru klik mouse dari sentuhan seperti di perangkat, jadi klik ditambahkan
 		await _sentuh_ketuk(c.get_viewport().get_final_transform() * c.get_global_rect().get_center())
-	# koordinat kanvas -> piksel jendela (stretch canvas_items): kebalikan transformasi akhir viewport
-	var pusat: Vector2 = c.get_global_rect().get_center()
-	var pos: Vector2 = c.get_viewport().get_final_transform() * pusat
+		if not is_instance_valid(c) or not c.is_inside_tree():
+			return
 	var mm := InputEventMouseMotion.new()
 	mm.position = pos
 	mm.global_position = pos
@@ -1019,3 +1021,28 @@ func tutup_panel_modal() -> void:
 	else:
 		hud.tutup_atas()
 	await frames(5)
+
+
+var jumlah_kaleng: int = 0
+
+
+## Lempar kaleng (aksi "lempar", G) ke belakang makhluk penutup jalan sehingga ia menyelidiki bunyi dan membuka celah.
+func lempar_umpan(m: Object) -> void:
+	if pemain == null or not pemain.alive or float(pemain._throw_cd) > 0.0:
+		return
+	var p: Vector3 = kaki()
+	var ke: Vector3 = (m.global_position + (m.global_position - p).normalized() * 4.0) - p
+	ke.y = 0.0
+	if ke.length() < 0.5:
+		return
+	pemain.rotation.y = atan2(-ke.x, -ke.z)
+	pemain.head.rotation.x = 0.30
+	await frames(3)
+	var ev := InputEventAction.new()
+	ev.action = "lempar"
+	ev.pressed = true
+	Input.parse_input_event(ev)
+	await frames(3)
+	pemain.head.rotation.x = 0.0
+	jumlah_kaleng += 1
+	catat("  kaleng dilempar untuk memancing %s: %s" % [str(m.id), str(pemain.terakhir_lempar)])

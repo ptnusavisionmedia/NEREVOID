@@ -39,61 +39,61 @@ size = Vector3(0.12, 2.2, 0.08)
 [sub_resource type="BoxMesh" id="BoxMesh_vj4bn"]
 size = Vector3(0.4, 0.06, 0.006)
 
-[node name="safe_body" type="Node3D" unique_id=2066636313]
+[node name="safe_body" type="Node3D" unique_id=640455137]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=829937932]
+[node name="Col" type="StaticBody3D" parent="." unique_id=836418644]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=889444613]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1491493230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
 shape = SubResource("BoxShape3D_p758e")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=1171078681]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=1355229735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("BoxShape3D_p758e")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Col" unique_id=781198535]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Col" unique_id=1578135383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.1, 0)
 shape = SubResource("BoxShape3D_2vpou")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Col" unique_id=569144566]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Col" unique_id=1228756988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.1, 0)
 shape = SubResource("BoxShape3D_2vpou")
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="Col" unique_id=31853512]
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Col" unique_id=517821408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.4)
 shape = SubResource("BoxShape3D_lbra5")
 
-[node name="Topo" type="MeshInstance3D" parent="." unique_id=2054298965]
+[node name="Topo" type="MeshInstance3D" parent="." unique_id=238042681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
 material_override = ExtResource("1_lh08d")
 mesh = SubResource("BoxMesh_cdcfo")
 
-[node name="Base" type="MeshInstance3D" parent="." unique_id=2123887744]
+[node name="Base" type="MeshInstance3D" parent="." unique_id=118939058]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 material_override = ExtResource("1_lh08d")
 mesh = SubResource("BoxMesh_cdcfo")
 
-[node name="LadoA" type="MeshInstance3D" parent="." unique_id=1200479914]
+[node name="LadoA" type="MeshInstance3D" parent="." unique_id=250213681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.1, 0)
 material_override = ExtResource("1_lh08d")
 mesh = SubResource("BoxMesh_cltsx")
 
-[node name="LadoB" type="MeshInstance3D" parent="." unique_id=1919616542]
+[node name="LadoB" type="MeshInstance3D" parent="." unique_id=1967839738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.1, 0)
 material_override = ExtResource("1_lh08d")
 mesh = SubResource("BoxMesh_cltsx")
 
-[node name="Fundo" type="MeshInstance3D" parent="." unique_id=691273818]
+[node name="Fundo" type="MeshInstance3D" parent="." unique_id=1161865822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.4)
 material_override = ExtResource("2_gvlij")
 mesh = SubResource("BoxMesh_wn6py")
 
-[node name="LampuDalam" type="MeshInstance3D" parent="." unique_id=6456569]
+[node name="LampuDalam" type="MeshInstance3D" parent="." unique_id=287187585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, -0.1)
 material_override = ExtResource("3_oi5hd")
 mesh = SubResource("BoxMesh_pcyab")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1990875990]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=62612943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0.2)
 light_color = Color(1, 0.85, 0.6, 1)
 light_energy = 0.9
@@ -105,32 +105,32 @@ distance_fade_length = 8.0
 omni_range = 3.2
 omni_attenuation = 1.3
 
-[node name="Prateleira" type="MeshInstance3D" parent="." unique_id=146357512]
+[node name="Prateleira" type="MeshInstance3D" parent="." unique_id=726825861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.05)
 material_override = ExtResource("4_0ko75")
 mesh = SubResource("BoxMesh_jupk5")
 
-[node name="MolduraTopo" type="MeshInstance3D" parent="." unique_id=1549663825]
+[node name="MolduraTopo" type="MeshInstance3D" parent="." unique_id=1495900735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.14, 0.43)
 material_override = ExtResource("4_0ko75")
 mesh = SubResource("BoxMesh_axf8b")
 
-[node name="MolduraBase" type="MeshInstance3D" parent="." unique_id=1963376542]
+[node name="MolduraBase" type="MeshInstance3D" parent="." unique_id=1668488028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.43)
 material_override = ExtResource("4_0ko75")
 mesh = SubResource("BoxMesh_axf8b")
 
-[node name="MolduraE" type="MeshInstance3D" parent="." unique_id=186576217]
+[node name="MolduraE" type="MeshInstance3D" parent="." unique_id=1025469316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.1, 0.43)
 material_override = ExtResource("4_0ko75")
 mesh = SubResource("BoxMesh_ke0sv")
 
-[node name="MolduraD" type="MeshInstance3D" parent="." unique_id=621877541]
+[node name="MolduraD" type="MeshInstance3D" parent="." unique_id=160217310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.1, 0.43)
 material_override = ExtResource("4_0ko75")
 mesh = SubResource("BoxMesh_ke0sv")
 
-[node name="Etiket" type="MeshInstance3D" parent="." unique_id=727387891]
+[node name="Etiket" type="MeshInstance3D" parent="." unique_id=810108635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.2, 0.47)
 material_override = ExtResource("5_bx34m")
 mesh = SubResource("BoxMesh_vj4bn")

@@ -12,19 +12,19 @@ size = Vector3(0.18, 0.05, 0.01)
 [sub_resource type="BoxMesh" id="BoxMesh_4pa8i"]
 size = Vector3(0.05, 0.18, 0.01)
 
-[node name="med_box" type="Node3D" unique_id=1905435872]
+[node name="med_box" type="Node3D" unique_id=1624838939]
 
-[node name="Caixa" type="MeshInstance3D" parent="." unique_id=1807410337]
+[node name="Caixa" type="MeshInstance3D" parent="." unique_id=908814846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
 material_override = ExtResource("1_imuh6")
 mesh = SubResource("BoxMesh_ea0xl")
 
-[node name="CruzA" type="MeshInstance3D" parent="." unique_id=922348743]
+[node name="CruzA" type="MeshInstance3D" parent="." unique_id=1193706511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.115)
 material_override = ExtResource("2_87mrv")
 mesh = SubResource("BoxMesh_pxcx7")
 
-[node name="CruzB" type="MeshInstance3D" parent="." unique_id=1004725953]
+[node name="CruzB" type="MeshInstance3D" parent="." unique_id=969136083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.115)
 material_override = ExtResource("2_87mrv")
 mesh = SubResource("BoxMesh_4pa8i")

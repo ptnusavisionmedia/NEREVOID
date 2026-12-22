@@ -1,7 +1,7 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://cmostg3pk46f6"]
+[gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" uid="uid://u6cjmwxdxq2u" path="res://assets/nadir/textures/ceiling_a.png" id="1_2wieb"]
-[ext_resource type="Texture2D" uid="uid://wf4wrah5g4q0" path="res://assets/nadir/textures/ceiling_n.png" id="2_aramt"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/ceiling_a.png" id="1_2wieb"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/ceiling_n.png" id="2_aramt"]
 
 [resource]
 albedo_color = Color(0.78, 0.82, 0.86, 1)

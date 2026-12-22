@@ -1,0 +1,144 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== ALUR LENGKAP ==
+  ok    mulai di kondisi 0
+  ok    senter dapat dipakai ()
+  ok    peta dapat dipakai ()
+  ok    senter dan peta diambil
+  ok    catatan_jaga dapat dipakai ()
+  ok    panel_daya terkunci: Panel daya: modul belum terpasang.
+  ok    pompa terkunci: Pompa: arus tertutup. Pasang roda katup dulu.
+  ok    tuas terkunci: Panel peluncuran: penggerak belum aktif.
+  ok    soket terkunci: Soket penggerak kosong. Aktuator cadangan ada di gudang.
+  ok    brankas terkunci: Pembaca kartu: butuh kartu akses.
+  ok    serangan simpang memecahkan radio (1.6 dtk)
+  ok    makhluk penyerang aktif
+  ok    sekat_simpang dapat dipakai ()
+  ok    sekat simpang tertutup
+  ok    sekat memblokir gerak
+  ok    makhluk tertahan di sisi simpang (x=-7.7)
+  ok    makhluk tidak menembus sekat
+  ok    kembali ke dok: kondisi 1
+  ok    panel_dok dapat dipakai ()
+  ok    dok gagal tercatat
+  ok    checkpoint 1 di ruang kontrol
+  ok    panel_kontrol dapat dipakai ()
+  ok    status kontrol dibaca
+  ok    tujuan: pulihkan daya (Pulihkan daya di dek servis.)
+  ok    checkpoint 2 di bengkel
+  ok    modul_daya dapat dipakai ()
+  ok    roda_katup dapat dipakai ()
+  ok    modul daya dan roda katup diambil
+  ok    panel_daya dapat dipakai ()
+  ok    daya pulih: kondisi 2
+  ok    Pendengar tertarik dengung panel (1)
+  ok    tuas_gudang dapat dipakai ()
+  ok    pintu gudang dibuka manual
+  ok    penghalang gudang tersembunyi
+  ok    masuk laboratorium
+  ok    terminal dapat dipakai ()
+  ok    rekaman diputar
+  ok    kartu dapat dipakai ()
+  ok    kartu akses diambil
+  ok    brankas dapat dipakai ()
+  ok    brankas terbuka: kondisi 3
+  ok    koper dapat dipakai ()
+  ok    koper arsip dibawa
+  ok    checkpoint 3 setelah koper
+  ok    aktuator dapat dipakai ()
+  ok    aktuator cadangan diambil
+  ok    checkpoint 4 di catwalk
+  ok    pompa terkunci: Pompa: arus tertutup. Pasang roda katup dulu.
+  ok    katup dapat dipakai ()
+  ok    roda katup terpasang
+  ok    pompa dapat dipakai ()
+  ok    pompa menyala
+  ok    makhluk muncul dari jalur inspeksi
+  ok    air surut: kondisi 4
+  ok    masuk hanggar
+  ok    tuas terkunci: Panel peluncuran: penggerak belum aktif.
+  ok    soket dapat dipakai ()
+  ok    aktuator terpasang
+  ok    palka terkunci: Kapal selam NADIR-2. Aktifkan panel peluncuran dulu.
+  ok    tuas dapat dipakai ()
+  ok    tuas ditarik, checkpoint 5
+  ok    Penghantam bangun dan mengejar (state 3)
+  ok    palka dapat dipakai ()
+  ok    masuk kabin kapal selam
+  ok    koper terkunci di rak kargo
+  ok    palka tertutup
+  ok    peluncuran selesai: ending
+  ok    layar akhir tampil
+  waktu bermain 03:01, gugur 0
+== TEMPUR DAN AI ==
+  ok    makhluk mati oleh tembakan (4 tembakan)
+  ok    amunisi berkurang (mag 8 -> 4)
+  ok    tembakan menimbulkan bunyi (4)
+  ok    kematian tercatat untuk checkpoint
+  ok    isi ulang berfungsi (mag 8, cadangan 4)
+  ok    Biasa mengejar lewat navmesh dan melukai (1.6 dtk, hp 75)
+  ok    Pendengar mendengar langkah 9,5 m (radius 6 x1,6) (state 2)
+  ok    Biasa tidak mendengar langkah 9,5 m (state 1)
+  ok    Pendengar mengabaikan pemain yang diam 2,5 m (state 1)
+  ok    benda lempar memancing Biasa (state 2)
+  ok    Cepat menerjang dan melukai (1.5 dtk)
+  ok    Tank menyerbu atau menjangkau pemain (charge=true hp=30)
+  ok    perban memulihkan (hp 80)
+  ok    benda lempar dan pemancar getar menimbulkan bunyi (6)
+  ok    jongkok aktif
+  ok    berdiri kembali
+== KETERJANGKAUAN INTERAKSI ==
+  ok    interaktif senter dapat diarahkan pemain (1.7 m dari (-18.03294, 1.05, 9.769333)) di (-17.8, 0.25, 8.9)
+  ok    interaktif peta dapat diarahkan pemain (0.9 m dari (-17.96706, 1.05, 9.069333)) di (-18.2, 1.5, 8.2)
+  ok    interaktif catatan_jaga dapat diarahkan pemain (1.0 m dari (-21.57942, 1.05, 12.85)) di (-20.8, 1.24, 12.4)
+  ok    interaktif p_a04 dapat diarahkan pemain (1.7 m dari (-2.1, 1.85, 3.2)) di (-3.0, 1.05, 3.2)
+  ok    interaktif p_b01_peluru dapat diarahkan pemain (1.7 m dari (16.9, -4.95, 9.3)) di (16.0, -5.75, 9.3)
+  ok    interaktif p_b01_perban dapat diarahkan pemain (1.7 m dari (22.9, -4.95, 18.8)) di (22.0, -5.75, 18.8)
+  ok    interaktif catatan_teknisi dapat diarahkan pemain (1.7 m dari (14.9, -4.95, 9.6)) di (14.0, -5.75, 9.6)
+  ok    interaktif p_b03_peluru dapat diarahkan pemain (1.7 m dari (-0.7, -4.95, 19.0)) di (-1.6, -5.75, 19.0)
+  ok    interaktif p_b05_peluru dapat diarahkan pemain (1.7 m dari (-28.3, -4.95, 3.8)) di (-29.2, -5.75, 3.8)
+  ok    interaktif p_b05_getar1 dapat diarahkan pemain (1.7 m dari (-29.1, -4.95, -1.2)) di (-30.0, -5.75, -1.2)
+  ok    interaktif p_b05_perban dapat diarahkan pemain (1.7 m dari (-23.1, -4.95, 4.4)) di (-24.0, -5.75, 4.4)
+  ok    interaktif p_c01_peluru dapat diarahkan pemain (1.7 m dari (-24.23294, -8.95, 4.869333)) di (-24.0, -9.75, 4.0)
+  ok    interaktif p_c01_getar dapat diarahkan pemain (1.7 m dari (-24.0, -8.95, 18.4)) di (-24.0, -9.75, 17.5)
+  ok    interaktif p_c01_perban dapat diarahkan pemain (1.7 m dari (-24.23294, -8.95, 10.86933)) di (-24.0, -9.75, 10.0)
+  ok    interaktif p_c03_peluru dapat diarahkan pemain (1.7 m dari (15.45, -12.95, 20.27942)) di (15.0, -13.75, 19.5)
+  ok    interaktif p_c03_perban dapat diarahkan pemain (1.7 m dari (15.9, -12.95, 16.0)) di (15.0, -13.75, 16.0)
+  ok    interaktif sekat_simpang dapat diarahkan pemain (0.9 m dari (-7.8, 1.05, 15.0)) di (-8.7, 1.35, 15.0)
+  ok    interaktif sekat_kontrol dapat diarahkan pemain (0.9 m dari (-4.75, 1.05, 12.47942)) di (-4.3, 1.35, 11.7)
+  ok    interaktif panel_dok dapat diarahkan pemain (1.0 m dari (-32.6, 1.05, 10.2)) di (-33.5, 1.2, 10.2)
+  ok    interaktif panel_kontrol dapat diarahkan pemain (1.1 m dari (3.2, 1.05, 8.0)) di (3.2, 1.0, 8.9)
+  ok    interaktif modul_daya dapat diarahkan pemain (1.1 m dari (23.03294, -4.95, 18.46933)) di (22.8, -5.02, 17.6)
+  ok    interaktif roda_katup dapat diarahkan pemain (1.0 m dari (18.7636, -4.95, 18.5636)) di (19.4, -4.75, 19.2)
+  ok    interaktif panel_daya dapat diarahkan pemain (1.1 m dari (2.232937, -4.95, 12.86933)) di (2.0, -5.0, 12.0)
+  ok    interaktif terminal dapat diarahkan pemain (1.1 m dari (-1.3, -4.95, 7.4)) di (-2.2, -5.0, 7.4)
+  ok    interaktif kartu dapat diarahkan pemain (1.0 m dari (-1.570577, -4.95, 7.17)) di (-2.35, -4.88, 6.72)
+  ok    interaktif brankas dapat diarahkan pemain (1.0 m dari (-16.3, -4.95, -1.54)) di (-17.2, -4.8, -1.54)
+  ok    interaktif tuas_gudang dapat diarahkan pemain (0.9 m dari (-20.5, -4.95, -1.0)) di (-21.4, -4.6, -1.0)
+  ok    interaktif aktuator dapat diarahkan pemain (1.1 m dari (-24.96706, -4.95, 4.269333)) di (-25.2, -5.0, 3.4)
+  ok    interaktif katup dapat diarahkan pemain (1.1 m dari (-6.1, -12.95, 15.8)) di (-7.0, -13.0, 15.8)
+  ok    interaktif pompa dapat diarahkan pemain (1.5 m dari (-13.3, -12.95, 14.0)) di (-14.6, -13.0, 14.0)
+  ok    interaktif soket dapat diarahkan pemain (1.1 m dari (37.86706, -12.95, 9.469334)) di (38.1, -12.9, 8.6)
+  ok    interaktif tuas dapat diarahkan pemain (1.5 m dari (39.07942, -12.15, 16.25)) di (38.3, -12.75, 15.8)
+  ok    interaktif palka dapat diarahkan pemain (1.0 m dari (33.76361, -12.95, 9.763603)) di (34.4, -12.7, 10.4)
+  tidak terjangkau: 0
+== MATI DAN CHECKPOINT ==
+  ok    senter dapat dipakai ()
+  ok    checkpoint 1 tersimpan
+  ok    pemain gugur
+  ok    kematian tercatat
+  ok    pemain hidup kembali setelah muat ulang
+  ok    kembali ke checkpoint ((-2.0, 1.000098, 6.0))
+  ok    flag dan barang dipulihkan
+  ok    kesehatan minimal 60 (100)
+  ok    input tidak terkunci
+== hasil playtest: LULUS
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+exit 0

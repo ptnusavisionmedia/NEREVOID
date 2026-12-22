@@ -37,40 +37,40 @@ height = 0.04
 radial_segments = 8
 rings = 1
 
-[node name="barrel" type="Node3D" unique_id=1387470411]
+[node name="barrel" type="Node3D" unique_id=587333973]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=763184783]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1736286003]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=930774243]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1839627358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("CylinderShape3D_xdrb0")
 
-[node name="Corpo" type="MeshInstance3D" parent="." unique_id=2063794165]
+[node name="Corpo" type="MeshInstance3D" parent="." unique_id=492051911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 material_override = ExtResource("1_jbgjt")
 mesh = SubResource("CylinderMesh_px5u0")
 
-[node name="Aro" type="MeshInstance3D" parent="." unique_id=221483517]
+[node name="Aro" type="MeshInstance3D" parent="." unique_id=758286378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 material_override = ExtResource("2_6wn17")
 mesh = SubResource("CylinderMesh_osrop")
 
-[node name="Aro2" type="MeshInstance3D" parent="." unique_id=1193821788]
+[node name="Aro2" type="MeshInstance3D" parent="." unique_id=450321714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 material_override = ExtResource("2_6wn17")
 mesh = SubResource("CylinderMesh_osrop")
 
-[node name="Aro3" type="MeshInstance3D" parent="." unique_id=50629915]
+[node name="Aro3" type="MeshInstance3D" parent="." unique_id=1749568676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 material_override = ExtResource("2_6wn17")
 mesh = SubResource("CylinderMesh_osrop")
 
-[node name="Tampa" type="MeshInstance3D" parent="." unique_id=1473937870]
+[node name="Tampa" type="MeshInstance3D" parent="." unique_id=1397241284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, 0)
 material_override = ExtResource("3_2dphn")
 mesh = SubResource("CylinderMesh_owq4n")
 
-[node name="Sumbat" type="MeshInstance3D" parent="." unique_id=1658638498]
+[node name="Sumbat" type="MeshInstance3D" parent="." unique_id=830322156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.94, 0.05)
 material_override = ExtResource("4_w4oih")
 mesh = SubResource("CylinderMesh_al77j")

@@ -6,7 +6,7 @@ ERROR: Failed to open log file for writing: user://logs/godot.log
    at: rotate_file (core/io/logger.cpp:164)
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
-== NV2 uji inti · basis simpan: C:/Users/USER/AppData/Roaming/../Local/Temp/claude/s/662705538383/scratchpad/reg_1777
+== NV2 uji inti · basis simpan: C:/Users/USER/AppData/Roaming/../Local/Temp/claude/s/662705538383/scratchpad/reg_996
 -- D01/D02 data
 LULUS  D01 validasi data bawaan kosong
 LULUS  D01 23 jurnal
@@ -498,7 +498,7 @@ LULUS  S07 setelah laporan tersimpan, interupsi tidak memutar keputusan baru
 LULUS  S07 Muat sebelum berangkat: CP8 sengaja, percobaan baru, laporan lama diarsipkan
 LULUS  S07 percobaan baru menghasilkan laporan baru berbeda dari yang lama
 -- S06 gangguan simpanan
-ERROR: Could not create directory: 'C:/Users/USER/AppData/Local/Temp/claude/s/662705538383/scratchpad/reg_1777/bukan_folder.txt/sub'.
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Local/Temp/claude/s/662705538383/scratchpad/reg_996/bukan_folder.txt/sub'.
    at: make_dir_recursive (core/io/dir_access.cpp:176)
    GDScript backtrace (most recent call first):
        [0] siapkan_dir (res://scripts/nv2/simpan_nv2.gd:34)
@@ -512,7 +512,7 @@ ERROR: Could not create directory: 'C:/Users/USER/AppData/Local/Temp/claude/s/66
        [8] _init (res://tools/nv2/test_core.gd:47)
 LULUS  S06 simpan gagal: sinyal dengan pesan persis
 LULUS  S06 aksi tetap sah di memori walau simpan gagal, tidak ada laporan berhasil palsu
-ERROR: Could not create directory: 'C:/Users/USER/AppData/Local/Temp/claude/s/662705538383/scratchpad/reg_1777/bukan_folder.txt/sub'.
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Local/Temp/claude/s/662705538383/scratchpad/reg_996/bukan_folder.txt/sub'.
    at: make_dir_recursive (core/io/dir_access.cpp:176)
    GDScript backtrace (most recent call first):
        [0] siapkan_dir (res://scripts/nv2/simpan_nv2.gd:34)
@@ -615,7 +615,7 @@ LULUS  D04 jurnal tak ganda setelah semua pengulangan
 LULUS  invarian status · D04
 LULUS  tanpa pelanggaran transaksi · D04
 -- D03 penelusuran ruang status (BFS) dan jalan keluar
-   simpul=718 sisi=1868 terpotong=false (13.0 dtk)
+   simpul=718 sisi=1868 terpotong=false (13.4 dtk)
 LULUS  D03 kedua akhir E01 dan E02 terjangkau dari status awal
    status yang dapat mencapai E01: 716, E02: 680, terminal: 72
 LULUS  D03 setiap status stabil punya satu tujuan aktif (718 status)
@@ -625,5 +625,5 @@ LULUS  D03 sesudah mengunci koper, E02 tidak pernah tersedia
 LULUS  D03 tidak ada aksi ditolak yang mengubah status di seluruh penelusuran
 LULUS  D03 setiap status terjangkau lolos validasi invarian simpanan (716 status)
 LULUS  D03 penelusuran lengkap tanpa pemotongan pada ruang aksi yang dipilih
-== RINGKASAN: LULUS=538 GAGAL=0 (48.1 dtk)
+== RINGKASAN: LULUS=538 GAGAL=0 (51.9 dtk)
 exit 0

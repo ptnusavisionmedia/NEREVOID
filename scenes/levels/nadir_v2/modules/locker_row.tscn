@@ -30,108 +30,108 @@ size = Vector3(0.2, 0.07, 0.004)
 [sub_resource type="BoxMesh" id="BoxMesh_cad7r"]
 size = Vector3(0.42, 1.8, 0.08)
 
-[node name="locker_row" type="Node3D" unique_id=694729707]
+[node name="locker_row" type="Node3D" unique_id=1739607640]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=166740999]
+[node name="Col" type="StaticBody3D" parent="." unique_id=424850145]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1782318294]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=2087022900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 shape = SubResource("BoxShape3D_5s7c1")
 
-[node name="Cuerpo" type="MeshInstance3D" parent="." unique_id=1265957903]
+[node name="Cuerpo" type="MeshInstance3D" parent="." unique_id=547010588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 material_override = ExtResource("1_c3d7c")
 mesh = SubResource("BoxMesh_ukqnn")
 
-[node name="Atap" type="MeshInstance3D" parent="." unique_id=1392744043]
+[node name="Atap" type="MeshInstance3D" parent="." unique_id=306074629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.93, 0)
 material_override = ExtResource("2_irs24")
 mesh = SubResource("BoxMesh_c6re1")
 
-[node name="Pintu" type="MeshInstance3D" parent="." unique_id=267167797]
+[node name="Pintu" type="MeshInstance3D" parent="." unique_id=29419297]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.95, 0.255)
 material_override = ExtResource("2_irs24")
 mesh = SubResource("BoxMesh_d6mn2")
 
-[node name="Gagang" type="MeshInstance3D" parent="." unique_id=423233179]
+[node name="Gagang" type="MeshInstance3D" parent="." unique_id=634298342]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.95, 0.285)
 material_override = ExtResource("3_mmcdg")
 mesh = SubResource("BoxMesh_1mac1")
 
-[node name="Ventil" type="MeshInstance3D" parent="." unique_id=104675600]
+[node name="Ventil" type="MeshInstance3D" parent="." unique_id=1425609482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.62, 0.275)
 material_override = ExtResource("4_cfydb")
 mesh = SubResource("BoxMesh_if2og")
 
-[node name="Ventil2" type="MeshInstance3D" parent="." unique_id=695213917]
+[node name="Ventil2" type="MeshInstance3D" parent="." unique_id=1590610471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.68, 0.275)
 material_override = ExtResource("4_cfydb")
 mesh = SubResource("BoxMesh_if2og")
 
-[node name="Ventil3" type="MeshInstance3D" parent="." unique_id=744518124]
+[node name="Ventil3" type="MeshInstance3D" parent="." unique_id=2124548511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.74, 0.275)
 material_override = ExtResource("4_cfydb")
 mesh = SubResource("BoxMesh_if2og")
 
-[node name="Ventil4" type="MeshInstance3D" parent="." unique_id=1705674671]
+[node name="Ventil4" type="MeshInstance3D" parent="." unique_id=2119358354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.8, 0.275)
 material_override = ExtResource("4_cfydb")
 mesh = SubResource("BoxMesh_if2og")
 
-[node name="Etiket" type="MeshInstance3D" parent="." unique_id=457468694]
+[node name="Etiket" type="MeshInstance3D" parent="." unique_id=401692407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.8, 0.275)
 material_override = ExtResource("5_vnohk")
 mesh = SubResource("BoxMesh_nn3ev")
 
-[node name="PintuTerbuka" type="Node3D" parent="." unique_id=2005329177]
+[node name="PintuTerbuka" type="Node3D" parent="." unique_id=103832723]
 transform = Transform3D(0.2756374, 0, -0.9612617, 0, 1, 0, 0.9612617, 0, 0.2756374, -0.23, 0.95, 0.27)
 
-[node name="Daun" type="MeshInstance3D" parent="PintuTerbuka" unique_id=1109718943]
+[node name="Daun" type="MeshInstance3D" parent="PintuTerbuka" unique_id=65742617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, 0, 0)
 material_override = ExtResource("2_irs24")
 mesh = SubResource("BoxMesh_d6mn2")
 
-[node name="Gagang" type="MeshInstance3D" parent="PintuTerbuka" unique_id=283609724]
+[node name="Gagang" type="MeshInstance3D" parent="PintuTerbuka" unique_id=352046088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0.03)
 material_override = ExtResource("3_mmcdg")
 mesh = SubResource("BoxMesh_1mac1")
 
-[node name="Rongga" type="MeshInstance3D" parent="." unique_id=375811784]
+[node name="Rongga" type="MeshInstance3D" parent="." unique_id=1481674930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.2)
 material_override = ExtResource("4_cfydb")
 mesh = SubResource("BoxMesh_cad7r")
 
-[node name="Pintu2" type="MeshInstance3D" parent="." unique_id=13169507]
+[node name="Pintu2" type="MeshInstance3D" parent="." unique_id=1741697275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.95, 0.255)
 material_override = ExtResource("2_irs24")
 mesh = SubResource("BoxMesh_d6mn2")
 
-[node name="Gagang2" type="MeshInstance3D" parent="." unique_id=1621057384]
+[node name="Gagang2" type="MeshInstance3D" parent="." unique_id=94656380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.95, 0.285)
 material_override = ExtResource("3_mmcdg")
 mesh = SubResource("BoxMesh_1mac1")
 
-[node name="Ventil5" type="MeshInstance3D" parent="." unique_id=88880025]
+[node name="Ventil5" type="MeshInstance3D" parent="." unique_id=2079724302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.62, 0.275)
 material_override = ExtResource("4_cfydb")
 mesh = SubResource("BoxMesh_if2og")
 
-[node name="Ventil6" type="MeshInstance3D" parent="." unique_id=988491419]
+[node name="Ventil6" type="MeshInstance3D" parent="." unique_id=1939657181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.68, 0.275)
 material_override = ExtResource("4_cfydb")
 mesh = SubResource("BoxMesh_if2og")
 
-[node name="Ventil7" type="MeshInstance3D" parent="." unique_id=1823172522]
+[node name="Ventil7" type="MeshInstance3D" parent="." unique_id=1274058935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.74, 0.275)
 material_override = ExtResource("4_cfydb")
 mesh = SubResource("BoxMesh_if2og")
 
-[node name="Ventil8" type="MeshInstance3D" parent="." unique_id=660171993]
+[node name="Ventil8" type="MeshInstance3D" parent="." unique_id=1243719881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.8, 0.275)
 material_override = ExtResource("4_cfydb")
 mesh = SubResource("BoxMesh_if2og")
 
-[node name="Etiket2" type="MeshInstance3D" parent="." unique_id=1027729044]
+[node name="Etiket2" type="MeshInstance3D" parent="." unique_id=1240235844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.8, 0.275)
 material_override = ExtResource("5_vnohk")
 mesh = SubResource("BoxMesh_nn3ev")

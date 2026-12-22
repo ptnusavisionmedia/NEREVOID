@@ -1,7 +1,7 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://cok5e66xpq885"]
+[gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" uid="uid://d1fyd37trop5q" path="res://assets/nadir/textures/plate_a.png" id="1_pqj17"]
-[ext_resource type="Texture2D" uid="uid://kt2cfortwb8w" path="res://assets/nadir/textures/plate_n.png" id="2_8ipoy"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/plate_a.png" id="1_pqj17"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/plate_n.png" id="2_8ipoy"]
 
 [resource]
 albedo_color = Color(1.8, 1.55, 1.2, 1)

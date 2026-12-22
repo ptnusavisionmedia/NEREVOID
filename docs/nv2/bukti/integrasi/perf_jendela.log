@@ -18,6 +18,7 @@ peta kanonik, mode Sulit; renderer=NVIDIA GeForce GTX 1050 Ti; headless=false
   OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
   OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
   OK  A04_PERBAN     ambil            Perban diambil (1/2).  -> T=T04 CP=CP1 k=1
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (17.43134, 0.272102, 6.079535), "kaleng": @RigidBody3D@135:<RigidBody3D#513718366620> }
   OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
   OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
   OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
@@ -31,7 +32,7 @@ peta kanonik, mode Sulit; renderer=NVIDIA GeForce GTX 1050 Ti; headless=false
   OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
   OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
   OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
-UKUR B03 galeri lab | aktif=4 (batas 4) | frame rata 9.99 ms (100 fps) p95 11.55 maks 13.09 | TIME_PROCESS 10.06 ms TIME_PHYSICS 8.04 ms | skrip ancaman: pengelola 0.132 ms + makhluk 0.254 ms per langkah fisika | memori statis 354.3 MB, objek 12715, simpul 6780 | gambar 194, video mem 1161.7 MB | tertinggi RAM 355.1 MB
+UKUR B03 galeri lab | aktif=4 (batas 4) | frame rata 9.99 ms (100 fps) p95 11.65 maks 13.67 | TIME_PROCESS 10.13 ms TIME_PHYSICS 3.54 ms | skrip ancaman: pengelola 0.139 ms + makhluk 0.264 ms per langkah fisika | memori statis 362.2 MB, objek 12745, simpul 6781 | gambar 195, video mem 1161.9 MB | tertinggi RAM 363.0 MB
   OK  B04_AMBANG                        -> T=T13 CP=CP4 k=2
   OK  B04_KARTU                       Teks Ratih dikenali tetap menyala.  -> T=T14 CP=CP4 k=2
   OK  B04_JAM        pakai_stasiun    Pita motor pindah ke 02.11. Cap asli tetap terlihat.  -> T=T15 CP=CP4 k=2
@@ -39,14 +40,14 @@ UKUR B03 galeri lab | aktif=4 (batas 4) | frame rata 9.99 ms (100 fps) p95 11.55
   OK  B04_EKSPOR     salin            Tiga pita diberi centang. J09 tersimpan. Pengikat dudukan te  -> T=T17 CP=CP4 k=2
   OK  B04_KOPER                       J10 tersimpan. Akses gudang terbuka.  -> T=T18 CP=CP4 k=3
   OK  B05_AMBANG                        -> T=T18 CP=CP4 k=3
-  OK  B05_PERBAN     ambil            Perban diambil (1/2).  -> T=T18 CP=CP4 k=3
+  OK  B05_PERBAN     ambil            Perban diambil (2/2).  -> T=T18 CP=CP4 k=3
   OK  B05_AKTUATOR                    J11 tersimpan. Akses BC aktif.  -> T=T19 CP=CP4 k=3
   OK  BC_BORDES                       Bordes atas BC dicapai.  -> T=T19 CP=CP5 k=3
   OK  C01_CATWALK                     J12 dan J13 tersimpan. Tanda roda menyala di cabang utara.  -> T=T20 CP=CP5 k=3
   OK  C01_POROS                       Roda terlihat pada poros. Panah aliran siap diputar.  -> T=T21 CP=CP5 k=3
   OK  C01_ALIRAN     ke_bak           Pita pada kaca bergerak ke bak. Tombol motor siap.  -> T=T22 CP=CP5 k=3
   OK  C01_MOTOR                       Motor bergerak. Arah dikunci. Permukaan air mulai turun.  -> T=T23 CP=CP5 k=3
-UKUR C01 pompa | aktif=4 (batas 4) | frame rata 9.99 ms (100 fps) p95 11.32 maks 51.42 | TIME_PROCESS 10.44 ms TIME_PHYSICS 6.46 ms | skrip ancaman: pengelola 0.141 ms + makhluk 0.048 ms per langkah fisika | memori statis 355.1 MB, objek 12588, simpul 6706 | gambar 85, video mem 1154.4 MB | tertinggi RAM 356.5 MB
+UKUR C01 pompa | aktif=4 (batas 4) | frame rata 10.00 ms (100 fps) p95 11.41 maks 54.80 | TIME_PROCESS 10.42 ms TIME_PHYSICS 5.95 ms | skrip ancaman: pengelola 0.150 ms + makhluk 0.051 ms per langkah fisika | memori statis 363.0 MB, objek 12615, simpul 6707 | gambar 85, video mem 1155.0 MB | tertinggi RAM 364.4 MB
   OK  C01_LEPAS      siku1            Siku 1 diputar.  -> T=T24 CP=CP5B k=3
   OK  C01_LEPAS      siku2            Siku 2 diputar.  -> T=T24 CP=CP5B k=3
   OK  C01_LEPAS      bypass           TEKANAN LEPAS, uap mati, air turun lagi.  -> T=T25 CP=CP5B k=3
@@ -56,18 +57,17 @@ UKUR C01 pompa | aktif=4 (batas 4) | frame rata 9.99 ms (100 fps) p95 11.32 maks
   OK  C03_AKTUATOR                    Lampu motor menyala. Pegangan rel kini aktif.  -> T=T28 CP=CP6 k=4
   OK  C03_KAIT                        Lengan rak terbuka. Kait bebas. Koper masih harus dikunci di  -> T=T28 CP=CP6 k=4
   OK  C03_PEMUKUL    utara            Pemukul utara berdenyut dua kali. Tidak ada yang menanggapi.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
-  [MATI #1] cp=CP6 hp=0
-GAGAL JALAN C03_REL/: mati
+  kaleng dilempar untuk memancing C03-01: { "ok": true, "jatuh": (26.68241, -14.0, 15.27103), "kaleng": @RigidBody3D@514:<RigidBody3D#2357853169763> }
   OK  C03_REL                         Rel mulai bergerak. Garis belang menandai zona sapuan.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
-  [MATI #2] cp=CP7 hp=0
+  [MATI #1] cp=CP7 hp=0
   modal terbuka (mati): pemain menutupnya
-UKUR Hanggar C03 | aktif=3 (batas 4) | frame rata 10.27 ms (97 fps) p95 11.36 maks 420.86 | TIME_PROCESS 13.98 ms TIME_PHYSICS 8.44 ms | skrip ancaman: pengelola 0.115 ms + makhluk 0.181 ms per langkah fisika | memori statis 356.3 MB, objek 12637, simpul 6727 | gambar 859, video mem 1157.6 MB | tertinggi RAM 357.4 MB
+UKUR Hanggar C03 | aktif=3 (batas 4) | frame rata 10.26 ms (97 fps) p95 11.40 maks 409.63 | TIME_PROCESS 13.42 ms TIME_PHYSICS 9.17 ms | skrip ancaman: pengelola 0.117 ms + makhluk 0.198 ms per langkah fisika | memori statis 364.5 MB, objek 12668, simpul 6728 | gambar 859, video mem 1157.9 MB | tertinggi RAM 365.2 MB
   OK  C03_PALKA                       Kait bebas • Kunci koper di rak kabin. Belum berangkat.  -> T=T32 CP=CP8 k=4
   OK  C04_AMBANG                      Kamu sudah di kabin NADIR-2.  -> T=T32 CP=CP8 k=4 (tdk diterapkan)
   OK  C04_KUNCI      kunci            Dua kait tertutup dan dua tanda kunci muncul.  -> T=T33 CP=CP8 k=4
   OK  C04_LUNCUR     luncurkan        Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T33 CP=CP8 k=4 (tdk diterapkan)
 == RINGKASAN PERF
-B03 galeri lab | aktif=4 (batas 4) | frame rata 9.99 ms (100 fps) p95 11.55 maks 13.09 | TIME_PROCESS 10.06 ms TIME_PHYSICS 8.04 ms | skrip ancaman: pengelola 0.132 ms + makhluk 0.254 ms per langkah fisika | memori statis 354.3 MB, objek 12715, simpul 6780 | gambar 194, video mem 1161.7 MB | tertinggi RAM 355.1 MB
-C01 pompa | aktif=4 (batas 4) | frame rata 9.99 ms (100 fps) p95 11.32 maks 51.42 | TIME_PROCESS 10.44 ms TIME_PHYSICS 6.46 ms | skrip ancaman: pengelola 0.141 ms + makhluk 0.048 ms per langkah fisika | memori statis 355.1 MB, objek 12588, simpul 6706 | gambar 85, video mem 1154.4 MB | tertinggi RAM 356.5 MB
-Hanggar C03 | aktif=3 (batas 4) | frame rata 10.27 ms (97 fps) p95 11.36 maks 420.86 | TIME_PROCESS 13.98 ms TIME_PHYSICS 8.44 ms | skrip ancaman: pengelola 0.115 ms + makhluk 0.181 ms per langkah fisika | memori statis 356.3 MB, objek 12637, simpul 6727 | gambar 859, video mem 1157.6 MB | tertinggi RAM 357.4 MB
+B03 galeri lab | aktif=4 (batas 4) | frame rata 9.99 ms (100 fps) p95 11.65 maks 13.67 | TIME_PROCESS 10.13 ms TIME_PHYSICS 3.54 ms | skrip ancaman: pengelola 0.139 ms + makhluk 0.264 ms per langkah fisika | memori statis 362.2 MB, objek 12745, simpul 6781 | gambar 195, video mem 1161.9 MB | tertinggi RAM 363.0 MB
+C01 pompa | aktif=4 (batas 4) | frame rata 10.00 ms (100 fps) p95 11.41 maks 54.80 | TIME_PROCESS 10.42 ms TIME_PHYSICS 5.95 ms | skrip ancaman: pengelola 0.150 ms + makhluk 0.051 ms per langkah fisika | memori statis 363.0 MB, objek 12615, simpul 6707 | gambar 85, video mem 1155.0 MB | tertinggi RAM 364.4 MB
+Hanggar C03 | aktif=3 (batas 4) | frame rata 10.26 ms (97 fps) p95 11.40 maks 409.63 | TIME_PROCESS 13.42 ms TIME_PHYSICS 9.17 ms | skrip ancaman: pengelola 0.117 ms + makhluk 0.198 ms per langkah fisika | memori statis 364.5 MB, objek 12668, simpul 6728 | gambar 859, video mem 1157.9 MB | tertinggi RAM 365.2 MB
 exit 0

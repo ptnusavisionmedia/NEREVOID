@@ -53,7 +53,7 @@ jendela (64, 64) viewport (1152.0, 1152.0)
   ok    tombol jeda membuka menu jeda
   ok    kontrol sentuh nonaktif dan aksi dilepas saat jeda
   ok    kontrol aktif lagi setelah lanjut
-  GAGAL kontrol nonaktif saat catatan terbuka
+  ok    kontrol nonaktif saat catatan terbuka
   ok    kontrol aktif lagi setelah catatan ditutup
   ok    kabin: hanya tombol kunci koper dan putar palka
   ok    tombol palka menahan E
@@ -124,5 +124,5 @@ jendela (64, 64) viewport (1152.0, 1152.0)
   ok    desktop: tembak dipetakan ke mouse
   ok    desktop: kontrol sentuh tidak aktif
   ok    desktop: sentuhan diabaikan
-== hasil touchtest: 1 GAGAL
-exit 1
+== hasil touchtest: LULUS
+exit 0

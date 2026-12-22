@@ -20,27 +20,27 @@ size = Vector3(0.16, 0.22, 0.03)
 [sub_resource type="BoxMesh" id="BoxMesh_ne6y5"]
 size = Vector3(0.04, 0.04, 0.01)
 
-[node name="safe_door_open" type="Node3D" unique_id=1213925565]
+[node name="safe_door_open" type="Node3D" unique_id=1213255762]
 
-[node name="Porta" type="Node3D" parent="." unique_id=24461429]
+[node name="Porta" type="Node3D" parent="." unique_id=269833395]
 transform = Transform3D(-0.24192187, 0, -0.9702957, 0, 1, 0, 0.9702957, 0, -0.24192187, -0.95, 1.1, 0.46)
 
-[node name="Folha" type="MeshInstance3D" parent="Porta" unique_id=190337309]
+[node name="Folha" type="MeshInstance3D" parent="Porta" unique_id=990308946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, 0)
 material_override = ExtResource("1_0r2hi")
 mesh = SubResource("BoxMesh_7768l")
 
-[node name="Roda" type="MeshInstance3D" parent="Porta" unique_id=2111668091]
+[node name="Roda" type="MeshInstance3D" parent="Porta" unique_id=1131206553]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.95, 0, 0.1)
 material_override = ExtResource("2_rkcix")
 mesh = SubResource("TorusMesh_sn133")
 
-[node name="Leitor" type="MeshInstance3D" parent="Porta" unique_id=1468175086]
+[node name="Leitor" type="MeshInstance3D" parent="Porta" unique_id=182505224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.5, 0.08)
 material_override = ExtResource("3_qdgp1")
 mesh = SubResource("BoxMesh_kpjfn")
 
-[node name="LeitorLED" type="MeshInstance3D" parent="Porta" unique_id=1762714064]
+[node name="LeitorLED" type="MeshInstance3D" parent="Porta" unique_id=1619553758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.58, 0.1)
 material_override = ExtResource("4_owubc")
 mesh = SubResource("BoxMesh_ne6y5")

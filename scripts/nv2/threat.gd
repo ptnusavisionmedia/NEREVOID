@@ -55,6 +55,7 @@ var session = null
 var station_root: Node = null
 var player = null
 var mode := 1
+var peta_berat := RID()                   # peta navigasi kedua untuk Penghantam (diisi main_v2 dari runtime; INT-PETA P3)
 var ancaman_aktif := true               # pengaturan pengujian "tanpa AI" (NV2 18 §1.4)
 var slots: Dictionary = {}              # id -> {def, status, alasan, node, riwayat, ...}
 var urutan: Array[String] = []
@@ -327,10 +328,12 @@ func _ruang_fisika() -> PhysicsDirectSpaceState3D:
 	return w.direct_space_state if w != null else null
 
 
-func _jalur(a: Vector3, b: Vector3) -> PackedVector3Array:
-	var map := _peta()
+func _jalur(a: Vector3, b: Vector3, berat := false) -> PackedVector3Array:
+	var map := peta_berat if (berat and peta_berat.is_valid()) else _peta()
 	if not map.is_valid() or NavigationServer3D.map_get_iteration_id(map) <= 0:
 		return PackedVector3Array()
+	if berat and peta_berat.is_valid():
+		return NavigationServer3D.map_get_path(map, a, b, true, 2)
 	return NavigationServer3D.map_get_path(map, a, b, true)
 
 
@@ -341,13 +344,13 @@ static func _panjang(p: PackedVector3Array) -> float:
 	return t
 
 
-func jalur_sah(a: Vector3, b: Vector3, toleransi := 1.6) -> Dictionary:
-	## {ok, panjang, jalur}. ok bila jalur berakhir dekat b (bukan jalur parsial)
-	var map := _peta()
+func jalur_sah(a: Vector3, b: Vector3, toleransi := 1.6, berat := false) -> Dictionary:
+	## {ok, panjang, jalur}. ok bila jalur berakhir dekat b (bukan jalur parsial). berat: peta agen berat (Penghantam)
+	var map := peta_berat if (berat and peta_berat.is_valid()) else _peta()
 	if not map.is_valid():
 		return {"ok": false, "panjang": INF, "jalur": PackedVector3Array()}
 	var tb := NavigationServer3D.map_get_closest_point(map, b)
-	var p := _jalur(a, tb)
+	var p := _jalur(a, tb, berat)
 	if p.size() < 1:
 		return {"ok": false, "panjang": INF, "jalur": p}
 	var ok := p[p.size() - 1].distance_to(tb) <= toleransi and tb.distance_to(b) <= maxf(toleransi, 2.5)
@@ -929,6 +932,8 @@ func _pasang_node(sid: String, pos: Vector3) -> void:
 	var esc: Variant = marker_meta(spn, "escape", null)
 	m.escape_pos = esc if esc is Vector3 else patrol[0]
 	add_child(m)
+	if kind == "penghantam" and peta_berat.is_valid():
+		m.pakai_peta_berat(peta_berat)
 	m.mati_sig.connect(_on_mati_makhluk)
 	var map := _peta()
 	if map.is_valid() and NavigationServer3D.map_get_iteration_id(map) > 0:
@@ -1439,7 +1444,7 @@ func _mulai_c03(sd: String) -> Dictionary:
 	if not _monster_hidup(t) or not marker_ada(nama):
 		return _gagal_c03("marker/penghantam tak ada")
 	var pos := marker_pos(nama)
-	var r := jalur_sah(t.global_position, pos, 2.0)
+	var r := jalur_sah(t.global_position, pos, 2.0, true)
 	if not bool(r.ok):
 		return _gagal_c03("rute")
 	c03_fase = "MENUJU"

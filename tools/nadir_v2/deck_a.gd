@@ -489,7 +489,7 @@ static func _corridors() -> void:
 	_plate(s, "TANGGA AB  ▸", Vector3(21.0, 2.4, 6.96), 180, 1.5, 0.3, Color(0.7, 0.9, 1), 0.0035)
 	_plate(s, "BENGKEL ▼ B", Vector3(21.0, 2.0, 6.96), 180, 1.5, 0.3, Color(1.0, 0.75, 0.3), 0.0035)
 	Rm.put("A05a", "fire_ext", Vector3(10.5, 0.7, 4.02), 0)
-	Rm.put("A05a", "crate_s", Vector3(18.0, 0, 6.35), 12)
+	# tanpa peti di x 18: lebar tersisa 1,75 m < pemain (1,0 m) + Perayap (0,8 m), koridor tertutup saat makhluk berdiri di sana
 	# tempat sembunyi slot A05a (di sisi, jalur minimum Z 4.9..6.0 tetap bebas): partisi/dudukan pipa
 	_partition(s, 6.8, 6.4, 7.0, 1.6)
 	_partition(s, 12.0, 6.2, 7.0, 1.9)

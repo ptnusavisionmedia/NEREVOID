@@ -1,0 +1,393 @@
+ERROR: Could not create directory: 'C:/Users/USER/AppData/Roaming/Godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: C:/Users/USER/AppData/Roaming/Godot/app_userdata/NEREVOID.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+======== bagian mode
+== tiga mode: rute A pada Cerita, Normal dan Sulit; batas slot/aktif/pengejar/kontak
+  [snapshot CP0]
+rute A mode 0: 57 langkah, CP0 pos=(-27.0, -0.049, 12.0)
+  OK  A02_POS                         Pos dikenali. J01 tersedia di jurnal.  -> T=T02 CP=CP0 k=0
+  OK  A03_UJI        tes              Tes dinding dok: debu jatuh di sisi bunyi, Perayap bergerak   -> T=T02 CP=CP0 k=0 (tdk diterapkan)
+  OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
+  [snapshot CP1]
+  OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
+  OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  OK  A04_PERBAN     ambil            Perban diambil (1/2).  -> T=T04 CP=CP1 k=1
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (20.11893, 0.0, 5.675694), "kaleng": @RigidBody3D@130:<RigidBody3D#492344193512> }
+  [snapshot CP2]
+  OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
+  OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
+  OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      lampu            Lampu kerja ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
+  [snapshot CP3]
+  OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi kaca sel.  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi tangki.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+  [snapshot CP4]
+  OK  B04_AMBANG                        -> T=T13 CP=CP4 k=2
+  OK  B04_KARTU                       Teks Ratih dikenali tetap menyala.  -> T=T14 CP=CP4 k=2
+  OK  B04_JAM        pakai_stasiun    Pita motor pindah ke 02.11. Cap asli tetap terlihat.  -> T=T15 CP=CP4 k=2
+  OK  B04_SEBAB      pompa            Pratinjau urutan 02.11 → 02.12 → 02.16.  -> T=T16 CP=CP4 k=2
+  OK  B04_EKSPOR     salin            Tiga pita diberi centang. J09 tersimpan. Pengikat dudukan te  -> T=T17 CP=CP4 k=2
+  OK  B04_KOPER                       J10 tersimpan. Akses gudang terbuka.  -> T=T18 CP=CP4 k=3
+  OK  B05_AMBANG                        -> T=T18 CP=CP4 k=3
+  OK  B05_PERBAN     ambil            Perban diambil (2/2).  -> T=T18 CP=CP4 k=3
+  OK  B05_AKTUATOR                    J11 tersimpan. Akses BC aktif.  -> T=T19 CP=CP4 k=3
+  [snapshot CP5]
+  OK  BC_BORDES                       Bordes atas BC dicapai.  -> T=T19 CP=CP5 k=3
+  OK  C01_CATWALK                     J12 dan J13 tersimpan. Tanda roda menyala di cabang utara.  -> T=T20 CP=CP5 k=3
+  OK  C01_POROS                       Roda terlihat pada poros. Panah aliran siap diputar.  -> T=T21 CP=CP5 k=3
+  OK  C01_ALIRAN     ke_bak           Pita pada kaca bergerak ke bak. Tombol motor siap.  -> T=T22 CP=CP5 k=3
+  OK  C01_MOTOR                       Motor bergerak. Arah dikunci. Permukaan air mulai turun.  -> T=T23 CP=CP5 k=3
+  [snapshot CP5B]
+  OK  C01_LEPAS      siku1            Siku 1 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      siku2            Siku 2 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      bypass           TEKANAN LEPAS, uap mati, air turun lagi.  -> T=T25 CP=CP5B k=3
+  [snapshot s02_sebelum_pintu]
+  [snapshot CP6]
+  OK  C02_SEGEL      periksa          C02 sudah terbuka dan kering.  -> T=T26 CP=CP6 k=4 (tdk diterapkan)
+  OK  C02_KAMERA     lihat            J15 tersimpan. Denah menunjukkan letak panel, palka dan kait  -> T=T27 CP=CP6 k=4
+  OK  C03_AMBANG                        -> T=T27 CP=CP6 k=4
+  OK  C03_AKTUATOR                    Lampu motor menyala. Pegangan rel kini aktif.  -> T=T28 CP=CP6 k=4
+  OK  C03_KAIT                        Lengan rak terbuka. Kait bebas. Koper masih harus dikunci di  -> T=T28 CP=CP6 k=4
+  OK  C03_PEMUKUL    utara            Pemukul utara berdenyut dua kali. Tidak ada yang menanggapi.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  kaleng dilempar untuk memancing C03-01: { "ok": true, "jatuh": (23.8, -13.1212, 11.35937), "kaleng": @RigidBody3D@436:<RigidBody3D#1853211292123> }
+  OK  C03_REL                         Rel mulai bergerak. Garis belang menandai zona sapuan.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  [snapshot CP7]
+  [snapshot cp7_bebas]
+  [snapshot CP8]
+  OK  C03_PALKA                       Kait bebas • Kunci koper di rak kabin. Belum berangkat.  -> T=T32 CP=CP8 k=4
+  OK  C04_AMBANG                      Kamu sudah di kabin NADIR-2.  -> T=T32 CP=CP8 k=4 (tdk diterapkan)
+  OK  C04_KUNCI      kunci            Dua kait tertutup dan dua tanda kunci muncul.  -> T=T33 CP=CP8 k=4
+  [snapshot cp8_kunci]
+  OK  C04_LUNCUR     luncurkan        Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T33 CP=CP8 k=4 (tdk diterapkan)
+  konfirmasi akhir E01: true akhir=E01
+LULUS  rute A: semua langkah tuntas
+LULUS  rute A: akhir E01
+LULUS  rute A: E03 tidak diberikan
+rute A mode 0: akhir=E01+ mati=0 muat=0 elak=516 perban=0 hp=70 cp=CP8 | bab(dtk permainan)={ "1": 15.3, "2": 39.9, "3": 37.4, "4": 66.0, "5": 62.2, "0": 0.0 } | slot pernah hadir 5 ["A03-01", "A05a-01", "B01-01", "B01-02", "C03-01"]; maks aktif 2, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 3 kali; status sesi { "A03-01": "selesai", "A05a-01": "selesai", "B01-01": "selesai", "B01-02": "selesai", "B03-01": "selesai", "B03-02": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-03": "selesai", "C03-01": "hadir" }
+LULUS  rute A: tanpa aksi ditolak yang mengubah status
+LULUS  rute A: simpanan akhir lolos invarian
+LULUS  mode 0: total slot unik 12
+LULUS  mode 0: aktif maksimum 2 <= batas 2
+LULUS  mode 0: pengejar maksimum 1 <= batas 1
+LULUS  mode 0: satu jendela kontak (pelanggaran 0)
+LULUS  mode 0: slot selesai/mati tidak punya tubuh aktif
+  [snapshot CP0]
+rute A mode 1: 57 langkah, CP0 pos=(-27.0, -0.049, 12.0)
+  OK  A02_POS                         Pos dikenali. J01 tersedia di jurnal.  -> T=T02 CP=CP0 k=0
+  OK  A03_UJI        tes              Tes dinding dok: debu jatuh di sisi bunyi, Perayap bergerak   -> T=T02 CP=CP0 k=0 (tdk diterapkan)
+  OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
+  [snapshot CP1]
+  OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
+  OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  OK  A04_PERBAN     ambil            Perban diambil (1/2).  -> T=T04 CP=CP1 k=1
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (17.43448, 0.215459, 6.094316), "kaleng": @RigidBody3D@629:<RigidBody3D#2588875436408> }
+  [snapshot CP2]
+  OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
+  OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
+  OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      lampu            Lampu kerja ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
+  [snapshot CP3]
+  OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi kaca sel.  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi tangki.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+  [snapshot CP4]
+  OK  B04_AMBANG                        -> T=T13 CP=CP4 k=2
+  OK  B04_KARTU                       Teks Ratih dikenali tetap menyala.  -> T=T14 CP=CP4 k=2
+  OK  B04_JAM        pakai_stasiun    Pita motor pindah ke 02.11. Cap asli tetap terlihat.  -> T=T15 CP=CP4 k=2
+  OK  B04_SEBAB      pompa            Pratinjau urutan 02.11 → 02.12 → 02.16.  -> T=T16 CP=CP4 k=2
+  OK  B04_EKSPOR     salin            Tiga pita diberi centang. J09 tersimpan. Pengikat dudukan te  -> T=T17 CP=CP4 k=2
+  OK  B04_KOPER                       J10 tersimpan. Akses gudang terbuka.  -> T=T18 CP=CP4 k=3
+  OK  B05_AMBANG                        -> T=T18 CP=CP4 k=3
+  OK  B05_PERBAN     ambil            Perban diambil (2/2).  -> T=T18 CP=CP4 k=3
+  OK  B05_AKTUATOR                    J11 tersimpan. Akses BC aktif.  -> T=T19 CP=CP4 k=3
+  [snapshot CP5]
+  OK  BC_BORDES                       Bordes atas BC dicapai.  -> T=T19 CP=CP5 k=3
+  OK  C01_CATWALK                     J12 dan J13 tersimpan. Tanda roda menyala di cabang utara.  -> T=T20 CP=CP5 k=3
+  OK  C01_POROS                       Roda terlihat pada poros. Panah aliran siap diputar.  -> T=T21 CP=CP5 k=3
+  OK  C01_ALIRAN     ke_bak           Pita pada kaca bergerak ke bak. Tombol motor siap.  -> T=T22 CP=CP5 k=3
+  OK  C01_MOTOR                       Motor bergerak. Arah dikunci. Permukaan air mulai turun.  -> T=T23 CP=CP5 k=3
+  [snapshot CP5B]
+  OK  C01_LEPAS      siku1            Siku 1 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      siku2            Siku 2 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      bypass           TEKANAN LEPAS, uap mati, air turun lagi.  -> T=T25 CP=CP5B k=3
+  [snapshot s02_sebelum_pintu]
+  [snapshot CP6]
+  OK  C02_SEGEL      periksa          C02 sudah terbuka dan kering.  -> T=T26 CP=CP6 k=4 (tdk diterapkan)
+  OK  C02_KAMERA     lihat            J15 tersimpan. Denah menunjukkan letak panel, palka dan kait  -> T=T27 CP=CP6 k=4
+  OK  C03_AMBANG                        -> T=T27 CP=CP6 k=4
+  OK  C03_AKTUATOR                    Lampu motor menyala. Pegangan rel kini aktif.  -> T=T28 CP=CP6 k=4
+  OK  C03_KAIT                        Lengan rak terbuka. Kait bebas. Koper masih harus dikunci di  -> T=T28 CP=CP6 k=4
+  OK  C03_PEMUKUL    utara            Pemukul utara berdenyut dua kali. Tidak ada yang menanggapi.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  kaleng dilempar untuk memancing C03-01: { "ok": true, "jatuh": (26.92447, -14.0, 13.9641), "kaleng": @RigidBody3D@955:<RigidBody3D#4082886521396> }
+  [MATI #1] cp=CP6 hp=0
+GAGAL JALAN C03_REL/: mati
+  OK  C03_REL                         Rel mulai bergerak. Garis belang menandai zona sapuan.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  [snapshot CP7]
+  [snapshot cp7_bebas]
+  [snapshot CP8]
+  OK  C03_PALKA                       Kait bebas • Kunci koper di rak kabin. Belum berangkat.  -> T=T32 CP=CP8 k=4
+  OK  C04_AMBANG                      Kamu sudah di kabin NADIR-2.  -> T=T32 CP=CP8 k=4 (tdk diterapkan)
+  OK  C04_KUNCI      kunci            Dua kait tertutup dan dua tanda kunci muncul.  -> T=T33 CP=CP8 k=4
+  [snapshot cp8_kunci]
+  OK  C04_LUNCUR     luncurkan        Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T33 CP=CP8 k=4 (tdk diterapkan)
+  konfirmasi akhir E01: true akhir=E01
+LULUS  rute A: semua langkah tuntas
+LULUS  rute A: akhir E01
+LULUS  rute A: E03 tidak diberikan
+rute A mode 1: akhir=E01+ mati=1 muat=1 elak=871 perban=0 hp=80 cp=CP8 | bab(dtk permainan)={ "1": 15.3, "2": 33.8, "3": 37.6, "4": 66.0, "5": 55.5, "0": 0.0 } | slot pernah hadir 7 ["A03-01", "A03-02", "A05a-01", "B01-01", "B01-02", "B01-03", "C03-01"]; maks aktif 3, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 5 kali; status sesi { "A03-01": "selesai", "A03-02": "selesai", "A05a-01": "selesai", "A05a-02": "selesai", "A05a-03": "selesai", "B01-01": "selesai", "B01-02": "selesai", "B01-03": "selesai", "B01-04": "selesai", "B03-01": "selesai", "B03-02": "selesai", "B03-03": "selesai", "B03-04": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-02": "selesai", "B05-03": "selesai", "C03-01": "hadir" }
+LULUS  rute A: tanpa aksi ditolak yang mengubah status
+LULUS  rute A: simpanan akhir lolos invarian
+LULUS  mode 1: total slot unik 20
+LULUS  mode 1: aktif maksimum 3 <= batas 3
+LULUS  mode 1: pengejar maksimum 1 <= batas 2
+LULUS  mode 1: satu jendela kontak (pelanggaran 0)
+LULUS  mode 1: slot selesai/mati tidak punya tubuh aktif
+  [snapshot CP0]
+rute A mode 2: 57 langkah, CP0 pos=(-27.0, -0.049, 12.0)
+  OK  A02_POS                         Pos dikenali. J01 tersedia di jurnal.  -> T=T02 CP=CP0 k=0
+  OK  A03_UJI        tes              Tes dinding dok: debu jatuh di sisi bunyi, Perayap bergerak   -> T=T02 CP=CP0 k=0 (tdk diterapkan)
+  OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
+  [snapshot CP1]
+  OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
+  OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  OK  A04_PERBAN     ambil            Perban diambil (1/2).  -> T=T04 CP=CP1 k=1
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (19.0977, 0.0, 5.762301), "kaleng": @RigidBody3D@1194:<RigidBody3D#4859805839845> }
+  [snapshot CP2]
+  OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
+  OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
+  OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      lampu            Lampu kerja ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
+  [snapshot CP3]
+  OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
+  kaleng dilempar untuk memancing B03-01: { "ok": true, "jatuh": (-21.8, -3.41076, 12.617), "kaleng": @RigidBody3D@1373:<RigidBody3D#5139935015535> }
+  OK  B03_SEKAT                       Sekat berputar: Lindungi kaca sel.  -> T=T10 CP=CP3 k=2
+  kaleng dilempar untuk memancing B03-01: { "ok": true, "jatuh": (-21.8, -3.41076, 12.617), "kaleng": @RigidBody3D@1373:<RigidBody3D#5139935015535> }
+  OK  B03_SEKAT                       Sekat berputar: Lindungi tangki.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+  [snapshot CP4]
+  OK  B04_AMBANG                        -> T=T13 CP=CP4 k=2
+  OK  B04_KARTU                       Teks Ratih dikenali tetap menyala.  -> T=T14 CP=CP4 k=2
+  OK  B04_JAM        pakai_stasiun    Pita motor pindah ke 02.11. Cap asli tetap terlihat.  -> T=T15 CP=CP4 k=2
+  OK  B04_SEBAB      pompa            Pratinjau urutan 02.11 → 02.12 → 02.16.  -> T=T16 CP=CP4 k=2
+  OK  B04_EKSPOR     salin            Tiga pita diberi centang. J09 tersimpan. Pengikat dudukan te  -> T=T17 CP=CP4 k=2
+  OK  B04_KOPER                       J10 tersimpan. Akses gudang terbuka.  -> T=T18 CP=CP4 k=3
+  OK  B05_AMBANG                        -> T=T18 CP=CP4 k=3
+  OK  B05_PERBAN     ambil            Perban diambil (1/2).  -> T=T18 CP=CP4 k=3
+  OK  B05_AKTUATOR                    J11 tersimpan. Akses BC aktif.  -> T=T19 CP=CP4 k=3
+  [snapshot CP5]
+  OK  BC_BORDES                       Bordes atas BC dicapai.  -> T=T19 CP=CP5 k=3
+  OK  C01_CATWALK                     J12 dan J13 tersimpan. Tanda roda menyala di cabang utara.  -> T=T20 CP=CP5 k=3
+  OK  C01_POROS                       Roda terlihat pada poros. Panah aliran siap diputar.  -> T=T21 CP=CP5 k=3
+  OK  C01_ALIRAN     ke_bak           Pita pada kaca bergerak ke bak. Tombol motor siap.  -> T=T22 CP=CP5 k=3
+  OK  C01_MOTOR                       Motor bergerak. Arah dikunci. Permukaan air mulai turun.  -> T=T23 CP=CP5 k=3
+  [snapshot CP5B]
+  OK  C01_LEPAS      siku1            Siku 1 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      siku2            Siku 2 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      bypass           TEKANAN LEPAS, uap mati, air turun lagi.  -> T=T25 CP=CP5B k=3
+  [snapshot s02_sebelum_pintu]
+  [snapshot CP6]
+  OK  C02_SEGEL      periksa          C02 sudah terbuka dan kering.  -> T=T26 CP=CP6 k=4 (tdk diterapkan)
+  OK  C02_KAMERA     lihat            J15 tersimpan. Denah menunjukkan letak panel, palka dan kait  -> T=T27 CP=CP6 k=4
+  OK  C03_AMBANG                        -> T=T27 CP=CP6 k=4
+  OK  C03_AKTUATOR                    Lampu motor menyala. Pegangan rel kini aktif.  -> T=T28 CP=CP6 k=4
+  OK  C03_KAIT                        Lengan rak terbuka. Kait bebas. Koper masih harus dikunci di  -> T=T28 CP=CP6 k=4
+  OK  C03_PEMUKUL    utara            Pemukul utara berdenyut dua kali. Tidak ada yang menanggapi.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  OK  C03_REL                         Rel mulai bergerak. Garis belang menandai zona sapuan.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  [snapshot CP7]
+  [snapshot cp7_bebas]
+  [snapshot CP8]
+  OK  C03_PALKA                       Kait bebas • Kunci koper di rak kabin. Belum berangkat.  -> T=T32 CP=CP8 k=4
+  OK  C04_AMBANG                      Kamu sudah di kabin NADIR-2.  -> T=T32 CP=CP8 k=4 (tdk diterapkan)
+  OK  C04_KUNCI      kunci            Dua kait tertutup dan dua tanda kunci muncul.  -> T=T33 CP=CP8 k=4
+  [snapshot cp8_kunci]
+  OK  C04_LUNCUR     luncurkan        Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T33 CP=CP8 k=4 (tdk diterapkan)
+  konfirmasi akhir E01: true akhir=E01
+LULUS  rute A: semua langkah tuntas
+LULUS  rute A: akhir E01
+LULUS  rute A: E03 tidak diberikan
+rute A mode 2: akhir=E01+ mati=1 muat=1 elak=1443 perban=1 hp=70 cp=CP8 | bab(dtk permainan)={ "1": 15.3, "2": 36.4, "3": 32.8, "4": 64.9, "5": 48.4, "0": 0.0 } | slot pernah hadir 10 ["A03-01", "A03-02", "A05a-01", "A05a-02", "B01-02", "B01-03", "B01-04", "B03-01", "C03-01", "C03-02"]; maks aktif 4, maks kejar 2, maks kontak 1, pelanggaran kontak 0; kerusakan 3 kali; status sesi { "A03-01": "selesai", "A03-02": "selesai", "A03-03": "selesai", "A05a-01": "selesai", "A05a-02": "selesai", "A05a-03": "selesai", "A05a-04": "selesai", "B01-01": "selesai", "B01-02": "selesai", "B01-03": "selesai", "B01-04": "selesai", "B03-01": "selesai", "B03-02": "selesai", "B03-03": "selesai", "B03-06": "selesai", "B03-04": "selesai", "B03-07": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-02": "selesai", "B05-03": "selesai", "C03-01": "hadir", "C03-02": "hadir" }
+LULUS  rute A: tanpa aksi ditolak yang mengubah status
+LULUS  rute A: simpanan akhir lolos invarian
+LULUS  mode 2: total slot unik 26
+LULUS  mode 2: aktif maksimum 4 <= batas 4
+LULUS  mode 2: pengejar maksimum 2 <= batas 3
+LULUS  mode 2: satu jendela kontak (pelanggaran 0)
+LULUS  mode 2: slot selesai/mati tidak punya tubuh aktif
+======== bagian opsi
+== opsi: tanpa senjata dan tanpa suara; semua bahaya punya tanda visual (takarir/toast)
+  [snapshot CP0]
+  OK  A02_POS                         Pos dikenali. J01 tersedia di jurnal.  -> T=T02 CP=CP0 k=0
+  OK  A03_UJI        tes              Tes dinding dok: debu jatuh di sisi bunyi, Perayap bergerak   -> T=T02 CP=CP0 k=0 (tdk diterapkan)
+  OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
+  [snapshot CP1]
+  OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
+  OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  OK  A04_PERBAN     ambil            Perban diambil (1/2).  -> T=T04 CP=CP1 k=1
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (19.03954, 0.0, 5.762597), "kaleng": @RigidBody3D@1823:<RigidBody3D#7000897368634> }
+  [snapshot CP2]
+  OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
+  OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
+  OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      lampu            Lampu kerja ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
+  [snapshot CP3]
+  OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi kaca sel.  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi tangki.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+  [snapshot CP4]
+  OK  B04_AMBANG                        -> T=T13 CP=CP4 k=2
+  OK  B04_KARTU                       Teks Ratih dikenali tetap menyala.  -> T=T14 CP=CP4 k=2
+  OK  B04_JAM        pakai_stasiun    Pita motor pindah ke 02.11. Cap asli tetap terlihat.  -> T=T15 CP=CP4 k=2
+  OK  B04_SEBAB      pompa            Pratinjau urutan 02.11 → 02.12 → 02.16.  -> T=T16 CP=CP4 k=2
+  OK  B04_EKSPOR     salin            Tiga pita diberi centang. J09 tersimpan. Pengikat dudukan te  -> T=T17 CP=CP4 k=2
+  OK  B04_KOPER                       J10 tersimpan. Akses gudang terbuka.  -> T=T18 CP=CP4 k=3
+  OK  B05_AMBANG                        -> T=T18 CP=CP4 k=3
+  OK  B05_PERBAN     ambil            Perban diambil (2/2).  -> T=T18 CP=CP4 k=3
+  OK  B05_AKTUATOR                    J11 tersimpan. Akses BC aktif.  -> T=T19 CP=CP4 k=3
+  [snapshot CP5]
+  OK  BC_BORDES                       Bordes atas BC dicapai.  -> T=T19 CP=CP5 k=3
+  OK  C01_CATWALK                     J12 dan J13 tersimpan. Tanda roda menyala di cabang utara.  -> T=T20 CP=CP5 k=3
+  OK  C01_POROS                       Roda terlihat pada poros. Panah aliran siap diputar.  -> T=T21 CP=CP5 k=3
+  OK  C01_ALIRAN     ke_bak           Pita pada kaca bergerak ke bak. Tombol motor siap.  -> T=T22 CP=CP5 k=3
+  OK  C01_MOTOR                       Motor bergerak. Arah dikunci. Permukaan air mulai turun.  -> T=T23 CP=CP5 k=3
+  [snapshot CP5B]
+  OK  C01_LEPAS      siku1            Siku 1 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      siku2            Siku 2 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      bypass           TEKANAN LEPAS, uap mati, air turun lagi.  -> T=T25 CP=CP5B k=3
+  [snapshot s02_sebelum_pintu]
+  [snapshot CP6]
+  OK  C02_SEGEL      periksa          C02 sudah terbuka dan kering.  -> T=T26 CP=CP6 k=4 (tdk diterapkan)
+  OK  C02_KAMERA     lihat            J15 tersimpan. Denah menunjukkan letak panel, palka dan kait  -> T=T27 CP=CP6 k=4
+  OK  C03_AMBANG                        -> T=T27 CP=CP6 k=4
+  OK  C03_AKTUATOR                    Lampu motor menyala. Pegangan rel kini aktif.  -> T=T28 CP=CP6 k=4
+  OK  C03_KAIT                        Lengan rak terbuka. Kait bebas. Koper masih harus dikunci di  -> T=T28 CP=CP6 k=4
+  OK  C03_PEMUKUL    utara            Pemukul utara berdenyut dua kali. Tidak ada yang menanggapi.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  kaleng dilempar untuk memancing C03-01: { "ok": true, "jatuh": (27.03359, -14.0, 12.81791), "kaleng": @RigidBody3D@2164:<RigidBody3D#8507105489309> }
+  [MATI #2] cp=CP6 hp=0
+GAGAL JALAN C03_REL/: mati
+  OK  C03_REL                         Rel mulai bergerak. Garis belang menandai zona sapuan.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  [snapshot CP7]
+  [snapshot cp7_bebas]
+  [snapshot CP8]
+  OK  C03_PALKA                       Kait bebas • Kunci koper di rak kabin. Belum berangkat.  -> T=T32 CP=CP8 k=4
+  OK  C04_AMBANG                      Kamu sudah di kabin NADIR-2.  -> T=T32 CP=CP8 k=4 (tdk diterapkan)
+  OK  C04_KUNCI      kunci            Dua kait tertutup dan dua tanda kunci muncul.  -> T=T33 CP=CP8 k=4
+  [snapshot cp8_kunci]
+  OK  C04_LUNCUR     luncurkan        Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T33 CP=CP8 k=4 (tdk diterapkan)
+  konfirmasi akhir E01: true akhir=E01
+LULUS  tamat E01 tanpa senjata dan tanpa suara
+LULUS  tidak ada peluru terpakai (tanpa senjata)
+  tanda bahaya dari makhluk: 22; takarir: 77; toast: 68
+LULUS  setiap run dengan serangan punya takarir (tanda visual pengganti bunyi)
+LULUS  pencatat bunyi tidak dipakai sebagai syarat jalur wajib
+======== bagian sentuh
+== sentuh disimulasikan: rute A dengan stik, tombol Interaksi, ketukan menu dan konfirmasi (InputEventScreenTouch/Drag)
+  [snapshot CP0]
+LULUS  kontrol sentuh aktif (dunia berjalan, tanpa panel)
+LULUS  tombol sentuh tampil
+  OK  A02_POS                         Pos dikenali. J01 tersedia di jurnal.  -> T=T02 CP=CP0 k=0
+  OK  A03_UJI        tes              Tes dinding dok: debu jatuh di sisi bunyi, Perayap bergerak   -> T=T02 CP=CP0 k=0 (tdk diterapkan)
+  OK  A03_PILAR      dekati           Radio putus sekali. Lampu DOK padam. Kamu lolos tanpa cedera  -> T=T03 CP=CP0 k=1
+  [snapshot CP1]
+  OK  A04_KONTROL    tampilkan_kendaraan NADIR-2 terlihat. J03 tersalin, pintu timur terbuka.  -> T=T04 CP=CP1 k=1
+  OK  A05A_AMBANG                       -> T=T04 CP=CP1 k=1
+  OK  A04_PERBAN     ambil            Perban diambil (1/2).  -> T=T04 CP=CP1 k=1
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (16.15213, 0.0, 4.857007), "kaleng": @RigidBody3D@2396:<RigidBody3D#9382003749500> }
+  kaleng dilempar untuk memancing A05a-01: { "ok": true, "jatuh": (24.4, 1.861131, 5.165282), "kaleng": @RigidBody3D@2401:<RigidBody3D#9528670168621> }
+  [snapshot CP2]
+  OK  AB_BAWAH                        Gambar modul dan roda muncul di papan servis.  -> T=T05 CP=CP2 k=1
+  OK  B01_MODUL                       Lampu dudukan padam. Modul tercatat.  -> T=T06 CP=CP2 k=1
+  OK  B01_RODA                        Lampu dudukan padam. Roda P-03 tercatat.  -> T=T07 CP=CP2 k=1
+  OK  B02_SOKET                       Tiga petak daya siap.  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      pintu            Garis menuju B03 menyala (2 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      lampu            Lampu kerja ditambahkan (3 petak terisi).  -> T=T08 CP=CP2 k=1
+  OK  B02_PANEL      alirkan          Tiga petak terisi. Garis ke LAB aktif, pintu terbuka.  -> T=T09 CP=CP2 k=2
+  [snapshot CP3]
+  OK  B03_GALERI                      Denah tiga alat menampilkan Jejak 0/3. Pilihan daya terkunci  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi kaca sel.  -> T=T10 CP=CP3 k=2
+  OK  B03_SEKAT                       Sekat berputar: Lindungi tangki.  -> T=T10 CP=CP3 k=2
+  OK  B03_MOTOR      salin            J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan sti  -> T=T11 CP=CP3 k=2
+  OK  B03_TANGKI     salin            J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.  -> T=T12 CP=CP3 k=2
+  OK  B03_KACA       salin            J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.  -> T=T13 CP=CP3 k=2
+  [snapshot CP4]
+  OK  B04_AMBANG                        -> T=T13 CP=CP4 k=2
+  OK  B04_KARTU                       Teks Ratih dikenali tetap menyala.  -> T=T14 CP=CP4 k=2
+  OK  B04_JAM        pakai_stasiun    Pita motor pindah ke 02.11. Cap asli tetap terlihat.  -> T=T15 CP=CP4 k=2
+  OK  B04_SEBAB      pompa            Pratinjau urutan 02.11 → 02.12 → 02.16.  -> T=T16 CP=CP4 k=2
+  OK  B04_EKSPOR     salin            Tiga pita diberi centang. J09 tersimpan. Pengikat dudukan te  -> T=T17 CP=CP4 k=2
+  OK  B04_KOPER                       J10 tersimpan. Akses gudang terbuka.  -> T=T18 CP=CP4 k=3
+  OK  B05_AMBANG                        -> T=T18 CP=CP4 k=3
+  OK  B05_PERBAN     ambil            Perban diambil (2/2).  -> T=T18 CP=CP4 k=3
+  OK  B05_AKTUATOR                    J11 tersimpan. Akses BC aktif.  -> T=T19 CP=CP4 k=3
+  [snapshot CP5]
+  OK  BC_BORDES                       Bordes atas BC dicapai.  -> T=T19 CP=CP5 k=3
+  OK  C01_CATWALK                     J12 dan J13 tersimpan. Tanda roda menyala di cabang utara.  -> T=T20 CP=CP5 k=3
+  OK  C01_POROS                       Roda terlihat pada poros. Panah aliran siap diputar.  -> T=T21 CP=CP5 k=3
+  OK  C01_ALIRAN     ke_bak           Pita pada kaca bergerak ke bak. Tombol motor siap.  -> T=T22 CP=CP5 k=3
+  OK  C01_MOTOR                       Motor bergerak. Arah dikunci. Permukaan air mulai turun.  -> T=T23 CP=CP5 k=3
+  [snapshot CP5B]
+  OK  C01_LEPAS      siku1            Siku 1 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      siku2            Siku 2 diputar.  -> T=T24 CP=CP5B k=3
+  OK  C01_LEPAS      bypass           TEKANAN LEPAS, uap mati, air turun lagi.  -> T=T25 CP=CP5B k=3
+  [snapshot s02_sebelum_pintu]
+  [snapshot CP6]
+  OK  C02_SEGEL      periksa          C02 sudah terbuka dan kering.  -> T=T26 CP=CP6 k=4 (tdk diterapkan)
+  OK  C02_KAMERA     lihat            J15 tersimpan. Denah menunjukkan letak panel, palka dan kait  -> T=T27 CP=CP6 k=4
+  OK  C03_AMBANG                        -> T=T27 CP=CP6 k=4
+  kaleng dilempar untuk memancing C03-01: { "ok": true, "jatuh": (21.57987, -11.76964, 2.0), "kaleng": @RigidBody3D@2701:<RigidBody3D#11171847482633> }
+  OK  C03_AKTUATOR                    Lampu motor menyala. Pegangan rel kini aktif.  -> T=T28 CP=CP6 k=4
+  OK  C03_KAIT                        Lengan rak terbuka. Kait bebas. Koper masih harus dikunci di  -> T=T28 CP=CP6 k=4
+  kaleng dilempar untuk memancing C03-01: { "ok": true, "jatuh": (14.11499, -11.75425, 2.000001), "kaleng": @RigidBody3D@2712:<RigidBody3D#11452396088585> }
+  OK  C03_PEMUKUL    utara            Pemukul utara berdenyut dua kali. Tidak ada yang menanggapi.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  OK  C03_REL                         Rel mulai bergerak. Garis belang menandai zona sapuan.  -> T=T28 CP=CP6 k=4 (tdk diterapkan)
+  [snapshot CP7]
+  [snapshot cp7_bebas]
+  [snapshot CP8]
+  OK  C03_PALKA                       Kait bebas • Kunci koper di rak kabin. Belum berangkat.  -> T=T32 CP=CP8 k=4
+  OK  C04_AMBANG                      Kamu sudah di kabin NADIR-2.  -> T=T32 CP=CP8 k=4 (tdk diterapkan)
+  OK  C04_KUNCI      kunci            Dua kait tertutup dan dua tanda kunci muncul.  -> T=T33 CP=CP8 k=4
+  [snapshot cp8_kunci]
+  OK  C04_LUNCUR     luncurkan        Konsekuensi ditampilkan. Fokus awal: Batal.  -> T=T33 CP=CP8 k=4 (tdk diterapkan)
+  konfirmasi akhir E01: true akhir=E01
+LULUS  satu rute penuh (A) tamat E01 hanya dengan sentuhan simulasi
+LULUS  sentuhan simulasi dipakai (118 peristiwa)
+LULUS  tidak ada tembakan liar akibat sentuhan (peluru 8 -> 8)
+LULUS  tanpa aksi ditolak yang mengubah status
+BELUM  sentuh pada perangkat Android fisik  (tidak ada perangkat)
+== gabungan seluruh run
+tujuan T01-T34 yang pernah aktif: 31/34 kurang: ["T30", "T31", "T34"]
+jurnal terbuka: 17/23 kurang: ["J17", "P01", "P02", "P03", "E02", "E03"]
+rute A mode 0: akhir=E01+ mati=0 muat=0 elak=516 perban=0 hp=70 cp=CP8 | bab(dtk permainan)={ "1": 15.3, "2": 39.9, "3": 37.4, "4": 66.0, "5": 62.2, "0": 0.0 } | slot pernah hadir 5 ["A03-01", "A05a-01", "B01-01", "B01-02", "C03-01"]; maks aktif 2, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 3 kali; status sesi { "A03-01": "selesai", "A05a-01": "selesai", "B01-01": "selesai", "B01-02": "selesai", "B03-01": "selesai", "B03-02": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-03": "selesai", "C03-01": "hadir" }
+rute A mode 1: akhir=E01+ mati=1 muat=1 elak=871 perban=0 hp=80 cp=CP8 | bab(dtk permainan)={ "1": 15.3, "2": 33.8, "3": 37.6, "4": 66.0, "5": 55.5, "0": 0.0 } | slot pernah hadir 7 ["A03-01", "A03-02", "A05a-01", "B01-01", "B01-02", "B01-03", "C03-01"]; maks aktif 3, maks kejar 1, maks kontak 1, pelanggaran kontak 0; kerusakan 5 kali; status sesi { "A03-01": "selesai", "A03-02": "selesai", "A05a-01": "selesai", "A05a-02": "selesai", "A05a-03": "selesai", "B01-01": "selesai", "B01-02": "selesai", "B01-03": "selesai", "B01-04": "selesai", "B03-01": "selesai", "B03-02": "selesai", "B03-03": "selesai", "B03-04": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-02": "selesai", "B05-03": "selesai", "C03-01": "hadir" }
+rute A mode 2: akhir=E01+ mati=1 muat=1 elak=1443 perban=1 hp=70 cp=CP8 | bab(dtk permainan)={ "1": 15.3, "2": 36.4, "3": 32.8, "4": 64.9, "5": 48.4, "0": 0.0 } | slot pernah hadir 10 ["A03-01", "A03-02", "A05a-01", "A05a-02", "B01-02", "B01-03", "B01-04", "B03-01", "C03-01", "C03-02"]; maks aktif 4, maks kejar 2, maks kontak 1, pelanggaran kontak 0; kerusakan 3 kali; status sesi { "A03-01": "selesai", "A03-02": "selesai", "A03-03": "selesai", "A05a-01": "selesai", "A05a-02": "selesai", "A05a-03": "selesai", "A05a-04": "selesai", "B01-01": "selesai", "B01-02": "selesai", "B01-03": "selesai", "B01-04": "selesai", "B03-01": "selesai", "B03-02": "selesai", "B03-03": "selesai", "B03-06": "selesai", "B03-04": "selesai", "B03-07": "selesai", "B03-05": "selesai", "B05-01": "selesai", "B05-02": "selesai", "B05-03": "selesai", "C03-01": "hadir", "C03-02": "hadir" }
+sentuh: akhir=E01 mati=2 sentuhan=118 (simulasi; Android fisik BELUM diuji)
+--- LULUS=40 GAGAL=0 TERHALANG=0 BELUM=1 (376.0 dtk nyata)
+exit 0

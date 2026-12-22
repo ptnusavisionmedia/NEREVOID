@@ -21,30 +21,30 @@ height = 0.44
 radial_segments = 6
 rings = 1
 
-[node name="bunk_stool" type="Node3D" unique_id=29226729]
+[node name="bunk_stool" type="Node3D" unique_id=714315651]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=202936173]
+[node name="Col" type="StaticBody3D" parent="." unique_id=691331789]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1724384994]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=729439990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("CylinderShape3D_xqk4q")
 
-[node name="Dudukan" type="MeshInstance3D" parent="." unique_id=1680925356]
+[node name="Dudukan" type="MeshInstance3D" parent="." unique_id=2084335999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 material_override = ExtResource("1_d6hoa")
 mesh = SubResource("CylinderMesh_p4li5")
 
-[node name="Kaki" type="MeshInstance3D" parent="." unique_id=1488475369]
+[node name="Kaki" type="MeshInstance3D" parent="." unique_id=1796149353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.22, 0)
 material_override = ExtResource("2_ikr2b")
 mesh = SubResource("CylinderMesh_4bqj8")
 
-[node name="Kaki2" type="MeshInstance3D" parent="." unique_id=1580007092]
+[node name="Kaki2" type="MeshInstance3D" parent="." unique_id=2128796613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.22, 0.12124356)
 material_override = ExtResource("2_ikr2b")
 mesh = SubResource("CylinderMesh_4bqj8")
 
-[node name="Kaki3" type="MeshInstance3D" parent="." unique_id=2066716506]
+[node name="Kaki3" type="MeshInstance3D" parent="." unique_id=1444561055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.22, -0.12124356)
 material_override = ExtResource("2_ikr2b")
 mesh = SubResource("CylinderMesh_4bqj8")
