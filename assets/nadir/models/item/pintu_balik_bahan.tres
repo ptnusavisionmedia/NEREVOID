@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pintu_balik_a.jpg" id="1_3njvk"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pintu_balik_o.jpg" id="2_brw4e"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pintu_balik_n.jpg" id="3_m6e82"]
+
+[resource]
+resource_name = "i_pintu_balik"
+albedo_texture = ExtResource("1_3njvk")
+metallic = 1.0
+metallic_texture = ExtResource("2_brw4e")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_brw4e")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_m6e82")
+texture_filter = 5

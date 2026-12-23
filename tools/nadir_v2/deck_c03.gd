@@ -151,7 +151,9 @@ static func _niche_w(n: Node3D) -> void:
 	Nb.label_fit(g, "▶ PANEL 39 m", Vector3(-0.03, 1.2, -0.3), -90, 0.6, Color(1.0, 0.85, 0.3), 40)
 	for i in 2:
 		var z: float = -0.4 + i * 0.8
-		Kit.cyl(g, "TombolUmpan_%s" % ("U" if i == 0 else "S"), Vector3(-0.04, 0.95, z), 0.07, 0.05, Kit.mat("lamp_cyan" if i == 0 else "lamp_warm"), false, Vector3(0, 0, 90), 12)
+		var tu := Kit.node3d(g, "TombolUmpan_%s" % ("U" if i == 0 else "S"), Vector3(-0.04, 0.95, z))
+		Kit.item(tu, "tombol_umpan")
+		Kit.item(tu, "tombol_umpan", "kap", Vector3.ZERO, Vector3.ZERO, {} if i == 0 else {"lamp_cyan": "lamp_warm"})
 		Nb.label_fit(g, "K-2 UTARA\n══" if i == 0 else "K-2 SELATAN\n▲", Vector3(-0.03, 0.78, z), -90, 0.6, Color(0.8, 0.95, 1.0), 40)
 	# lampu kerja kecil di atas papan
 	Kit.omni(n, Vector3(15.9, Y + 2.3, 11.0), Color(0.5, 0.95, 0.85), 0.9, 4.0, false, "LuzCeruk")
@@ -219,7 +221,7 @@ static func _peti(n: Node3D) -> void:
 		Kit.box(n, "CekunganPegangan", c + Vector3(sx * 0.82, 0.62, 0.7 - 0.02), Vector3(0.5, 0.14, 0.05), Kit.mat("black"))
 		Kit.box(n, "PeganganPutih", c + Vector3(sx * 0.82, 0.62, 0.7 - 0.045), Vector3(0.44, 0.05, 0.03), Kit.mat("nv2_putih"))
 	# pelat pembuka tetap (di bawah ikon lengan): "SELATAN • PETI 2 • PEMBUKA KAIT"
-	Kit.box(n, "PelatPembuka", c + Vector3(0, 1.3, 0.7 + 0.01), Vector3(1.1, 0.7, 0.03), Kit.mat("black"))
+	Kit.item(n, "pelat_kait", "utuh", c + Vector3(0, 1.3, 0.7 + 0.01))
 	Kit.sign_plate(n, "SELATAN • PETI 2\nPEMBUKA KAIT", c + Vector3(0, 0.96, 0.7 + 0.04), 0, 1.0, 0.22, Color(1.0, 0.82, 0.2), "black", 0.0028)
 	Kit.box(n, "IkonLenganDasar", c + Vector3(0, 1.56, 0.7 + 0.03), Vector3(0.14, 0.14, 0.012), Kit.mat("nv2_putih"))
 	# panel kendali ulang K-2 pada sisi barat dan timur peti
@@ -232,9 +234,7 @@ static func _peti(n: Node3D) -> void:
 ## panel kendali ulang K-2 menempel pada sisi benda: yaw menunjukkan arah menghadap muka panel
 static func _relure(n: Node3D, nm: String, face_pos: Vector3, face_yaw: float) -> void:
 	var g := Kit.node3d(n, "KendaliUlang_" + nm, face_pos + Vector3(0, 1.2, 0), Vector3(0, face_yaw, 0))
-	Kit.box(g, "Papan", Vector3(0, 0, 0.02), Vector3(0.5, 0.34, 0.03), Kit.mat("black"))
-	Kit.cyl(g, "TombolU", Vector3(-0.1, 0.03, 0.055), 0.04, 0.03, Kit.mat("lamp_cyan"), false, Vector3(90, 0, 0), 10)
-	Kit.cyl(g, "TombolS", Vector3(0.1, 0.03, 0.055), 0.04, 0.03, Kit.mat("lamp_warm"), false, Vector3(90, 0, 0), 10)
+	Kit.item(g, "kendali_ulang")
 	Kit.label(g, "K-2", Vector3(0, 0.12, 0.04), 0, 0.0022, Color(0.8, 0.95, 1.0), 40)
 	Rm_mark_relure(nm, face_pos, face_yaw)
 
@@ -260,12 +260,9 @@ static func _k2(n: Node3D) -> void:
 static func _k2_unit(n: Node3D, nm: String, wall: Vector3, yaw: float, lines: int) -> void:
 	var g := Kit.node3d(n, "K2_" + nm, wall, Vector3(0, yaw, 0))   # +Z lokal = menjauhi dinding ke dalam ruangan
 	var md := Kit.mat("metal_dark")
-	Kit.box(g, "PelatDinding", Vector3(0, 1.2, 0.08), Vector3(2.0, 1.6, 0.16), md, true)
-	Kit.box(g, "PelatPukul", Vector3(0, 1.2, 0.2), Vector3(1.2, 0.9, 0.06), Kit.mat("rust"))
-	Kit.box(g, "RelPemukul", Vector3(0, 1.2, 0.9), Vector3(0.14, 0.14, 1.4), Kit.mat("metal"))
-	Kit.box(g, "KepalaPemukul", Vector3(0, 1.2, 0.34), Vector3(0.5, 0.4, 0.3), Kit.mat("yellow"), true)
-	Kit.box(g, "BatangPemukul", Vector3(0, 1.2, 0.95), Vector3(0.12, 0.12, 1.0), Kit.mat("metal_light"))
-	Kit.box(g, "SilinderPemukul", Vector3(0, 1.2, 1.45), Vector3(0.36, 0.36, 0.5), md, false)
+	Kit.add_box_shape(g, Vector3(0, 1.2, 0.08), Vector3(2.0, 1.6, 0.16))
+	Kit.add_box_shape(g, Vector3(0, 1.2, 0.34), Vector3(0.5, 0.4, 0.3))
+	Kit.item(g, "pemukul_c03")
 	# lambang: dua garis (utara) atau segitiga (selatan)
 	if lines == 2:
 		for i in 2:
@@ -277,9 +274,6 @@ static func _k2_unit(n: Node3D, nm: String, wall: Vector3, yaw: float, lines: in
 	for i in 2:
 		Kit.box(g, "LampuDenyut_%d" % (i + 1), Vector3(-0.8 + i * 1.6, 0.55, 0.19), Vector3(0.12, 0.12, 0.03), Kit.mat("lamp_cyan"))
 	Kit.omni(g, Vector3(0, 1.0, 0.9), Color(0.5, 0.95, 0.9), 0.6, 3.0, false, "LuzDenyut")
-	# kaki rel
-	for sx in [-1, 1]:
-		Kit.box(g, "KakiRel", Vector3(sx * 0.9, 0.4, 0.3), Vector3(0.14, 0.8, 0.3), md)
 
 
 # ---------------------------------------------------------------- kantong servis (kemunculan Perayap)
@@ -399,16 +393,16 @@ static func _mech_rel(n: Node3D) -> void:
 		var pv := TUASR + Vector3(-0.2, 1.1, 0)
 		var ang := 50.0 if not up else -40.0
 		var tip := Vector3(-0.3 * cos(deg_to_rad(ang)), 0.3 * sin(deg_to_rad(ang)), 0)
-		Kit.pipe(s, "BatangTuasRel", pv, pv + tip, 0.024, Kit.mat("metal"))
-		Kit.sph(s, "KnopTuasRel", pv + tip, 0.055, Kit.mat("led_g") if up else Kit.mat("led_a"))
+		Kit.item(s, "dudukan_tuas", "lengan", pv, Vector3(0, 0, -ang), {}, Vector3(1.07, 1, 1))
+		Kit.item(s, "dudukan_tuas", "knop", pv + tip, Vector3.ZERO, {"led_r": "led_g" if up else "led_a"})
 		Kit.box(s, "LampuRel", TUASR + Vector3(-0.15, 1.7, 0.0), Vector3(0.03, 0.12, 0.12), Kit.mat("led_g") if up else Kit.mat("led_r"))
 		Nb.label_fit(s, "PALKA SIAP" if up else "PALANG RATA", TUASR + Vector3(-0.17, 1.55, 0.0), -90, 0.6, Color(0.6, 1.0, 0.7) if up else Color(1.0, 0.7, 0.3), 44)
 		Nm.end_state()
 	# dudukan tuas (statik)
 	var dud := Kit.node3d(m, "DudukanTuasRel", TUASR)
-	Kit.box(dud, "Badan", Vector3(0.15, 0.55, 0), Vector3(0.5, 1.1, 0.5), Kit.mat("metal_dark"), false)
-	Kit.cyl(dud, "Engsel", Vector3(-0.1, 1.1, 0), 0.05, 0.14, Kit.mat("metal"), false, Vector3(90, 0, 0), 10)
-	Kit.sign_plate(dud, "TUAS REL", Vector3(-0.11, 1.35, 0.0), -90, 0.8, 0.2, Color(1.0, 0.82, 0.2), "black", 0.0028)
+	Kit.item(dud, "dudukan_tuas", "utuh", Vector3(-0.025, 0, 0), Vector3.ZERO, {}, Vector3(1, 1.158, 1))
+	Kit.cyl(dud, "TiangLampu", Vector3(-0.12, 1.48, 0), 0.018, 0.46, Kit.mat("metal_dark"), false, Vector3.ZERO, 8)
+	Kit.sign_plate(dud, "TUAS REL", Vector3(-0.15, 1.42, 0.0), -90, 0.8, 0.15, Color(1.0, 0.82, 0.2), "black", 0.0028)
 	Nm.sweep(m, "Sweep", Vector3(cx, Y + 1.25, zc), Vector3(1.0, 2.7, ln + 0.1), {"keterangan": "isi volume ini harus kosong sebelum palang naik"})
 	Nm.navblock(m, "maju", cx - 0.5, REL_Z0, cx + 0.5, REL_Z1, Y, 2.5)
 	Nm.finish(m)
@@ -423,22 +417,16 @@ static func _mech_aktuator(n: Node3D) -> void:
 		var s := Nm.state(m, st)
 		var on: bool = st == "terpasang"
 		# kotak soket menempel pada pelat dinding, menghadap barat
-		Kit.box(s, "RumahSoket", c + Vector3(0.1, 0, 0), Vector3(0.12, 0.62, 0.62), Kit.mat("metal_dark"), false)
-		Kit.cyl(s, "SoketHeks", c + Vector3(-0.02, 0, 0), 0.24, 0.1, Kit.mat("yellow"), false, Vector3(0, 0, 90), 6)
-		for i in 2:
-			Kit.box(s, "PitaHitam", c + Vector3(-0.075, -0.07 + i * 0.14, 0), Vector3(0.012, 0.045, 0.34), Kit.mat("black"))
+		Kit.item(s, "soket_aktuator", "utuh", c)
 		if on:
-			Kit.cyl(s, "AktuatorTerpasang", c + Vector3(-0.2, 0, 0), 0.2, 0.28, Kit.mat("yellow"), false, Vector3(0, 0, 90), 6)
-			for i in 2:
-				Kit.box(s, "PitaAktuator", c + Vector3(-0.345, -0.07 + i * 0.14, 0), Vector3(0.012, 0.045, 0.3), Kit.mat("black"))
-			Kit.pipe(s, "KabelAktuator", c + Vector3(-0.3, -0.15, 0.1), c + Vector3(-0.1, -0.5, 0.35), 0.02, Kit.mat("black"))
-			Kit.box(s, "LampuMotor", c + Vector3(0.0, 0.4, 0.0), Vector3(0.02, 0.1, 0.18), Kit.mat("led_g"))
+			Kit.item(s, "aktuator", "tancap", c)
+			Kit.item(s, "soket_aktuator", "kabel", c)
+			Kit.item(s, "soket_aktuator", "lampu", c + Vector3(0.05, 0.355, 0.0), Vector3.ZERO, {"led_r": "led_g"})
 			Nb.label_fit(s, "MOTOR TERHUBUNG", c + Vector3(-0.07, 0.55, 0.0), -90, 0.8, Color(0.6, 1, 0.7), 40)
 		else:
-			# gambar rahang berbaris: dua rahang pipih sebagai panduan, lampu merah
-			for i in 2:
-				Kit.box(s, "GambarRahang", c + Vector3(-0.076, 0.0, -0.17 + i * 0.34), Vector3(0.008, 0.28, 0.06), Kit.mat("nv2_putih"))
-			Kit.box(s, "LampuMotor", c + Vector3(0.0, 0.4, 0.0), Vector3(0.02, 0.1, 0.18), Kit.mat("led_r"))
+			# rahang berbaris sebagai panduan, lampu merah
+			Kit.item(s, "soket_aktuator", "rahang", c)
+			Kit.item(s, "soket_aktuator", "lampu", c + Vector3(0.05, 0.355, 0.0))
 			Nb.label_fit(s, "AKTUATOR BELUM TERPASANG", c + Vector3(-0.07, 0.55, 0.0), -90, 1.0, Color(1.0, 0.5, 0.35), 40)
 		Nm.end_state()
 	Nm.finish(m)
@@ -455,10 +443,10 @@ static func _mech_kait(n: Node3D) -> void:
 		var ang := -50.0 if free else 50.0
 		var pv := c + Vector3(0, -0.1, 0.03)
 		var tip := Vector3(0, 0.3 * sin(deg_to_rad(ang)), 0.3 * cos(deg_to_rad(ang)))
-		Kit.cyl(s, "EngselPembuka", pv, 0.045, 0.16, Kit.mat("metal"), false, Vector3(0, 0, 90), 10)
-		Kit.pipe(s, "TuasPembuka", pv, pv + tip, 0.026, Kit.mat("metal_light"))
-		Kit.sph(s, "KnopPembuka", pv + tip, 0.05, Kit.mat("led_g") if free else Kit.mat("led_r"))
-		Kit.box(s, "LampuKait", c + Vector3(0.38, 0.22, 0.02), Vector3(0.1, 0.1, 0.02), Kit.mat("led_g") if free else Kit.mat("led_r"))
+		Kit.item(s, "tuas_kait", "dudukan", pv)
+		Kit.item(s, "tuas_kait", "tuas", pv, Vector3(-ang, 0, 0))
+		Kit.item(s, "tuas_kait", "knop", pv + tip, Vector3.ZERO, {"led_r": "led_g"} if free else {})
+		Kit.item(s, "pembaca_kartu", "lampu", c + Vector3(0.38, 0.22, 0.025), Vector3.ZERO, {"led_a": "led_g" if free else "led_r"}, Vector3(2.2, 2.2, 1))
 		Nb.label_fit(s, "KAIT BEBAS" if free else "KAIT MACET", c + Vector3(0, 0.27, 0.035), 0, 0.6, Color(0.6, 1, 0.7) if free else Color(1, 0.5, 0.35), 44)
 		# ikon rantai: tertutup (macet) atau terbuka (bebas)
 		for i in 2:
@@ -478,22 +466,17 @@ static func _mech_palka(n: Node3D) -> void:
 		var open: bool = st == "terbuka"
 		var dx: float = 2.05 if open else 0.0
 		if not open:
-			Kit.box(s, "DaunPalka", Vector3(PALKA.x, Y + 1.2, zc), Vector3(1.84, 2.4, 0.2), Kit.mat("metal_dark"), true)
-			Kit.box(s, "ReinforcoPalka", Vector3(PALKA.x, Y + 1.2, zc - 0.11), Vector3(1.5, 2.0, 0.02), Kit.mat("metal_light"))
-			Kit.torus(s, "RodaPalka", Vector3(PALKA.x, Y + 1.2, zc - 0.13), 0.27, 0.025, Kit.mat("yellow"), Vector3(90, 0, 0))
-			Kit.cyl(s, "CuboPalka", Vector3(PALKA.x, Y + 1.2, zc - 0.13), 0.06, 0.1, Kit.mat("metal"), false, Vector3(90, 0, 0), 10)
-			for i in 3:
-				Kit.box(s, "RaioPalka", Vector3(PALKA.x, Y + 1.2, zc - 0.13), Vector3(0.52, 0.024, 0.024), Kit.mat("yellow"), false, Vector3(0, 0, i * 60))
-			Kit.box(s, "FaixaPalka", Vector3(PALKA.x, Y + 0.28, zc - 0.115), Vector3(1.6, 0.4, 0.012), Kit.mat("hazard"))
+			Kit.add_box_shape(s, Vector3(PALKA.x, Y + 1.2, zc), Vector3(1.84, 2.4, 0.2))
+			Kit.item(s, "palka", "utuh", Vector3(PALKA.x, Y + 1.2, zc))
 		else:
 			# daun di dalam dinding timur bukaan (tanpa kolisi)
-			Kit.box(s, "DaunPalkaBuka", Vector3(PALKA.x + dx, Y + 1.2, zc), Vector3(1.84, 2.4, 0.2), Kit.mat("metal_dark"))
+			Kit.item(s, "palka", "utuh", Vector3(PALKA.x + dx, Y + 1.2, zc))
 		var lk := "led_r" if st == "tertutup" else ("led_g" if open else "led_a")
-		Kit.box(s, "LampuPalka", Vector3(PALKA.x + 1.18, Y + 2.0, 21.99), Vector3(0.1, 0.1, 0.02), Kit.mat(lk))
+		Kit.item(s, "pembaca_kartu", "lampu", Vector3(PALKA.x + 1.18, Y + 2.0, 21.99), Vector3(0, 180, 0), {"led_a": lk}, Vector3(2.4, 2.4, 1))
 		Nb.label_fit(s, {"tertutup": "PALKA TERKUNCI", "terbuka": "PALKA TERBUKA", "tersegel": "PALKA TERSEGEL"}[st], Vector3(PALKA.x, Y + 2.65, 21.99), 180, 1.5, Color(1, 0.5, 0.35) if st == "tertutup" else (Color(0.6, 1, 0.7) if open else Color(1, 0.85, 0.3)), 44)
 		if st == "tersegel":
 			for i in 2:
-				Kit.box(s, "BatangSegel", Vector3(PALKA.x, Y + 0.7 + i * 1.0, 22.0 - 0.03), Vector3(2.1, 0.08, 0.06), Kit.mat("metal"))
+				Kit.item(s, "palka", "segel", Vector3(PALKA.x, Y + 0.7 + i * 1.0, 22.0 - 0.03))
 		Nm.end_state()
 	Nm.finish(m)
 

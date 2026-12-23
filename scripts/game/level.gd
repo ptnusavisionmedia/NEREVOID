@@ -209,41 +209,27 @@ func _add_glow(parent: Node3D, pos: Vector3, col: Color, energy := 0.7, rng := 2
 	parent.add_child(l)
 
 
+const ItemModel := preload("res://scripts/game/item_model.gd")
+
+
 func _item_visual(kind: String) -> Node3D:
 	var n := Node3D.new()
+	# holder pickup berada 5 cm di atas lantai: model diturunkan agar menapak
+	var y := -0.05
 	match kind:
-		"modul_daya":
-			_mesh(n, _box(Vector3(0.34, 0.22, 0.2)), Vector3.ZERO, _mat(Color(0.9, 0.7, 0.08), 0.15, 0.5, 0.3))
-			_mesh(n, _box(Vector3(0.1, 0.05, 0.22)), Vector3(0, 0.14, 0), _mat(Color(0.2, 1.0, 0.4), 1.2))
-		"roda_katup":
-			var t := TorusMesh.new()
-			t.inner_radius = 0.17
-			t.outer_radius = 0.26
-			_mesh(n, t, Vector3.ZERO, _mat(Color(0.75, 0.15, 0.1), 0.2, 0.5, 0.4), Vector3(90, 0, 0))
-			_mesh(n, _box(Vector3(0.5, 0.04, 0.04)), Vector3.ZERO, _mat(Color(0.7, 0.14, 0.1), 0.2), Vector3(0, 0, 0))
-			_mesh(n, _box(Vector3(0.04, 0.04, 0.5)), Vector3.ZERO, _mat(Color(0.7, 0.14, 0.1), 0.2))
-		"kartu":
-			_mesh(n, _box(Vector3(0.16, 0.01, 0.1)), Vector3.ZERO, _mat(Color(0.2, 0.7, 1.0), 1.4))
-		"koper":
-			_mesh(n, _box(Vector3(0.55, 0.3, 0.38)), Vector3.ZERO, _mat(Color(0.12, 0.13, 0.14), 0.0, 0.5, 0.5))
-			_mesh(n, _box(Vector3(0.2, 0.04, 0.05)), Vector3(0, 0.17, 0), _mat(Color(0.3, 0.3, 0.3), 0.0, 0.4, 0.8))
-			_mesh(n, _box(Vector3(0.56, 0.03, 0.39)), Vector3(0, 0.0, 0), _mat(Color(0.9, 0.7, 0.1), 0.3))
-		"aktuator":
-			var c := CylinderMesh.new()
-			c.top_radius = 0.07
-			c.bottom_radius = 0.07
-			c.height = 0.5
-			_mesh(n, c, Vector3.ZERO, _mat(Color(0.55, 0.58, 0.6), 0.0, 0.35, 0.9), Vector3(0, 0, 90))
-			var c2 := CylinderMesh.new()
-			c2.top_radius = 0.1
-			c2.bottom_radius = 0.1
-			c2.height = 0.18
-			_mesh(n, c2, Vector3(-0.15, 0, 0), _mat(Color(0.9, 0.7, 0.1), 0.2), Vector3(0, 0, 90))
-		"suplai":
-			_mesh(n, _box(Vector3(0.5, 0.32, 0.36)), Vector3(0, 0.16, 0), _mat(Color(0.28, 0.32, 0.24), 0.0, 0.8))
-			_mesh(n, _box(Vector3(0.52, 0.06, 0.38)), Vector3(0, 0.34, 0), _mat(Color(0.85, 0.65, 0.1), 0.25))
+		"senter":
+			ItemModel.pasang(n, "senter", "wadah", Vector3(0, y, 0))
+			ItemModel.pasang(n, "senter", "utuh", Vector3(0.02, y + 0.08, 0))
+		"perban":
+			ItemModel.pasang(n, "perban", "utuh", Vector3(0, y, 0))
+		"peluru":
+			ItemModel.pasang(n, "peluru", "utuh", Vector3(0, y, 0))
+		"pemancar":
+			ItemModel.pasang(n, "pemancar", "utuh", Vector3(0, y, 0))
 		"catatan":
-			_mesh(n, _box(Vector3(0.24, 0.015, 0.32)), Vector3.ZERO, _mat(Color(0.88, 0.85, 0.7), 0.15, 0.9))
+			ItemModel.pasang(n, "catatan", "utuh", Vector3(0, y, 0))
+		_:
+			ItemModel.pasang(n, kind)
 	return n
 
 
@@ -301,58 +287,63 @@ func _build_world() -> void:
 
 func _build_pickups() -> void:
 	# tahap 1: pos jaga
-	_pickup("senter", Vector3(-17.4, 0, 8.9), "suplai", "Ambil senter", func() -> void:
+	_pickup("senter", Vector3(-17.4, 0, 8.9), "senter", "Ambil senter", func() -> void:
 		Game.give_item("senter")
 		Game.notify("Senter diambil. Tekan F untuk menyalakan."), 0.4, Color(1, 0.9, 0.5), true)
 	var denah := _make_interact(Vector3(-18.2, 1.5, 8.2), Vector3(1.4, 1.0, 0.5), "Ambil peta kertas", 0.0, Callable(), Callable(), 0.0, "peta")
+	var peta_model: Node3D = station.find_child("PetaKertas", true, false)
 	if Game.has_item("peta"):
 		denah.enabled = false
+		if peta_model != null:
+			peta_model.visible = false
 	else:
 		denah.activated.connect(func(_by: Node) -> void:
 			Game.give_item("peta")
 			denah.enabled = false
+			if peta_model != null:
+				peta_model.visible = false
 			Sfx.play_ui("ambil")
 			Game.notify("Peta kertas diambil. Tekan M untuk membuka.")
 			Game.say("", "Denah tiga dek. Bengkel ada di dek tengah, hanggar di dek bawah."))
 	_pickup("catatan_jaga", Vector3(-20.8, 0, 12.4), "catatan", "Baca catatan jaga", func() -> void:
 		_show_note("CATATAN JAGA, POS DOK", "Jangan menyalakan pompa saat uji. Mereka bereaksi pada getaran.\n\nJika terdengar gesekan di kisi, jangan lari. Tutup sekat servis di simpang dan tunggu sampai sunyi.\n\nKartu akses arsip dibawa kepala peneliti. Terakhir terlihat di ruang observasi."), 0.3, Color(1, 1, 0.8), true)
 	# peluru awal dan perban
-	_pickup("p_a04", Vector3(-3.0, 0, 3.2), "suplai", "Ambil perban", func() -> void:
+	_pickup("p_a04", Vector3(-3.0, 0, 3.2), "perban", "Ambil perban", func() -> void:
 		Game.add_bandage(1)
 		Game.notify("Perban +1"), 0.5, Color(0.5, 1, 0.5), true)
-	_pickup("p_b01_peluru", Vector3(16.0, -6, 9.3), "suplai", "Ambil peluru", func() -> void:
+	_pickup("p_b01_peluru", Vector3(16.0, -6, 9.3), "peluru", "Ambil peluru", func() -> void:
 		Game.add_reserve(6)
 		Game.notify("Peluru +6"), 0.5, Color(1, 0.8, 0.3), true)
-	_pickup("p_b01_perban", Vector3(22.0, -6, 18.8), "suplai", "Ambil perban", func() -> void:
+	_pickup("p_b01_perban", Vector3(22.0, -6, 18.8), "perban", "Ambil perban", func() -> void:
 		Game.add_bandage(1)
 		Game.notify("Perban +1"), 0.5, Color(0.5, 1, 0.5), true)
 	_pickup("catatan_teknisi", Vector3(14.0, -6, 9.6), "catatan", "Baca catatan teknisi", func() -> void:
 		_show_note("CATATAN TEKNISI, BENGKEL", "LANTAI KISI BERDERING. Bila ada yang berkeliaran, pakai jalur karet di balik rak.\n\nModul daya ada di dudukan kiri. Roda katup di dudukan kanan, untuk katup manual di dek C.\n\nMakhluk yang buta tetap mendengar. Diam itu aman, berlari tidak."), 0.3, Color(1, 1, 0.8), true)
-	_pickup("p_b03_peluru", Vector3(-2.0, -6, 19.0), "suplai", "Ambil peluru", func() -> void:
+	_pickup("p_b03_peluru", Vector3(-2.0, -6, 19.0), "peluru", "Ambil peluru", func() -> void:
 		Game.add_reserve(4)
 		Game.notify("Peluru +4"), 0.5, Color(1, 0.8, 0.3), true)
-	_pickup("p_b05_peluru", Vector3(-30.0, -6, 3.8), "suplai", "Ambil peluru", func() -> void:
+	_pickup("p_b05_peluru", Vector3(-30.0, -6, 3.8), "peluru", "Ambil peluru", func() -> void:
 		Game.add_reserve(8)
 		Game.notify("Peluru +8"), 0.5, Color(1, 0.8, 0.3), true)
-	_pickup("p_b05_getar1", Vector3(-30.0, -6, -1.2), "suplai", "Ambil pemancar getar", func() -> void:
+	_pickup("p_b05_getar1", Vector3(-30.0, -6, -1.2), "pemancar", "Ambil pemancar getar", func() -> void:
 		Game.add_emitter(2)
 		Game.notify("Pemancar getar +2. Lempar dengan Q untuk memancing makhluk."), 0.5, Color(1, 0.5, 0.1), true)
-	_pickup("p_b05_perban", Vector3(-24.0, -6, 4.4), "suplai", "Ambil perban", func() -> void:
+	_pickup("p_b05_perban", Vector3(-24.0, -6, 4.4), "perban", "Ambil perban", func() -> void:
 		Game.add_bandage(1)
 		Game.notify("Perban +1"), 0.5, Color(0.5, 1, 0.5), true)
-	_pickup("p_c01_peluru", Vector3(-24.0, -10, 4.0), "suplai", "Ambil peluru", func() -> void:
+	_pickup("p_c01_peluru", Vector3(-24.0, -10, 4.0), "peluru", "Ambil peluru", func() -> void:
 		Game.add_reserve(6)
 		Game.notify("Peluru +6"), 0.5, Color(1, 0.8, 0.3), true)
-	_pickup("p_c01_getar", Vector3(-24.0, -10, 17.5), "suplai", "Ambil pemancar getar", func() -> void:
+	_pickup("p_c01_getar", Vector3(-24.0, -10, 17.5), "pemancar", "Ambil pemancar getar", func() -> void:
 		Game.add_emitter(1)
 		Game.notify("Pemancar getar +1"), 0.5, Color(1, 0.5, 0.1), true)
-	_pickup("p_c01_perban", Vector3(-24.0, -10, 10.0), "suplai", "Ambil perban", func() -> void:
+	_pickup("p_c01_perban", Vector3(-24.0, -10, 10.0), "perban", "Ambil perban", func() -> void:
 		Game.add_bandage(1)
 		Game.notify("Perban +1"), 0.5, Color(0.5, 1, 0.5), true)
-	_pickup("p_c03_peluru", Vector3(15.0, -14, 19.5), "suplai", "Ambil peluru", func() -> void:
+	_pickup("p_c03_peluru", Vector3(15.0, -14, 19.5), "peluru", "Ambil peluru", func() -> void:
 		Game.add_reserve(6)
 		Game.notify("Peluru +6"), 0.5, Color(1, 0.8, 0.3), true)
-	_pickup("p_c03_perban", Vector3(15.0, -14, 16.0), "suplai", "Ambil perban", func() -> void:
+	_pickup("p_c03_perban", Vector3(15.0, -14, 16.0), "perban", "Ambil perban", func() -> void:
 		Game.add_bandage(1)
 		Game.notify("Perban +1"), 0.5, Color(0.5, 1, 0.5), true)
 
@@ -362,10 +353,9 @@ func _door_slab(key: String, pos: Vector3, size: Vector3, flag_name: String) -> 
 	var holder := Node3D.new()
 	add_child(holder)
 	holder.global_position = pos
-	var slab := _mesh(holder, _box(size), Vector3.ZERO, _mat(Color(0.2, 0.22, 0.22), 0.0, 0.55, 0.6))
-	var stripe_size := Vector3(size.x * 1.01, 0.16, size.z * 1.01)
-	_mesh(slab, _box(stripe_size), Vector3(0, 1.05, 0), _mat(Color(0.9, 0.7, 0.08), 0.2))
-	_mesh(slab, _box(stripe_size), Vector3(0, -0.2, 0), _mat(Color(0.9, 0.7, 0.08), 0.2))
+	var tipis_x := size.x < size.z
+	ItemModel.pasang(holder, "daun_sekat", "utuh", Vector3.ZERO, Vector3(0, 90 if tipis_x else 0, 0), null, {}, Callable(),
+			Vector3((size.z if tipis_x else size.x) / 2.5, size.y / 2.7, 1.45))
 	var it := Interactable.make(self, pos, size + Vector3(0.0, 0.0, 0.0), "Tutup sekat", 2.0)
 	it.noise_radius = 8.0
 	it.add_to_group("sekat_it")

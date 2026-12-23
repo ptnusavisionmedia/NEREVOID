@@ -268,75 +268,75 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_32pda")
 
-[node name="cabinet_power" type="Node3D" unique_id=1669836844]
+[node name="cabinet_power" type="Node3D" unique_id=2043827759]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=2059965961]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1445943578]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1451732553]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=115575891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_moljc")
 
-[node name="cabinet_power__bake" type="MeshInstance3D" parent="." unique_id=765536854]
+[node name="cabinet_power__bake" type="MeshInstance3D" parent="." unique_id=1642737323]
 material_override = ExtResource("1_0dns3")
 mesh = SubResource("ArrayMesh_h6850")
 metadata/gabung = true
 
-[node name="cabinet_power__bake2" type="MeshInstance3D" parent="." unique_id=1411146182]
+[node name="cabinet_power__bake2" type="MeshInstance3D" parent="." unique_id=1947484805]
 material_override = ExtResource("1_0dns3")
 mesh = SubResource("ArrayMesh_euxsc")
 metadata/gabung = true
 
-[node name="cabinet_power__bake3" type="MeshInstance3D" parent="." unique_id=1418973456]
+[node name="cabinet_power__bake3" type="MeshInstance3D" parent="." unique_id=1442317776]
 material_override = ExtResource("1_0dns3")
 mesh = SubResource("ArrayMesh_146w0")
 metadata/gabung = true
 
-[node name="cabinet_power__bake4" type="MeshInstance3D" parent="." unique_id=692337305]
+[node name="cabinet_power__bake4" type="MeshInstance3D" parent="." unique_id=1173121989]
 material_override = ExtResource("1_0dns3")
 mesh = SubResource("ArrayMesh_k242s")
 metadata/gabung = true
 
-[node name="cabinet_power__bake5" type="MeshInstance3D" parent="." unique_id=1637591772]
+[node name="cabinet_power__bake5" type="MeshInstance3D" parent="." unique_id=695128902]
 material_override = ExtResource("1_0dns3")
 mesh = SubResource("ArrayMesh_51h1y")
 metadata/gabung = true
 
-[node name="cabinet_power__bake6" type="MeshInstance3D" parent="." unique_id=881180616]
+[node name="cabinet_power__bake6" type="MeshInstance3D" parent="." unique_id=1746979942]
 material_override = ExtResource("1_0dns3")
 mesh = SubResource("ArrayMesh_5f7rx")
 metadata/gabung = true
 
-[node name="cabinet_power__bake7" type="MeshInstance3D" parent="." unique_id=368459036]
+[node name="cabinet_power__bake7" type="MeshInstance3D" parent="." unique_id=891594691]
 material_override = ExtResource("1_0dns3")
 mesh = SubResource("ArrayMesh_fur3t")
 metadata/gabung = true
 
-[node name="cabinet_power__bake8" type="MeshInstance3D" parent="." unique_id=2056326887]
+[node name="cabinet_power__bake8" type="MeshInstance3D" parent="." unique_id=2046045444]
 material_override = ExtResource("1_0dns3")
 mesh = SubResource("ArrayMesh_luoj1")
 metadata/gabung = true
 
-[node name="cabinet_power__bake9" type="MeshInstance3D" parent="." unique_id=109947337]
+[node name="cabinet_power__bake9" type="MeshInstance3D" parent="." unique_id=141953046]
 material_override = ExtResource("1_0dns3")
 mesh = SubResource("ArrayMesh_u1cm8")
 metadata/gabung = true
 
-[node name="cabinet_power__glass" type="MeshInstance3D" parent="." unique_id=962391122]
+[node name="cabinet_power__glass" type="MeshInstance3D" parent="." unique_id=693512046]
 material_override = ExtResource("2_y3s3b")
 mesh = SubResource("ArrayMesh_v70is")
 metadata/gabung = true
 
-[node name="cabinet_power__led_a" type="MeshInstance3D" parent="." unique_id=2129166347]
+[node name="cabinet_power__led_a" type="MeshInstance3D" parent="." unique_id=441273711]
 material_override = ExtResource("3_2xdnj")
 mesh = SubResource("ArrayMesh_kaguy")
 metadata/gabung = true
 
-[node name="cabinet_power__led_g" type="MeshInstance3D" parent="." unique_id=1120478882]
+[node name="cabinet_power__led_g" type="MeshInstance3D" parent="." unique_id=690882001]
 material_override = ExtResource("4_tnayk")
 mesh = SubResource("ArrayMesh_463iy")
 metadata/gabung = true
 
-[node name="cabinet_power__led_r" type="MeshInstance3D" parent="." unique_id=570810525]
+[node name="cabinet_power__led_r" type="MeshInstance3D" parent="." unique_id=881696591]
 material_override = ExtResource("5_wtio6")
 mesh = SubResource("ArrayMesh_4xd7c")
 metadata/gabung = true

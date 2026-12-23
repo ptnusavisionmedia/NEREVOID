@@ -75,9 +75,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_0io2e")
 
-[node name="lamp_cage" type="Node3D" unique_id=1564466603]
+[node name="lamp_cage" type="Node3D" unique_id=1956410296]
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=444968265]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=775644806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7)
 light_color = Color(1, 0.78, 0.45, 1)
 light_energy = 1.21
@@ -89,12 +89,12 @@ distance_fade_length = 8.0
 omni_range = 4.6
 omni_attenuation = 1.3
 
-[node name="lamp_cage__bake" type="MeshInstance3D" parent="." unique_id=220824101]
+[node name="lamp_cage__bake" type="MeshInstance3D" parent="." unique_id=601445142]
 material_override = ExtResource("1_plqr5")
 mesh = SubResource("ArrayMesh_qvg13")
 metadata/gabung = true
 
-[node name="lamp_cage__lamp_warm" type="MeshInstance3D" parent="." unique_id=438934029]
+[node name="lamp_cage__lamp_warm" type="MeshInstance3D" parent="." unique_id=46419535]
 material_override = ExtResource("2_cy8ct")
 mesh = SubResource("ArrayMesh_xjatk")
 metadata/gabung = true

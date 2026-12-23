@@ -80,6 +80,15 @@ const FLATMATS := {
 }
 
 
+## model item interaksi (tools/item_hd) sebagai mesh milik scene yang sedang dibangun
+static func item(parent: Node, nama: String, bagian := "utuh", pos := Vector3.ZERO, rot := Vector3.ZERO, ganti := {}, skala := Vector3.ONE) -> void:
+	preload("res://scripts/game/item_model.gd").pasang(parent, nama, bagian, pos, rot, OWN, ganti, Callable(mat_item), skala)
+
+
+static func mat_item(key: String) -> Material:
+	return mat(key)
+
+
 static func mat(key: String) -> Material:
 	if _mats.has(key):
 		return _mats[key]

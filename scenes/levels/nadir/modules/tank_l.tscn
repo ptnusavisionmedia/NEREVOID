@@ -1449,19 +1449,19 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAD6tyVVdkAAhIi6AAD6tyVVdkCcmfm/yFqtPiVVdkBy0PW/AAAcOSVVdkAAhIi6yFqtPiVVdkBy0PW/BLoqPyVVdkBajOq/BLoqPyVVdkBajOq/oJh5PyVVdkD6KNi/AADqOSVVdkAA2HG6oJh5PyVVdkD6KNi/gHCgPyVVdkCuNL+/ANAjOiVVdkAAoFK6ANAjOiVVdkAAoFK6gHCgPyVVdkCuNL+/ujK/PyVVdkB2cqC/ujK/PyVVdkB2cqC/BifYPyVVdkCKnHm/ADBiOiVVdkAAoAS6ADBiOiVVdkAAoAS6BifYPyVVdkCKnHm/ZIrqPyVVdkDuvSq/ANBxOiVVdkAA4Mq5ZIrqPyVVdkDuvSq/fM71PyVVdkCYYq2+ALSAOiVVdkAAgFq5fM71PyVVdkCYYq2+mpn5PyVVdkAAAPu3AAD6tyVVdkAAhIi6yFqtPiVVdkBy0PW/AAAcOSVVdkAAhIi6AAAcOSVVdkAAhIi6BLoqPyVVdkBajOq/AKCrOSVVdkAAuIC6BLoqPyVVdkBajOq/AADqOSVVdkAA2HG6AKCrOSVVdkAAuIC6oJh5PyVVdkD6KNi/ANAjOiVVdkAAoFK6AADqOSVVdkAA2HG6ANAjOiVVdkAAoFK6ujK/PyVVdkB2cqC/AABDOiVVdkAAcDO6ujK/PyVVdkB2cqC/ADBiOiVVdkAAoAS6AABDOiVVdkAAcDO6ADBiOiVVdkAAoAS6ZIrqPyVVdkDuvSq/ANBxOiVVdkAA4Mq5ANBxOiVVdkAA4Mq5fM71PyVVdkCYYq2+ALSAOiVVdkAAgFq5ALSAOiVVdkAAgFq5mpn5PyVVdkAAAPu3ALSAOiVVdkAAAPu31H/S//f/Z/YDgPv//v+XiQOA+//+/5eJA4D7//3/E5EDgPv//f8TkQOA+//9/xOR/n/6/9pd/b/+f/r/2l39v/F/7//aXfy//n/4/ylR/b/+f/j/KVH9vyiA1v8uUQbAKoDS/+j/xqIBgPr//v8x3QGA+v/+/zHd/n/6/2k6/r/+f/r/aTr+v+9/6f9tOvm/8H/u//P/FtEAgPz//v/srgCA/P/+/+yuAID8//7/Z7YAgPz//v9ntgCA/P/+/2e2AID9//r//r8AgP3/+v/+vwCA/f/6//6/0X/P/4r1FMAmUf7//v//vwGA/P+v9f6/AID6//Hk/r8AgPr/8eT+v/F/7//p5ATA/3/5/9dd/b/xf+//2l38v+9/6P/aXfq/JlH+//7//78pgNP/K1EGwPJ/7f8nUfu/LYDN//G/8r8mUf7//v//vx2A3v/1v/e/JlH+//7//7/sf+f/bTr5vxeA5P9tOgTA73/r/7GoAMABgPj/s6j9vwGA+P+zqP2/AID8/wub/r8mUf7//v//vwCA/P8Lm/6//3/7/0yK/b8mUf7//v//v/9/+/9Miv2/")
 }]
 
-[node name="tank_l" type="Node3D" unique_id=1163842841]
+[node name="tank_l" type="Node3D" unique_id=1638733090]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1298821180]
+[node name="Col" type="StaticBody3D" parent="." unique_id=130772306]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1296710508]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1261460394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 shape = SubResource("CylinderShape3D_gmd2l")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=531189018]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=274107026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 shape = SubResource("CylinderShape3D_61pye")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=536513443]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=109410582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 light_color = Color(0.3, 1, 0.8, 1)
 light_energy = 0.9
@@ -1473,537 +1473,537 @@ distance_fade_length = 8.0
 omni_range = 6.8
 omni_attenuation = 1.3
 
-[node name="tank_l__bake" type="MeshInstance3D" parent="." unique_id=1954196333]
+[node name="tank_l__bake" type="MeshInstance3D" parent="." unique_id=471841686]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_pxolq")
 metadata/gabung = true
 
-[node name="tank_l__bake2" type="MeshInstance3D" parent="." unique_id=1087407911]
+[node name="tank_l__bake2" type="MeshInstance3D" parent="." unique_id=324090265]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_p86p6")
 metadata/gabung = true
 
-[node name="tank_l__bake3" type="MeshInstance3D" parent="." unique_id=1099422050]
+[node name="tank_l__bake3" type="MeshInstance3D" parent="." unique_id=2036019115]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_jste7")
 metadata/gabung = true
 
-[node name="tank_l__bake4" type="MeshInstance3D" parent="." unique_id=911346301]
+[node name="tank_l__bake4" type="MeshInstance3D" parent="." unique_id=1407250953]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_a43jv")
 metadata/gabung = true
 
-[node name="tank_l__bake5" type="MeshInstance3D" parent="." unique_id=1533400552]
+[node name="tank_l__bake5" type="MeshInstance3D" parent="." unique_id=1088176144]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_kqbps")
 metadata/gabung = true
 
-[node name="tank_l__bake6" type="MeshInstance3D" parent="." unique_id=1542568258]
+[node name="tank_l__bake6" type="MeshInstance3D" parent="." unique_id=1380039662]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_ccx5p")
 metadata/gabung = true
 
-[node name="tank_l__bake7" type="MeshInstance3D" parent="." unique_id=1320379236]
+[node name="tank_l__bake7" type="MeshInstance3D" parent="." unique_id=1682475880]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_40dgs")
 metadata/gabung = true
 
-[node name="tank_l__bake8" type="MeshInstance3D" parent="." unique_id=1773227850]
+[node name="tank_l__bake8" type="MeshInstance3D" parent="." unique_id=1852602109]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_yr2od")
 metadata/gabung = true
 
-[node name="tank_l__bake9" type="MeshInstance3D" parent="." unique_id=644430650]
+[node name="tank_l__bake9" type="MeshInstance3D" parent="." unique_id=969030887]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_gcsb7")
 metadata/gabung = true
 
-[node name="tank_l__bake10" type="MeshInstance3D" parent="." unique_id=166600073]
+[node name="tank_l__bake10" type="MeshInstance3D" parent="." unique_id=1198014905]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_60arg")
 metadata/gabung = true
 
-[node name="tank_l__bake11" type="MeshInstance3D" parent="." unique_id=1169420169]
+[node name="tank_l__bake11" type="MeshInstance3D" parent="." unique_id=989103906]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_0t60a")
 metadata/gabung = true
 
-[node name="tank_l__bake12" type="MeshInstance3D" parent="." unique_id=1470004000]
+[node name="tank_l__bake12" type="MeshInstance3D" parent="." unique_id=1261606850]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_dcj8l")
 metadata/gabung = true
 
-[node name="tank_l__bake13" type="MeshInstance3D" parent="." unique_id=1709273818]
+[node name="tank_l__bake13" type="MeshInstance3D" parent="." unique_id=200978974]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_fooni")
 metadata/gabung = true
 
-[node name="tank_l__bake14" type="MeshInstance3D" parent="." unique_id=1622631704]
+[node name="tank_l__bake14" type="MeshInstance3D" parent="." unique_id=993390305]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_tmgxn")
 metadata/gabung = true
 
-[node name="tank_l__bake15" type="MeshInstance3D" parent="." unique_id=1797725853]
+[node name="tank_l__bake15" type="MeshInstance3D" parent="." unique_id=518668675]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_xbt8v")
 metadata/gabung = true
 
-[node name="tank_l__bake16" type="MeshInstance3D" parent="." unique_id=1448146947]
+[node name="tank_l__bake16" type="MeshInstance3D" parent="." unique_id=483374003]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_cpfmh")
 metadata/gabung = true
 
-[node name="tank_l__bake17" type="MeshInstance3D" parent="." unique_id=216897057]
+[node name="tank_l__bake17" type="MeshInstance3D" parent="." unique_id=184731056]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_f6pwb")
 metadata/gabung = true
 
-[node name="tank_l__bake18" type="MeshInstance3D" parent="." unique_id=1988637317]
+[node name="tank_l__bake18" type="MeshInstance3D" parent="." unique_id=254905632]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_rodut")
 metadata/gabung = true
 
-[node name="tank_l__bake19" type="MeshInstance3D" parent="." unique_id=1275687242]
+[node name="tank_l__bake19" type="MeshInstance3D" parent="." unique_id=699185339]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_hnbkh")
 metadata/gabung = true
 
-[node name="tank_l__bake20" type="MeshInstance3D" parent="." unique_id=1192344401]
+[node name="tank_l__bake20" type="MeshInstance3D" parent="." unique_id=37344125]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_ahtkf")
 metadata/gabung = true
 
-[node name="tank_l__bake21" type="MeshInstance3D" parent="." unique_id=2124573625]
+[node name="tank_l__bake21" type="MeshInstance3D" parent="." unique_id=5574589]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_2d0hx")
 metadata/gabung = true
 
-[node name="tank_l__bake22" type="MeshInstance3D" parent="." unique_id=257560348]
+[node name="tank_l__bake22" type="MeshInstance3D" parent="." unique_id=1474484694]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_gaslb")
 metadata/gabung = true
 
-[node name="tank_l__bake23" type="MeshInstance3D" parent="." unique_id=2038151529]
+[node name="tank_l__bake23" type="MeshInstance3D" parent="." unique_id=952754826]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_joyov")
 metadata/gabung = true
 
-[node name="tank_l__bake24" type="MeshInstance3D" parent="." unique_id=1440978261]
+[node name="tank_l__bake24" type="MeshInstance3D" parent="." unique_id=199377011]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_wu8ym")
 metadata/gabung = true
 
-[node name="tank_l__bake25" type="MeshInstance3D" parent="." unique_id=2143655118]
+[node name="tank_l__bake25" type="MeshInstance3D" parent="." unique_id=857252557]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_xvnb0")
 metadata/gabung = true
 
-[node name="tank_l__bake26" type="MeshInstance3D" parent="." unique_id=2133502570]
+[node name="tank_l__bake26" type="MeshInstance3D" parent="." unique_id=1069137101]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_5n4q7")
 metadata/gabung = true
 
-[node name="tank_l__bake27" type="MeshInstance3D" parent="." unique_id=346639327]
+[node name="tank_l__bake27" type="MeshInstance3D" parent="." unique_id=1782041422]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_g76wo")
 metadata/gabung = true
 
-[node name="tank_l__bake28" type="MeshInstance3D" parent="." unique_id=6908346]
+[node name="tank_l__bake28" type="MeshInstance3D" parent="." unique_id=841035533]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_md0rp")
 metadata/gabung = true
 
-[node name="tank_l__bake29" type="MeshInstance3D" parent="." unique_id=1281608029]
+[node name="tank_l__bake29" type="MeshInstance3D" parent="." unique_id=1678866880]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_s7v5l")
 metadata/gabung = true
 
-[node name="tank_l__bake30" type="MeshInstance3D" parent="." unique_id=1271995589]
+[node name="tank_l__bake30" type="MeshInstance3D" parent="." unique_id=1916976536]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_863wh")
 metadata/gabung = true
 
-[node name="tank_l__bake31" type="MeshInstance3D" parent="." unique_id=237154911]
+[node name="tank_l__bake31" type="MeshInstance3D" parent="." unique_id=219648981]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_3wbvn")
 metadata/gabung = true
 
-[node name="tank_l__bake32" type="MeshInstance3D" parent="." unique_id=47254581]
+[node name="tank_l__bake32" type="MeshInstance3D" parent="." unique_id=1658263923]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_wtogl")
 metadata/gabung = true
 
-[node name="tank_l__bake33" type="MeshInstance3D" parent="." unique_id=670257826]
+[node name="tank_l__bake33" type="MeshInstance3D" parent="." unique_id=2000293916]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_u820i")
 metadata/gabung = true
 
-[node name="tank_l__bake34" type="MeshInstance3D" parent="." unique_id=2063794321]
+[node name="tank_l__bake34" type="MeshInstance3D" parent="." unique_id=2124781474]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_yeink")
 metadata/gabung = true
 
-[node name="tank_l__bake35" type="MeshInstance3D" parent="." unique_id=1416706354]
+[node name="tank_l__bake35" type="MeshInstance3D" parent="." unique_id=1675840507]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_pb7f3")
 metadata/gabung = true
 
-[node name="tank_l__bake36" type="MeshInstance3D" parent="." unique_id=1370864691]
+[node name="tank_l__bake36" type="MeshInstance3D" parent="." unique_id=598232310]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_2emm7")
 metadata/gabung = true
 
-[node name="tank_l__bake37" type="MeshInstance3D" parent="." unique_id=1455348874]
+[node name="tank_l__bake37" type="MeshInstance3D" parent="." unique_id=2047639935]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_beuje")
 metadata/gabung = true
 
-[node name="tank_l__bake38" type="MeshInstance3D" parent="." unique_id=2019620069]
+[node name="tank_l__bake38" type="MeshInstance3D" parent="." unique_id=1281253358]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_wjq25")
 metadata/gabung = true
 
-[node name="tank_l__bake39" type="MeshInstance3D" parent="." unique_id=720966481]
+[node name="tank_l__bake39" type="MeshInstance3D" parent="." unique_id=321101158]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_ub0ti")
 metadata/gabung = true
 
-[node name="tank_l__bake40" type="MeshInstance3D" parent="." unique_id=476567950]
+[node name="tank_l__bake40" type="MeshInstance3D" parent="." unique_id=1330104421]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_nccfv")
 metadata/gabung = true
 
-[node name="tank_l__bake41" type="MeshInstance3D" parent="." unique_id=1513621967]
+[node name="tank_l__bake41" type="MeshInstance3D" parent="." unique_id=871211514]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_phq17")
 metadata/gabung = true
 
-[node name="tank_l__bake42" type="MeshInstance3D" parent="." unique_id=142421001]
+[node name="tank_l__bake42" type="MeshInstance3D" parent="." unique_id=425473016]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_ja5vh")
 metadata/gabung = true
 
-[node name="tank_l__bake43" type="MeshInstance3D" parent="." unique_id=760819235]
+[node name="tank_l__bake43" type="MeshInstance3D" parent="." unique_id=947558740]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_ed0aj")
 metadata/gabung = true
 
-[node name="tank_l__bake44" type="MeshInstance3D" parent="." unique_id=1518029490]
+[node name="tank_l__bake44" type="MeshInstance3D" parent="." unique_id=161541766]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_f85u0")
 metadata/gabung = true
 
-[node name="tank_l__bake45" type="MeshInstance3D" parent="." unique_id=997720511]
+[node name="tank_l__bake45" type="MeshInstance3D" parent="." unique_id=157737500]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_053pl")
 metadata/gabung = true
 
-[node name="tank_l__bake46" type="MeshInstance3D" parent="." unique_id=1656264806]
+[node name="tank_l__bake46" type="MeshInstance3D" parent="." unique_id=888287778]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_ekw0o")
 metadata/gabung = true
 
-[node name="tank_l__bake47" type="MeshInstance3D" parent="." unique_id=1555863774]
+[node name="tank_l__bake47" type="MeshInstance3D" parent="." unique_id=671008348]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_xb8u2")
 metadata/gabung = true
 
-[node name="tank_l__bake48" type="MeshInstance3D" parent="." unique_id=260923576]
+[node name="tank_l__bake48" type="MeshInstance3D" parent="." unique_id=338161579]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_hxn10")
 metadata/gabung = true
 
-[node name="tank_l__bake49" type="MeshInstance3D" parent="." unique_id=109426556]
+[node name="tank_l__bake49" type="MeshInstance3D" parent="." unique_id=529333749]
 material_override = ExtResource("1_einyr")
 mesh = SubResource("ArrayMesh_jaap0")
 metadata/gabung = true
 
-[node name="tank_l__glass" type="MeshInstance3D" parent="." unique_id=1512109623]
+[node name="tank_l__glass" type="MeshInstance3D" parent="." unique_id=142495528]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_5dmdj")
 metadata/gabung = true
 
-[node name="tank_l__glass2" type="MeshInstance3D" parent="." unique_id=2019434258]
+[node name="tank_l__glass2" type="MeshInstance3D" parent="." unique_id=1171005007]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_hptsu")
 metadata/gabung = true
 
-[node name="tank_l__glass3" type="MeshInstance3D" parent="." unique_id=487046172]
+[node name="tank_l__glass3" type="MeshInstance3D" parent="." unique_id=1202033166]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_xklr4")
 metadata/gabung = true
 
-[node name="tank_l__glass4" type="MeshInstance3D" parent="." unique_id=1007545738]
+[node name="tank_l__glass4" type="MeshInstance3D" parent="." unique_id=1621839857]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_rvfji")
 metadata/gabung = true
 
-[node name="tank_l__glass5" type="MeshInstance3D" parent="." unique_id=442193133]
+[node name="tank_l__glass5" type="MeshInstance3D" parent="." unique_id=450582325]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_cepsr")
 metadata/gabung = true
 
-[node name="tank_l__glass6" type="MeshInstance3D" parent="." unique_id=1205854046]
+[node name="tank_l__glass6" type="MeshInstance3D" parent="." unique_id=1741692135]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_txlc5")
 metadata/gabung = true
 
-[node name="tank_l__glass7" type="MeshInstance3D" parent="." unique_id=1494981205]
+[node name="tank_l__glass7" type="MeshInstance3D" parent="." unique_id=1841019129]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_2g2gl")
 metadata/gabung = true
 
-[node name="tank_l__glass8" type="MeshInstance3D" parent="." unique_id=899562619]
+[node name="tank_l__glass8" type="MeshInstance3D" parent="." unique_id=1264134331]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_kskro")
 metadata/gabung = true
 
-[node name="tank_l__glass9" type="MeshInstance3D" parent="." unique_id=1502490258]
+[node name="tank_l__glass9" type="MeshInstance3D" parent="." unique_id=226988356]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_0c7vd")
 metadata/gabung = true
 
-[node name="tank_l__glass10" type="MeshInstance3D" parent="." unique_id=1447590102]
+[node name="tank_l__glass10" type="MeshInstance3D" parent="." unique_id=106232654]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_cw3wm")
 metadata/gabung = true
 
-[node name="tank_l__glass11" type="MeshInstance3D" parent="." unique_id=51312559]
+[node name="tank_l__glass11" type="MeshInstance3D" parent="." unique_id=331187968]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_2u5qb")
 metadata/gabung = true
 
-[node name="tank_l__glass12" type="MeshInstance3D" parent="." unique_id=1120643216]
+[node name="tank_l__glass12" type="MeshInstance3D" parent="." unique_id=1846845113]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_ydcb6")
 metadata/gabung = true
 
-[node name="tank_l__glass13" type="MeshInstance3D" parent="." unique_id=357927872]
+[node name="tank_l__glass13" type="MeshInstance3D" parent="." unique_id=182171978]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_bfrdx")
 metadata/gabung = true
 
-[node name="tank_l__glass14" type="MeshInstance3D" parent="." unique_id=1508758448]
+[node name="tank_l__glass14" type="MeshInstance3D" parent="." unique_id=1991730950]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_gys8w")
 metadata/gabung = true
 
-[node name="tank_l__glass15" type="MeshInstance3D" parent="." unique_id=378415150]
+[node name="tank_l__glass15" type="MeshInstance3D" parent="." unique_id=1364363671]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_7qcjk")
 metadata/gabung = true
 
-[node name="tank_l__glass16" type="MeshInstance3D" parent="." unique_id=1035931107]
+[node name="tank_l__glass16" type="MeshInstance3D" parent="." unique_id=1433696646]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_cj21n")
 metadata/gabung = true
 
-[node name="tank_l__glass17" type="MeshInstance3D" parent="." unique_id=491153997]
+[node name="tank_l__glass17" type="MeshInstance3D" parent="." unique_id=793686928]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_qdted")
 metadata/gabung = true
 
-[node name="tank_l__glass18" type="MeshInstance3D" parent="." unique_id=441574985]
+[node name="tank_l__glass18" type="MeshInstance3D" parent="." unique_id=2108074525]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_11mku")
 metadata/gabung = true
 
-[node name="tank_l__glass19" type="MeshInstance3D" parent="." unique_id=47320755]
+[node name="tank_l__glass19" type="MeshInstance3D" parent="." unique_id=190064532]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_xt7a5")
 metadata/gabung = true
 
-[node name="tank_l__glass20" type="MeshInstance3D" parent="." unique_id=1712186257]
+[node name="tank_l__glass20" type="MeshInstance3D" parent="." unique_id=1454444809]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_10k3w")
 metadata/gabung = true
 
-[node name="tank_l__glass21" type="MeshInstance3D" parent="." unique_id=1417182081]
+[node name="tank_l__glass21" type="MeshInstance3D" parent="." unique_id=845630066]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_28akn")
 metadata/gabung = true
 
-[node name="tank_l__glass22" type="MeshInstance3D" parent="." unique_id=1774253176]
+[node name="tank_l__glass22" type="MeshInstance3D" parent="." unique_id=656664141]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_oywk7")
 metadata/gabung = true
 
-[node name="tank_l__glass23" type="MeshInstance3D" parent="." unique_id=1448870237]
+[node name="tank_l__glass23" type="MeshInstance3D" parent="." unique_id=1944703732]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_7yarq")
 metadata/gabung = true
 
-[node name="tank_l__glass24" type="MeshInstance3D" parent="." unique_id=1529772892]
+[node name="tank_l__glass24" type="MeshInstance3D" parent="." unique_id=541165873]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_mvxmv")
 metadata/gabung = true
 
-[node name="tank_l__glass25" type="MeshInstance3D" parent="." unique_id=1048807538]
+[node name="tank_l__glass25" type="MeshInstance3D" parent="." unique_id=676533194]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_dg8eq")
 metadata/gabung = true
 
-[node name="tank_l__glass26" type="MeshInstance3D" parent="." unique_id=241466636]
+[node name="tank_l__glass26" type="MeshInstance3D" parent="." unique_id=370821489]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_7erce")
 metadata/gabung = true
 
-[node name="tank_l__glass27" type="MeshInstance3D" parent="." unique_id=1097309709]
+[node name="tank_l__glass27" type="MeshInstance3D" parent="." unique_id=2086486471]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_jgr1t")
 metadata/gabung = true
 
-[node name="tank_l__glass28" type="MeshInstance3D" parent="." unique_id=2003920987]
+[node name="tank_l__glass28" type="MeshInstance3D" parent="." unique_id=1920131006]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_t58jx")
 metadata/gabung = true
 
-[node name="tank_l__glass29" type="MeshInstance3D" parent="." unique_id=413736955]
+[node name="tank_l__glass29" type="MeshInstance3D" parent="." unique_id=51143802]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_bnn28")
 metadata/gabung = true
 
-[node name="tank_l__glass30" type="MeshInstance3D" parent="." unique_id=43904810]
+[node name="tank_l__glass30" type="MeshInstance3D" parent="." unique_id=2141441228]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_ckabc")
 metadata/gabung = true
 
-[node name="tank_l__glass31" type="MeshInstance3D" parent="." unique_id=238218334]
+[node name="tank_l__glass31" type="MeshInstance3D" parent="." unique_id=152817444]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_44xqa")
 metadata/gabung = true
 
-[node name="tank_l__glass32" type="MeshInstance3D" parent="." unique_id=976222306]
+[node name="tank_l__glass32" type="MeshInstance3D" parent="." unique_id=1526664009]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_fyfyk")
 metadata/gabung = true
 
-[node name="tank_l__glass33" type="MeshInstance3D" parent="." unique_id=145790534]
+[node name="tank_l__glass33" type="MeshInstance3D" parent="." unique_id=2057622408]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_lgdvv")
 metadata/gabung = true
 
-[node name="tank_l__glass34" type="MeshInstance3D" parent="." unique_id=450615343]
+[node name="tank_l__glass34" type="MeshInstance3D" parent="." unique_id=2011322879]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_c5hqt")
 metadata/gabung = true
 
-[node name="tank_l__glass35" type="MeshInstance3D" parent="." unique_id=71592078]
+[node name="tank_l__glass35" type="MeshInstance3D" parent="." unique_id=1474509038]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_f4owk")
 metadata/gabung = true
 
-[node name="tank_l__glass36" type="MeshInstance3D" parent="." unique_id=346207029]
+[node name="tank_l__glass36" type="MeshInstance3D" parent="." unique_id=1714226218]
 material_override = ExtResource("2_87tb5")
 mesh = SubResource("ArrayMesh_3u80o")
 metadata/gabung = true
 
-[node name="tank_l__led_a" type="MeshInstance3D" parent="." unique_id=79027907]
+[node name="tank_l__led_a" type="MeshInstance3D" parent="." unique_id=2089031841]
 material_override = ExtResource("3_h50lm")
 mesh = SubResource("ArrayMesh_ob5kw")
 metadata/gabung = true
 
-[node name="tank_l__led_g" type="MeshInstance3D" parent="." unique_id=1159221563]
+[node name="tank_l__led_g" type="MeshInstance3D" parent="." unique_id=1201214039]
 material_override = ExtResource("4_a6fpm")
 mesh = SubResource("ArrayMesh_x4jk5")
 metadata/gabung = true
 
-[node name="tank_l__liquid" type="MeshInstance3D" parent="." unique_id=2025754750]
+[node name="tank_l__liquid" type="MeshInstance3D" parent="." unique_id=1073803699]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_sjste")
 metadata/gabung = true
 
-[node name="tank_l__liquid2" type="MeshInstance3D" parent="." unique_id=1670232487]
+[node name="tank_l__liquid2" type="MeshInstance3D" parent="." unique_id=1138940146]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_chdsc")
 metadata/gabung = true
 
-[node name="tank_l__liquid3" type="MeshInstance3D" parent="." unique_id=1244567683]
+[node name="tank_l__liquid3" type="MeshInstance3D" parent="." unique_id=1073517454]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_33s4v")
 metadata/gabung = true
 
-[node name="tank_l__liquid4" type="MeshInstance3D" parent="." unique_id=532267576]
+[node name="tank_l__liquid4" type="MeshInstance3D" parent="." unique_id=1191837712]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_lhdai")
 metadata/gabung = true
 
-[node name="tank_l__liquid5" type="MeshInstance3D" parent="." unique_id=404239964]
+[node name="tank_l__liquid5" type="MeshInstance3D" parent="." unique_id=1853029211]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_inxh4")
 metadata/gabung = true
 
-[node name="tank_l__liquid6" type="MeshInstance3D" parent="." unique_id=202383545]
+[node name="tank_l__liquid6" type="MeshInstance3D" parent="." unique_id=1449417622]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_ex6io")
 metadata/gabung = true
 
-[node name="tank_l__liquid7" type="MeshInstance3D" parent="." unique_id=1173760352]
+[node name="tank_l__liquid7" type="MeshInstance3D" parent="." unique_id=883802166]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_fsurw")
 metadata/gabung = true
 
-[node name="tank_l__liquid8" type="MeshInstance3D" parent="." unique_id=870217672]
+[node name="tank_l__liquid8" type="MeshInstance3D" parent="." unique_id=1876159917]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_r0i7e")
 metadata/gabung = true
 
-[node name="tank_l__liquid9" type="MeshInstance3D" parent="." unique_id=1101973851]
+[node name="tank_l__liquid9" type="MeshInstance3D" parent="." unique_id=181386137]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_0oin3")
 metadata/gabung = true
 
-[node name="tank_l__liquid10" type="MeshInstance3D" parent="." unique_id=901217178]
+[node name="tank_l__liquid10" type="MeshInstance3D" parent="." unique_id=428001932]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_v5dq1")
 metadata/gabung = true
 
-[node name="tank_l__liquid11" type="MeshInstance3D" parent="." unique_id=2135370366]
+[node name="tank_l__liquid11" type="MeshInstance3D" parent="." unique_id=1399629122]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_aswh1")
 metadata/gabung = true
 
-[node name="tank_l__liquid12" type="MeshInstance3D" parent="." unique_id=1457926448]
+[node name="tank_l__liquid12" type="MeshInstance3D" parent="." unique_id=732645855]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_3yrhm")
 metadata/gabung = true
 
-[node name="tank_l__liquid13" type="MeshInstance3D" parent="." unique_id=70532932]
+[node name="tank_l__liquid13" type="MeshInstance3D" parent="." unique_id=588365804]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_k0ghf")
 metadata/gabung = true
 
-[node name="tank_l__liquid14" type="MeshInstance3D" parent="." unique_id=2039651250]
+[node name="tank_l__liquid14" type="MeshInstance3D" parent="." unique_id=391507574]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_8j0tr")
 metadata/gabung = true
 
-[node name="tank_l__liquid15" type="MeshInstance3D" parent="." unique_id=1945288991]
+[node name="tank_l__liquid15" type="MeshInstance3D" parent="." unique_id=968846910]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_d61an")
 metadata/gabung = true
 
-[node name="tank_l__liquid16" type="MeshInstance3D" parent="." unique_id=1585696865]
+[node name="tank_l__liquid16" type="MeshInstance3D" parent="." unique_id=1675919942]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_j4px8")
 metadata/gabung = true
 
-[node name="tank_l__liquid17" type="MeshInstance3D" parent="." unique_id=238647742]
+[node name="tank_l__liquid17" type="MeshInstance3D" parent="." unique_id=1282602606]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_prx1s")
 metadata/gabung = true
 
-[node name="tank_l__liquid18" type="MeshInstance3D" parent="." unique_id=766351282]
+[node name="tank_l__liquid18" type="MeshInstance3D" parent="." unique_id=1192679435]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_ktg75")
 metadata/gabung = true
 
-[node name="tank_l__liquid19" type="MeshInstance3D" parent="." unique_id=987581903]
+[node name="tank_l__liquid19" type="MeshInstance3D" parent="." unique_id=1227192546]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_0b8ny")
 metadata/gabung = true
 
-[node name="tank_l__liquid20" type="MeshInstance3D" parent="." unique_id=576435884]
+[node name="tank_l__liquid20" type="MeshInstance3D" parent="." unique_id=382178351]
 material_override = ExtResource("5_kvcqv")
 mesh = SubResource("ArrayMesh_lmrow")
 metadata/gabung = true

@@ -125,65 +125,65 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_521lc")
 
-[node name="workbench" type="Node3D" unique_id=795971865]
+[node name="workbench" type="Node3D" unique_id=1513043695]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1773173496]
+[node name="Col" type="StaticBody3D" parent="." unique_id=965224253]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=889731513]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=851528382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
 shape = SubResource("BoxShape3D_qhygr")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=294117522]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=1088180675]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
 shape = SubResource("BoxShape3D_m72k7")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Col" unique_id=1797254621]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Col" unique_id=768912777]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 0.45, -0.34)
 shape = SubResource("BoxShape3D_guc70")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Col" unique_id=920801957]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Col" unique_id=1774867191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 0.45, 0.34)
 shape = SubResource("BoxShape3D_guc70")
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="Col" unique_id=1149821187]
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Col" unique_id=1290686908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 0.45, -0.34)
 shape = SubResource("BoxShape3D_guc70")
 
-[node name="CollisionShape3D6" type="CollisionShape3D" parent="Col" unique_id=122345570]
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Col" unique_id=1513794308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 0.45, 0.34)
 shape = SubResource("BoxShape3D_guc70")
 
-[node name="workbench__bake" type="MeshInstance3D" parent="." unique_id=145962021]
+[node name="workbench__bake" type="MeshInstance3D" parent="." unique_id=2081313533]
 material_override = ExtResource("1_ilsqh")
 mesh = SubResource("ArrayMesh_3sukp")
 metadata/gabung = true
 
-[node name="workbench__bake2" type="MeshInstance3D" parent="." unique_id=1908033980]
+[node name="workbench__bake2" type="MeshInstance3D" parent="." unique_id=22804680]
 material_override = ExtResource("1_ilsqh")
 mesh = SubResource("ArrayMesh_q6a3x")
 metadata/gabung = true
 
-[node name="workbench__bake3" type="MeshInstance3D" parent="." unique_id=852739540]
+[node name="workbench__bake3" type="MeshInstance3D" parent="." unique_id=1796941388]
 material_override = ExtResource("1_ilsqh")
 mesh = SubResource("ArrayMesh_jpuql")
 metadata/gabung = true
 
-[node name="workbench__bake4" type="MeshInstance3D" parent="." unique_id=1060976329]
+[node name="workbench__bake4" type="MeshInstance3D" parent="." unique_id=1641361682]
 material_override = ExtResource("1_ilsqh")
 mesh = SubResource("ArrayMesh_0gw07")
 metadata/gabung = true
 
-[node name="workbench__bake5" type="MeshInstance3D" parent="." unique_id=810333128]
+[node name="workbench__bake5" type="MeshInstance3D" parent="." unique_id=1751247215]
 material_override = ExtResource("1_ilsqh")
 mesh = SubResource("ArrayMesh_mwe1q")
 metadata/gabung = true
 
-[node name="workbench__bake6" type="MeshInstance3D" parent="." unique_id=1439593315]
+[node name="workbench__bake6" type="MeshInstance3D" parent="." unique_id=952845238]
 material_override = ExtResource("1_ilsqh")
 mesh = SubResource("ArrayMesh_m8j2x")
 metadata/gabung = true
 
-[node name="workbench__lamp_warm" type="MeshInstance3D" parent="." unique_id=97051100]
+[node name="workbench__lamp_warm" type="MeshInstance3D" parent="." unique_id=858411573]
 material_override = ExtResource("2_phlt1")
 mesh = SubResource("ArrayMesh_6m7ac")
 metadata/gabung = true

@@ -132,54 +132,54 @@ _surfaces = [{
 "vertex_data": PackedByteArray("1XhpPlK4/j9wEoO7u69zPsBb/z8g/Bg62uBiPgCG/z/VZyk32+p3PlK4/j8g/Bg6zwZbPlK4/j8g/Bg6u69zPuQU/j8g/Bg62eBiPqXq/T8NLSk3rBxaPvYo7D896Nm8rBxaPgAA8D8/6Nm8rBxaPgAA8D+qi1s8rBxaPgAA8D+qi1s8rBxaPgAA8D8/6Nm8/tR4PgAA8D8/6Nm8/tR4PgAA8D+qi1s8/tR4PgAA8D8/6Nm8/tR4PvYo7D896Nm8/tR4PvYo7D+ui1s8/tR4PvYo7D896Nm8rBxaPvYo7D896Nm8/tR4PgAA8D8/6Nm8rBxaPgAA8D8/6Nm8rBxaPvYo7D896Nm8/tR4PvYo7D896Nm8qvFSPhWu5z+km8S8qvFSPhWu5z+OwvW8qvFSPuF69D+SwvW8qvFSPuF69D+om8S8qvFSPuF69D+om8S8qvFSPuF69D+SwvW8AACAPuF69D+SwvW8AACAPuF69D+om8S8AACAPuF69D+om8S8AACAPuF69D+SwvW8AACAPhWu5z+OwvW8AACAPhWu5z+km8S8AACAPhWu5z+km8S8AACAPhWu5z+OwvW8qvFSPhWu5z+OwvW8qvFSPhWu5z+km8S8AACAPuF69D+SwvW8qvFSPuF69D+SwvW8qvFSPhWu5z+OwvW8AACAPhWu5z+OwvW8qvFSPuF69D+om8S8AACAPuF69D+om8S8AACAPhWu5z+km8S8qvFSPhWu5z+km8S81XhpPkjh6j8ep2i81XhpPkjh6j8yCKy8BZFwPjVe6j8xCKy8BZFwPjVe6j8ep2i8BZFwPjVe6j8ep2i8BZFwPjVe6j8xCKy8BZFwPhFY6T8xCKy8BZFwPhFY6T8ep2i8BZFwPhFY6T8ep2i8BZFwPhFY6T8xCKy81XhpPv7U6D8xCKy81XhpPv7U6D8dp2i81XhpPv7U6D8dp2i81XhpPv7U6D8xCKy8pWBiPhFY6T8xCKy8pWBiPhFY6T8ep2i8pWBiPhFY6T8ep2i8BZFwPhFY6T8ep2i81XhpPv7U6D8dp2i8BZFwPjVe6j8ep2i81XhpPkjh6j8ep2i8pWBiPjVe6j8ep2i8pWBiPhFY6T8ep2i8pWBiPhFY6T8xCKy8pWBiPjVe6j8xCKy8pWBiPjVe6j8ep2i8pWBiPjVe6j8xCKy81XhpPkjh6j8yCKy81XhpPkjh6j8ep2i8pWBiPjVe6j8ep2i8pWBiPhFY6T8xCKy8BZFwPjVe6j8xCKy8pWBiPjVe6j8xCKy81XhpPkjh6j8yCKy81XhpPv7U6D8xCKy8BZFwPhFY6T8xCKy81XhpPvhT8z8ep2i81XhpPvhT8z8yCKy8BZFwPuXQ8j8xCKy8BZFwPuXQ8j8ep2i8BZFwPuXQ8j8ep2i8BZFwPuXQ8j8xCKy8BZFwPsHK8T8xCKy8BZFwPsHK8T8ep2i8BZFwPsHK8T8ep2i8BZFwPsHK8T8xCKy81XhpPq5H8T8xCKy81XhpPq5H8T8dp2i81XhpPq5H8T8dp2i81XhpPq5H8T8xCKy8pWBiPsHK8T8xCKy8pWBiPsHK8T8ep2i8pWBiPsHK8T8ep2i8BZFwPsHK8T8ep2i81XhpPq5H8T8dp2i8BZFwPuXQ8j8ep2i81XhpPvhT8z8ep2i8pWBiPuXQ8j8ep2i8pWBiPsHK8T8ep2i8pWBiPsHK8T8xCKy8pWBiPuXQ8j8xCKy8pWBiPuXQ8j8ep2i8pWBiPuXQ8j8ep2i8pWBiPuXQ8j8xCKy81XhpPvhT8z8yCKy81XhpPvhT8z8ep2i8pWBiPsHK8T8xCKy8BZFwPuXQ8j8xCKy8pWBiPuXQ8j8xCKy81XhpPvhT8z8yCKy81XhpPq5H8T8xCKy8BZFwPsHK8T8xCKy8///L/WKJxoQMzpblVMPdiEY4Fe4pPpqA//8AxGyGDIYAACXFIIxGgwzOaBoQejKgRjjpEfiN/qIAAACAWoD//wAAAIBagP//AAAAgFqA//8AgP//j///vwCA//+P//+/AID//4///7///wCA/3/P////AID/f8////8AgP9/z/8AgAAA//8kwACAAAD//yTAAIAAAP//JMD/////AoD9//////8CgP3//////wKA/f//////AoD9/wAAAICT////AAAAgJP///8AAACAlv///wAAAICW////AID//wAAr/8AgP//AACv/wCA//8AAK//AID//wAAr////wCA/39NwP//AID/f03A//8AgP9/TcD//wCA/39NwACAAACQf/+/AIAAAJB//78AgAAAkH//vwCAAACQf/+///////9/AID//////38AgP//////fwCA//////9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgNmuJNHofwXA2a4k0eh/BcDZriTR6H8FwNmuJNHofwXA//8AgP9/DcD//wCA/38NwP//AID/fw3A//8AgP9/DcDZrtku2S6SqNmu2S7ZLpKo2a7ZLtkukqjZrtku2S6SqCVR2S7r/xGAJVHZLuv/EYAlUdku6/8RgCVR2S7o/xGA/3//f+Gujuj/f/9/4a6O6P9//3/hro7o/3//f+Gujuj/f/9/4a6O6P9//3/hro7oAAAAgNr/AIAAAACA2v8AgAAAAIDa/wCAAAAAgNr/AIAlUSXR2S6SqCVRJdHZLpKoJVEl0dkukqglUSXR2S6SqP////8rUZXo/////ytRlej/////K1GV6P////8rUZXo/////ytRlej/////K1GV6NmuJNHofwXA2a4k0eh/BcDZriTR6H8FwNmuJNHofwXA//8AgP9/DcD//wCA/38NwP//AID/fw3A//8AgP9/DcDZrtku2S6SqNmu2S7ZLpKo2a7ZLtkukqjZrtku2S6SqCVR2S7r/xGAJVHZLuv/EYAlUdku6/8RgCVR2S7o/xGA/3//fxtRjOj/f/9/G1GM6P9//38bUYzo/3//fxtRjOj/f/9/G1GM6P9//38bUYzoAAAAgNr/AIAAAACA2v8AgAAAAIDa/wCAAAAAgNr/AIAlUSXR2S6SqCVRJdHZLpKoJVEl0dkukqglUSXR2S6SqP////8pUWqX/////ylRapf/////KVFql/////8nUWuX/////ylRapf/////KVFqlw==")
 }]
 
-[node name="ladder_wall" type="Node3D" unique_id=2016731370]
+[node name="ladder_wall" type="Node3D" unique_id=1774955919]
 
-[node name="ladder_wall__bake" type="MeshInstance3D" parent="." unique_id=1540024345]
+[node name="ladder_wall__bake" type="MeshInstance3D" parent="." unique_id=1360002045]
 material_override = ExtResource("1_u8tne")
 mesh = SubResource("ArrayMesh_gw0iv")
 metadata/gabung = true
 
-[node name="ladder_wall__bake2" type="MeshInstance3D" parent="." unique_id=601150937]
+[node name="ladder_wall__bake2" type="MeshInstance3D" parent="." unique_id=1265301139]
 material_override = ExtResource("1_u8tne")
 mesh = SubResource("ArrayMesh_glgce")
 metadata/gabung = true
 
-[node name="ladder_wall__bake3" type="MeshInstance3D" parent="." unique_id=342245915]
+[node name="ladder_wall__bake3" type="MeshInstance3D" parent="." unique_id=1638935460]
 material_override = ExtResource("1_u8tne")
 mesh = SubResource("ArrayMesh_73qd8")
 metadata/gabung = true
 
-[node name="ladder_wall__bake4" type="MeshInstance3D" parent="." unique_id=895992766]
+[node name="ladder_wall__bake4" type="MeshInstance3D" parent="." unique_id=1177664464]
 material_override = ExtResource("1_u8tne")
 mesh = SubResource("ArrayMesh_dwrmf")
 metadata/gabung = true
 
-[node name="ladder_wall__bake5" type="MeshInstance3D" parent="." unique_id=1165449785]
+[node name="ladder_wall__bake5" type="MeshInstance3D" parent="." unique_id=1894214747]
 material_override = ExtResource("1_u8tne")
 mesh = SubResource("ArrayMesh_n8j53")
 metadata/gabung = true
 
-[node name="ladder_wall__bake6" type="MeshInstance3D" parent="." unique_id=256421490]
+[node name="ladder_wall__bake6" type="MeshInstance3D" parent="." unique_id=1718355355]
 material_override = ExtResource("1_u8tne")
 mesh = SubResource("ArrayMesh_gjs61")
 metadata/gabung = true
 
-[node name="ladder_wall__bake7" type="MeshInstance3D" parent="." unique_id=1342556425]
+[node name="ladder_wall__bake7" type="MeshInstance3D" parent="." unique_id=1832457391]
 material_override = ExtResource("1_u8tne")
 mesh = SubResource("ArrayMesh_gb53j")
 metadata/gabung = true
 
-[node name="ladder_wall__bake8" type="MeshInstance3D" parent="." unique_id=1401815722]
+[node name="ladder_wall__bake8" type="MeshInstance3D" parent="." unique_id=2103894541]
 material_override = ExtResource("1_u8tne")
 mesh = SubResource("ArrayMesh_gaj6g")
 metadata/gabung = true
 
-[node name="ladder_wall__bake9" type="MeshInstance3D" parent="." unique_id=1050857700]
+[node name="ladder_wall__bake9" type="MeshInstance3D" parent="." unique_id=2032015058]
 material_override = ExtResource("1_u8tne")
 mesh = SubResource("ArrayMesh_5hjt3")
 metadata/gabung = true
 
-[node name="ladder_wall__bake10" type="MeshInstance3D" parent="." unique_id=2106992911]
+[node name="ladder_wall__bake10" type="MeshInstance3D" parent="." unique_id=1444670155]
 material_override = ExtResource("1_u8tne")
 mesh = SubResource("ArrayMesh_0sbt2")
 metadata/gabung = true

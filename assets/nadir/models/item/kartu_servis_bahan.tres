@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/kartu_servis_a.jpg" id="1_kfu42"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/kartu_servis_o.jpg" id="2_36rsa"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/kartu_servis_n.jpg" id="3_8nelx"]
+
+[resource]
+resource_name = "i_kartu_servis"
+albedo_texture = ExtResource("1_kfu42")
+metallic = 1.0
+metallic_texture = ExtResource("2_36rsa")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_36rsa")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_8nelx")
+texture_filter = 5

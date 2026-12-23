@@ -77,11 +77,9 @@ static func dress() -> void:
 ## panel tombol dinding: pangkal pelat menempel pada muka dinding di titik `pos`, depan = +Z lokal (yaw)
 static func _wall_btn(parent: Node3D, nm: String, pos: Vector3, yaw: float, cap_mat := "led_g") -> Node3D:
 	var g := Kit.node3d(parent, nm, pos, Vector3(0, yaw, 0))
-	Kit.box(g, "Pelat", Vector3(0, 0, 0.03), Vector3(0.34, 0.46, 0.06), Kit.mat("metal_dark"))
-	Kit.box(g, "Bingkai", Vector3(0, 0, 0.065), Vector3(0.28, 0.4, 0.012), Kit.mat("black"))
-	Kit.cyl(g, "Tombol", Vector3(0, 0.02, 0.09), 0.07, 0.05, Kit.mat("yellow"), false, Vector3(90, 0, 0), 14)
-	Kit.box(g, "Lampu", Vector3(0, 0.15, 0.078), Vector3(0.07, 0.05, 0.012), Kit.mat(cap_mat))
-	Kit.box(g, "Stiker", Vector3(0, -0.14, 0.078), Vector3(0.22, 0.07, 0.006), Kit.mat("paper"))
+	Kit.item(g, "tombol_dinding")
+	Kit.item(g, "tombol_dinding", "lampu", Vector3.ZERO, Vector3.ZERO, {"led_a": cap_mat})
+	Kit.item(g, "tombol_dinding", "kerah")
 	return g
 
 
@@ -89,11 +87,10 @@ static func _wall_btn(parent: Node3D, nm: String, pos: Vector3, yaw: float, cap_
 static func _ped_btn(parent: Node3D, nm: String, pos: Vector3, yaw: float) -> Node3D:
 	var g := Kit.node3d(parent, nm, pos, Vector3(0, yaw, 0))
 	Kit.begin_body(g, "Col")
-	Kit.box(g, "Badan", Vector3(0, 0.6, 0), Vector3(0.4, 1.2, 0.4), Kit.mat("metal_dark"), true)
+	Kit.add_box_shape(g, Vector3(0, 0.6, 0), Vector3(0.4, 1.2, 0.4))
 	Kit.end_body()
-	Kit.box(g, "Tutup", Vector3(0, 1.22, 0), Vector3(0.46, 0.04, 0.46), Kit.mat("metal"))
+	Kit.item(g, "tiang_tombol")
 	var b := _wall_btn(g, "Panel", Vector3(0, 1.0, 0.2), 0.0)
-	Kit.box(g, "Alas", Vector3(0, 0.03, 0), Vector3(0.5, 0.06, 0.5), Kit.mat("black"))
 	return b
 
 
@@ -151,14 +148,13 @@ static func _leaf_mech(n: Node3D, id: String, room: String, poses: Dictionary, d
 		var s := Kit.node3d(m, "S_" + String(k))
 		var c: Vector3 = poses[k]
 		var b := Kit.begin_body(s, "Col")
-		Kit.box(s, "Daun", c, size, Kit.mat("metal_dark"), true)
+		Kit.add_box_shape(s, c, size)
 		Kit.end_body()
 		var thin_x: bool = size.x < size.z
-		var ov: Vector3 = size + (Vector3(0.012, -0.3, -0.3) if thin_x else Vector3(-0.3, -0.3, 0.012))
-		Kit.box(s, "Reforco", c, ov, Kit.mat("metal_light"))
-		var fz: Vector3 = Vector3(ov.x + 0.010, 0.3, ov.z) if thin_x else Vector3(ov.x, 0.3, ov.z + 0.010)
-		Kit.box(s, "FaixaBahaya", c + Vector3(0, -size.y * 0.5 + 0.35, 0), fz, Kit.mat("hazard"))
-		# troli penggantung dan rel penopang
+		var lebar: float = size.z if thin_x else size.x
+		var tebal: float = size.x if thin_x else size.z
+		Kit.item(s, "daun_sekat", "utuh", c, Vector3(0, 90 if thin_x else 0, 0), {}, Vector3(lebar / 2.5, size.y / 2.7, tebal / 0.14))
+		# troli penggantung
 		for sg in [-1.0, 1.0]:
 			var off := Vector3(0, 0, 0)
 			if size.x > size.z:
@@ -408,14 +404,10 @@ static func _a02() -> void:
 	# barang di muka meja, bentuk berbeda: senter, denah, kunci pas (garis putih), surat P01
 	var ty := 0.99
 	var tz := 9.45
-	Kit.cyl(n, "Senter", Vector3(-22.45, ty + 0.035, tz), 0.035, 0.26, Kit.mat("black"), false, Vector3(0, 0, 90), 12)
-	Kit.cyl(n, "SenterKepala", Vector3(-22.3, ty + 0.035, tz), 0.05, 0.07, Kit.mat("yellow"), false, Vector3(0, 0, 90), 12)
-	Kit.box(n, "DenahLipat", Vector3(-21.6, ty + 0.01, tz), Vector3(0.42, 0.012, 0.3), Kit.mat("paper"), false, Vector3(0, 8, 0))
-	Kit.box(n, "DenahGaris", Vector3(-21.6, ty + 0.018, tz), Vector3(0.3, 0.004, 0.012), Kit.mat("metal_light"), false, Vector3(0, 8, 0))
-	Kit.box(n, "KunciPas", Vector3(-20.75, ty + 0.012, tz), Vector3(0.3, 0.02, 0.05), Kit.mat("metal"), false, Vector3(0, -12, 0))
-	Kit.box(n, "KunciPasGaris", Vector3(-20.75, ty + 0.024, tz), Vector3(0.1, 0.004, 0.052), Kit.mat("paper"), false, Vector3(0, -12, 0))
-	Kit.box(n, "SuratP01", Vector3(-19.95, ty + 0.007, tz - 0.02), Vector3(0.2, 0.004, 0.14), Kit.mat("paper"), false, Vector3(0, 16, 0))
-	Kit.label(n, "P01", Vector3(-19.95, ty + 0.012, tz - 0.02), 0, 0.0022, Color(0.05, 0.05, 0.05), 40).rotation_degrees = Vector3(-90, 16, 0)
+	Kit.item(n, "senter", "utuh", Vector3(-22.41, ty + 0.05, tz))
+	Kit.item(n, "peta", "utuh", Vector3(-21.6, ty + 0.0155, tz), Vector3(-90, 8, 0), {}, Vector3(0.72, 0.72, 0.72))
+	Kit.item(n, "kunci_pas", "utuh", Vector3(-20.75, ty, tz), Vector3(0, -12, 0))
+	Kit.item(n, "surat", "utuh", Vector3(-19.95, ty, tz - 0.02), Vector3(0, 16, 0))
 	Rm.put("A02", "chair", Vector3(-21.3, 0, 10.5), 0)
 	Rm.put("A02", "chair", Vector3(-18.6, 0, 9.4), 200)
 	Rm.put("A02", "locker_row", Vector3(-23.15, 0, 9.5), 90)
@@ -434,10 +426,7 @@ static func _a02() -> void:
 	Kit.label(g, "DENAH EVAKUASI", Vector3(0, 0.55, 0.06), 0, 0.0034, Color(0.1, 0.1, 0.1), 56)
 	Kit.label(g, "ANDA DI SINI", Vector3(-0.7, -0.33, 0.06), 0, 0.002, Color(0.7, 0.05, 0.05), 40)
 	# pipa ketukan di dinding timur (-17.6, 11.5): ada bekas ketukan dan debu
-	Kit.pipe(n, "PipaKetukan", Vector3(-17.58, 0.0, 11.5), Vector3(-17.58, 3.4, 11.5), 0.09, Kit.mat("metal_light"), false, false)
-	Kit.cyl(n, "PipaKlemAtas", Vector3(-17.55, 2.6, 11.5), 0.125, 0.1, Kit.mat("metal_dark"), false, Vector3.ZERO, 14)
-	Kit.cyl(n, "PipaKlemBawah", Vector3(-17.55, 0.5, 11.5), 0.125, 0.1, Kit.mat("metal_dark"), false, Vector3.ZERO, 14)
-	Kit.cyl(n, "PipaBekasKetuk", Vector3(-17.58, 1.2, 11.5), 0.098, 0.16, Kit.mat("metal"), false, Vector3.ZERO, 14)
+	Kit.item(n, "pipa_ketuk", "utuh", Vector3(-17.58, 0.0, 11.5))
 	Kit.decal(n, Vector3(-18.2, 0, 11.5), Vector3.UP, Vector2(0.8, 0.5), "dirt", 0.0, Color(0.7, 0.7, 0.7, 0.8))
 	# sakelar sekat jarak jauh (-17.6, 13.1), di luar lubang pintu timur (Z 13.85..15.65)
 	_wall_btn(n, "SakelarSekatJauh", Vector3(-17.4, 1.15, 13.1), -90.0, "led_a")
@@ -555,7 +544,7 @@ static func _a03() -> void:
 	for k in ["terbuka", "tertutup"]:
 		var s := m.get_node("S_" + k) as Node3D
 		var c: Vector3 = poses[k]
-		Kit.box(s, "PantauBingkai", c + Vector3(0.05, 0.4, 0), Vector3(0.04, 0.42, 0.42), Kit.mat("black"))
+		Kit.box(s, "PantauBingkai", c + Vector3(0.056, 0.4, 0), Vector3(0.04, 0.42, 0.42), Kit.mat("black"))
 		Kit.box(s, "PantauKaca", c + Vector3(0.075, 0.4, 0), Vector3(0.012, 0.34, 0.34), Kit.mat("glass_dirty"))
 		Kit.cyl(s, "Cubo", c + Vector3(0.085, -0.2, 0), 0.04, 0.04, Kit.mat("metal"), false, Vector3(0, 0, 90), 10)
 		Kit.torus(s, "Roda", c + Vector3(0.1, -0.2, 0), 0.2, 0.02, Kit.mat("yellow"), Vector3(0, 0, 90))
@@ -586,8 +575,7 @@ static func _a03r_k2() -> void:
 	_grille_visual(n, -27.8, 19.85, 21.6, "KisiTetap")
 	# pemukul K-2 di balik kisi: kepala menyentuh pelat tumbuk di dinding barat
 	Kit.box(n, "PelatTumbuk", Vector3(-28.96, 1.4, 20.1), Vector3(0.04, 0.5, 0.5), Kit.mat("metal_light"))
-	Kit.cyl(n, "KepalaK2", Vector3(-28.84, 1.4, 20.1), 0.11, 0.2, Kit.mat("yellow"), false, Vector3(0, 0, 90), 14)
-	Kit.pipe(n, "LenganK2", Vector3(-28.74, 1.4, 20.1), Vector3(-28.5, 1.4, 20.1), 0.035, Kit.mat("metal"))
+	Kit.item(n, "pemukul_b01", "ketuk", Vector3(-28.145, 1.4, 20.1))
 	Kit.box(n, "RumahSolenoid", Vector3(-28.25, 1.4, 20.1), Vector3(0.5, 0.4, 0.4), Kit.mat("metal_dark"))
 	Kit.box(n, "KakiSolenoid", Vector3(-28.25, 0.6, 20.1), Vector3(0.3, 1.2, 0.3), Kit.mat("metal_dark"))
 	Kit.box(n, "AlasSolenoid", Vector3(-28.25, 0.03, 20.1), Vector3(0.5, 0.06, 0.5), Kit.mat("black"))
@@ -649,11 +637,9 @@ static func _a04() -> void:
 		Rm.put("A04", "console_seg", Vector3(cx + sg[0], 0, sg[1]), sg[2])
 	# panel status dok di depan konsol (X -2.2, muka Z 6.7): sasaran I_A04_KONTROL
 	Kit.begin_body(n, "ColPanelStatus")
-	Kit.box(n, "PanelStatusBadan", Vector3(px, 0.55, 6.45), Vector3(0.9, 1.1, 0.5), Kit.mat("wall_dark"), true)
+	Kit.add_box_shape(n, Vector3(px, 0.55, 6.45), Vector3(0.9, 1.1, 0.5))
 	Kit.end_body()
-	Kit.box(n, "PanelStatusLayar", Vector3(px, 1.28, 6.5), Vector3(0.84, 0.46, 0.04), Kit.mat("black"), false, Vector3(-40, 0, 0))
-	Kit.box(n, "PanelStatusKaca", Vector3(px, 1.2974, 6.5207), Vector3(0.76, 0.38, 0.012), Kit.mat("screen_b"), false, Vector3(-40, 0, 0))
-	Kit.box(n, "PanelStatusDagu", Vector3(px, 1.12, 6.28), Vector3(0.7, 0.2, 0.1), Kit.mat("black"))
+	Kit.item(n, "panel_status", "utuh", Vector3(px, 0, 6.45))
 	Rm.put("A04", "chair", Vector3(-5.6, 0, 6.2), 190)
 	Rm.put("A04", "chair", Vector3(-0.5, 0, 6.6), 170)
 	# rak peralatan di dinding barat
@@ -671,10 +657,9 @@ static func _a04() -> void:
 	_plate(n, "TANGGA AB  ▸", Vector3(3.75, 3.58, 5.5), -90, 1.6, 0.22, Color(0.7, 0.9, 1), 0.003)
 	# terminal pintu timur (3.6, 7.4): akses kedua T03, di luar lebar daun pintu (Z 4.25..6.75)
 	Kit.begin_body(n, "ColTerminalTimur")
-	Kit.box(n, "TerminalBadan", Vector3(3.55, 0.55, 7.4), Vector3(0.5, 1.1, 0.7), Kit.mat("wall_dark"), true)
+	Kit.add_box_shape(n, Vector3(3.55, 0.55, 7.4), Vector3(0.5, 1.1, 0.7))
 	Kit.end_body()
-	Kit.box(n, "TerminalLayar", Vector3(3.45, 1.28, 7.4), Vector3(0.05, 0.46, 0.62), Kit.mat("black"), false, Vector3(0, 0, -40))
-	Kit.box(n, "TerminalKaca", Vector3(3.4293, 1.2974, 7.4), Vector3(0.012, 0.38, 0.54), Kit.mat("screen_g"), false, Vector3(0, 0, -40))
+	Kit.item(n, "terminal_timur", "utuh", Vector3(3.55, 0, 7.4), Vector3(0, -90, 0))
 	_plate(n, "PANEL DARURAT\nPINTU TIMUR", Vector3(3.70, 2.05, 7.4), -90, 0.9, 0.3, Color(1.0, 0.75, 0.3), 0.003)
 	# tombol sekat kontrol dari sisi kontrol (barat ambang)
 	_wall_btn(n, "TombolSekatKontrolA04", Vector3(-6.85, 1.15, 11.4), 180.0, "led_a")

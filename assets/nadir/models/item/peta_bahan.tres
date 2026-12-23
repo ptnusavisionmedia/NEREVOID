@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/peta_a.jpg" id="1_f88sf"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/peta_o.jpg" id="2_ubxqp"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/peta_n.jpg" id="3_4evko"]
+
+[resource]
+resource_name = "i_peta"
+albedo_texture = ExtResource("1_f88sf")
+metallic = 1.0
+metallic_texture = ExtResource("2_ubxqp")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ubxqp")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_4evko")
+texture_filter = 5

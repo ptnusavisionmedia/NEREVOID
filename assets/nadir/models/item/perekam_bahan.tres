@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/perekam_a.jpg" id="1_vpmca"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/perekam_o.jpg" id="2_5cflk"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/perekam_n.jpg" id="3_2r4vv"]
+
+[resource]
+resource_name = "i_perekam"
+albedo_texture = ExtResource("1_vpmca")
+metallic = 1.0
+metallic_texture = ExtResource("2_5cflk")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_5cflk")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_2r4vv")
+texture_filter = 5

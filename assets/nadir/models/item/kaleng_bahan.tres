@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/kaleng_a.jpg" id="1_cw0yr"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/kaleng_o.jpg" id="2_7w6wj"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/kaleng_n.jpg" id="3_8e3p8"]
+
+[resource]
+resource_name = "i_kaleng"
+albedo_texture = ExtResource("1_cw0yr")
+metallic = 1.0
+metallic_texture = ExtResource("2_7w6wj")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_7w6wj")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_8e3p8")
+texture_filter = 5

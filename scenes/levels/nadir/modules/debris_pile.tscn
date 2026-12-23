@@ -42,15 +42,15 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_6po5t")
 
-[node name="debris_pile" type="Node3D" unique_id=395279287]
+[node name="debris_pile" type="Node3D" unique_id=1776299875]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=772216404]
+[node name="Col" type="StaticBody3D" parent="." unique_id=184323941]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1321343869]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1031531522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 shape = SubResource("BoxShape3D_q61oe")
 
-[node name="debris_pile__bake" type="MeshInstance3D" parent="." unique_id=62252157]
+[node name="debris_pile__bake" type="MeshInstance3D" parent="." unique_id=1946990277]
 material_override = ExtResource("1_dpwr4")
 mesh = SubResource("ArrayMesh_u3ht5")
 metadata/gabung = true

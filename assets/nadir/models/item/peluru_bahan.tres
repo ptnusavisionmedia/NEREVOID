@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/peluru_a.jpg" id="1_w8bwm"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/peluru_o.jpg" id="2_hiemu"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/peluru_n.jpg" id="3_n6mmh"]
+
+[resource]
+resource_name = "i_peluru"
+albedo_texture = ExtResource("1_w8bwm")
+metallic = 1.0
+metallic_texture = ExtResource("2_hiemu")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_hiemu")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_n6mmh")
+texture_filter = 5

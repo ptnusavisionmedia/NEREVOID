@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/seat_aktuator_a.jpg" id="1_2rst7"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/seat_aktuator_o.jpg" id="2_rlkft"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/seat_aktuator_n.jpg" id="3_u20gs"]
+
+[resource]
+resource_name = "i_seat_aktuator"
+albedo_texture = ExtResource("1_2rst7")
+metallic = 1.0
+metallic_texture = ExtResource("2_rlkft")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_rlkft")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_u20gs")
+texture_filter = 5

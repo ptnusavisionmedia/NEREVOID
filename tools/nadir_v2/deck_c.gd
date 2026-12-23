@@ -270,15 +270,11 @@ static func _cabin(n: Node3D) -> void:
 		Kit.box(c, "KursiDudukan", Vector3(0.75, 0.4, sz), Vector3(0.5, 0.1, 0.5), Kit.mat("cloth"))
 		Kit.box(c, "KursiSandaran", Vector3(0.5, 0.85, sz), Vector3(0.1, 0.8, 0.5), Kit.mat("cloth"))
 		Kit.box(c, "KursiKaki", Vector3(0.75, 0.2, sz), Vector3(0.12, 0.4, 0.12), md)
-	Kit.box(c, "PanelLuncur", Vector3(1.5, 0.95, 0.0), Vector3(0.2, 0.9, 1.6), md)
-	Kit.box(c, "PanelLuncurMiring", Vector3(1.4, 1.25, 0.0), Vector3(0.22, 0.05, 1.5), Kit.mat("metal_light"), false, Vector3(0, 0, -20))
-	Kit.box(c, "LayarLuncur", Vector3(1.38, 1.18, -0.35), Vector3(0.02, 0.28, 0.5), Kit.mat("screen_a"))
-	Kit.box(c, "TombolLuncur", Vector3(1.38, 1.18, 0.35), Vector3(0.05, 0.1, 0.18), Kit.mat("lamp_red"))
+	Kit.item(c, "panel_luncur", "utuh", Vector3(1.5, 0.95, 0.0))
 	Nb.label_fit(c, "TUTUP PALKA DAN LUNCURKAN", Vector3(1.389, 1.4, 0.0), -90, 1.4, Color(1.0, 0.6, 0.3), 44)
 	Kit.sign_plate(c, "PANEL PELUNCURAN", Vector3(1.43, 1.75, 0.0), -90, 1.3, 0.22, Color(1.0, 0.45, 0.3), "black", 0.003)
 	# pintu balik (buritan) dan tangga kecil ke ambang
-	Kit.box(c, "PintuBalik", Vector3(-1.53, 0.95, 0.0), Vector3(0.05, 1.8, 0.9), Kit.mat("metal_light"))
-	Kit.torus(c, "RodaPintuBalik", Vector3(-1.5, 1.0, 0.0), 0.2, 0.022, Kit.mat("yellow"), Vector3(0, 0, 90))
+	Kit.item(c, "pintu_balik", "utuh", Vector3(-1.53, 0.95, 0.0))
 	Kit.sign_plate(c, "KELUAR • KE C03", Vector3(-1.52, 1.95, 0.0), 90, 1.0, 0.18, Color(0.6, 1.0, 0.9), "black", 0.0028)
 	_rak_static(c)
 	# penanda kabin (posisi dunia = asal + lokal)
@@ -294,11 +290,7 @@ static func _cabin(n: Node3D) -> void:
 
 ## rak koper statis (sandaran dan rel); lengan pengikat dan koper ada di MECH_RAK_KABIN
 static func _rak_static(c: Node3D) -> void:
-	var md := Kit.mat("metal_dark")
-	Kit.box(c, "RakDasar", Vector3(-0.3, 0.55, 1.1), Vector3(1.1, 0.06, 0.3), md)
-	Kit.box(c, "RakSandaran", Vector3(-0.3, 0.9, 1.2), Vector3(1.1, 0.8, 0.04), md)
-	for sx in [-1, 1]:
-		Kit.box(c, "RakPenopang", Vector3(-0.3 + sx * 0.5, 0.3, 1.1), Vector3(0.06, 0.6, 0.3), md)
+	Kit.item(c, "rak_koper")
 	Kit.sign_plate(c, "RAK KOPER • PENGIKAT", Vector3(-0.3, 1.45, 1.19), 180, 1.0, 0.2, Color(1.0, 0.82, 0.2), "black", 0.003)
 
 
@@ -314,13 +306,15 @@ static func _mech_rak(n: Node3D) -> void:
 			var x: float = -0.3 + (-0.35 if i == 0 else 0.35)
 			var ang := 0.0 if lock else 70.0
 			var pv := o + Vector3(x, 0.62, 1.05)
-			Kit.pipe(s, "LenganKait_%d" % i, pv, pv + Vector3(0.0, 0.2 * sin(deg_to_rad(ang)), -0.34 * cos(deg_to_rad(ang))), 0.022, Kit.mat("metal"))
+			var lk := Kit.node3d(s, "LenganKait_%d" % i, pv, Vector3(ang, 0, 0))
+			Kit.item(lk, "lengan_rak")
 			Kit.box(s, "TandaKunci_%d" % i, o + Vector3(x, 1.12, 1.17), Vector3(0.1, 0.1, 0.012), Kit.mat("led_g") if lock else Kit.mat("led_a"))
 		if lock:
 			Kit.begin_body(s, "Col_Koper")
-			Kit.box(s, "KoperDiRak", o + Vector3(-0.3, 0.77, 0.9), Vector3(0.62, 0.28, 0.42), Kit.mat("case"), true)
+			var kd := Kit.node3d(s, "KoperDiRak", o + Vector3(-0.3, 0.583, 0.9))
+			Kit.add_box_shape(kd, Vector3(0, 0.15, 0), Vector3(0.62, 0.3, 0.42))
+			Kit.item(kd, "koper", "utuh", Vector3.ZERO, Vector3(0, 180, 0))
 			Kit.end_body()
-			Kit.box(s, "KoperCanto", o + Vector3(-0.3, 0.77, 0.9), Vector3(0.64, 0.04, 0.44), Kit.mat("metal"))
 			Nb.label_fit(s, "KOPER TERKUNCI", o + Vector3(-0.3, 1.28, 1.17), 180, 0.6, Color(0.6, 1, 0.7), 36)
 		else:
 			Nb.label_fit(s, "RAK TERBUKA", o + Vector3(-0.3, 1.28, 1.17), 180, 0.6, Color(1.0, 0.8, 0.3), 36)

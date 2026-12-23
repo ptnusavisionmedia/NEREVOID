@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/rak_koper_a.jpg" id="1_jfwem"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/rak_koper_o.jpg" id="2_8fv8c"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/rak_koper_n.jpg" id="3_2x4r5"]
+
+[resource]
+resource_name = "i_rak_koper"
+albedo_texture = ExtResource("1_jfwem")
+metallic = 1.0
+metallic_texture = ExtResource("2_8fv8c")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_8fv8c")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_2x4r5")
+texture_filter = 5

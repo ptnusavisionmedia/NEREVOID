@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pemukul_c03_a.jpg" id="1_g7jx4"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pemukul_c03_o.jpg" id="2_n1a4j"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pemukul_c03_n.jpg" id="3_lsaks"]
+
+[resource]
+resource_name = "i_pemukul_c03"
+albedo_texture = ExtResource("1_g7jx4")
+metallic = 1.0
+metallic_texture = ExtResource("2_n1a4j")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_n1a4j")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_lsaks")
+texture_filter = 5

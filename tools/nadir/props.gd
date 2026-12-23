@@ -27,7 +27,17 @@ static func _new(nm: String, body := true) -> Node3D:
 const KULIT := "res://assets/nadir/models/perabot/"
 
 
+## modul perabot yang juga item interaksi memakai model item
+const ITEM_MODUL := {"valve_wheel": "roda_katup", "case_hard": "koper", "med_box": "kotak_p3k"}
+
+
 static func _kulit(r: Node3D) -> void:
+	var it: String = ITEM_MODUL.get(String(r.name).to_lower(), "")
+	if it != "":
+		_buang_mesh(r)
+		for n: MeshInstance3D in preload("res://scripts/game/item_model.gd").pasang(r, it, "utuh", Vector3.ZERO, Vector3.ZERO, r, {}, Callable(M)):
+			n.owner = r
+		return
 	var glb := KULIT + String(r.name).to_lower() + ".glb"
 	if not ResourceLoader.exists(glb):
 		return

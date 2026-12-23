@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_poros_a.jpg" id="1_ecb18"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_poros_o.jpg" id="2_aiq3p"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_poros_n.jpg" id="3_2rb1q"]
+
+[resource]
+resource_name = "i_panel_poros"
+albedo_texture = ExtResource("1_ecb18")
+metallic = 1.0
+metallic_texture = ExtResource("2_aiq3p")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_aiq3p")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_2rb1q")
+texture_filter = 5

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pembaca_gelang_a.jpg" id="1_3msem"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pembaca_gelang_o.jpg" id="2_ufg1q"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pembaca_gelang_n.jpg" id="3_inwlr"]
+
+[resource]
+resource_name = "i_pembaca_gelang"
+albedo_texture = ExtResource("1_3msem")
+metallic = 1.0
+metallic_texture = ExtResource("2_ufg1q")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ufg1q")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_inwlr")
+texture_filter = 5

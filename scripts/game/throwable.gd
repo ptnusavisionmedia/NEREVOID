@@ -23,22 +23,7 @@ func _ready() -> void:
 	sh.radius = 0.08
 	cs.shape = sh
 	add_child(cs)
-	var mi := MeshInstance3D.new()
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.07
-	mesh.bottom_radius = 0.07
-	mesh.height = 0.14 if mode == "benda" else 0.2
-	mi.mesh = mesh
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.45, 0.45, 0.42) if mode == "benda" else Color(0.9, 0.55, 0.1)
-	m.metallic = 0.6
-	m.roughness = 0.5
-	if mode == "getar":
-		m.emission_enabled = true
-		m.emission = Color(1.0, 0.45, 0.05)
-		m.emission_energy_multiplier = 0.6
-	mi.material_override = m
-	add_child(mi)
+	preload("res://scripts/game/item_model.gd").pasang(self, "kaleng" if mode == "benda" else "pemancar_aktif")
 	if mode == "getar":
 		_light = OmniLight3D.new()
 		_light.light_color = Color(1.0, 0.5, 0.1)

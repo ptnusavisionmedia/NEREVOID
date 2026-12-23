@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/modul_daya_a.jpg" id="1_4icck"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/modul_daya_o.jpg" id="2_0nx5m"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/modul_daya_n.jpg" id="3_kew5h"]
+
+[resource]
+resource_name = "i_modul_daya"
+albedo_texture = ExtResource("1_4icck")
+metallic = 1.0
+metallic_texture = ExtResource("2_0nx5m")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_0nx5m")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_kew5h")
+texture_filter = 5

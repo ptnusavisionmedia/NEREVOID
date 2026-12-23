@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_status_a.jpg" id="1_02v3q"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_status_o.jpg" id="2_3h5sl"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_status_n.jpg" id="3_bdqcn"]
+
+[resource]
+resource_name = "i_panel_status"
+albedo_texture = ExtResource("1_02v3q")
+metallic = 1.0
+metallic_texture = ExtResource("2_3h5sl")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_3h5sl")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_bdqcn")
+texture_filter = 5

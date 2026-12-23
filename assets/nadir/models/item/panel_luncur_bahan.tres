@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_luncur_a.jpg" id="1_lefbe"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_luncur_o.jpg" id="2_q1qbx"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_luncur_n.jpg" id="3_lbj4q"]
+
+[resource]
+resource_name = "i_panel_luncur"
+albedo_texture = ExtResource("1_lefbe")
+metallic = 1.0
+metallic_texture = ExtResource("2_q1qbx")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_q1qbx")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_lbj4q")
+texture_filter = 5

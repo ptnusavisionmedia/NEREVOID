@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/katup_uap_a.jpg" id="1_wdjkr"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/katup_uap_o.jpg" id="2_hndys"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/katup_uap_n.jpg" id="3_xvhhf"]
+
+[resource]
+resource_name = "i_katup_uap"
+albedo_texture = ExtResource("1_wdjkr")
+metallic = 1.0
+metallic_texture = ExtResource("2_hndys")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_hndys")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_xvhhf")
+texture_filter = 5

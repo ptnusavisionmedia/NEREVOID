@@ -188,35 +188,35 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_kos37")
 
-[node name="console_seg" type="Node3D" unique_id=2060364089]
+[node name="console_seg" type="Node3D" unique_id=893605007]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1924449400]
+[node name="Col" type="StaticBody3D" parent="." unique_id=561075817]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=832679505]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1610416097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("BoxShape3D_ddn2v")
 
-[node name="console_seg__bake" type="MeshInstance3D" parent="." unique_id=1574074647]
+[node name="console_seg__bake" type="MeshInstance3D" parent="." unique_id=2021352255]
 material_override = ExtResource("1_2p2xa")
 mesh = SubResource("ArrayMesh_ec6bb")
 metadata/gabung = true
 
-[node name="console_seg__glass" type="MeshInstance3D" parent="." unique_id=1917627342]
+[node name="console_seg__glass" type="MeshInstance3D" parent="." unique_id=1488646471]
 material_override = ExtResource("2_knecg")
 mesh = SubResource("ArrayMesh_mqwp6")
 metadata/gabung = true
 
-[node name="console_seg__led_a" type="MeshInstance3D" parent="." unique_id=1517681053]
+[node name="console_seg__led_a" type="MeshInstance3D" parent="." unique_id=109751751]
 material_override = ExtResource("3_o5bfi")
 mesh = SubResource("ArrayMesh_g2rjs")
 metadata/gabung = true
 
-[node name="console_seg__led_g" type="MeshInstance3D" parent="." unique_id=1299433285]
+[node name="console_seg__led_g" type="MeshInstance3D" parent="." unique_id=1683477001]
 material_override = ExtResource("4_as7l8")
 mesh = SubResource("ArrayMesh_j7oxj")
 metadata/gabung = true
 
-[node name="console_seg__led_r" type="MeshInstance3D" parent="." unique_id=2049233103]
+[node name="console_seg__led_r" type="MeshInstance3D" parent="." unique_id=41561738]
 material_override = ExtResource("5_xrt1a")
 mesh = SubResource("ArrayMesh_bntms")
 metadata/gabung = true

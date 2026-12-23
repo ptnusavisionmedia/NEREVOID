@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/daun_lab_a.jpg" id="1_uujff"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/daun_lab_o.jpg" id="2_r1olh"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/daun_lab_n.jpg" id="3_ejgwy"]
+
+[resource]
+resource_name = "i_daun_lab"
+albedo_texture = ExtResource("1_uujff")
+metallic = 1.0
+metallic_texture = ExtResource("2_r1olh")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_r1olh")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_ejgwy")
+texture_filter = 5

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/kotak_hitam_a.jpg" id="1_g1vhr"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/kotak_hitam_o.jpg" id="2_15n5o"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/kotak_hitam_n.jpg" id="3_l11kt"]
+
+[resource]
+resource_name = "i_kotak_hitam"
+albedo_texture = ExtResource("1_g1vhr")
+metallic = 1.0
+metallic_texture = ExtResource("2_15n5o")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_15n5o")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_l11kt")
+texture_filter = 5

@@ -45,6 +45,7 @@ static func optimize(deck: Node3D) -> Dictionary:
 			by_mat[mid] = []
 		by_mat[mid].append(it)
 	var serial := 0
+	var baru: Array = []
 	# nv2_ (INT-PETA): muka tersembunyi (menempel pada permukaan benda padat dan menghadap ke dalamnya) dibuang saat penggabungan
 	var solids := _collect_solids(deck)
 	var idx := _index_solids(solids)
@@ -84,6 +85,9 @@ static func optimize(deck: Node3D) -> Dictionary:
 			deck.add_child(mi, true)
 			mi.owner = deck
 			st.chunks += 1
+			if not is_decal:
+				baru.append(mi)
+	st["segitiga_dibersihkan"] = _bersihkan(baru)
 	for n in originals:
 		(n as Node).get_parent().remove_child(n)
 		(n as Node).free()
@@ -584,3 +588,60 @@ static func _collect_mech_boxes(node: Node, xf: Transform3D, in_mech: bool, out:
 				out.append({"mesh": mi.mesh, "xf": cx, "mat": mat, "aabb": cx * mi.mesh.get_aabb(), "node": mi, "pxf": xf})
 		elif not (c3 is CollisionObject3D) and not (c3 is OccluderInstance3D):
 			_collect_mech_boxes(c3, cx, im, out)
+
+
+# ---------------------------------------------------------------- buang segitiga cacat dari mesh gabungan
+## Membuang segitiga tanpa luas (dua titik berimpit pada ketelitian 1 mm, atau segaris) dan muka kembar: segitiga yang sama
+## persis searah disisakan satu; yang berlawanan arah (muka kontak dua benda padat, tak pernah terlihat) dibuang keduanya.
+## Sumbernya terutama mesh impor Blender (perabot dan item). Ketelitian sama dengan audit_a/audit_b G02.
+static func _bersihkan(daftar: Array) -> int:
+	var lihat := {}      # kunci -> [normal, indeks mesh, indeks segitiga]
+	var buang: Array = []
+	var arrs: Array = []
+	for m in daftar.size():
+		var arr := ((daftar[m] as MeshInstance3D).mesh as ArrayMesh).surface_get_arrays(0)
+		arrs.append(arr)
+		buang.append({})
+		var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+		for t in ix.size() / 3:
+			var a := vs[ix[t * 3]]
+			var b := vs[ix[t * 3 + 1]]
+			var c := vs[ix[t * 3 + 2]]
+			var n := (b - a).cross(c - a)
+			var q := [_kunci(a), _kunci(b), _kunci(c)]
+			q.sort()
+			if n.length() < 1e-6 or q[0] == q[1] or q[1] == q[2]:
+				buang[m][t] = true
+				continue
+			var k := "%s|%s|%s" % q
+			if not lihat.has(k):
+				lihat[k] = [n, m, t]
+				continue
+			buang[m][t] = true
+			if (lihat[k][0] as Vector3).dot(n) < 0.0:
+				buang[lihat[k][1]][lihat[k][2]] = true
+	var total := 0
+	for m in daftar.size():
+		if (buang[m] as Dictionary).is_empty():
+			continue
+		var arr: Array = arrs[m]
+		var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+		var sisa := PackedInt32Array()
+		for t in ix.size() / 3:
+			if not buang[m].has(t):
+				sisa.append(ix[t * 3])
+				sisa.append(ix[t * 3 + 1])
+				sisa.append(ix[t * 3 + 2])
+		total += (ix.size() - sisa.size()) / 3
+		if sisa.is_empty():
+			continue
+		arr[Mesh.ARRAY_INDEX] = sisa
+		var am := ArrayMesh.new()
+		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		(daftar[m] as MeshInstance3D).mesh = am
+	return total
+
+
+static func _kunci(v: Vector3) -> String:
+	return "%d,%d,%d" % [roundi(v.x * 1000.0), roundi(v.y * 1000.0), roundi(v.z * 1000.0)]

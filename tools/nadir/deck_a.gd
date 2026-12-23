@@ -112,6 +112,8 @@ static func _a01() -> void:
 	Kit.decal(n, Vector3(-33.97, 0.5, 14.6), Vector3.RIGHT, Vector2(2.0, 1.4), "stain", 30.0, Color(0.4, 0.6, 0.75, 0.9))
 	# marcação lantai
 	Rm.floor_patch("A01", -33.5, 8.8, -32.2, 15.2, "hazard", 0.014)
+	# panel dok (interaksi dibuat di level.gd)
+	Kit.item(n, "panel_dok", "utuh", Vector3(-33.6, 0, 10.2))
 	Rm.floor_strip(n, Vector3(-31.6, 0, 12), Vector3(-24.2, 0, 12), 0.12, "stripe_a")
 	Rm.floor_strip(n, Vector3(-27.4, 0, 12.6), Vector3(-26.4, 0, 18.0), 0.12, "stripe_a")
 	# perabot sisi utara
@@ -171,6 +173,10 @@ static func _a02() -> void:
 	Kit.box(g, "AndaDiSini", Vector3(-0.75, -0.2, 0.06), Vector3(0.07, 0.07, 0.01), Kit.mat("led_r"))
 	Kit.label(g, "DENAH EVAKUASI", Vector3(0, 0.55, 0.06), 0, 0.0034, Color(0.1, 0.1, 0.1), 56)
 	Kit.label(g, "ANDA DI SINI", Vector3(-0.7, -0.33, 0.06), 0, 0.002, Color(0.7, 0.05, 0.05), 40)
+	# peta kertas yang diambil (interaksi di level.gd); di kanan baju selam agar terlihat
+	var pt := Kit.node3d(n, "PetaKertas", Vector3(-17.76, 1.55, 8.024))
+	Kit.kond(pt, [Rm.K_KEDATANGAN, Rm.K_SERANGAN, Rm.K_DAYA, Rm.K_ARSIP, Rm.K_INSPEKSI])
+	Kit.item(pt, "peta")
 	# bubble di balik jendela utara
 	Dress.bubbles(n, Vector3(-20.4, 0.4, 6.6), 6)
 	# jejak air dari arah koridor
@@ -220,8 +226,7 @@ static func _a03() -> void:
 	Kit.decal(n, Vector3(-4.4, 1.6, 16.29), Vector3(0, 0, -1), Vector2(1.2, 1.8), "streak", 0.0, Color(1, 1, 1, 0.9))
 	# sekat geser: rel di plafon dan daun yang diretraksi
 	Kit.box(n, "RelSekat", Vector3(-6.8, 3.9, 15.0), Vector3(0.12, 0.14, 5.0), Kit.mat("metal"))
-	Kit.box(n, "DaunRetraksi", Vector3(-8.1, 1.4, 17.7), Vector3(0.14, 2.8, 2.0), Kit.mat("metal_dark"))
-	Kit.box(n, "DaunRetraksiBerat", Vector3(-8.0, 1.4, 17.7), Vector3(0.05, 2.5, 1.7), Kit.mat("yellow"))
+	Kit.item(n, "daun_sekat", "utuh", Vector3(-8.1, 1.4, 17.7), Vector3(0, 90, 0), {}, Vector3(0.8, 1.037, 1.0))
 	# detail simpang
 	Rm.put("A03", "crate_m", Vector3(-1.6, 0, 20.8), 12)
 	Rm.put("A03", "crate_s", Vector3(-1.2, 0, 19.7), -22)

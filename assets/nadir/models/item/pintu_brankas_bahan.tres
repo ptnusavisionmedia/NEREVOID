@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pintu_brankas_a.jpg" id="1_sd1lq"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pintu_brankas_o.jpg" id="2_ka747"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/pintu_brankas_n.jpg" id="3_webvu"]
+
+[resource]
+resource_name = "i_pintu_brankas"
+albedo_texture = ExtResource("1_sd1lq")
+metallic = 1.0
+metallic_texture = ExtResource("2_ka747")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ka747")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_webvu")
+texture_filter = 5

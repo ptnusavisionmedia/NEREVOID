@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_beban_a.jpg" id="1_mmotj"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_beban_o.jpg" id="2_ck4tb"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/panel_beban_n.jpg" id="3_nbmke"]
+
+[resource]
+resource_name = "i_panel_beban"
+albedo_texture = ExtResource("1_mmotj")
+metallic = 1.0
+metallic_texture = ExtResource("2_ck4tb")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ck4tb")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_nbmke")
+texture_filter = 5

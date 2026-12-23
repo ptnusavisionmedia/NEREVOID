@@ -159,9 +159,9 @@ _surfaces = [{
 "vertex_data": PackedByteArray("XRtqvzbb+b0AAE21XRtqP/Ij7L0MzMw8XRtqPzbb+b0AAE21XRtqP/Ij7L0MzMw8XRtqv5Koxr0iWzE9XRtqP5Koxr0iWzE9XRtqP5Koxr0iWzE9XRtqvyJ1k73YzEw9XRtqPyJ1k70+y0w9XRtqPyJ1k70+y0w9XRtqv2SDQL0iWzE9XRtqP2SDQL0iWzE9XRtqPzw8tLwAAE21XRtqP2SDQL0iWzE9XRtqP3wc67wMzMw8XRtqP2SDQL0iWzE9XRtqP5Koxr0iWzE9XRtqPyJ1k70+y0w9XRtqP5Koxr0iWzE9XRtqPzbb+b0AAE21XRtqP/Ij7L0MzMw8XRtqPzw8tLwAAE21XRtqPzbb+b0AAE21XRtqP2SDQL0iWzE9XRtqP2SDQL0iWzE9XRtqPzbb+b0AAE21XRtqP5Koxr0iWzE9XRtqP2SDQL0iWzE9XRtqv0gZ67wMzMw8XRtqP3wc67wMzMw8XRtqv0gZ67wMzMw8XRtqPzw8tLwAAE21XRtqP3wc67wMzMw8AIABAP7//7//f9su/v//vwCAAQD+//+/AIDcLgCAbNcAgCZRAICR6ACAJlEAgJHoAIAmUQCAkej/f/9/AID+//9//38AgP7//3//fwCA/v8AgNiu2a7+/wCA2K7Zrv7//f/9f/9/eLL9//1//394sv3//X//f3iy/f8AgP9/hI39/wCA/3+Ejf3/AID/f4SN/P/+f/8/AID8//5//z8AgPz//n//PwCA/P//f/5/kqj8//9//n+SqPz//3/+f5Ko/v8CgASAAID+/wKABIAAgP7/AoAEgACAAIDYrtmu/v8AgCLR2y7+/wCAItHbLv7//38j0f7//7//f/3//v//v/9/I9H+//+/")
 }]
 
-[node name="lamp_strip_red" type="Node3D" unique_id=444043846]
+[node name="lamp_strip_red" type="Node3D" unique_id=926101176]
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1470911138]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=2138082760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
 light_color = Color(1, 0.1, 0.06, 1)
 light_energy = 1.7
@@ -173,62 +173,62 @@ distance_fade_length = 8.0
 omni_range = 4.6
 omni_attenuation = 1.3
 
-[node name="lamp_strip_red__bake" type="MeshInstance3D" parent="." unique_id=1166167652]
+[node name="lamp_strip_red__bake" type="MeshInstance3D" parent="." unique_id=2096416225]
 material_override = ExtResource("1_qyk7i")
 mesh = SubResource("ArrayMesh_50xj6")
 metadata/gabung = true
 
-[node name="lamp_strip_red__bake2" type="MeshInstance3D" parent="." unique_id=1095031838]
+[node name="lamp_strip_red__bake2" type="MeshInstance3D" parent="." unique_id=1498790786]
 material_override = ExtResource("1_qyk7i")
 mesh = SubResource("ArrayMesh_j8gl2")
 metadata/gabung = true
 
-[node name="lamp_strip_red__bake3" type="MeshInstance3D" parent="." unique_id=758030893]
+[node name="lamp_strip_red__bake3" type="MeshInstance3D" parent="." unique_id=251875015]
 material_override = ExtResource("1_qyk7i")
 mesh = SubResource("ArrayMesh_qm036")
 metadata/gabung = true
 
-[node name="lamp_strip_red__bake4" type="MeshInstance3D" parent="." unique_id=1216946182]
+[node name="lamp_strip_red__bake4" type="MeshInstance3D" parent="." unique_id=528411512]
 material_override = ExtResource("1_qyk7i")
 mesh = SubResource("ArrayMesh_8r8i0")
 metadata/gabung = true
 
-[node name="lamp_strip_red__bake5" type="MeshInstance3D" parent="." unique_id=583567600]
+[node name="lamp_strip_red__bake5" type="MeshInstance3D" parent="." unique_id=2076057255]
 material_override = ExtResource("1_qyk7i")
 mesh = SubResource("ArrayMesh_iut1b")
 metadata/gabung = true
 
-[node name="lamp_strip_red__bake6" type="MeshInstance3D" parent="." unique_id=701418259]
+[node name="lamp_strip_red__bake6" type="MeshInstance3D" parent="." unique_id=1462206529]
 material_override = ExtResource("1_qyk7i")
 mesh = SubResource("ArrayMesh_frr7p")
 metadata/gabung = true
 
-[node name="lamp_strip_red__bake7" type="MeshInstance3D" parent="." unique_id=724714736]
+[node name="lamp_strip_red__bake7" type="MeshInstance3D" parent="." unique_id=2066471069]
 material_override = ExtResource("1_qyk7i")
 mesh = SubResource("ArrayMesh_ttbof")
 metadata/gabung = true
 
-[node name="lamp_strip_red__bake8" type="MeshInstance3D" parent="." unique_id=893932712]
+[node name="lamp_strip_red__bake8" type="MeshInstance3D" parent="." unique_id=1373199875]
 material_override = ExtResource("1_qyk7i")
 mesh = SubResource("ArrayMesh_6kqh5")
 metadata/gabung = true
 
-[node name="lamp_strip_red__lamp_red" type="MeshInstance3D" parent="." unique_id=1167925508]
+[node name="lamp_strip_red__lamp_red" type="MeshInstance3D" parent="." unique_id=1223267053]
 material_override = ExtResource("2_a0yoq")
 mesh = SubResource("ArrayMesh_48cvy")
 metadata/gabung = true
 
-[node name="lamp_strip_red__lamp_red2" type="MeshInstance3D" parent="." unique_id=258438490]
+[node name="lamp_strip_red__lamp_red2" type="MeshInstance3D" parent="." unique_id=399870150]
 material_override = ExtResource("2_a0yoq")
 mesh = SubResource("ArrayMesh_ghivc")
 metadata/gabung = true
 
-[node name="lamp_strip_red__lamp_red3" type="MeshInstance3D" parent="." unique_id=1310389404]
+[node name="lamp_strip_red__lamp_red3" type="MeshInstance3D" parent="." unique_id=300303309]
 material_override = ExtResource("2_a0yoq")
 mesh = SubResource("ArrayMesh_pjemj")
 metadata/gabung = true
 
-[node name="lamp_strip_red__lamp_red4" type="MeshInstance3D" parent="." unique_id=1835156673]
+[node name="lamp_strip_red__lamp_red4" type="MeshInstance3D" parent="." unique_id=148649141]
 material_override = ExtResource("2_a0yoq")
 mesh = SubResource("ArrayMesh_xyra4")
 metadata/gabung = true

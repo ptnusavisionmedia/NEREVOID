@@ -1,0 +1,24 @@
+#!/bin/bash
+# Seluruh audit dan uji V1 + V2, beberapa jalur sekaligus; tiap uji punya folder simpan sendiri.
+# pakai: bash tools/item_hd/uji_semua.sh <folder_log> [jalur=5]     Kode keluar 1 bila ada yang gagal.
+cd "$(dirname "$0")/../.." || exit 1
+export LOG=$1; mkdir -p "$LOG"; rm -f "$LOG"/*.hasil
+export GD="D:/Godot/Engine/Godot_v4.8-stable_win64_console.exe"
+satu() {  # nama|skrip|argumen
+  IFS='|' read -r n s a <<< "$1"
+  export NV2_SAVE_DIR="$LOG/sv_$n"; mkdir -p "$NV2_SAVE_DIR"
+  timeout 2400 "$GD" --headless --path . --script "res://tools/$s.gd" -- $a > "$LOG/$n.log" 2>&1
+  k=$?; e=$(grep -acE 'SCRIPT ERROR|Parse Error' "$LOG/$n.log")
+  echo "$n kode=$k galat=$e $(grep -aE 'RINGKASAN|Ringkasan|LULUS=|HASIL|hasil' "$LOG/$n.log" | tail -1 | cut -c1-150)" | tee "$LOG/$n.hasil"
+}
+export -f satu
+{
+  echo "audit_int|nadir_v2/audit_int|"
+  for t in core ui dunia threat; do echo "test_$t|nv2/test_$t|"; done
+  for t in pecah A B C D lab simpan kendali mode opsi sentuh; do echo "play_$t|nv2/playtest_v2|$t"; done
+  for t in audit_a audit_b audit_c audit_penanda uji_nav_pintu uji_nav_jarak route_a route_b route_c route_all; do echo "$t|nadir_v2/$t|"; done
+  echo "smoke|nv2/smoke_v2|"
+  echo "v1_smoke|gameplay/smoke|"; echo "v1_play|gameplay/playtest|"; echo "v1_touch|gameplay/touchtest|"; echo "v1_route|nadir/route_test|"
+} | xargs -P "${2:-5}" -d '\n' -I{} bash -c 'satu "$@"' _ {}
+echo "TOTAL $(ls "$LOG"/*.hasil | wc -l) uji, bermasalah: $(grep -LE 'kode=0 galat=0' "$LOG"/*.hasil | wc -l)"
+[ -z "$(grep -LE 'kode=0 galat=0' "$LOG"/*.hasil)" ]
