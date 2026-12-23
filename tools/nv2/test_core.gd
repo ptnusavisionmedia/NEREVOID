@@ -747,6 +747,18 @@ func uji_r03_lab() -> void:
 	cek("R03 sekat berputar ke sisi lain", bool(r["ok"]) and str(s2.S["sekat_lab"]) == "B")
 	r = I(s2, "B03_SEKAT", "putar_a")
 	cek("R03 sekat kembali ke sisi awal", str(s2.S["sekat_lab"]) == "A")
+	# sekat A03a punya dua tuas (A03a dan pos A02): keduanya memegang keadaan yang sama
+	r = I(s2, "A03_SEKAT_JAUH", "tutup")
+	cek("sekat A03a: tuas pos A02 menutup", bool(r["ok"]) and str(s2.S["sekat_a03a"]) == "tertutup", str(r))
+	r = I(s2, "A03_SEKAT", "buka")
+	cek("sekat A03a: tuas A03a membuka yang ditutup dari pos", bool(r["ok"]) and str(s2.S["sekat_a03a"]) == "terbuka", str(r))
+	var tanpa: Array = []
+	for t in NV2Session.AKSI.keys():
+		var st: NV2Session = sesi(1, "penangan", false)
+		if str(I(st, t).get("alasan", "")).contains("belum punya penangan"):
+			tanpa.append(t)
+		lepas(st)
+	cek("semua titik AKSI punya penangan", tanpa.is_empty(), str(tanpa))
 	# J07 buka pelindung terpisah
 	r = harus(s2, "B03_TANGKI", "buka")
 	harus(s2, "B03_TANGKI", "salin")

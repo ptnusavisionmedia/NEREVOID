@@ -1026,7 +1026,7 @@ func _jalankan(titik: String, a: String, ctx: Dictionary) -> Dictionary:
 		"B05_SURAT": return _h_surat("P03", "B05_SURAT")
 		"A03_PILAR": return _h_pilar(a)
 		"A03_UJI": return _h_a03_uji()
-		"A03_SEKAT": return _h_sekat("sekat_a03a", a)
+		"A03_SEKAT", "A03_SEKAT_JAUH": return _h_sekat("sekat_a03a", a)
 		"A04_SEKAT": return _h_sekat("sekat_kontrol", a)
 		"A03_KEMBALI": return _h_kembali_simpang()
 		"A04_KONTROL": return _h_kontrol(a)

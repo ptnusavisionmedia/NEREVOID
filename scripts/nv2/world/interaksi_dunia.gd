@@ -52,12 +52,19 @@ const LABEL_AKSI := {
 const AKSI_OTOMATIS := {"C01_GARIS": "amati"}
 ## titik yang harus ditahan (detik)
 const TAHAN := {"C03_REL": 0.7, "C03_KAIT": 0.7, "C01_LEPAS": 0.0, "B03_SEKAT": 0.5}
+## C01_LEPAS punya dua alat di tempat berbeda: aksi yang sah mengikuti meta `cara` penanda. "uap_kena" hanya laporan fisik dari runtime.
+const AKSI_CARA := {
+	"C01_LEPAS:atas": ["bypass", "siku1", "siku2", "contoh"],
+	"C01_LEPAS:bawah": ["tuas"],
+}
+const PROMPT_CARA := {"C01_LEPAS:atas": "Sambung kedua siku lalu buka bypass.", "C01_LEPAS:bawah": "Tarik tuas pelepas tekanan."}
+const AKSI_INTERNAL := ["C01_LEPAS:uap_kena"]
 ## titik dengan banyak aksi yang dipilih lewat menu (bukan otomatis); selain itu E menjalankan aksi pertama
 const JEDA_MIN := 0.3
 const MAKS_MENU := 9
 const PROMPT_PENDUKUNG := {
 	"A02_BALAS": "Balas ketukan atau lewat.", "A02_SURAT": "Baca surat.", "A03_UJI": "Uji dinding dok.",
-	"A03_SEKAT": "Atur sekat jalur servis.", "A03_KEMBALI": "Kembali ke simpang.", "A04_SEKAT": "Atur sekat ruang kontrol.",
+	"A03_SEKAT": "Atur sekat jalur servis.", "A03_SEKAT_JAUH": "Atur sekat jalur servis.", "A03_KEMBALI": "Kembali ke simpang.", "A04_SEKAT": "Atur sekat ruang kontrol.",
 	"A04_PERBAN": "Ambil perban.", "B01_LABEL": "Periksa label.", "B01_SAKELAR": "Uji K-2 dinding barat.",
 	"B03_PULAU": "Lewati pulau alat.", "B03_SEKAT": "Putar sekat lab.", "B03_TRANSDUSER": "Alihkan lewat transduser.",
 	"B05_SURAT": "Baca surat.", "B05_PERBAN": "Ambil perban.", "C03_PEMUKUL": "Ketuk pemukul.", "C04_KELUAR": "Keluar kabin.",
@@ -132,7 +139,7 @@ func _kumpulkan(akar: Node) -> void:
 			"kunci": kunci, "titik": titik, "pos": pos, "marker": m,
 			"stand": _v3(m.get_meta("stand", null), pos),
 			"look": _v3(m.get_meta("look", null), pos),
-			"radius": float(m.get_meta("radius", 1.6)), "room": str(m.get_meta("room", "")),
+			"radius": float(m.get_meta("radius", 1.6)), "room": str(m.get_meta("room", "")), "cara": str(m.get_meta("cara", "")),
 		}
 	_buat_turunan(akar)
 
@@ -192,16 +199,33 @@ func label_aksi(titik: String, aksi: String) -> String:
 
 
 func perlu_menu(titik: String) -> bool:
-	return not (titik in OTOMATIS) and float(TAHAN.get(titik, 0.0)) <= 0.0 and (NV2Session.AKSI[titik] as Array).size() > 1
+	return not (titik in OTOMATIS) and float(TAHAN.get(titik, 0.0)) <= 0.0 and aksi_zona(_zona_aktif(titik), titik).size() > 1
+
+
+## Zona yang sedang difokus bila titiknya sama (membedakan penanda utama dan _ALT), selain itu zona pertama titik.
+func _zona_aktif(titik: String) -> Dictionary:
+	return fokus if str(fokus.get("titik", "")) == titik else _zona_titik(titik)
+
+
+## Aksi yang boleh dipilih pemain di zona ini.
+func aksi_zona(z: Dictionary, titik: String) -> Array:
+	var kunci: String = "%s:%s" % [titik, str(z.get("cara", ""))]
+	if AKSI_CARA.has(kunci):
+		return (AKSI_CARA[kunci] as Array).duplicate()
+	return (NV2Session.AKSI[titik] as Array).filter(func(a: String) -> bool: return not ("%s:%s" % [titik, a] in AKSI_INTERNAL))
+
+
+func _prompt_zona(z: Dictionary, titik: String) -> String:
+	return str(PROMPT_CARA.get("%s:%s" % [titik, str(z.get("cara", ""))], prompt_untuk(titik)))
 
 
 func aksi_bawaan(titik: String) -> String:
-	var zt: Dictionary = _zona_titik(titik)
+	var zt: Dictionary = _zona_aktif(titik)
 	if not zt.is_empty() and str(zt.get("aksi", "")) != "":
 		return str(zt["aksi"])
 	if AKSI_OTOMATIS.has(titik):
 		return str(AKSI_OTOMATIS[titik])
-	return str((NV2Session.AKSI[titik] as Array)[0])
+	return str(aksi_zona(zt, titik)[0])
 
 
 # ================================================================== fokus
@@ -295,7 +319,7 @@ func _set_fokus(z: Dictionary) -> void:
 		if titik in OTOMATIS:
 			teks = ""
 		else:
-			teks = prompt_untuk(titik)
+			teks = _prompt_zona(z, titik)
 			if perlu_menu(titik):
 				teks += " (pilih)"
 	if pemain != null and pemain.get("interact_prompt") != null:
@@ -412,7 +436,7 @@ func tekan_sekali() -> Dictionary:
 func buka_menu(titik: String) -> void:
 	_menu_titik = titik
 	_menu_aksi = []
-	var tersedia: Array = sesi.aksi_tersedia(titik) if sesi.has_method("aksi_tersedia") else (NV2Session.AKSI[titik] as Array)
+	var tersedia: Array = aksi_zona(_zona_aktif(titik), titik)
 	for a in tersedia:
 		if _menu_aksi.size() < MAKS_MENU:
 			_menu_aksi.append(str(a))
@@ -430,7 +454,7 @@ func buka_menu(titik: String) -> void:
 	var luar := VBoxContainer.new()
 	panel.add_child(luar)
 	var judul := Label.new()
-	judul.text = prompt_untuk(titik)
+	judul.text = _prompt_zona(_zona_aktif(titik), titik)
 	judul.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	judul.custom_minimum_size = Vector2(360, 0)
 	luar.add_child(judul)
@@ -526,6 +550,12 @@ func aktifkan(z: Dictionary, aksi: String = "", sesi_id: int = -1) -> Dictionary
 		return {"ok": false, "alasan": "terlalu cepat", "diterapkan": false, "lokal": true}
 	_frame_terakhir = frame
 	_jeda_sampai = _jam + JEDA_MIN
+	if AKSI_CARA.has("%s:%s" % [titik, str(z.get("cara", ""))]):
+		var boleh: Array = aksi_zona(z, titik)
+		if aksi == "":
+			aksi = str(boleh[0])          # bawaan sesi mengikuti panel atas, bukan alat di zona ini
+		elif not (aksi in boleh):
+			return _tolak_lokal("Alat itu tidak ada di sini.")
 	var a_eff: String = aksi if aksi != "" else aksi_bawaan(titik)
 	var halang: bool = runtime != null and runtime.has_method("terhalang_untuk") and runtime.terhalang_untuk(titik, a_eff)
 	if halang and (titik == "A03_SEKAT" or titik == "A04_SEKAT" or titik == "A03_SEKAT_JAUH"):

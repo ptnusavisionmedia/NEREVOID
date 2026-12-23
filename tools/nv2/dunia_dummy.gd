@@ -217,7 +217,8 @@ static func bangun() -> Node3D:
 	penanda(nv2, "I_B03_SEKAT", Vector3(26, 1.0, 2.0), {"stand": Vector3(26, 0, 2.2), "look": Vector3(26, 1.0, 1.0), "room": "B03", "radius": 1.8})
 	penanda(nv2, "I_C02_SEGEL", Vector3(29.2, 1.0, 1.4), {"stand": Vector3(28.6, 0, 1.4), "look": Vector3(30, 1.0, 1.0), "room": "C01", "radius": 1.8})
 	penanda(nv2, "I_C03_REL", Vector3(42.0, 1.0, 2.2), {"stand": Vector3(42.0, 0, 1.8), "look": Vector3(42.0, 1.0, 2.2), "room": "C03", "radius": 1.6})
-	penanda(nv2, "I_C01_LEPAS", Vector3(47, 1.0, 2.5), {"stand": Vector3(47, 0, 2.2), "look": Vector3(47, 1.0, 2.5), "room": "C01", "radius": 1.6})
+	penanda(nv2, "I_C01_LEPAS", Vector3(47, 1.0, 2.5), {"stand": Vector3(47, 0, 2.2), "look": Vector3(47, 1.0, 2.5), "room": "C01", "radius": 1.6, "cara": "atas"})
+	penanda(nv2, "I_C01_LEPAS_ALT", Vector3(47, 1.0, -2.5), {"stand": Vector3(47, 0, -2.2), "look": Vector3(47, 1.0, -2.5), "room": "C01", "radius": 1.6, "cara": "bawah"})
 	penanda(nv2, "I_C04_KELUAR", Vector3(50, 1.0, 0), {"stand": Vector3(49.5, 0, 0), "look": Vector3(50, 1.0, 0), "room": "C04", "radius": 1.6})
 	penanda(nv2, "I_TAK_DIKENAL", Vector3(2, 1, 2), {"room": "X"})
 	# patroli/slot contoh dan titik K-2 untuk NV2Threat

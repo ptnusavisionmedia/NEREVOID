@@ -714,6 +714,11 @@ func t_kendali() -> void:
 		cek(bool(r2.get("ok", false)) and str(s2.S["sekat_a03a"]) == "tertutup", "sekat dok menutup setelah kosong", str(s2.S["sekat_a03a"]))
 		await bot.detik(3.0)
 		cek(str(bot.rt.mech["SEKAT_A03A"]["target"]) == "tertutup", "visual sekat tertutup mengikuti sesi")
+		# tuas kedua sekat yang sama, di sisi pos A02 (daun tertutup: pemain memutar lewat lorong A03r)
+		var r3a: Dictionary = await bot.langkah("A03_SEKAT_JAUH", "buka")
+		cek(bool(r3a.get("ok", false)) and str(s2.S["sekat_a03a"]) == "terbuka", "tuas pos A02 membuka sekat dok", str(r3a))
+		await bot.detik(3.0)
+		cek(str(bot.rt.mech["SEKAT_A03A"]["target"]) == "terbuka", "visual sekat terbuka mengikuti tuas pos A02")
 		akumulasi()
 	# 3. rel terhalang: sebelum ditarik dan di tengah gerak
 	if await muat_snapshot("cp_CP6"):

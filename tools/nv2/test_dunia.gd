@@ -134,7 +134,7 @@ func _jalan() -> void:
 func t_boot() -> void:
 	print("== boot dan pemetaan")
 	cek(sesi != null and pemain != null and rt != null and ida != null and hub != null and ancaman != null and hud != null, "semua simpul terpasang (sesi, pemain, runtime, interaksi, penghubung, ancaman, HUD)")
-	cek(ida.zona.size() == 10, "10 zona I_* terbaca (termasuk _ALT)", str(ida.zona.keys()))
+	cek(ida.zona.size() == 11, "11 zona I_* terbaca (termasuk _ALT)", str(ida.zona.keys()))
 	cek(ida.tak_dikenal == ["I_TAK_DIKENAL"], "penanda I_* tanpa padanan AKSI dilaporkan", str(ida.tak_dikenal))
 	cek(rt.mech.size() == 8, "8 MECH terbaca", str(rt.mech.keys()))
 	var ok_tunggal := true
@@ -394,7 +394,25 @@ func t_pompa_uap() -> void:
 	cek(rt.log_fisik.any(func(e: Dictionary) -> bool: return e["id"] == "UAP_C01"), "terkena uap tercatat")
 	cek(pemain.kaki().distance_to(lip) < 1.0, "pemain kembali ke bibir aman terakhir", str(pemain.kaki()))
 	# lepas tekanan: uap nol, air turun, C02 membuka setelah ambang kosong
-	var hl: Dictionary = sesi.minta_interaksi("C01_LEPAS", "tuas", {"jangkauan": true})
+	# dua alat pelepas: tiap tempat hanya menawarkan alatnya sendiri
+	var semula: Vector3 = pemain.kaki()
+	taruh(Vector3(47, 0, 2.2), Vector3(47, 1, 2.5))
+	await frames(4)
+	cek(str(ida.fokus.get("kunci", "")) == "C01_LEPAS", "fokus panel atas", str(ida.fokus.get("kunci", "")))
+	ida._jam += 1.0
+	ida.tekan_sekali()
+	cek(ida.menu_terbuka and ida._menu_aksi == ["bypass", "siku1", "siku2", "contoh"], "menu panel atas tanpa tuas dan tanpa uap_kena", str(ida._menu_aksi))
+	ida.tutup_menu()
+	var ht: Dictionary = ida.aktifkan(ida.zona["C01_LEPAS"], "tuas")
+	cek(not bool(ht.get("ok", false)) and str(sesi.S["pelepas"]) == "", "tuas ditolak dari panel atas", str(ht))
+	taruh(Vector3(47, 0, -2.2), Vector3(47, 1, -2.5))
+	await frames(4)
+	cek(str(ida.fokus.get("kunci", "")) == "C01_LEPAS_ALT" and not ida.perlu_menu("C01_LEPAS"), "tuas bawah tanpa menu", str(ida.fokus.get("kunci", "")))
+	cek(str(pemain.interact_prompt) == "Tarik tuas pelepas tekanan.", "prompt tuas bawah", str(pemain.interact_prompt))
+	ida._jam += 1.0
+	var hl: Dictionary = ida.tekan_sekali()
+	cek(str(sesi.S["pelepas"]) == "bawah", "E di tuas bawah menarik tuas", str(sesi.S["pelepas"]))
+	taruh(semula)
 	cek(bool(hl.get("ok", false)), "tuas melepas tekanan", str(hl))
 	await detik(0.2)
 	cek(sesi.keadaan_mesin("UAP_C01") == "off" and not rt.uap_aktif(), "uap nol setelah tekanan lepas (volume mati)")
