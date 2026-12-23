@@ -6,6 +6,7 @@
 
 [resource]
 resource_name = "i_daun_sekat"
+render_priority = -100
 albedo_texture = ExtResource("1_wts6j")
 metallic = 1.0
 metallic_texture = ExtResource("2_jbfrm")

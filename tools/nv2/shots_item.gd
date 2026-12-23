@@ -41,6 +41,7 @@ func _v2() -> void:
 	main.mulai_baru(1)
 	main.pemain._semua_input = false
 	main.ida.pakai_input_nyata = false
+	main.hud.opsi["tanda"] = false      # foto bendanya saja
 	await frames(20)
 	var cam := Camera3D.new()
 	main.add_child(cam)

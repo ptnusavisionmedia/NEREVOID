@@ -1,11 +1,11 @@
 == audit_b: scene res://scenes/levels/nadir_v2/stasiun_nadir.tscn ==
-G01 ID, transform, mesh, bahan: diperiksa 2927, gagal 0, dilewati 0 (node 1136, mesh unik 960, segitiga segaris 0; segitiga kutub primitif berimpit, tidak dirender: 40)
-G02 segitiga ganda opak: diperiksa 2, gagal 0, dilewati 0 (352426 segitiga opak terlihat; decal dan kaca dikecualikan; pasangan muka berlawanan = muka dalam ubin Batch, tersembunyi: 0)
+G01 ID, transform, mesh, bahan: diperiksa 2927, gagal 0, dilewati 0 (node 1136, mesh unik 961, segitiga segaris 0; segitiga kutub primitif berimpit, tidak dirender: 40)
+G02 segitiga ganda opak: diperiksa 2, gagal 0, dilewati 0 (353192 segitiga opak terlihat; decal dan kaca dikecualikan; pasangan muka berlawanan = muka dalam ubin Batch, tersembunyi: 0)
    lampu dek B/BC dirapatkan oleh LampFix (sesuai log): 10; tanpa permukaan: 0
 G03 tumpuan benda dan lampu: diperiksa 42, gagal 0, dilewati 0 (titik tumpu sah 21/21; uji kontak kolisi padat atas+bawah, toleransi 2 cm)
 G04 bukaan berpasangan, kulit ganda, kaca: diperiksa 671, gagal 0, dilewati 46 (11 bukaan antarruang)
 G05 keterjangkauan interaksi dan titik pulih: diperiksa 66, gagal 0, dilewati 4 (21 interaksi)
 G06 sapuan sekat dan keadaan tunggal: diperiksa 6, gagal 0, dilewati 0 (sampel sapuan 792, benturan 0; sapuan pintu diperiksa di G04; rel/palka di dek C bukan bagian dek B)
-   lampu kasus terburuk (semua S_* menyala): maks omni/mesh 13 (peringatan konservatif 8 gabungan), maks spot/mesh 3, kelompok 777
+   lampu kasus terburuk (semua S_* menyala): maks omni/mesh 13 (peringatan konservatif 8 gabungan), maks spot/mesh 3, kelompok 778
 G07 transparansi sebidang, stensil, lampu: diperiksa 15, gagal 0, dilewati 0 (transparan 41, pasangan sebidang 0, stensil 9 salah 0, lampu dek B+BC 56; UV meregang/decal bertumpuk: Belum diperiksa otomatis)
 == Ringkasan audit_b: 3729 diperiksa, 0 gagal ==

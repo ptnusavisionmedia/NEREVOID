@@ -4,7 +4,7 @@ import bpy, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import alat, hp
-import i_a, i_b, i_c
+import i_a, i_b, i_c, i_d
 from mathutils.bvhtree import BVHTree
 
 opsi = dict(a.split("=") for a in sys.argv[sys.argv.index("--") + 1:])

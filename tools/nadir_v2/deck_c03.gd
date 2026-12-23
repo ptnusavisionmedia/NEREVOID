@@ -141,14 +141,14 @@ static func _niche_w(n: Node3D) -> void:
 		Kit.cyl(pm, "BollardMiring", Vector3(0.45, 0.45, sz * 1.5), 0.09, 0.9, Kit.mat("yellow"), true, Vector3.ZERO, 10)
 	# denah dan dua tombol umpan di muka barat penahan (menghadap barat ke pintu masuk)
 	var g := Kit.node3d(pm, "PapanUmpan", Vector3(-0.12, 0, 0), Vector3(0, 0, 0))
-	Kit.box(g, "Denah", Vector3(0, 1.55, 0), Vector3(0.03, 0.95, 1.5), Kit.mat("black"))
+	Kit.item(g, "denah_umpan", "utuh", Vector3(0, 1.55, 0), Vector3(0, -90, 0))
 	Kit.box(g, "DenahLayar", Vector3(-0.02, 1.6, 0), Vector3(0.012, 0.8, 1.38), Kit.mat("nv2_layar"))
 	Kit.sign_plate(g, "DENAH HANGGAR", Vector3(-0.025, 2.15, 0), -90, 1.4, 0.2, Color(0.6, 1.0, 0.9), "black", 0.003)
 	# ikon sederhana pada denah: palka (barat daya), panel (timur), peti 2 (selatan)
 	Kit.box(g, "IkonPalka", Vector3(-0.03, 1.38, 0.5), Vector3(0.012, 0.12, 0.12), Kit.mat("lamp_warm"))
 	Kit.box(g, "IkonPanel", Vector3(-0.03, 1.72, -0.55), Vector3(0.012, 0.12, 0.12), Kit.mat("lamp_cyan"))
 	Kit.box(g, "IkonPeti2", Vector3(-0.03, 1.38, 0.1), Vector3(0.012, 0.1, 0.16), Kit.mat("nv2_putih"))
-	Nb.label_fit(g, "▶ PANEL 39 m", Vector3(-0.03, 1.2, -0.3), -90, 0.6, Color(1.0, 0.85, 0.3), 40)
+	Nb.label_fit(g, "▶ PANEL 39 m", Vector3(-0.03, 1.26, -0.3), -90, 0.6, Color(1.0, 0.85, 0.3), 40)
 	for i in 2:
 		var z: float = -0.4 + i * 0.8
 		var tu := Kit.node3d(g, "TombolUmpan_%s" % ("U" if i == 0 else "S"), Vector3(-0.04, 0.95, z))

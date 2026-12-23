@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/denah_muat_a.jpg" id="1_cyp4a"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/denah_muat_o.jpg" id="2_3xq14"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/denah_muat_n.jpg" id="3_f2f4x"]
+
+[resource]
+resource_name = "i_denah_muat"
+albedo_texture = ExtResource("1_cyp4a")
+metallic = 1.0
+metallic_texture = ExtResource("2_3xq14")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_3xq14")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_f2f4x")
+texture_filter = 5

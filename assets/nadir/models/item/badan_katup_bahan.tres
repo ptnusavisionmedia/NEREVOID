@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/badan_katup_a.jpg" id="1_t7jwp"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/badan_katup_o.jpg" id="2_n6qab"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/badan_katup_n.jpg" id="3_2r2du"]
+
+[resource]
+resource_name = "i_badan_katup"
+albedo_texture = ExtResource("1_t7jwp")
+metallic = 1.0
+metallic_texture = ExtResource("2_n6qab")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_n6qab")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_2r2du")
+texture_filter = 5

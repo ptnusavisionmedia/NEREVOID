@@ -871,6 +871,7 @@ static func _b05() -> void:
 	_sup("motor_servis", V(-31.6, Y, -1.9))
 	# peti suku cadang dekat pintu timur; P03 di sisi barat peti, di luar zona aktuator
 	Rm.put("B05", "crate_m", V(-24.0, Y, 4.5), 0)
+	Kit.item(n, "papan_p03", "utuh", V(-24.82, Y + 0.9, 4.5), V(0, -90, 0))
 	Kit.sign_plate(n, "P03\nLEMBAR GARIS PUTIH", V(-24.82, Y + 0.9, 4.5), -90, 0.9, 0.4, Color(1.0, 0.95, 0.9), "black", 0.003)
 	Rm.put("B05", "med_box", V(-22.4, Y + 1.3, 0.2), -90)
 	# dudukan aktuator (bentuk dan warna cocok dengan soket C03)

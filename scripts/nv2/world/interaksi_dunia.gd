@@ -7,6 +7,7 @@ extends Node
 signal fokus_berubah(titik: String)
 signal interaksi_selesai(titik: String, aksi: String, hasil: Dictionary)
 
+const TandaRef = preload("res://scripts/game/tanda_interaksi.gd")
 const NV2MechRuntimeRef = preload("res://scripts/nv2/world/mech_runtime.gd")
 const KAKI := 1.05
 ## titik yang berjalan otomatis saat pemain memasuki zona (ambang, turun tangga, mengamati): tanpa tombol
@@ -100,6 +101,7 @@ var _menu_layer: CanvasLayer = null
 var _menu_titik: String = ""
 var _menu_aksi: Array = []
 var _menu_sesi_id: int = -1
+var tanda: Node3D = null         # tanda di atas benda yang bisa dipakai
 
 
 # ================================================================== persiapan
@@ -111,6 +113,7 @@ func siapkan(sesi_: Node, akar: Node, pemain_: Node3D, runtime_: Node = null, hu
 	hud = hud_
 	NV2Data.muat()
 	_kumpulkan(akar)
+	_buat_tanda()
 
 
 func _kumpulkan(akar: Node) -> void:
@@ -142,6 +145,103 @@ func _kumpulkan(akar: Node) -> void:
 			"radius": float(m.get_meta("radius", 1.6)), "room": str(m.get_meta("room", "")), "cara": str(m.get_meta("cara", "")),
 		}
 	_buat_turunan(akar)
+
+
+# ================================================================== tanda di atas benda
+func _buat_tanda() -> void:
+	if tanda != null:
+		tanda.queue_free()
+	tanda = TandaRef.new()
+	tanda.name = "Tanda"
+	tanda.sumber = _sumber_tanda
+	tanda.aktif = func() -> bool:
+		return bool(_opsi_hud("tanda", true)) and pemain != null and is_instance_valid(pemain) and bool(pemain.get("alive")) and not bool(pemain.get("kunci_gerak")) and not menu_terbuka
+	tanda.tenang = func() -> bool: return bool(_opsi_hud("kilat_kurang", false))
+	tanda.teks_tombol = func() -> String:
+		if hud == null or not is_instance_valid(hud) or not hud.has_method("_nama_tombol"):
+			return "E"
+		return "" if bool(hud.call("_sentuh_aktif")) else str(hud.call("_nama_tombol", "interaksi"))
+	add_child(tanda)
+
+
+func _opsi_hud(kunci: String, bawaan: Variant) -> Variant:
+	if hud == null or not is_instance_valid(hud) or not (hud.get("opsi") is Dictionary):
+		return bawaan
+	return (hud.get("opsi") as Dictionary).get(kunci, bawaan)
+
+
+func _sumber_tanda() -> Array:
+	var a: Array = []
+	var badan: Array = [(pemain as CollisionObject3D).get_rid()] if pemain is CollisionObject3D else []
+	for k in zona:
+		var z: Dictionary = zona[k]
+		var titik: String = str(z["titik"])
+		if titik in OTOMATIS or titik_selesai(titik):
+			continue
+		var look: Vector3 = z["look"]
+		if _tanda_kembar(str(k), z):
+			continue
+		a.append({"id": k, "pos": look + Vector3(0, 0.12, 0), "fokus": str(fokus.get("kunci", "")) == str(k),
+			"sisi": (z["stand"] as Vector3) - look, "toleransi": 1.0, "abaikan": badan})
+	return a
+
+
+## Satu benda dengan dua tempat berdiri (penanda utama dan _ALT) cukup satu tanda: yang difokus, atau yang tempat berdirinya terdekat.
+func _tanda_kembar(k: String, z: Dictionary) -> bool:
+	var lain: String = k.trim_suffix("_ALT") if k.ends_with("_ALT") else k + "_ALT"
+	if not zona.has(lain) or (zona[lain]["look"] as Vector3).distance_to(z["look"]) > 0.8:
+		return false
+	var fk: String = str(fokus.get("kunci", ""))
+	if fk == k or fk == lain:
+		return fk == lain
+	return kaki().distance_squared_to(zona[lain]["stand"]) < kaki().distance_squared_to(z["stand"])
+
+
+## Benar bila titik itu tidak punya kegunaan lagi (sudah diambil, dibaca, dipasang), menurut fakta sesi. Hanya untuk tanda.
+func titik_selesai(titik: String) -> bool:
+	if sesi == null or not (sesi.get("S") is Dictionary) or (sesi.get("S") as Dictionary).is_empty():
+		return false
+	var s: Dictionary = sesi.get("S")
+	var b: Dictionary = s["barang"]
+	var jurnal: Array = s["jurnal"]
+	var bukti: Dictionary = s["bukti"]
+	var pompa: int = NV2Simpan.TAHAP_POMPA.find(str(s["tahap_pompa"]))
+	match titik:
+		"A02_POS": return bool(s["pos"])
+		"A02_BALAS": return str(s["ketukan"]) == "balas"
+		"A02_SURAT": return "P01" in jurnal
+		"B05_SURAT": return "P03" in jurnal
+		"A03_KEMBALI": return bool(s["ditandai"]) or not bool(s["insiden"]) or bool(s["simpang_ditinggalkan"])
+		"A04_KONTROL": return bool(s["ditandai"])
+		"A04_PERBAN", "B05_PERBAN": return titik in (s["diambil"] as Array)
+		"B01_MODUL": return str(b["modul"]) != "B01_rak"
+		"B01_RODA": return str(b["roda"]) != "B01_rak"
+		"B01_LABEL": return "J05" in jurnal and "P02" in jurnal
+		"B02_SOKET": return str(b["modul"]) == "B02_soket"
+		"B02_PANEL": return bool(s["daya_dialirkan"])
+		"B03_PULAU": return bool(s["lab_dilalui"])
+		"B03_MOTOR": return bool(bukti["J06"])
+		"B03_TANGKI": return bool(bukti["J07"])
+		"B03_KACA": return bool(bukti["J08"])
+		"B03_TRANSDUSER": return bool(s["jatah_b03"]) or str(s["daya_bantuan"]) != "k2"
+		"B04_KARTU": return bool(s["kartu_verif"])
+		"B04_JAM", "B04_EKSPOR": return bool(s["ekspor"])
+		"B04_SEBAB": return bool(s["rekon"])
+		"B04_KOPER": return str(b["koper"]) != "B04_dudukan"
+		"B05_AKTUATOR": return str(b["aktuator"]) != "B05_dudukan"
+		"C01_POROS": return str(b["roda"]) == "C01_poros"
+		"C01_ALIRAN": return str(b["roda"]) != "C01_poros" or pompa >= 3
+		"C01_MOTOR": return pompa >= 3
+		"C01_LEPAS": return pompa >= 5
+		"C02_SEGEL": return str(s["segel_c02"]) == "terbuka"
+		"C02_KAMERA": return bool(s["kamera"])
+		"C03_AKTUATOR": return str(b["aktuator"]) == "C03_soket"
+		"C03_REL": return str(s["rel"]) == "maju"
+		"C03_KAIT": return str(s["kait"]) == "bebas"
+		"C03_PALKA": return bool(s["di_kabin"])
+		"C04_KELUAR", "C04_LUNCUR", "C04_DARURAT": return not bool(s["di_kabin"])
+		"C04_RAK", "C04_KUNCI": return str(s["rak"]) == "terkunci"
+	return false
 
 
 func _buat_turunan(akar: Node) -> void:

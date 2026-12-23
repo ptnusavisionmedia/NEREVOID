@@ -348,6 +348,14 @@ func _build_pause() -> void:
 	c1.add_theme_font_size_override("font_size", 20)
 	c1.toggled.connect(func(v: bool) -> void: Game.opt_noise_indicator = v)
 	_pause_opts.add_child(c1)
+	var c0 := CheckButton.new()
+	c0.text = "Tanda pada benda yang bisa dipakai"
+	c0.button_pressed = Game.opt_tanda
+	c0.add_theme_font_size_override("font_size", 20)
+	c0.toggled.connect(func(v: bool) -> void:
+		Game.opt_tanda = v
+		Game.save_settings())
+	_pause_opts.add_child(c0)
 	var c2 := CheckButton.new()
 	c2.text = "Hitung mundur peluncuran lebih lambat"
 	c2.button_pressed = Game.opt_slow_timer

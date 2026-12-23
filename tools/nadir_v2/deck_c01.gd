@@ -183,11 +183,10 @@ static func _poros(n: Node3D) -> void:
 	Kit.box(n, "PlatPoros", p + Vector3(0, 0.03, 0), Vector3(1.8, 0.06, 1.7), md, false)
 	Kit.box(n, "PlatPorosBingkai", p + Vector3(0, 0.07, 0), Vector3(1.9, 0.02, 1.8), Kit.mat("hazard"))
 	# badan katup: silinder rebah sepanjang X, tiga cabang
-	Kit.cyl(n, "BadanKatup", p + Vector3(0, 0.75, 0), 0.24, 1.3, Kit.mat("wall_c"), true, Vector3(0, 0, 90), 18)
-	Kit.cyl(n, "FlangeKatupB", p + Vector3(-0.66, 0.75, 0), 0.32, 0.08, md, false, Vector3(0, 0, 90), 18)
-	Kit.cyl(n, "FlangeKatupT", p + Vector3(0.66, 0.75, 0), 0.32, 0.08, md, false, Vector3(0, 0, 90), 18)
-	Kit.cyl(n, "Rumah", p + Vector3(0, 0.98, 0), 0.2, 0.5, Kit.mat("wall_c"), false, Vector3.ZERO, 16)
-	Kit.cyl(n, "Haste", p + Vector3(0, 1.0, 0), 0.032, 0.1, Kit.mat("metal"), false, Vector3.ZERO, 8)
+	Kit.item(n, "badan_katup", "utuh", p)
+	var kol := Kit.cyl(n, "BadanKatup", p + Vector3(0, 0.75, 0), 0.24, 1.3, Kit.mat("wall_c"), true, Vector3(0, 0, 90), 18)
+	kol.get_parent().remove_child(kol)      # hanya kolisinya yang dipakai
+	kol.free()
 	# cabang: KE BAK (lurus ke timur lalu masuk lantai), BALIK KE LORONG (cabang ke selatan lalu masuk lantai)
 	Kit.pipe(n, "CabangBak", p + Vector3(0.7, 0.75, 0), p + Vector3(1.5, 0.75, 0), 0.17, Kit.mat("pipe_p03"), false, false)
 	Kit.cyl(n, "FlangeCabangBak", p + Vector3(1.55, 0.75, 0), 0.26, 0.08, md, false, Vector3(0, 0, 90), 14)
@@ -196,10 +195,9 @@ static func _poros(n: Node3D) -> void:
 	Kit.cyl(n, "LuvaLantaiBak", p + Vector3(1.8, 0.07, 0), 0.34, 0.14, md, false, Vector3.ZERO, 14)
 	Kit.cyl(n, "LuvaLantaiLorong", p + Vector3(0, 0.07, 1.15), 0.34, 0.14, md, false, Vector3.ZERO, 14)
 	# papan arah pada badan katup (menghadap utara, ke pemain)
-	Kit.box(n, "PapanAliran", p + Vector3(0, 0.62, -0.255), Vector3(0.64, 0.5, 0.02), Kit.mat("black"))
 	# pemain menghadap selatan: timur (bak) berada di kiri layar
-	Nb.label_fit(n, "◂ KE BAK", p + Vector3(0.0, 0.6, -0.27), 180, 0.4, Color(0.5, 1.0, 0.85), 44)
-	Nb.label_fit(n, "▼ BALIK KE LORONG", p + Vector3(0.0, 0.46, -0.27), 180, 0.56, Color(0.9, 0.9, 0.95), 40)
+	Nb.label_fit(n, "◂ KE BAK", p + Vector3(0.0, 0.645, -0.27), 180, 0.4, Color(0.5, 1.0, 0.85), 44)
+	Nb.label_fit(n, "▼ BALIK KE LORONG", p + Vector3(0.0, 0.54, -0.27), 180, 0.56, Color(0.9, 0.9, 0.95), 40)
 	# marka lantai arah aliran
 	Rm.floor_strip(n, p + Vector3(0.2, 0, -1.1), p + Vector3(5.2, 0, -0.5), 0.1, "yellow")
 	Rm.floor_strip(n, Vector3(-14.6, Y, 15.9), p + Vector3(1.8, 0, 0.5), 0.1, "stripe_c")
@@ -380,12 +378,12 @@ static func _mech_roda(n: Node3D) -> void:
 			Kit.box(s, "PanahAliran", POROS + Vector3(0.0, 0.77, -0.269), Vector3(0.34, 0.06, 0.008), Kit.mat("lamp_cyan"))
 			Kit.box(s, "PanahKepala", POROS + Vector3(0.19, 0.77, -0.269), Vector3(0.085, 0.085, 0.008), Kit.mat("lamp_cyan"), false, Vector3(0, 0, 45))
 		else:
-			Kit.box(s, "PanahAliran", POROS + Vector3(0.0, 0.77, -0.269), Vector3(0.06, 0.16, 0.008), Kit.mat("lamp_cyan"))
-			Kit.box(s, "PanahKepala", POROS + Vector3(0.0, 0.69, -0.269), Vector3(0.085, 0.085, 0.008), Kit.mat("lamp_cyan"), false, Vector3(0, 0, 45))
+			Kit.box(s, "PanahAliran", POROS + Vector3(0.0, 0.81, -0.269), Vector3(0.05, 0.09, 0.008), Kit.mat("lamp_cyan"))
+			Kit.box(s, "PanahKepala", POROS + Vector3(0.0, 0.752, -0.269), Vector3(0.075, 0.075, 0.008), Kit.mat("lamp_cyan"), false, Vector3(0, 0, 45))
 		var sgn := 1.0 if st == "bak" else -1.0
 		# pita pada kaca pengamat (kaca di badan katup): bergerak ke bak atau kembali ke lorong
-		Kit.box(s, "KacaPengamat", POROS + Vector3(0.0, 0.45, -0.25), Vector3(0.4, 0.1, 0.012), Kit.mat("glass"))
-		Kit.box(s, "PitaAliran", POROS + Vector3(sgn * 0.08, 0.45, -0.256), Vector3(0.18, 0.04, 0.008), Kit.mat("liquid"))
+		Kit.box(s, "KacaPengamat", POROS + Vector3(0.0, 0.43, -0.284), Vector3(0.42, 0.08, 0.008), Kit.mat("glass"))
+		Kit.box(s, "PitaAliran", POROS + Vector3(sgn * 0.08, 0.43, -0.2755), Vector3(0.18, 0.04, 0.005), Kit.mat("liquid"))
 		Nm.end_state()
 	Nm.finish(m)
 

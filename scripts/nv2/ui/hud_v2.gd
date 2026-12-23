@@ -38,7 +38,7 @@ var touch: Node
 
 var opsi: Dictionary = {
 	"takarir": true, "kilat_kurang": false, "teks": 1.0, "volume": 1.0, "sens": 1.0,
-	"touch_skala": 1.0, "touch_sens": 1.0, "getar": true, "paksa_sentuh": false,
+	"touch_skala": 1.0, "touch_sens": 1.0, "getar": true, "paksa_sentuh": false, "tanda": true,
 }
 var slot_aktif: int = 0
 var bantuan_tingkat: int = 0
@@ -1476,6 +1476,9 @@ func buka_pengaturan() -> void:
 	_reg.append([ob, 1.0])
 	_centang(body, "Takarir untuk bunyi", bool(opsi.takarir), func(v: bool) -> void:
 		opsi.takarir = v
+		_terapkan_dan_simpan())
+	_centang(body, "Tanda pada benda yang bisa dipakai", bool(opsi.tanda), func(v: bool) -> void:
+		opsi.tanda = v
 		_terapkan_dan_simpan())
 	_centang(body, "Kurangi kilatan dan guncangan", bool(opsi.kilat_kurang), func(v: bool) -> void:
 		opsi.kilat_kurang = v

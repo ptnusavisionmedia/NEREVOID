@@ -562,7 +562,7 @@ static func _a03() -> void:
 static func _a03r_k2() -> void:
 	var n := Rm.enter("A03r")
 	# tombol uji (-18.1, 18.75): menghadap selatan; berdiri di (-18.1, 20.1) menghadap utara
-	_wall_btn(n, "TombolTesDinding", Vector3(-18.1, 1.15, 18.6), 0.0, "led_a")
+	Kit.item(Kit.node3d(n, "TombolTesDinding", Vector3(-18.1, 1.15, 18.6)), "penguji_dinding")
 	var lb := Kit.label(n, "TES DINDING DOK", Vector3(-18.1, 1.72, 18.62), 0, 0.0034, Color(1.0, 0.75, 0.3), 48)
 	lb.name = "Label_TesDinding"
 	# bilik pemukul: kisi di X -27.8, partisi pada Z 19.85 memisahkan relung Perayap (Z 18.6..19.85)

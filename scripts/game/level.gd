@@ -3,6 +3,7 @@ extends Node3D
 ## Pengendali level Stasiun Nadir: menempatkan objek interaktif di marker peta, memunculkan makhluk,
 ## menjalankan alur misi lima tahap, checkpoint, navigasi per kondisi, ambient audio, dan ending.
 
+const TandaRef = preload("res://scripts/game/tanda_interaksi.gd")
 const NAV_PATH := "res://data/nav/nadir_nav_%d.res"
 const LAUNCH_SECONDS := 60.0
 const PUMP_SECONDS := 38.0
@@ -30,6 +31,7 @@ var _launching := false
 var _tank_gate_t := -1.0
 var _mission_loops: Array[Node] = []
 var _ready_done := false
+var tanda: Node3D
 
 
 func _ready() -> void:
@@ -51,6 +53,7 @@ func _ready() -> void:
 	hud = Hud.new()
 	add_child(hud)
 	hud.bind_player(player)
+	_buat_tanda()
 	var touch := TouchControls.new()
 	add_child(touch)
 	touch.setup(player, hud)
@@ -267,6 +270,29 @@ func _pickup(pid: String, pos: Vector3, kind: String, text: String, on_take: Cal
 		Sfx.play_ui("ambil")
 		on_take.call())
 	return it
+
+
+## tanda di atas benda yang bisa dipakai
+func _buat_tanda() -> void:
+	tanda = TandaRef.new()
+	tanda.name = "Tanda"
+	tanda.sumber = _sumber_tanda
+	tanda.aktif = func() -> bool: return Game.opt_tanda and Game.started and player.alive and not Game.input_locked
+	tanda.teks_tombol = func() -> String: return "" if Game.touch_mode else "E"
+	add_child(tanda)
+
+
+func _sumber_tanda() -> Array:
+	var a: Array = []
+	for n in get_tree().get_nodes_in_group("interactable"):
+		var it := n as Interactable
+		if it == null or not it.enabled or it.is_queued_for_deletion() or not is_ancestor_of(it):
+			continue
+		var kotak: Vector3 = ((it.get_child(0) as CollisionShape3D).shape as BoxShape3D).size
+		a.append({"id": it.get_instance_id(), "pos": it.global_position + Vector3(0, minf(kotak.y * 0.25, 0.3), 0),
+			"fokus": player.focus == it, "terkunci": it.reason() != "",
+			"toleransi": minf(maxf(kotak.x, kotak.z) * 0.5 + 0.2, 1.2), "abaikan": [player.get_rid(), it.get_rid()]})
+	return a
 
 
 func _show_note(title: String, body: String) -> void:

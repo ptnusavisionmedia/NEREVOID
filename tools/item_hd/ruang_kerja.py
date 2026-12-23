@@ -7,7 +7,7 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import alat, hp
-import i_a, i_b, i_c
+import i_a, i_b, i_c, i_d
 from ekspor_item import KHUSUS
 
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -82,7 +82,7 @@ def batas(obs):
 
 
 def wilayah_utama(w):
-    for k in ("A01", "A02", "A03", "A04", "B01", "B02", "B03", "B04", "B05", "C01", "C03", "C04"):
+    for k in ("A01", "A02", "A03", "A04", "B01", "B02", "B03", "B04", "B05", "C01", "C02", "C03", "C04"):
         if w.startswith(k):
             return k
     return "Lempar & lain"

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/denah_umpan_a.jpg" id="1_fhf5w"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/denah_umpan_o.jpg" id="2_xo5ex"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/denah_umpan_n.jpg" id="3_8iem5"]
+
+[resource]
+resource_name = "i_denah_umpan"
+albedo_texture = ExtResource("1_fhf5w")
+metallic = 1.0
+metallic_texture = ExtResource("2_xo5ex")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_xo5ex")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_8iem5")
+texture_filter = 5

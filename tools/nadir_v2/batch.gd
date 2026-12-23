@@ -301,7 +301,8 @@ static func _index_solids(solids: Array) -> Dictionary:
 
 
 ## true bila titik c (pusat segitiga) menempel (<= 3 mm) pada salah satu muka kotak padat dan normal luar n menghadap ke dalam kotak
-static func _tersembunyi(c: Vector3, n: Vector3, solids: Array, idx: Dictionary) -> bool:
+## DAN ketiga titik sudutnya juga di dalam muka itu (bila hanya sebagian tertutup, sisanya terlihat dan membuat dinding bolong)
+static func _tersembunyi(c: Vector3, n: Vector3, solids: Array, idx: Dictionary, sudut: Array) -> bool:
 	var k := Vector3i(floori(c.x / IDX_CELL), floori(c.y / IDX_CELL), floori(c.z / IDX_CELL))
 	var lst: Array = idx.get(k, [])
 	for i in lst:
@@ -321,6 +322,13 @@ static func _tersembunyi(c: Vector3, n: Vector3, solids: Array, idx: Dictionary)
 			for o in 3:
 				if o != a and absf(la[o]) > ha[o] + 0.001:
 					ok = false
+			if not ok:
+				continue
+			for v in sudut:
+				var lv: Vector3 = b.transposed() * ((v as Vector3) - (s.c as Vector3))
+				for o in 3:
+					if o != a and absf(lv[o]) > ha[o] + 0.003:
+						ok = false
 			if not ok:
 				continue
 			var m: Vector3 = (ax[a] as Vector3) * (1.0 if la[a] > 0.0 else -1.0)
@@ -345,7 +353,7 @@ static func _strip_hidden(am: ArrayMesh, solids: Array, idx: Dictionary) -> Arra
 		var i2 := ix[t * 3 + 2]
 		var c := (vs[i0] + vs[i1] + vs[i2]) / 3.0
 		var n := (ns[i0] + ns[i1] + ns[i2]).normalized()
-		if _tersembunyi(c, n, solids, idx):
+		if _tersembunyi(c, n, solids, idx, [vs[i0], vs[i1], vs[i2]]):
 			drop += 1
 		else:
 			keep.append(i0)

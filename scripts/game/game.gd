@@ -38,6 +38,7 @@ var input_locked := false
 
 # opsi
 var opt_noise_indicator := false
+var opt_tanda := true          # tanda di atas benda yang bisa dipakai
 var opt_slow_timer := false
 var opt_damage_scale := 1.0      # mudah 0,6 / normal 1,0 / sulit 1,4
 
@@ -99,6 +100,7 @@ func load_settings() -> void:
 	if cf.load(SETTINGS_PATH) != OK:
 		return
 	opt_noise_indicator = bool(cf.get_value("game", "indikator_bunyi", false))
+	opt_tanda = bool(cf.get_value("game", "tanda_benda", true))
 	opt_slow_timer = bool(cf.get_value("game", "hitung_mundur_lambat", false))
 	opt_damage_scale = clampf(float(cf.get_value("game", "kerusakan", 1.0)), 0.4, 2.0)
 	touch_scale = clampf(float(cf.get_value("sentuh", "ukuran", 1.0)), 0.8, 1.4)
@@ -110,6 +112,7 @@ func load_settings() -> void:
 func save_settings() -> void:
 	var cf := ConfigFile.new()
 	cf.set_value("game", "indikator_bunyi", opt_noise_indicator)
+	cf.set_value("game", "tanda_benda", opt_tanda)
 	cf.set_value("game", "hitung_mundur_lambat", opt_slow_timer)
 	cf.set_value("game", "kerusakan", opt_damage_scale)
 	cf.set_value("sentuh", "ukuran", touch_scale)

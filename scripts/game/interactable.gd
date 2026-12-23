@@ -20,6 +20,7 @@ var enabled := true:
 
 
 func _init() -> void:
+	add_to_group("interactable")
 	collision_layer = 2
 	collision_mask = 0
 

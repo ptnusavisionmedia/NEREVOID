@@ -312,7 +312,7 @@ def papan_p03(m):
     # papan jepit dinding untuk lembar P03 (teks lembar tetap dari Godot); muka +Z, asal di pusat
     m.kotak("baja:tua", (0, 0, -0.012), (0.98, 0.46, 0.016), 0.004)
     for x in (-0.32, 0.32):
-        m.kotak("baja:krom", (x, 0.222, 0.004), (0.07, 0.04, 0.024), 0.005)
+        m.kotak("baja:krom", (x, 0.206, 0.004), (0.07, 0.05, 0.028), 0.005)
     for x in (-0.465, 0.465):
         for y in (-0.2, 0.2):
             m.baut("baja", (x, y, -0.004), 0.013)

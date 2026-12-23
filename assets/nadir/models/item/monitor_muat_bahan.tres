@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/monitor_muat_a.jpg" id="1_3856p"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/monitor_muat_o.jpg" id="2_mn6gd"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/monitor_muat_n.jpg" id="3_1xoyy"]
+
+[resource]
+resource_name = "i_monitor_muat"
+albedo_texture = ExtResource("1_3856p")
+metallic = 1.0
+metallic_texture = ExtResource("2_mn6gd")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_mn6gd")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_1xoyy")
+texture_filter = 5

@@ -17,7 +17,7 @@ export -f satu
   for t in core ui dunia threat; do echo "test_$t|nv2/test_$t|"; done
   for t in pecah A B C D lab simpan kendali mode opsi sentuh; do echo "play_$t|nv2/playtest_v2|$t"; done
   for t in audit_a audit_b audit_c audit_penanda uji_nav_pintu uji_nav_jarak route_a route_b route_c route_all; do echo "$t|nadir_v2/$t|"; done
-  echo "smoke|nv2/smoke_v2|"
+  echo "smoke|nv2/smoke_v2|"; echo "tanda|nv2/test_tanda|"; echo "v1_tanda|nv2/test_tanda|v1"
   echo "v1_smoke|gameplay/smoke|"; echo "v1_play|gameplay/playtest|"; echo "v1_touch|gameplay/touchtest|"; echo "v1_route|nadir/route_test|"
 } | xargs -P "${2:-5}" -d '\n' -I{} bash -c 'satu "$@"' _ {}
 echo "TOTAL $(ls "$LOG"/*.hasil | wc -l) uji, bermasalah: $(grep -LE 'kode=0 galat=0' "$LOG"/*.hasil | wc -l)"

@@ -91,14 +91,11 @@ static func _c02() -> void:
 	Kit.sign_plate(n, "HANGGAR ▸", Vector3(10.5, Y + 2.3, 9.54), 0, 1.2, 0.26, Color(0.6, 1.0, 0.9), "black", 0.003)
 	# kamera muat (J15) pada dinding utara dekat ujung timur: layar REKAMAN, denah di dinding selatan
 	var cam := Kit.node3d(n, "KameraMuat", Vector3(11.2, Y + 1.5, 9.5))
-	Kit.box(cam, "RumahLayar", Vector3(0, 0, 0.04), Vector3(1.2, 0.8, 0.08), Kit.mat("black"))
+	Kit.item(cam, "monitor_muat")
 	Kit.box(cam, "Layar", Vector3(0, 0, 0.085), Vector3(1.08, 0.68, 0.01), Kit.mat("nv2_layar"))
 	Nb.label_fit(cam, "KAMERA MUAT • REKAMAN", Vector3(0, 0.25, 0.095), 0, 1.0, Color(1.0, 0.85, 0.35), 44)
-	Kit.box(cam, "KepalaKamera", Vector3(0.0, 0.62, 0.15), Vector3(0.2, 0.16, 0.26), Kit.mat("metal_dark"))
-	Kit.box(cam, "LensaKamera", Vector3(0.0, 0.62, 0.285), Vector3(0.1, 0.1, 0.02), Kit.mat("lamp_red"))
-	Kit.cyl(cam, "TiangKamera", Vector3(0.0, 0.84, 0.08), 0.025, 0.4, Kit.mat("metal"), false, Vector3.ZERO, 8)
 	var den := Kit.node3d(n, "DenahMuat", Vector3(11.4, Y + 1.5, 12.5), Vector3(0, 180, 0))
-	Kit.box(den, "Rumah", Vector3(0, 0, 0.04), Vector3(1.4, 0.9, 0.08), Kit.mat("black"))
+	Kit.item(den, "denah_muat")
 	Kit.box(den, "Layar", Vector3(0, 0, 0.085), Vector3(1.28, 0.78, 0.01), Kit.mat("nv2_layar"))
 	Nb.label_fit(den, "DENAH HANGGAR\nBD: PALKA • T: PANEL • S: PETI 2", Vector3(0, 0.27, 0.095), 0, 1.2, Color(0.85, 1.0, 0.9), 40)
 	Kit.box(den, "IkonPalka", Vector3(-0.45, -0.18, 0.095), Vector3(0.1, 0.1, 0.01), Kit.mat("lamp_warm"))
@@ -130,6 +127,13 @@ static func _mech_air(n: Node3D) -> void:
 	Nm.finish(m)
 
 
+## kolisi yang persis sama dengan balok lama, tanpa mesh-nya (tampilan dari model Blender)
+static func _kolisi(n: Node, nm: String, pos: Vector3, size: Vector3, mt: Material) -> void:
+	var b := Kit.box(n, nm, pos, size, mt, true)
+	b.get_parent().remove_child(b)
+	b.free()
+
+
 ## sekat segel C02: dua daun (barat di dinding C01, timur di dinding C03) dengan kaca pengamat
 static func _mech_segel(n: Node3D) -> void:
 	var m := Nm.mech(n, "SEGEL_C02", "pintu", "C02", ["tertutup", "terbuka"], "tertutup",
@@ -142,15 +146,17 @@ static func _mech_segel(n: Node3D) -> void:
 			var x: float = -3.45 if k == 0 else 13.45
 			var dz: float = -2.2 if open else 0.0       # menggeser ke utara, masuk ke massa dinding
 			var zc := 11.0 + dz
-			# bingkai daun: empat balok mengelilingi jendela 1,0 x 1,4 (barat) / 1,2 x 1,0 (timur)
+			# daun: model Blender; kolisi empat balok mengelilingi jendela 1,0 x 1,4 (barat) / 1,2 x 1,0 (timur)
 			var ww: float = 1.0 if k == 0 else 1.2
 			var hh: float = 1.4 if k == 0 else 1.0
 			var y0w: float = Y + 0.55 if k == 0 else Y + 1.0
 			var solid := not open
-			Kit.box(s, "DaunBawah", Vector3(x, (Y + y0w) / 2.0, zc), Vector3(0.22, y0w - Y, 2.04), md, solid)
-			Kit.box(s, "DaunAtas", Vector3(x, (y0w + hh + Y + 2.6) / 2.0, zc), Vector3(0.22, Y + 2.6 - (y0w + hh), 2.04), md, solid)
-			Kit.box(s, "DaunKiri", Vector3(x, y0w + hh / 2.0, zc - (ww + 1.0) / 2.0 - 0.02), Vector3(0.22, hh, 1.0 - ww / 2.0 + 0.04), md, solid)
-			Kit.box(s, "DaunKanan", Vector3(x, y0w + hh / 2.0, zc + (ww + 1.0) / 2.0 + 0.02), Vector3(0.22, hh, 1.0 - ww / 2.0 + 0.04), md, solid)
+			Kit.item(s, "segel_barat" if k == 0 else "segel_timur", "utuh", Vector3(x, Y, zc), Vector3(0, -90 if k == 0 else 90, 0))
+			if solid:
+				_kolisi(s, "DaunBawah", Vector3(x, (Y + y0w) / 2.0, zc), Vector3(0.22, y0w - Y, 2.04), md)
+				_kolisi(s, "DaunAtas", Vector3(x, (y0w + hh + Y + 2.6) / 2.0, zc), Vector3(0.22, Y + 2.6 - (y0w + hh), 2.04), md)
+				_kolisi(s, "DaunKiri", Vector3(x, y0w + hh / 2.0, zc - (ww + 1.0) / 2.0 - 0.02), Vector3(0.22, hh, 1.0 - ww / 2.0 + 0.04), md)
+				_kolisi(s, "DaunKanan", Vector3(x, y0w + hh / 2.0, zc + (ww + 1.0) / 2.0 + 0.02), Vector3(0.22, hh, 1.0 - ww / 2.0 + 0.04), md)
 			Kit.box(s, "KacaDaun", Vector3(x, y0w + hh / 2.0, zc), Vector3(0.04, hh, ww), Kit.mat("glass"), solid)
 			if k == 0:
 				# garis putih timbul pada sisi bingkai jendela (menghadap C01); satu garis, di tinggi Y -12,75

@@ -2,6 +2,8 @@
 extends SceneTree
 
 const DIR := "res://assets/nadir/models/item/"
+# Daun pintu besar digambar lebih dulu supaya ruangan di baliknya tidak ikut dihitung (palka C04: 5,0 -> 2,3 ms).
+const DULUAN := ["palka", "daun_sekat", "daun_lab", "segel_barat", "segel_timur", "pintu_balik", "pintu_brankas", "gerbang_uap"]
 const TEX := "res://assets/nadir/textures/item/"
 
 
@@ -24,6 +26,8 @@ func _init() -> void:
 		m.normal_enabled = true
 		m.normal_texture = load(TEX + nama + "_n.jpg")
 		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		if nama in DULUAN:
+			m.render_priority = -100
 		ResourceSaver.save(m, DIR + nama + "_bahan.tres")
 		n += 1
 	print("BAHAN ITEM ", n)

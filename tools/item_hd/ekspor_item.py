@@ -8,7 +8,7 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import alat, hp
-import i_a, i_b, i_c
+import i_a, i_b, i_c, i_d
 from renggang import renggangkan
 
 KHUSUS = {"led_g": "led_g", "led_r": "led_r", "led_a": "led_a", "lampu_putih": "lamp_w", "lampu_hangat": "lamp_warm",
