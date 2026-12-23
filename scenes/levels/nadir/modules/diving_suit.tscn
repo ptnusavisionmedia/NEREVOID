@@ -196,69 +196,69 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_332tx")
 
-[node name="diving_suit" type="Node3D" unique_id=1019386335]
+[node name="diving_suit" type="Node3D" unique_id=1956831912]
 
-[node name="diving_suit__bake" type="MeshInstance3D" parent="." unique_id=281816501]
+[node name="diving_suit__bake" type="MeshInstance3D" parent="." unique_id=281889287]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_8xiuo")
 metadata/gabung = true
 
-[node name="diving_suit__bake2" type="MeshInstance3D" parent="." unique_id=1124038983]
+[node name="diving_suit__bake2" type="MeshInstance3D" parent="." unique_id=1743189667]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_50tpq")
 metadata/gabung = true
 
-[node name="diving_suit__bake3" type="MeshInstance3D" parent="." unique_id=1117357951]
+[node name="diving_suit__bake3" type="MeshInstance3D" parent="." unique_id=1613761172]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_npgha")
 metadata/gabung = true
 
-[node name="diving_suit__bake4" type="MeshInstance3D" parent="." unique_id=2003573457]
+[node name="diving_suit__bake4" type="MeshInstance3D" parent="." unique_id=1931319731]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_xskn3")
 metadata/gabung = true
 
-[node name="diving_suit__bake5" type="MeshInstance3D" parent="." unique_id=1531422489]
+[node name="diving_suit__bake5" type="MeshInstance3D" parent="." unique_id=265030192]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_da1ig")
 metadata/gabung = true
 
-[node name="diving_suit__bake6" type="MeshInstance3D" parent="." unique_id=1231985403]
+[node name="diving_suit__bake6" type="MeshInstance3D" parent="." unique_id=178337407]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_boe3e")
 metadata/gabung = true
 
-[node name="diving_suit__bake7" type="MeshInstance3D" parent="." unique_id=1649832667]
+[node name="diving_suit__bake7" type="MeshInstance3D" parent="." unique_id=200211391]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_ipu7v")
 metadata/gabung = true
 
-[node name="diving_suit__bake8" type="MeshInstance3D" parent="." unique_id=1504727630]
+[node name="diving_suit__bake8" type="MeshInstance3D" parent="." unique_id=1525398538]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_mea6k")
 metadata/gabung = true
 
-[node name="diving_suit__bake9" type="MeshInstance3D" parent="." unique_id=1205465412]
+[node name="diving_suit__bake9" type="MeshInstance3D" parent="." unique_id=2010477299]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_bvvpp")
 metadata/gabung = true
 
-[node name="diving_suit__bake10" type="MeshInstance3D" parent="." unique_id=1582459792]
+[node name="diving_suit__bake10" type="MeshInstance3D" parent="." unique_id=1978664012]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_7iiqr")
 metadata/gabung = true
 
-[node name="diving_suit__bake11" type="MeshInstance3D" parent="." unique_id=1741119048]
+[node name="diving_suit__bake11" type="MeshInstance3D" parent="." unique_id=1025815254]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_87whl")
 metadata/gabung = true
 
-[node name="diving_suit__bake12" type="MeshInstance3D" parent="." unique_id=287875352]
+[node name="diving_suit__bake12" type="MeshInstance3D" parent="." unique_id=1510497808]
 material_override = ExtResource("1_tg7ly")
 mesh = SubResource("ArrayMesh_54qgh")
 metadata/gabung = true
 
-[node name="diving_suit__glass_dirty" type="MeshInstance3D" parent="." unique_id=775535239]
+[node name="diving_suit__glass_dirty" type="MeshInstance3D" parent="." unique_id=1300480655]
 material_override = ExtResource("2_yw2ab")
 mesh = SubResource("ArrayMesh_dbugb")
 metadata/gabung = true

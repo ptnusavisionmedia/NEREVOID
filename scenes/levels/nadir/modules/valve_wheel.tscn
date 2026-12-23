@@ -39,9 +39,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_h31xm")
 
-[node name="valve_wheel" type="Node3D" unique_id=1471756842]
+[node name="valve_wheel" type="Node3D" unique_id=536732656]
 
-[node name="valve_wheel__bake" type="MeshInstance3D" parent="." unique_id=1332980032]
+[node name="valve_wheel__bake" type="MeshInstance3D" parent="." unique_id=2036410562]
 material_override = ExtResource("1_dxy7j")
 mesh = SubResource("ArrayMesh_02cxn")
 metadata/gabung = true

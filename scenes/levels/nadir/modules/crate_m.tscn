@@ -42,15 +42,15 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_b8ow5")
 
-[node name="crate_m" type="Node3D" unique_id=189878975]
+[node name="crate_m" type="Node3D" unique_id=534484669]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=54302468]
+[node name="Col" type="StaticBody3D" parent="." unique_id=197348378]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1055800221]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=402228448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_3hgkt")
 
-[node name="crate_m__bake" type="MeshInstance3D" parent="." unique_id=646800761]
+[node name="crate_m__bake" type="MeshInstance3D" parent="." unique_id=924698794]
 material_override = ExtResource("1_6dq33")
 mesh = SubResource("ArrayMesh_q4w8i")
 metadata/gabung = true

@@ -43,15 +43,15 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_gpctv")
 
-[node name="bunk_stool" type="Node3D" unique_id=82713417]
+[node name="bunk_stool" type="Node3D" unique_id=2021090583]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=307447862]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1597387576]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=568026364]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=2122056310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("CylinderShape3D_fc66n")
 
-[node name="bunk_stool__bake" type="MeshInstance3D" parent="." unique_id=118716770]
+[node name="bunk_stool__bake" type="MeshInstance3D" parent="." unique_id=1796184675]
 material_override = ExtResource("1_lecil")
 mesh = SubResource("ArrayMesh_pmo3d")
 metadata/gabung = true

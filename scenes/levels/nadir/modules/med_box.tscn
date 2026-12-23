@@ -113,19 +113,19 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_c3ee6")
 
-[node name="med_box" type="Node3D" unique_id=734445727]
+[node name="med_box" type="Node3D" unique_id=513149702]
 
-[node name="med_box__bake" type="MeshInstance3D" parent="." unique_id=700405919]
+[node name="med_box__bake" type="MeshInstance3D" parent="." unique_id=1355714794]
 material_override = ExtResource("1_yk7jc")
 mesh = SubResource("ArrayMesh_m3t2s")
 metadata/gabung = true
 
-[node name="med_box__glass" type="MeshInstance3D" parent="." unique_id=1076317839]
+[node name="med_box__glass" type="MeshInstance3D" parent="." unique_id=1847413551]
 material_override = ExtResource("2_6jcuq")
 mesh = SubResource("ArrayMesh_6bus6")
 metadata/gabung = true
 
-[node name="med_box__glass_dirty" type="MeshInstance3D" parent="." unique_id=2052145306]
+[node name="med_box__glass_dirty" type="MeshInstance3D" parent="." unique_id=496115051]
 material_override = ExtResource("3_s5k5p")
 mesh = SubResource("ArrayMesh_31fb6")
 metadata/gabung = true

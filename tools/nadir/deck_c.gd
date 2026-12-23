@@ -107,11 +107,11 @@ static func _c01() -> void:
 		Dress.hang_lamp(n, "C01", x, 19.0, cy - 0.3, "cyan", 0)
 	Dress.hang_lamp(n, "C01", -24.6, 11.0, cy - 0.3, "cyan", 90)
 	Rm.lamp("C01", -14.6, 6.0, 0, "red")
-	# lampu kerja pada plinth pompa (menerangi lantai)
-	for a in [0.0, 90.0, 180.0, 270.0]:
+	# lampu kerja pada rumah keong pompa, di sela pipa hisap/tekan (0/90/270 derajat ditempati pipa)
+	for a in [45.0, 135.0, 225.0, 315.0]:
 		var rad := deg_to_rad(a)
-		var off := Vector3(sin(rad), 0, cos(rad)) * 2.75
-		Rm.cage("C01", pc + off + Vector3(0, 1.4, 0), a)
+		var off := Vector3(sin(rad), 0, cos(rad)) * 1.82
+		Rm.cage("C01", pc + off + Vector3(0, 1.15, 0), a)
 	for p2 in [Vector3(-7.0, Y + 2.4, 16.0)]:
 		Rm.cage("C01", p2, 0)
 	# cahaya darurat merah pada badan pompa: bersumber dari lampu indikator (lubang kaca merah), tanpa fixture yang menempel di silinder

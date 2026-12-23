@@ -236,72 +236,72 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_oim3x")
 
-[node name="desk_guard" type="Node3D" unique_id=1220836570]
+[node name="desk_guard" type="Node3D" unique_id=1309926544]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1857574876]
+[node name="Col" type="StaticBody3D" parent="." unique_id=650322118]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1236827230]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=2028536453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
 shape = SubResource("BoxShape3D_tv0xf")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=1749327168]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=80380274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.37)
 shape = SubResource("BoxShape3D_fkwiy")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Col" unique_id=1911691624]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Col" unique_id=1521878330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0.46, 0)
 shape = SubResource("BoxShape3D_qgjj8")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Col" unique_id=1684510461]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Col" unique_id=529172509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.46, -0.02)
 shape = SubResource("BoxShape3D_gt42d")
 
-[node name="desk_guard__bake" type="MeshInstance3D" parent="." unique_id=373220135]
+[node name="desk_guard__bake" type="MeshInstance3D" parent="." unique_id=424274715]
 material_override = ExtResource("1_2qslo")
 mesh = SubResource("ArrayMesh_bq0gh")
 metadata/gabung = true
 
-[node name="desk_guard__bake2" type="MeshInstance3D" parent="." unique_id=1869068256]
+[node name="desk_guard__bake2" type="MeshInstance3D" parent="." unique_id=688120053]
 material_override = ExtResource("1_2qslo")
 mesh = SubResource("ArrayMesh_7gqd7")
 metadata/gabung = true
 
-[node name="desk_guard__bake3" type="MeshInstance3D" parent="." unique_id=210687934]
+[node name="desk_guard__bake3" type="MeshInstance3D" parent="." unique_id=1255480790]
 material_override = ExtResource("1_2qslo")
 mesh = SubResource("ArrayMesh_uyyyv")
 metadata/gabung = true
 
-[node name="desk_guard__bake4" type="MeshInstance3D" parent="." unique_id=1635967449]
+[node name="desk_guard__bake4" type="MeshInstance3D" parent="." unique_id=1856732521]
 material_override = ExtResource("1_2qslo")
 mesh = SubResource("ArrayMesh_py4s3")
 metadata/gabung = true
 
-[node name="desk_guard__bake5" type="MeshInstance3D" parent="." unique_id=1835924728]
+[node name="desk_guard__bake5" type="MeshInstance3D" parent="." unique_id=1955461705]
 material_override = ExtResource("1_2qslo")
 mesh = SubResource("ArrayMesh_ggsr4")
 metadata/gabung = true
 
-[node name="desk_guard__bake6" type="MeshInstance3D" parent="." unique_id=1264248034]
+[node name="desk_guard__bake6" type="MeshInstance3D" parent="." unique_id=661929748]
 material_override = ExtResource("1_2qslo")
 mesh = SubResource("ArrayMesh_grxx3")
 metadata/gabung = true
 
-[node name="desk_guard__lamp_warm" type="MeshInstance3D" parent="." unique_id=680254958]
+[node name="desk_guard__lamp_warm" type="MeshInstance3D" parent="." unique_id=470259739]
 material_override = ExtResource("2_eonbp")
 mesh = SubResource("ArrayMesh_d0l47")
 metadata/gabung = true
 
-[node name="desk_guard__led_g" type="MeshInstance3D" parent="." unique_id=9906982]
+[node name="desk_guard__led_g" type="MeshInstance3D" parent="." unique_id=311320060]
 material_override = ExtResource("3_3hmn6")
 mesh = SubResource("ArrayMesh_hjrw1")
 metadata/gabung = true
 
-[node name="desk_guard__led_r" type="MeshInstance3D" parent="." unique_id=412798014]
+[node name="desk_guard__led_r" type="MeshInstance3D" parent="." unique_id=471427471]
 material_override = ExtResource("4_gw71q")
 mesh = SubResource("ArrayMesh_66k7u")
 metadata/gabung = true
 
-[node name="desk_guard__screen_g" type="MeshInstance3D" parent="." unique_id=1217800252]
+[node name="desk_guard__screen_g" type="MeshInstance3D" parent="." unique_id=577830701]
 material_override = ExtResource("5_42ieq")
 mesh = SubResource("ArrayMesh_xf5uw")
 metadata/gabung = true

@@ -122,58 +122,58 @@ _surfaces = [{
 "vertex_data": PackedByteArray("XI9CPwAAoDL6kH4+XI9CPwAAoLKSKG2+XI9CvwAAoLKSKG2+AIAAAAyA/78AgAAADID/vwCAAAAMgP+/")
 }]
 
-[node name="locker_row" type="Node3D" unique_id=48230284]
+[node name="locker_row" type="Node3D" unique_id=1559549683]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=317572771]
+[node name="Col" type="StaticBody3D" parent="." unique_id=2049576301]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1940921314]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=425251842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 shape = SubResource("BoxShape3D_v20vg")
 
-[node name="PintuTerbuka" type="Node3D" parent="." unique_id=1858550054]
+[node name="PintuTerbuka" type="Node3D" parent="." unique_id=2021658427]
 transform = Transform3D(0.2756374, 0, -0.9612617, 0, 1, 0, 0.9612617, 0, 0.2756374, -0.23, 0.95, 0.27)
 
-[node name="locker_row__bake" type="MeshInstance3D" parent="." unique_id=105303038]
+[node name="locker_row__bake" type="MeshInstance3D" parent="." unique_id=29316200]
 material_override = ExtResource("1_bj4gp")
 mesh = SubResource("ArrayMesh_n0w63")
 metadata/gabung = true
 
-[node name="locker_row__bake2" type="MeshInstance3D" parent="." unique_id=290654831]
+[node name="locker_row__bake2" type="MeshInstance3D" parent="." unique_id=936169501]
 material_override = ExtResource("1_bj4gp")
 mesh = SubResource("ArrayMesh_4jca0")
 metadata/gabung = true
 
-[node name="locker_row__bake3" type="MeshInstance3D" parent="." unique_id=1477982550]
+[node name="locker_row__bake3" type="MeshInstance3D" parent="." unique_id=920902328]
 material_override = ExtResource("1_bj4gp")
 mesh = SubResource("ArrayMesh_42eus")
 metadata/gabung = true
 
-[node name="locker_row__bake4" type="MeshInstance3D" parent="." unique_id=307561334]
+[node name="locker_row__bake4" type="MeshInstance3D" parent="." unique_id=1340500721]
 material_override = ExtResource("1_bj4gp")
 mesh = SubResource("ArrayMesh_frupq")
 metadata/gabung = true
 
-[node name="locker_row__bake5" type="MeshInstance3D" parent="." unique_id=167535896]
+[node name="locker_row__bake5" type="MeshInstance3D" parent="." unique_id=349002188]
 material_override = ExtResource("1_bj4gp")
 mesh = SubResource("ArrayMesh_kdkef")
 metadata/gabung = true
 
-[node name="locker_row__bake6" type="MeshInstance3D" parent="." unique_id=190630673]
+[node name="locker_row__bake6" type="MeshInstance3D" parent="." unique_id=2050905319]
 material_override = ExtResource("1_bj4gp")
 mesh = SubResource("ArrayMesh_i0vw4")
 metadata/gabung = true
 
-[node name="locker_row__bake7" type="MeshInstance3D" parent="." unique_id=798898706]
+[node name="locker_row__bake7" type="MeshInstance3D" parent="." unique_id=2136856957]
 material_override = ExtResource("1_bj4gp")
 mesh = SubResource("ArrayMesh_518lq")
 metadata/gabung = true
 
-[node name="locker_row__bake8" type="MeshInstance3D" parent="." unique_id=324344997]
+[node name="locker_row__bake8" type="MeshInstance3D" parent="." unique_id=1600453605]
 material_override = ExtResource("1_bj4gp")
 mesh = SubResource("ArrayMesh_dogkx")
 metadata/gabung = true
 
-[node name="locker_row__bake9" type="MeshInstance3D" parent="." unique_id=246651597]
+[node name="locker_row__bake9" type="MeshInstance3D" parent="." unique_id=1707762266]
 material_override = ExtResource("1_bj4gp")
 mesh = SubResource("ArrayMesh_hiqic")
 metadata/gabung = true
