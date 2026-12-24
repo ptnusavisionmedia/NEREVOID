@@ -270,7 +270,7 @@ static func _rak_b01(n: Node3D) -> void:
 	Kit.box(n, "RakKotak", V(18.2, Y + 2.2, 19.3), V(0.6, 0.35, 0.4), Kit.mat("rust"))
 	Kit.box(n, "RakKotak", V(20.9, Y + 2.2, 19.3), V(0.5, 0.35, 0.4), Kit.mat("yellow"))
 	# papan label J05 di antara dudukan, menghadap utara
-	Kit.sign_plate(n, "J05  LABEL RAK\n▣ MODUL → B02     ◯ RODA → C01", V(19.45, Y + 1.5, 18.47), 0, 0.9, 0.5, Color(1.0, 0.85, 0.4), "black", 0.003)
+	Kit.sign_plate(n, "J05  LABEL RAK\n▣ MODUL → B02     ◯ RODA → C01", V(19.45, Y + 1.5, 18.4995), 180, 0.9, 0.5, Color(1.0, 0.85, 0.4), "black", 0.003)
 	# lembar P02 pada sisi rak, dapat diputar dari depan (engsel pada tiang timur)
 	var hg := Kit.node3d(n, "LembarP02", V(21.4, Y + 1.4, 18.5), V(0, 25, 0))
 	Kit.item(hg, "kartu_servis")

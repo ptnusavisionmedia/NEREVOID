@@ -174,8 +174,8 @@ static func _poros(n: Node3D) -> void:
 	var pp := Kit.node3d(n, "PanelPoros", PP_POS, Vector3(0, PP_YAW, 0))
 	Kit.add_box_shape(pp, Vector3(0, 0.6, 0), Vector3(0.7, 1.2, 0.42))
 	Kit.item(pp, "panel_poros")
-	Nb.label_fit(pp, "MOTOR", Vector3(-0.17, 0.66, -0.221), 180, 0.26, Color(1, 0.85, 0.3), 40)
-	Nb.label_fit(pp, "UJI ALIRAN", Vector3(0.17, 0.66, -0.221), 180, 0.3, Color(0.5, 1, 0.9), 40)
+	Nb.label_fit(pp, "MOTOR", Vector3(-0.17, 0.666, -0.221), 180, 0.26, Color(1, 0.85, 0.3), 40)
+	Nb.label_fit(pp, "UJI ALIRAN", Vector3(0.17, 0.666, -0.221), 180, 0.3, Color(0.5, 1, 0.9), 40)
 	Kit.sign_plate(pp, "PANEL POROS", Vector3(0, 1.42, -0.215), 180, 0.7, 0.2, Color(1.0, 0.82, 0.1), "black", 0.0028)
 	# lantai kisi inspeksi dipindah ke dinding barat Z 17 (M03 §2)
 	Kit.box(n, "KisiInspeksi", Vector3(-24.9, Y + 0.05, 17.0), Vector3(1.4, 0.1, 2.2), Kit.mat("grate"), true)
@@ -219,7 +219,7 @@ static func _lane(n: Node3D) -> void:
 	# ceruk aman (marka lantai)
 	for cx in [-18.7, GATE2_X, GATE3_X]:
 		Rm.floor_strip(n, Vector3(cx - 0.9, Y, 7.5), Vector3(cx + 0.9, Y, 7.5), 0.9, "stripe_c")
-		Kit.label(n, "AMAN", Vector3(cx, Y + 0.013, 7.5), 0, 0.007, Color(0.9, 1.0, 0.95), 64).rotation_degrees = Vector3(-90, 0, 0)
+		Kit.label(n, "AMAN", Vector3(cx, Y + 0.013, 7.5), 0, 0.007, Color(0.9, 1.0, 0.95), 64, "lantai").rotation_degrees = Vector3(-90, 0, 0)
 	# dudukan tuas (statik): tiang dengan engsel; lengan ada di keadaan
 	Kit.add_box_shape(n, TUAS + Vector3(-0.06, 0.55, 0), Vector3(0.3, 1.1, 0.5))
 	Kit.item(n, "dudukan_tuas", "utuh", TUAS + Vector3(-0.06, 0, 0))
@@ -402,8 +402,8 @@ static func _mech_pelepas_atas(n: Node3D) -> void:
 		# kaca peredam dan pipa bypass di sisi timur pedestal (terlihat dari catwalk utara)
 		Kit.item(s, "peredam", "utuh", g0 + Vector3(0.0, 1.09, 0.0))
 		Kit.item(s, "peredam", "kaca", g0 + Vector3(0.0, 1.09, 0.0), Vector3.ZERO, {"glass": "glass_dirty"} if ok else {})
-		Kit.box(s, "LampuBypass", g0 + Vector3(-0.259, 0.74, 0.0), Vector3(0.012, 0.05, 0.3), Kit.mat("led_g") if ok else Kit.mat("led_r"))
-		Nb.label_fit(s, "TEKANAN LEPAS" if ok else "BYPASS TERTUTUP", g0 + Vector3(-0.266, 0.815, 0.0), -90, 0.6, Color(0.6, 1, 0.7) if ok else Color(1, 0.5, 0.35), 40)
+		Kit.box(s, "LampuBypass", g0 + Vector3(-0.262, 0.70, 0.0), Vector3(0.012, 0.05, 0.3), Kit.mat("led_g") if ok else Kit.mat("led_r"))
+		Nb.label_fit(s, "TEKANAN LEPAS" if ok else "BYPASS TERTUTUP", g0 + Vector3(-0.270, 0.78, 0.0), -90, 0.5, Color(0.6, 1, 0.7) if ok else Color(1, 0.5, 0.35), 40)
 		Nm.end_state()
 	Nm.finish(m)
 
@@ -464,7 +464,7 @@ static func _mech_indikator(n: Node3D) -> void:
 		# panel poros (layar kecil)
 		Nb.label_fit(s, t.replace("\n", " "), pp_world(Vector3(0.0, 1.17, -0.26)), PP_YAW + 180.0, 0.46, c, 32)
 		# panel atas
-		Nb.label_fit(s, t.replace("\n", " "), PANEL_ATAS + Vector3(-0.264, 0.9, 0.0), -90, 0.8, c, 32)
+		Nb.label_fit(s, t.replace("\n", " "), PANEL_ATAS + Vector3(-0.270, 0.903, 0.0), -90, 0.62, c, 32)
 		Nm.end_state()
 	Nm.finish(m)
 

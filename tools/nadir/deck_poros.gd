@@ -44,11 +44,9 @@ static func _ab() -> void:
 	# pipa vertikal dan kabel sepanjang poros
 	Pipa.ruang(Kit, n, "v1", "AB")
 	# penanda dek
-	Kit.label(n, "DEK A", Vector3(26.02, 1.9, 14.5), 90, 0.012, Color(0.7, 0.88, 1.0), 64)
-	Kit.label(n, "▲  KONTROL", Vector3(26.02, 1.35, 14.5), 90, 0.005, Color(0.7, 0.88, 1.0), 64)
-	Kit.label(n, "DEK B", Vector3(26.02, -4.1, 14.5), 90, 0.012, Color(1.0, 0.75, 0.35), 64)
-	Kit.label(n, "▼  BENGKEL", Vector3(26.02, -4.65, 14.5), 90, 0.005, Color(1.0, 0.75, 0.35), 64)
-	Kit.label(n, "-3 m", Vector3(29.58, -2.2, 17.2), -90, 0.01, Color(0.85, 0.9, 0.95), 64)
+	Kit.sign_plate(n, "DEK A\n▲  KONTROL", Vector3(26.02, 1.75, 14.5), 90, 2.2, 1.15, Color(0.7, 0.88, 1.0), "black", 0.0, "dek")
+	Kit.sign_plate(n, "DEK B\n▼  BENGKEL", Vector3(26.02, -4.25, 14.5), 90, 2.2, 1.15, Color(1.0, 0.75, 0.35), "black", 0.0, "dek")
+	Kit.sign_plate(n, "-3 m", Vector3(29.58, -2.2, 17.2), -90, 0.9, 0.42, Color(0.85, 0.9, 0.95), "black", 0.0, "dek")
 	for y in [2.3, -0.4, -3.3, -5.4]:
 		Rm.cage("AB", Vector3(27.8, y, 10.05), 0)
 	Rm.cage("AB", Vector3(27.8, -2.4, 18.35), 180)
@@ -69,9 +67,8 @@ static func _bc() -> void:
 	Rm.hand_slope(n, Vector3(-27.7, -8.0, 8.2 + L), Vector3(-27.7, -10.0, 8.2))
 	# jalur P-03 turun mengikuti poros, menembus dinding timur menuju ruang pompa
 	Pipa.ruang(Kit, n, "v1", "BC")
-	Kit.label(n, "DEK B", Vector3(-29.78, -4.3, 12.6), 90, 0.012, Color(1.0, 0.75, 0.35), 64)
-	Kit.label(n, "▼  POMPA", Vector3(-29.78, -4.85, 12.6), 90, 0.005, Color(0.5, 1.0, 0.85), 64)
-	Kit.label(n, "DEK C  CATWALK", Vector3(-29.78, -8.8, 12.6), 90, 0.007, Color(0.5, 1.0, 0.85), 64)
+	Kit.sign_plate(n, "DEK B\n▼  POMPA", Vector3(-29.78, -4.45, 12.6), 90, 2.2, 1.15, Color(1.0, 0.75, 0.35), "black", 0.0, "dek")
+	Kit.sign_plate(n, "DEK C\nCATWALK", Vector3(-29.78, -8.6, 12.6), 90, 2.2, 1.15, Color(0.5, 1.0, 0.85), "black", 0.0, "dek")
 	Kit.sign_plate(n, "IKUTI PIPA P-03  ▼", Vector3(-27.0, -7.0, 14.38), 180, 1.7, 0.3, Color(1.0, 0.82, 0.1), "black", 0.0035)
 	Kit.sign_plate(n, "PERHATIAN: TINGGI AIR\nDI RUANG POMPA", Vector3(-26.24, -5.2, 10.2), -90, 1.4, 0.4, Color(1.0, 0.45, 0.3), "black", 0.003)
 	for y in [-3.4, -5.4, -7.4, -9.2]:

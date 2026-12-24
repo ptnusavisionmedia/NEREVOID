@@ -11,6 +11,8 @@ func frames(n: int) -> void:
 		await process_frame
 
 func shot(name: String) -> void:
+	if lv != null and paused and not name.contains("jeda"):      # jendela kehilangan fokus membuka jeda sendiri
+		lv.hud.set_pause(false)
 	await frames(6)
 	var img := root.get_viewport().get_texture().get_image()
 	img.save_png(out + "/" + name + ".png")

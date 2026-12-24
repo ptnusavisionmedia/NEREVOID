@@ -6,6 +6,7 @@ extends CanvasLayer
 ##   - Tombol hanya muncul bila relevan (interaksi, perban, pemancar, senter, kabin) agar layar tetap bersih.
 ## Seluruh tampilan digambar dalam satu Control; semua jari dilacak per indeks sentuhan (multi-touch aman).
 
+const Gaya = preload("res://scripts/ui/gaya_ui.gd")
 const STICK_RADIUS := 74.0
 const DEAD_ZONE := 0.14
 const SPRINT_ON := 0.93
@@ -364,107 +365,31 @@ func _draw_ui() -> void:
 	if not _active:
 		return
 	var a := _alpha
-	var font := ThemeDB.fallback_font
 	# joystick
 	var r := stick_radius()
 	if _in_cabin():
 		pass
 	elif _stick_idx >= 0:
-		_ui.draw_circle(_stick_origin, r, Color(0, 0, 0, 0.30 * a + 0.1))
-		_ui.draw_arc(_stick_origin, r, 0, TAU, 48, Color(1, 1, 1, 0.55 * a + 0.1), 2.5)
-		var knob := _stick_pos
-		var col := Color(1.0, 0.75, 0.3, 0.85) if _stick_sprint else Color(1, 1, 1, 0.55 * a + 0.2)
-		_ui.draw_circle(knob, r * 0.42, Color(col.r, col.g, col.b, 0.35))
-		_ui.draw_arc(knob, r * 0.42, 0, TAU, 32, col, 3.0)
+		Gaya.gelang(_ui, _stick_origin, r, "gelang_alas", 0.6 * a + 0.3)
+		Gaya.gelang(_ui, _stick_pos, r * 0.42, "gelang_utama" if _stick_sprint else "gelang", 0.5 * a + 0.45)
 	else:
 		var sr := safe_rect()
 		var ghost := Vector2(sr.position.x + 150.0 * Game.touch_scale, sr.end.y - 130.0 * Game.touch_scale)
-		_ui.draw_arc(ghost, r, 0, TAU, 48, Color(1, 1, 1, 0.14 * a + 0.04), 2.0)
-		_ui.draw_arc(ghost, r * 0.42, 0, TAU, 32, Color(1, 1, 1, 0.10 * a + 0.04), 2.0)
+		Gaya.gelang(_ui, ghost, r, "gelang_alas", 0.35 * a + 0.12)
+		Gaya.gelang(_ui, ghost, r * 0.42, "gelang", 0.35 * a + 0.12)
 	# tombol
 	for b in _btns:
 		if not btn_visible(b):
 			continue
 		var c := btn_center(b)
 		var rr := btn_radius(b)
-		var pressed := int(b.idx) >= 0
-		var latched := String(b.id) == "jongkok" and _crouch_latched
-		var fill := Color(0, 0, 0, 0.34 * a + 0.06)
-		if pressed or latched:
-			fill = Color(1, 1, 1, 0.30)
-		_ui.draw_circle(c, rr, fill)
-		var ring := Color(1, 1, 1, 0.6 * a + 0.1)
-		if String(b.id) == "interaksi":
-			ring = Color(1.0, 0.78, 0.3, 0.95)
-		_ui.draw_arc(c, rr, 0, TAU, 40, ring, 2.5)
-		_icon(String(b.id), c, rr, Color(1, 1, 1, 0.9 if (pressed or latched) else 0.75 * a + 0.2))
-		if String(b.id) == "interaksi" and player != null and player.focus != null:
-			var txt := player.focus.prompt if player.focus_reason == "" else "..."
-			var sz := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 17)
-			var sr2 := safe_rect()
-			var px := clampf(c.x - sz.x / 2.0, sr2.position.x + 6.0, sr2.end.x - sz.x - 6.0)
-			var p := Vector2(px, c.y - rr - 12.0)
-			_ui.draw_string(font, p + Vector2(1, 1), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0, 0, 0, 0.85))
-			_ui.draw_string(font, p, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(1, 0.92, 0.7, 0.95))
-		if String(b.id) in ["kunci_koper", "palka"]:
-			var cap := "KUNCI KOPER" if String(b.id) == "kunci_koper" else "PUTAR PALKA"
-			var sz2 := font.get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
-			_ui.draw_string(font, c + Vector2(-sz2.x / 2.0, rr + 22.0), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.8, 1, 0.9, 0.95))
-
-
-func _icon(id: String, c: Vector2, r: float, col: Color) -> void:
-	var u := r * 0.45
-	match id:
-		"tembak":
-			_ui.draw_arc(c, u * 1.15, 0, TAU, 28, col, 2.5)
-			_ui.draw_circle(c, u * 0.22, col)
-			for k in 4:
-				var d := Vector2.from_angle(k * PI / 2.0)
-				_ui.draw_line(c + d * u * 0.7, c + d * u * 1.7, col, 2.5)
-		"interaksi":
-			_ui.draw_circle(c, u * 0.38, col)
-			_ui.draw_arc(c, u * 0.9, -2.4, -0.7, 12, col, 2.5)
-			_ui.draw_arc(c, u * 0.9, 0.7, 2.4, 12, col, 2.5)
-			_ui.draw_arc(c, u * 1.35, -2.2, -0.9, 12, col, 2.0)
-			_ui.draw_arc(c, u * 1.35, 0.9, 2.2, 12, col, 2.0)
-		"isi_ulang", "kunci_koper":
-			if id == "kunci_koper":
-				_ui.draw_rect(Rect2(c + Vector2(-u * 0.9, -u * 0.1), Vector2(u * 1.8, u * 1.3)), col, false, 2.5)
-				_ui.draw_arc(c + Vector2(0, -u * 0.1), u * 0.6, PI, TAU, 14, col, 2.5)
-			else:
-				_ui.draw_arc(c, u, -0.4, 4.6, 24, col, 2.8)
-				var tip := c + Vector2.from_angle(-0.4) * u
-				_ui.draw_line(tip, tip + Vector2(-u * 0.5, -u * 0.1), col, 2.8)
-				_ui.draw_line(tip, tip + Vector2(-u * 0.1, u * 0.55), col, 2.8)
-		"lompat":
-			_ui.draw_polyline(PackedVector2Array([c + Vector2(-u, u * 0.4), c + Vector2(0, -u * 0.5), c + Vector2(u, u * 0.4)]), col, 3.0)
-		"jongkok":
-			_ui.draw_polyline(PackedVector2Array([c + Vector2(-u, -u * 0.4), c + Vector2(0, u * 0.5), c + Vector2(u, -u * 0.4)]), col, 3.0)
-		"lempar":
-			_ui.draw_circle(c + Vector2(u * 0.5, -u * 0.3), u * 0.35, col)
-			for k in 3:
-				_ui.draw_line(c + Vector2(-u, u * 0.1 + k * u * 0.4), c + Vector2(-u * 0.2, -u * 0.2 + k * u * 0.4), col, 2.0)
-		"perban":
-			_ui.draw_line(c + Vector2(-u, 0), c + Vector2(u, 0), col, 4.0)
-			_ui.draw_line(c + Vector2(0, -u), c + Vector2(0, u), col, 4.0)
-		"pemancar":
-			_ui.draw_circle(c + Vector2(0, u * 0.5), u * 0.28, col)
-			_ui.draw_arc(c + Vector2(0, u * 0.5), u * 0.8, -2.4, -0.74, 12, col, 2.5)
-			_ui.draw_arc(c + Vector2(0, u * 0.5), u * 1.3, -2.4, -0.74, 12, col, 2.5)
-		"senter":
-			_ui.draw_colored_polygon(PackedVector2Array([c + Vector2(-u * 0.9, -u * 0.35), c + Vector2(-u * 0.2, -u * 0.35), c + Vector2(u, -u * 0.9), c + Vector2(u, u * 0.9), c + Vector2(-u * 0.2, u * 0.35), c + Vector2(-u * 0.9, u * 0.35)]), Color(col.r, col.g, col.b, col.a * 0.8))
-		"jeda":
-			_ui.draw_rect(Rect2(c + Vector2(-u * 0.7, -u * 0.8), Vector2(u * 0.45, u * 1.6)), col)
-			_ui.draw_rect(Rect2(c + Vector2(u * 0.25, -u * 0.8), Vector2(u * 0.45, u * 1.6)), col)
-		"tujuan":
-			for k in 3:
-				_ui.draw_line(c + Vector2(-u * 0.9, (k - 1) * u * 0.7), c + Vector2(u * 0.9, (k - 1) * u * 0.7), col, 2.8)
-		"peta":
-			_ui.draw_rect(Rect2(c + Vector2(-u, -u * 0.8), Vector2(u * 2.0, u * 1.6)), col, false, 2.5)
-			_ui.draw_line(c + Vector2(-u * 0.33, -u * 0.8), c + Vector2(-u * 0.33, u * 0.8), col, 2.0)
-			_ui.draw_line(c + Vector2(u * 0.33, -u * 0.8), c + Vector2(u * 0.33, u * 0.8), col, 2.0)
-		"palka":
-			_ui.draw_arc(c, u * 1.1, 0, TAU, 24, col, 2.8)
-			for k in 4:
-				_ui.draw_line(c, c + Vector2.from_angle(k * PI / 4.0) * u * 1.1, col, 2.2)
-				_ui.draw_line(c, c - Vector2.from_angle(k * PI / 4.0) * u * 1.1, col, 2.2)
+		var id := String(b.id)
+		var pressed: bool = int(b.idx) >= 0 or (id == "jongkok" and _crouch_latched)
+		Gaya.gelang(_ui, c, rr, "gelang_tekan" if pressed else ("gelang_utama" if id == "interaksi" else "gelang"), 1.0 if pressed else 0.5 * a + 0.4)
+		Gaya.ikon(_ui, id, c, rr, Color(0.97, 0.97, 0.93, 1.0 if pressed else 0.4 * a + 0.55))
+		if id == "interaksi" and player != null and player.focus != null:
+			Gaya.papan_teks(_ui, c, rr, player.focus.prompt if player.focus_reason == "" else "...", 17, safe_rect())
+		if id in ["kunci_koper", "palka"]:
+			var cap := "KUNCI KOPER" if id == "kunci_koper" else "PUTAR PALKA"
+			var sz2: Vector2 = Gaya.fon(600).get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
+			Gaya.tulis(_ui, c + Vector2(-sz2.x / 2.0, rr + 22.0), cap, 16, Color(0.8, 1, 0.9, 0.95))

@@ -89,15 +89,10 @@ static func _c02() -> void:
 	# kamera muat (J15) pada dinding utara dekat ujung timur: layar REKAMAN, denah di dinding selatan
 	var cam := Kit.node3d(n, "KameraMuat", Vector3(11.2, Y + 1.5, 9.5))
 	Kit.item(cam, "monitor_muat")
-	Kit.box(cam, "Layar", Vector3(0, 0, 0.085), Vector3(1.08, 0.68, 0.01), Kit.mat("nv2_layar"))
-	Nb.label_fit(cam, "KAMERA MUAT • REKAMAN", Vector3(0, 0.25, 0.095), 0, 1.0, Color(1.0, 0.85, 0.35), 44)
+	Kit.Papan.gambar(Kit, cam, "muat_kamera", "rata", Vector3(0, 0, 0.09), Vector3.ZERO, 1.08, 0.68, "Layar")
 	var den := Kit.node3d(n, "DenahMuat", Vector3(11.4, Y + 1.5, 12.5), Vector3(0, 180, 0))
 	Kit.item(den, "denah_muat")
-	Kit.box(den, "Layar", Vector3(0, 0, 0.085), Vector3(1.28, 0.78, 0.01), Kit.mat("nv2_layar"))
-	Nb.label_fit(den, "DENAH HANGGAR\nBD: PALKA • T: PANEL • S: PETI 2", Vector3(0, 0.27, 0.095), 0, 1.2, Color(0.85, 1.0, 0.9), 40)
-	Kit.box(den, "IkonPalka", Vector3(-0.45, -0.18, 0.095), Vector3(0.1, 0.1, 0.01), Kit.mat("lamp_warm"))
-	Kit.box(den, "IkonPanel", Vector3(0.45, -0.05, 0.095), Vector3(0.1, 0.1, 0.01), Kit.mat("lamp_cyan"))
-	Kit.box(den, "IkonPeti2", Vector3(0.05, -0.22, 0.095), Vector3(0.14, 0.1, 0.01), Kit.mat("nv2_putih"))
+	Kit.Papan.gambar(Kit, den, "muat_denah", "rata", Vector3(0, 0, 0.09), Vector3.ZERO, 1.28, 0.78, "Layar")
 	_mech_air(n)
 	_mech_segel(n)
 

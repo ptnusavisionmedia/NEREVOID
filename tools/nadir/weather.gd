@@ -187,9 +187,7 @@ static func _vent(g: Node3D) -> void:
 static func _stencil(g: Node3D, R: Dictionary, rg: RandomNumberGenerator) -> void:
 	var words := ["JALUR AIR LAUT", "TEKANAN: JANGAN BUKA", "PERAWATAN BERKALA", "PINTU DARURAT", "AWAS: KABEL BERTEGANGAN", "JALUR PEMBUANGAN", "BAHAN KIMIA", "JANGAN DISENTUH"]
 	var t: String = words[rg.randi() % words.size()]
-	Kit.box(g, "Plat", Vector3(0, 0, 0.008), Vector3(1.4, 0.34, 0.014), Kit.mat("black"))
-	Kit.box(g, "Faixa", Vector3(0, -0.145, 0.016), Vector3(1.4, 0.04, 0.006), Kit.mat("hazard"))
-	Kit.label(g, t, Vector3(0, 0.03, 0.02), 0, 0.0028, Color(0.88, 0.75, 0.35), 40)
+	Kit.sign_plate(g, t, Vector3(0, 0, 0.004), 0, 1.4, 0.34, Color(0.88, 0.75, 0.35), "black", 0.0028, "stensil")
 
 
 # ---------------------------------------------------------------- lantai dan plafon

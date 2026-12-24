@@ -21,6 +21,7 @@ const DECKS := ["a", "b", "c", "poros"]
 func _init() -> void:
 	var t0 := Time.get_ticks_msec()
 	Kit.reset()
+	Kit.Papan.reset()
 	Rm.reset()
 	Batch.nv2_reset()
 	print("[nadir] modul prop...")
@@ -73,6 +74,7 @@ func _init() -> void:
 	_station(roots.keys())
 	for d in roots:
 		(roots[d] as Node).free()
+	Kit.Papan.selesai(Kit)
 	print("[nadir] selesai dalam %d ms" % (Time.get_ticks_msec() - t0))
 	quit()
 

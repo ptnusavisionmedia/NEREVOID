@@ -71,6 +71,7 @@ const PROMPT_PENDUKUNG := {
 	"B05_SURAT": "Baca surat.", "B05_PERBAN": "Ambil perban.", "C03_PEMUKUL": "Ketuk pemukul.", "C04_KELUAR": "Keluar kabin.",
 }
 
+const Gaya = preload("res://scripts/ui/gaya_ui.gd")
 var sesi: Node = null
 var pemain: Node3D = null
 var runtime: Node = null
@@ -549,14 +550,22 @@ func buka_menu(titik: String) -> void:
 	for c in _menu_layer.get_children():
 		c.queue_free()
 	var panel := PanelContainer.new()
+	panel.theme = Gaya.tema_baru()
+	panel.add_theme_stylebox_override("panel", Gaya.panel(get_viewport().get_visible_rect().size.y < 500.0))
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_menu_layer.add_child(panel)
 	var luar := VBoxContainer.new()
+	luar.add_theme_constant_override("separation", 8)
 	panel.add_child(luar)
 	var judul := Label.new()
 	judul.text = _prompt_zona(_zona_aktif(titik), titik)
 	judul.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	judul.custom_minimum_size = Vector2(360, 0)
+	judul.add_theme_font_override("font", Gaya.fon(700))
+	judul.add_theme_font_size_override("font_size", 20)
+	judul.add_theme_color_override("font_color", Gaya.KUNING)
 	luar.add_child(judul)
 	# banyak aksi (mis. panel beban B02: 9): dua kolom dan dapat digulir agar semua tombol selalu terjangkau jari di layar kecil
 	var layar_t: float = get_viewport().get_visible_rect().size.y

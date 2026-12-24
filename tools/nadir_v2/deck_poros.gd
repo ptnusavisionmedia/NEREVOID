@@ -81,23 +81,12 @@ static func _ab() -> void:
 	# pipa vertikal dan kabel sepanjang poros (menembus bordes atas dengan kerah)
 	Pipa.ruang(Kit, n, "v2", "AB")
 	# penanda dek
-	Kit.label(n, "DEK A", Vector3(26.02, 1.9, 14.5), 90, 0.012, Color(0.7, 0.88, 1.0), 64)
-	Kit.label(n, "▲  KONTROL", Vector3(26.02, 1.35, 14.5), 90, 0.005, Color(0.7, 0.88, 1.0), 64)
-	Kit.label(n, "DEK B", Vector3(26.02, -4.1, 14.5), 90, 0.012, Color(1.0, 0.75, 0.35), 64)
-	Kit.label(n, "▼  BENGKEL", Vector3(26.02, -4.65, 14.5), 90, 0.005, Color(1.0, 0.75, 0.35), 64)
-	Kit.label(n, "-3 m", Vector3(29.58, -2.2, 17.2), -90, 0.01, Color(0.85, 0.9, 0.95), 64)
+	Kit.sign_plate(n, "DEK A\n▲  KONTROL", Vector3(26.02, 1.75, 14.5), 90, 2.2, 1.15, Color(0.7, 0.88, 1.0), "black", 0.0, "dek")
+	Kit.sign_plate(n, "DEK B\n▼  BENGKEL", Vector3(26.02, -4.25, 14.5), 90, 2.2, 1.15, Color(1.0, 0.75, 0.35), "black", 0.0, "dek")
+	Kit.sign_plate(n, "-3 m", Vector3(29.58, -2.2, 17.2), -90, 0.9, 0.42, Color(0.85, 0.9, 0.95), "black", 0.0, "dek")
 	# papan bawah: gambar modul B02 (persegi) dan roda C01 (bundar), menghadap lintasan timur yang berakhir di Z 12
-	var pb := Kit.node3d(n, "PapanBengkel", Vector3(28.85, -4.0, 10.0), Vector3(0, 0, 0))
-	Kit.box(pb, "Pelat", Vector3(0, 0, 0.03), Vector3(2.0, 1.3, 0.06), Kit.mat("black"))
-	Kit.label(pb, "BENGKEL  B", Vector3(0, 0.5, 0.068), 0, 0.0042, Color(1.0, 0.75, 0.35), 56)
-	Kit.box(pb, "ModulB02", Vector3(-0.5, -0.02, 0.08), Vector3(0.46, 0.46, 0.03), Kit.mat("metal_light"))
-	for i in 3:
-		Kit.box(pb, "PetakDaya", Vector3(-0.64 + i * 0.14, -0.02, 0.1), Vector3(0.1, 0.34, 0.012), Kit.mat("led_a"))
-	Kit.torus(pb, "RodaC01", Vector3(0.5, -0.02, 0.085), 0.23, 0.035, Kit.mat("yellow"), Vector3(90, 0, 0))
-	for i in 3:
-		Kit.box(pb, "RaioRoda", Vector3(0.5, -0.02, 0.085), Vector3(0.46, 0.03, 0.03), Kit.mat("yellow"), false, Vector3(0, 0, i * 60))
-	Kit.label(pb, "MODUL B02", Vector3(-0.5, -0.4, 0.068), 0, 0.0024, Color(0.9, 0.95, 1.0), 40)
-	Kit.label(pb, "RODA C01", Vector3(0.5, -0.4, 0.068), 0, 0.0024, Color(0.9, 0.95, 1.0), 40)
+	var pb := Kit.node3d(n, "PapanBengkel", Vector3(28.77, -4.0, 10.0), Vector3(0, 0, 0))
+	Kit.Papan.gambar(Kit, pb, "bengkel", "bingkai", Vector3(0, 0, 0.03), Vector3.ZERO, 1.5, 0.98)
 	for y in [2.4, -1.5, -3.6, -5.3]:
 		Rm.cage("AB", Vector3(27.8, y, 10.05), 0)
 	Rm.cage("AB", Vector3(27.8, -2.4, 18.35), 180)
@@ -125,9 +114,8 @@ static func _bc() -> void:
 	Rm.hand_slope(n, Vector3(-27.7, -8.0, 8.2 + L), Vector3(-27.7, -10.0, 8.2))
 	# jalur P-03 turun mengikuti poros, menembus dinding timur menuju ruang pompa
 	Pipa.ruang(Kit, n, "v2", "BC")
-	Kit.label(n, "DEK B", Vector3(-29.78, -4.3, 12.6), 90, 0.012, Color(1.0, 0.75, 0.35), 64)
-	Kit.label(n, "▼  POMPA", Vector3(-29.78, -4.85, 12.6), 90, 0.005, Color(0.5, 1.0, 0.85), 64)
-	Kit.label(n, "DEK C  CATWALK", Vector3(-29.78, -8.8, 12.6), 90, 0.007, Color(0.5, 1.0, 0.85), 64)
+	Kit.sign_plate(n, "DEK B\n▼  POMPA", Vector3(-29.78, -4.45, 12.6), 90, 2.2, 1.15, Color(1.0, 0.75, 0.35), "black", 0.0, "dek")
+	Kit.sign_plate(n, "DEK C\nCATWALK", Vector3(-29.78, -8.6, 12.6), 90, 2.2, 1.15, Color(0.5, 1.0, 0.85), "black", 0.0, "dek")
 	Kit.sign_plate(n, "IKUTI PIPA P-03  ▼", Vector3(-27.0, -7.0, 14.38), 180, 1.7, 0.3, Color(1.0, 0.82, 0.1), "black", 0.0035)
 	Kit.sign_plate(n, "PERHATIAN: TINGGI AIR\nDI RUANG POMPA", Vector3(-26.24, -5.2, 10.2), -90, 1.4, 0.4, Color(1.0, 0.45, 0.3), "black", 0.003)
 	for y in [-3.4, -5.4, -7.4, -9.2]:

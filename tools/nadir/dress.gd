@@ -65,27 +65,7 @@ static func floor_cables(n: Node3D, pts: Array) -> void:
 ## panel skema tiga dek di ruang kontrol
 static func schema_panel(n: Node3D, pos: Vector3, yaw: float) -> void:
 	var g := Kit.node3d(n, "PanelSkema", pos, Vector3(0, yaw, 0))
-	Kit.box(g, "Moldura", Vector3.ZERO, Vector3(3.5, 2.1, 0.07), Kit.mat("black"))
-	Kit.box(g, "Layar", Vector3(0, 0, 0.04), Vector3(3.36, 1.96, 0.015), Kit.mat("screen_b"))
-	Kit.label(g, "STASIUN NADIR - SKEMA DEK", Vector3(0, 0.88, 0.06), 0, 0.0028, Color(0.85, 0.95, 1.0), 56)
-	var rows := [
-		["DEK A", 0.45, [["DOK", "GAGAL", "screen_r", 0.8], ["KONTROL", "AKTIF", "screen_g", 0.8], ["TGA AB", "", "screen_g", 0.6]]],
-		["DEK B", -0.05, [["BENGKEL", "", "screen_a", 0.7], ["LAB", "TERKUNCI", "screen_r", 0.7], ["ARSIP", "", "screen_a", 0.6], ["GUDANG", "", "screen_a", 0.6]]],
-		["DEK C", -0.55, [["POMPA", "", "screen_g", 0.7], ["DRAINASE", "TERGENANG", "screen_a", 0.85], ["HANGGAR", "", "screen_g", 0.85]]],
-	]
-	for r in rows:
-		Kit.label(g, r[0], Vector3(-1.52, r[1], 0.06), 0, 0.0028, Color(0.7, 0.85, 1.0), 52)
-		var x := -1.05
-		for c in r[2]:
-			var w: float = c[3]
-			Kit.box(g, "Sel", Vector3(x + w / 2.0, r[1], 0.05), Vector3(w - 0.05, 0.3, 0.012), Kit.mat(c[2]))
-			Kit.label(g, c[0], Vector3(x + w / 2.0, r[1] + 0.03, 0.06), 0, 0.0021, Color(0.02, 0.04, 0.05), 40)
-			if c[1] != "":
-				Kit.label(g, c[1], Vector3(x + w / 2.0, r[1] - 0.07, 0.06), 0, 0.0015, Color(0.02, 0.04, 0.05), 34)
-			x += w
-	Kit.box(g, "Kapal", Vector3(1.05, -0.85, 0.05), Vector3(1.5, 0.2, 0.012), Kit.mat("screen_g"))
-	Kit.label(g, "KAPAL INSPEKSI: TERSEDIA", Vector3(1.05, -0.85, 0.06), 0, 0.0017, Color(0.02, 0.05, 0.03), 40)
-	Kit.label(g, "DEK A > B  TANGGA AB   B > C  TANGGA BC", Vector3(-0.5, -0.85, 0.06), 0, 0.0014, Color(0.7, 0.85, 1.0), 40)
+	Kit.Papan.gambar(Kit, g, "skema_v1", "layar_dinding", Vector3(0, 0, -0.02), Vector3.ZERO, 3.5, 2.1)
 
 
 ## lampu gantung dengan rantai dari plafon

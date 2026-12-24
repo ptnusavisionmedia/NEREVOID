@@ -285,8 +285,7 @@ static func _a00() -> void:
 	# dua tanda kedalaman pada daun pintu luar (terlihat melalui visor dari A01)
 	for i in 2:
 		var lx: float = -0.55 + i * 1.1
-		Kit.box(g, "TandaKedalamanPelat%d" % i, Vector3(lx, 2.3, 0.187), Vector3(0.62, 0.3, 0.03), Kit.mat("black"))
-		Kit.label(g, "%d m" % (40 + i * 10), Vector3(lx, 2.3, 0.207), 0, 0.0036, Color(1.0, 0.75, 0.3), 56)
+		Kit.sign_plate(g, "%d m" % (40 + i * 10), Vector3(lx, 2.3, 0.19), 0, 0.62, 0.3, Color(1.0, 0.75, 0.3))
 	Dress.pipes_ceiling(n, "A00", false)
 	Dress.puddle(n, Vector3(-37.6, 0, 12), 3.0)
 	# air (kondisi: tergenang mulai Setelah serangan)
@@ -333,16 +332,12 @@ static func _a01() -> void:
 	Kit.decal(n, Vector3(-33.97, 0.5, 15.3), Vector3.RIGHT, Vector2(1.6, 1.2), "stain", 30.0, Color(0.4, 0.6, 0.75, 0.9))
 	# panel status dekat visor: RADIO, DOK, KAPAL INSPEKSI
 	var sp := Kit.node3d(n, "PanelStatusDok", Vector3(-34.0, 1.5, 14.85), Vector3(0, 90, 0))
-	Kit.box(sp, "Pelat", Vector3(0, 0, 0.03), Vector3(1.1, 0.9, 0.06), Kit.mat("black"))
+	Kit.Papan.gambar(Kit, sp, "status_dok", "panel_alat", Vector3(0, 0, 0.0), Vector3.ZERO, 1.1, 0.9)
 	var lamp_names: Array[String] = ["RADIO", "DOK", "KAPAL INSPEKSI"]
 	var lamp_mats: Array[String] = ["led_g", "led_g", "black"]
 	for i in 3:
 		var ly: float = 0.27 - i * 0.27
 		Kit.box(sp, "Lampu_" + lamp_names[i].replace(" ", "_"), Vector3(-0.42, ly, 0.065), Vector3(0.1, 0.1, 0.02), Kit.mat(lamp_mats[i]))
-		Kit.label(sp, lamp_names[i], Vector3(0.05, ly, 0.068), 0, 0.0028, Color(0.75, 0.9, 1.0), 40)
-	var dg := Kit.label(sp, "DOK GAGAL", Vector3(0.05, -0.36, 0.068), 0, 0.0034, Color(1.0, 0.3, 0.2), 48)
-	dg.name = "Label_DokGagal"
-	dg.visible = false
 	# marka lantai
 	Rm.floor_patch("A01", -33.5, 8.8, -32.2, 15.2, "hazard", 0.014)
 	Rm.floor_strip(n, Vector3(-31.6, 0, 12), Vector3(-24.2, 0, 12), 0.12, "stripe_a")
@@ -368,8 +363,7 @@ static func _a01() -> void:
 	for sx in [-0.8, 0.8]:
 		for sy in [-1.1, 1.1]:
 			Kit.cyl(ps, "Baut", Vector3(sx, sy, 0.06), 0.03, 0.03, Kit.mat("metal"), false, Vector3(90, 0, 0), 8)
-	Kit.box(ps, "Stensil", Vector3(0, 0, 0.055), Vector3(1.5, 0.22, 0.008), Kit.mat("black"))
-	Kit.label(ps, "SERVIS DITUTUP", Vector3(0, 0, 0.062), 0, 0.0034, Color(1.0, 0.75, 0.3), 48)
+	Kit.sign_plate(ps, "SERVIS DITUTUP", Vector3(0, 0, 0.055), 0, 1.5, 0.3, Color(1.0, 0.75, 0.3), "black", 0.0034, "stensil")
 	# tanda
 	_plate(n, "A01  DOK TRANSFER", Vector3(-29.9, 2.55, 6.04), 0, 2.2, 0.4, Color(0.9, 0.95, 1), 0.005)
 	_plate(n, "SEGEL LUAR:\nJANGAN DIBUKA", Vector3(-33.95, 2.0, 9.4), 90, 1.3, 0.42, Color(1, 0.35, 0.25), 0.0032)
@@ -416,15 +410,7 @@ static func _a02() -> void:
 	# denah evakuasi di dinding selatan (timur leher), menghadap utara; skala 0,88 agar muat di antara leher dan sudut timur
 	var g := Kit.node3d(n, "DenahEvakuasi", Vector3(-18.43, 1.75, 15.96), Vector3(0, 180, 0))
 	g.scale = Vector3(0.88, 0.88, 0.88)
-	Kit.box(g, "Moldura", Vector3.ZERO, Vector3(2.1, 1.4, 0.05), Kit.mat("black"))
-	Kit.box(g, "Papan", Vector3(0, 0, 0.03), Vector3(1.96, 1.26, 0.015), Kit.mat("paper"))
-	for r in [[-0.5, 0.2, 0.55, 0.34], [0.35, 0.2, 0.7, 0.34], [-0.05, -0.2, 1.7, 0.1], [0.55, -0.35, 0.5, 0.32]]:
-		Kit.box(g, "Ruang", Vector3(r[0], r[1], 0.045), Vector3(r[2], r[3], 0.01), Kit.mat("metal_light"))
-	for i in 5:
-		Kit.box(g, "Rute", Vector3(-0.75 + i * 0.32, -0.2, 0.055), Vector3(0.22, 0.03, 0.01), Kit.mat("lamp_red"))
-	Kit.box(g, "AndaDiSini", Vector3(-0.75, -0.2, 0.06), Vector3(0.07, 0.07, 0.01), Kit.mat("led_r"))
-	Kit.label(g, "DENAH EVAKUASI", Vector3(0, 0.55, 0.06), 0, 0.0034, Color(0.1, 0.1, 0.1), 56)
-	Kit.label(g, "ANDA DI SINI", Vector3(-0.7, -0.33, 0.06), 0, 0.002, Color(0.7, 0.05, 0.05), 40)
+	Kit.Papan.gambar(Kit, g, "denah_v2", "bingkai", Vector3.ZERO, Vector3.ZERO, 2.1, 1.4)
 	# pipa ketukan di dinding timur (-17.6, 11.5): ada bekas ketukan dan debu
 	Kit.item(n, "pipa_ketuk", "utuh", Vector3(-17.58, 0.0, 11.5))
 	Kit.decal(n, Vector3(-18.2, 0, 11.5), Vector3.UP, Vector2(0.8, 0.5), "dirt", 0.0, Color(0.7, 0.7, 0.7, 0.8))
@@ -441,11 +427,9 @@ static func _a02() -> void:
 	Rm.lamp("A02", -20.4, 14.0)
 	Dress.pipes_ceiling(n, "A02", true)
 	_plate(n, "POS JAGA\nPERIKSA KARTU", Vector3(-22.6, 2.5, 8.04), 0, 1.4, 0.4, Color(0.9, 0.95, 1), 0.0035)
-	# lambang perisai di pintu pos (sisi A02) dan petunjuk ke simpang
-	var sh := Kit.node3d(n, "LambangPerisai", Vector3(-23.38, 2.95, 12.0), Vector3(0, 90, 0))
-	Kit.box(sh, "Alas", Vector3(0, 0, 0.012), Vector3(0.5, 0.56, 0.024), Kit.mat("black"))
-	Kit.box(sh, "PerisaiAtas", Vector3(0, 0.08, 0.03), Vector3(0.36, 0.3, 0.012), Kit.mat("yellow"))
-	Kit.box(sh, "PerisaiBawah", Vector3(0, -0.15, 0.03), Vector3(0.2, 0.16, 0.012), Kit.mat("yellow"), false, Vector3(0, 0, 45))
+	# lambang perisai di dinding sebelah pintu pos (sisi A02) dan petunjuk ke simpang
+	var sh := Kit.node3d(n, "LambangPerisai", Vector3(-23.385, 2.15, 15.0), Vector3(0, 90, 0))
+	Kit.Papan.gambar(Kit, sh, "perisai", "perisai", Vector3.ZERO, Vector3.ZERO, 0.5, 0.56)
 	_plate(n, "LORONG DOK ▾", Vector3(-20.6, 2.95, 15.97), 180, 1.4, 0.26, Color(0.7, 0.9, 1.0), 0.003)
 
 

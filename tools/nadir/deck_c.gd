@@ -73,7 +73,7 @@ static func _c01() -> void:
 	Pipa.kolisi(Kit, n, Vector3(-22.3, Y + 1.2, 11.0), 0.52, 6.6, Vector3(0, 0, 90))
 	Pipa.kolisi(Kit, n, Vector3(-8.2, Y + 1.0, 15.32), 0.1, 2.0)
 	# P-03: berakhir di mesin yang harus dihidupkan kembali
-	Kit.sign_plate(n, "P-03  ▸  MESIN POMPA", Vector3(-24.9, -7.0, 14.0), 90, 1.8, 0.3, Color(1.0, 0.82, 0.1), "black", 0.003)
+	Kit.sign_plate(n, "P-03  ▸  MESIN POMPA", Vector3(-25.55, Y + 2.9, 14.4), 90, 1.8, 0.3, Color(1.0, 0.82, 0.1), "black", 0.003)
 	# lainnya
 	Rm.put("C01", "crate_m", Vector3(-8.5, Y, 4.9), 5)
 	Rm.put("C01", "barrel", Vector3(-4.4, Y, 5.2))
@@ -89,9 +89,7 @@ static func _c01() -> void:
 	for k in 2:
 		var wz: float = 2.0 if k == 0 else 20.0
 		Kit.decal(n, Vector3(-14.6, Y + 2.0, wz + (0.01 if k == 0 else -0.01)), Vector3(0, 0, 1 if k == 0 else -1), Vector2(21.0, 0.9), "stain", 0.0, Color(0.1, 0.25, 0.25, 0.8))
-	Kit.label(n, "-13 m", Vector3(-12.9, Y + 1.0, 12.84), 0, 0.006, Color(0.6, 1.0, 0.85), 60)
-	Kit.label(n, "-12 m", Vector3(-12.9, Y + 2.0, 12.84), 0, 0.006, Color(0.6, 1.0, 0.85), 60)
-	Kit.label(n, "-11 m", Vector3(-12.9, Y + 3.0, 12.84), 0, 0.006, Color(0.6, 1.0, 0.85), 60)
+	Kit.sign_plate(n, "-11 m\n-12 m\n-13 m", Vector3(-12.9, Y + 2.0, 19.96), 180, 0.42, 3.0, Color(0.6, 1.0, 0.85), "black", 0.0, "mistar")
 	# cahaya
 	Kit.omni(n, Vector3(-14.6, Y + 6.0, 11.0), Color(0.55, 1.0, 0.9), 1.5, 16.0, true)
 	for x in [-20.0, -12.0, -6.0]:

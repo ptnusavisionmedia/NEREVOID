@@ -105,7 +105,7 @@ static func handrail(parent: Node3D, along_x: bool, u0: float, u1: float, v: flo
 
 
 ## label teks status pada keadaan (Label3D yang dapat diganti runtime)
-static func status_text(parent: Node3D, nm: String, text: String, pos: Vector3, yaw: float, px: float, col: Color) -> Label3D:
+static func status_text(parent: Node3D, nm: String, text: String, pos: Vector3, yaw: float, px: float, col: Color) -> Node3D:
 	var l := Kit.label(parent, text, pos, yaw, px, col, 56)
 	l.name = nm
 	return l
@@ -117,12 +117,12 @@ static func lamp_box(parent: Node3D, nm: String, pos: Vector3, yaw: float, key: 
 
 
 ## label yang lebarnya dipaskan ke w meter (huruf ~0,58 em per karakter; em = size * px)
-static func label_fit(parent: Node3D, text: String, pos: Vector3, yaw: float, w: float, col: Color, size := 44) -> Label3D:
+static func label_fit(parent: Node3D, text: String, pos: Vector3, yaw: float, w: float, col: Color, size := 44) -> Node3D:
 	var maxlen := 1
 	for ln in text.split("\n"):
 		maxlen = maxi(maxlen, ln.length())
 	var px := clampf(w / (maxlen * 0.58 * size), 0.0008, 0.02)
-	return Kit.label(parent, text, pos, yaw, px, col, size)
+	return Kit.label(parent, text, pos, yaw, px, col, size, "", w)
 
 
 static func tray_run(parent: Node3D, a: Vector3, b: Vector3, w: float, seg := 4.3) -> void:

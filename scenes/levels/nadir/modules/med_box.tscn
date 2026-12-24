@@ -39,9 +39,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7sxbc")
 
-[node name="med_box" type="Node3D" unique_id=1795024047]
+[node name="med_box" type="Node3D" unique_id=1982960419]
 
-[node name="kotak_p3k_utuh" type="MeshInstance3D" parent="." unique_id=1188604398]
+[node name="kotak_p3k_utuh" type="MeshInstance3D" parent="." unique_id=1478061883]
 material_override = ExtResource("1_0a7fc")
 mesh = SubResource("ArrayMesh_upsny")
 metadata/gabung = true

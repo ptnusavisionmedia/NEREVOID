@@ -90,32 +90,32 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_whpo7")
 
-[node name="safe_door_open" type="Node3D" unique_id=2110236844]
+[node name="safe_door_open" type="Node3D" unique_id=1940218420]
 
-[node name="Porta" type="Node3D" parent="." unique_id=2136957208]
+[node name="Porta" type="Node3D" parent="." unique_id=362623245]
 transform = Transform3D(-0.24192187, 0, -0.9702957, 0, 1, 0, 0.9702957, 0, -0.24192187, -0.95, 1.1, 0.46)
 
-[node name="safe_door_open__bake" type="MeshInstance3D" parent="." unique_id=201308916]
+[node name="safe_door_open__bake" type="MeshInstance3D" parent="." unique_id=1258946936]
 material_override = ExtResource("1_lo6be")
 mesh = SubResource("ArrayMesh_16815")
 metadata/gabung = true
 
-[node name="safe_door_open__bake2" type="MeshInstance3D" parent="." unique_id=952738401]
+[node name="safe_door_open__bake2" type="MeshInstance3D" parent="." unique_id=1434963033]
 material_override = ExtResource("1_lo6be")
 mesh = SubResource("ArrayMesh_k0725")
 metadata/gabung = true
 
-[node name="safe_door_open__bake3" type="MeshInstance3D" parent="." unique_id=206227084]
+[node name="safe_door_open__bake3" type="MeshInstance3D" parent="." unique_id=1841148965]
 material_override = ExtResource("1_lo6be")
 mesh = SubResource("ArrayMesh_ga6eg")
 metadata/gabung = true
 
-[node name="safe_door_open__bake4" type="MeshInstance3D" parent="." unique_id=1774769108]
+[node name="safe_door_open__bake4" type="MeshInstance3D" parent="." unique_id=1322653457]
 material_override = ExtResource("1_lo6be")
 mesh = SubResource("ArrayMesh_j4o15")
 metadata/gabung = true
 
-[node name="safe_door_open__led_g" type="MeshInstance3D" parent="." unique_id=1550785725]
+[node name="safe_door_open__led_g" type="MeshInstance3D" parent="." unique_id=503888954]
 material_override = ExtResource("2_k8343")
 mesh = SubResource("ArrayMesh_abvqj")
 metadata/gabung = true

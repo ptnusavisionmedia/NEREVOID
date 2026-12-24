@@ -164,15 +164,7 @@ static func _a02() -> void:
 	Rm.put("A02", "radio_charger", Vector3(-17.43, 1.3, 9.6), -90)
 	# denah evakuasi di dinding selatan
 	var g := Kit.node3d(n, "DenahEvakuasi", Vector3(-21.2, 1.75, 15.96), Vector3(0, 180, 0))
-	Kit.box(g, "Moldura", Vector3.ZERO, Vector3(2.1, 1.4, 0.05), Kit.mat("black"))
-	Kit.box(g, "Papan", Vector3(0, 0, 0.03), Vector3(1.96, 1.26, 0.015), Kit.mat("paper"))
-	for r in [[-0.5, 0.2, 0.55, 0.34], [0.35, 0.2, 0.7, 0.34], [-0.05, -0.2, 1.7, 0.1], [0.55, -0.35, 0.5, 0.32]]:
-		Kit.box(g, "Ruang", Vector3(r[0], r[1], 0.045), Vector3(r[2], r[3], 0.01), Kit.mat("metal_light"))
-	for i in 5:
-		Kit.box(g, "Rute", Vector3(-0.75 + i * 0.32, -0.2, 0.055), Vector3(0.22, 0.03, 0.01), Kit.mat("lamp_red"))
-	Kit.box(g, "AndaDiSini", Vector3(-0.75, -0.2, 0.06), Vector3(0.07, 0.07, 0.01), Kit.mat("led_r"))
-	Kit.label(g, "DENAH EVAKUASI", Vector3(0, 0.55, 0.06), 0, 0.0034, Color(0.1, 0.1, 0.1), 56)
-	Kit.label(g, "ANDA DI SINI", Vector3(-0.7, -0.33, 0.06), 0, 0.002, Color(0.7, 0.05, 0.05), 40)
+	Kit.Papan.gambar(Kit, g, "denah_v1", "bingkai", Vector3.ZERO, Vector3.ZERO, 2.1, 1.4)
 	# peta kertas yang diambil (interaksi di level.gd); di kanan baju selam agar terlihat
 	var pt := Kit.node3d(n, "PetaKertas", Vector3(-17.76, 1.55, 8.024))
 	Kit.kond(pt, [Rm.K_KEDATANGAN, Rm.K_SERANGAN, Rm.K_DAYA, Rm.K_ARSIP, Rm.K_INSPEKSI])

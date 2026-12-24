@@ -1,4 +1,6 @@
 extends RefCounted
+
+const Papan = preload("res://tools/papan_hd/papan.gd")
 ## Kit geometri generator Stasiun Nadir. Semua fungsi statis; dipakai oleh tools/nadir/*.gd.
 ## Konvensi: 1 unit = 1 m, +Y atas, +X timur, -Z utara.
 
@@ -129,6 +131,14 @@ static func mat(key: String) -> Material:
 			m.emission_enabled = true
 			m.emission = f[3]
 			m.emission_energy_multiplier = f[4]
+		if key in ["screen_g", "screen_b"]:                # layar konsol menampilkan grafik dan tabel, bukan bidang polos
+			m.albedo_color = Color(0.015, 0.02, 0.025)
+			m.emission_texture = load("res://assets/nadir/textures/papan/layar_pola.png")
+			m.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+			m.uv1_triplanar = true
+			m.uv1_world_triplanar = true
+			m.uv1_triplanar_sharpness = 12.0
+			m.uv1_scale = Vector3.ONE * 1.6
 		if f[5] < 1.0:
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
@@ -471,54 +481,13 @@ static func _siku(parent: Node, nm: String, p: Vector3, u: Vector3, v: Vector3, 
 	flange(parent, p + v * t, v, r)
 
 
-static func sign_plate(parent: Node, text: String, pos: Vector3, yaw_deg: float, w := 0.9, h := 0.28, col := Color(0.9, 0.95, 1.0), plate := "black", px := 0.0035) -> Node3D:
-	var g := node3d(parent, "Sinyal_" + text.substr(0, 8).replace(" ", "_"), pos, Vector3(0, yaw_deg, 0))
-	box(g, "Pelat", Vector3.ZERO, Vector3(w, h, 0.03), mat(plate))
-	var l := Label3D.new()
-	l.name = "Teks"
-	l.text = text
-	var maxlen := 1
-	for ln in text.split("\n"):
-		maxlen = maxi(maxlen, ln.length())
-	var lines := text.split("\n").size()
-	var fs := clampi(int(minf((w / px - 24.0) / (maxlen * 0.86), (h / px - 16.0) / (lines * 1.3))), 18, 64)
-	l.font_size = fs * 2
-	l.pixel_size = px / 2.0
-	l.modulate = col
-	l.outline_size = 0
-	l.shaded = false
-	l.double_sided = false
-	l.visibility_range_end = 22.0
-	l.visibility_range_end_margin = 3.0
-	l.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-	l.position = Vector3(0, 0, 0.02)
-	l.width = w / px * 2.0
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_own(l, g)
-	var l2 := l.duplicate() as Label3D
-	l2.name = "TeksBelakang"
-	l2.position = Vector3(0, 0, -0.02)
-	l2.rotation_degrees = Vector3(0, 180, 0)
-	g.add_child(l2, true)
-	l2.owner = OWN
-	return g
+## pelat rambu Blender (tools/papan_hd); `plate` dan `px` tersisa dari versi lama, ukuran huruf kini dihitung saat mencetak
+static func sign_plate(parent: Node, text: String, pos: Vector3, yaw_deg: float, w := 0.9, h := 0.28, col := Color(0.9, 0.95, 1.0), _plate := "black", _px := 0.0035, gaya := "") -> Node3D:
+	return Papan.pelat(load("res://tools/nadir_v2/kit.gd"), parent, text, pos, yaw_deg, w, h, col, gaya)
 
 
-static func label(parent: Node, text: String, pos: Vector3, yaw_deg: float, px := 0.004, col := Color(0.9, 0.95, 1.0), size := 64) -> Label3D:
-	var l := Label3D.new()
-	l.name = "Label"
-	l.text = text
-	l.font_size = size * 2
-	l.pixel_size = px / 2.0
-	l.modulate = col
-	l.shaded = false
-	l.double_sided = false
-	l.visibility_range_end = 26.0
-	l.visibility_range_end_margin = 3.0
-	l.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-	l.transform = Transform3D(bs(Vector3(0, yaw_deg, 0)), pos)
-	_own(l, parent)
-	return l
+static func label(parent: Node, text: String, pos: Vector3, yaw_deg: float, px := 0.004, col := Color(0.9, 0.95, 1.0), size := 64, gaya := "", lebar := 0.0) -> Node3D:
+	return Papan.label(load("res://tools/nadir_v2/kit.gd"), parent, text, pos, yaw_deg, px, col, size, gaya, lebar)
 
 
 static func omni(parent: Node, pos: Vector3, col: Color, energy: float, rng_m: float, shadow := false, nm := "Luz") -> OmniLight3D:
@@ -649,7 +618,11 @@ static func save_scene(root: Node, path: String) -> int:
 	if err != OK:
 		push_error("pack gagal: " + path)
 		return err
-	err = ResourceSaver.save(ps, path)
+	for i in 20:                                       # editor yang sedang memindai bisa mengunci berkas sejenak
+		err = ResourceSaver.save(ps, path)
+		if err == OK:
+			break
+		OS.delay_msec(250)
 	ResourceLoader.load(path, "PackedScene", ResourceLoader.CACHE_MODE_REPLACE)
 	return err
 

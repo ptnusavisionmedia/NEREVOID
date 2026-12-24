@@ -47,7 +47,7 @@ static func ruang(kit: GDScript, n: Node3D, versi: String, id: String) -> void:
 			continue
 		for l: Dictionary in q.label:
 			var nr := Vector3(l.n[0], l.n[1], l.n[2])
-			kit.label(n, "P-03", Vector3(l.p[0], l.p[1], l.p[2]), rad_to_deg(atan2(nr.x, nr.z)), 0.0036, Color(0.05, 0.05, 0.05), 48)
+			kit.Papan.pipa(kit, n, "P-03", Vector3(l.p[0], l.p[1], l.p[2]) - nr * 0.006, nr, _sumbu(q, l.p), float(q.r) + 0.004)
 
 
 ## modul kecil berasal di muka dinding/lantai: "tegak32", "kotak34", "konduit", "partisi19", "robek0"
@@ -70,3 +70,18 @@ static func kolisi(kit: GDScript, n: Node3D, pos: Vector3, r: float, h: float, r
 	var c: MeshInstance3D = kit.cyl(n, "KolisiPipa", pos, r, h, kit.mat("black"), true, rot, 12)
 	c.get_parent().remove_child(c)
 	c.free()
+
+
+## arah ruas pipa terdekat dengan titik p
+static func _sumbu(q: Dictionary, p: Array) -> Vector3:
+	var t := Vector3(p[0], p[1], p[2])
+	var hasil := Vector3.RIGHT
+	var jarak := INF
+	for i in (q.poli as Array).size() - 1:
+		var a := Vector3(q.poli[i][0], q.poli[i][1], q.poli[i][2])
+		var b := Vector3(q.poli[i + 1][0], q.poli[i + 1][1], q.poli[i + 1][2])
+		var d := t.distance_to(Geometry3D.get_closest_point_to_segment(t, a, b))
+		if d < jarak:
+			jarak = d
+			hasil = (b - a).normalized()
+	return hasil

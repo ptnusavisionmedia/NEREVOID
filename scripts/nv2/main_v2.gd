@@ -14,6 +14,7 @@ const PETA_BAWAAN := "res://scenes/levels/nadir_v2/stasiun_nadir.tscn"
 
 signal dunia_siap
 
+const Gaya = preload("res://scripts/ui/gaya_ui.gd")
 var peta_path: String = PETA_BAWAAN
 var peta_instans: Node3D = null          # uji: peta pengganti (mis. dunia dummy); dipakai sekali
 var nav_override: NavigationMesh = null  # uji: navmesh pengganti
@@ -79,24 +80,34 @@ func _tampil_menu() -> void:
 	menu = CanvasLayer.new()
 	menu.layer = 40
 	add_child(menu)
-	var latar := ColorRect.new()
-	latar.color = Color(0.02, 0.04, 0.06, 1.0)
-	latar.set_anchors_preset(Control.PRESET_FULL_RECT)
-	menu.add_child(latar)
+	var akar := Control.new()
+	akar.set_anchors_preset(Control.PRESET_FULL_RECT)
+	akar.theme = Gaya.tema_baru()
+	menu.add_child(akar)
+	Gaya.latar(akar)
 	var tengah := CenterContainer.new()
 	tengah.set_anchors_preset(Control.PRESET_FULL_RECT)
-	menu.add_child(tengah)
+	akar.add_child(tengah)
+	var pelat := PanelContainer.new()
+	tengah.add_child(pelat)
 	var kotak := VBoxContainer.new()
-	kotak.custom_minimum_size = Vector2(420, 0)
+	kotak.custom_minimum_size = Vector2(440, 0)
 	kotak.add_theme_constant_override("separation", 10)
-	tengah.add_child(kotak)
+	pelat.add_child(kotak)
 	var judul := Label.new()
 	judul.text = "NEREVOID · Stasiun Nadir"
 	judul.add_theme_font_size_override("font_size", 30)
+	judul.add_theme_font_override("font", Gaya.fon(800))
+	judul.add_theme_color_override("font_color", Gaya.GADING)
 	kotak.add_child(judul)
+	var garis := ColorRect.new()
+	garis.color = Color(Gaya.KUNING, 0.8)
+	garis.custom_minimum_size.y = 2
+	kotak.add_child(garis)
 	var sub := Label.new()
 	sub.text = "Pilih mode lalu mulai. Pratinjau peta tidak mengubah simpanan."
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sub.add_theme_color_override("font_color", Color(0.74, 0.79, 0.80))
 	kotak.add_child(sub)
 	var baris := HBoxContainer.new()
 	kotak.add_child(baris)
@@ -105,6 +116,8 @@ func _tampil_menu() -> void:
 	for i in 3:
 		var b := Button.new()
 		b.text = nama[i]
+		b.theme_type_variation = &"Pilihan"
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.toggle_mode = true
 		b.button_group = grup
 		b.button_pressed = (i == mode_pilihan)

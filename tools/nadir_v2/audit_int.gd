@@ -18,6 +18,7 @@ var _top := 14
 var _ex: Array = []
 var _ex_n := {}
 var _dump := ""
+var _hanya: PackedStringArray = []
 var _dump_lines: Array = []
 
 
@@ -27,6 +28,8 @@ func _initialize() -> void:
 			_top = int(a.substr(4))
 		if a.begins_with("dump="):
 			_dump = a.substr(5)
+		if a.begins_with("hanya="):                          # cepat: hanya pasangan yang melibatkan mesh bernama ini
+			_hanya = a.substr(6).split(",")
 		if a.begins_with("ex="):
 			_ex = a.substr(3).split(",")
 	_run()
@@ -172,6 +175,11 @@ func _koleksi() -> void:
 func _g02() -> void:
 	await physics_frame
 	print("== G02 segitiga duplikat dan lapisan sebidang ==")
+	var pilih := {}
+	for i in _tris.size():
+		for h in _hanya:
+			if String(_tris[i].mi).contains(h):
+				pilih[i] = true
 	var groups := {}
 	for i in _tris.size():
 		var t: Dictionary = _tris[i]
@@ -212,12 +220,18 @@ func _g02() -> void:
 		# anggota bin tetangga (d+1)
 		var nb: Array = groups.get(Vector4i(k.x, k.y, k.z, k.w + 1), [])
 		var cand: Array = list + nb
+		var cand_h: Array = []
+		if not _hanya.is_empty():
+			cand_h = cand.filter(func(i): return pilih.has(i))
+			if cand_h.is_empty():
+				continue
 		for ii in list.size():
 			var ia: int = list[ii]
 			var ta: Dictionary = _tris[ia]
-			for jj in cand.size():
-				var ib: int = cand[jj]
-				if ib <= ia and jj < list.size():
+			var lawan: Array = cand if _hanya.is_empty() or pilih.has(ia) else cand_h
+			for jj in lawan.size():
+				var ib: int = lawan[jj]
+				if _hanya.is_empty() and ib <= ia and jj < list.size():
 					continue
 				if ia == ib:
 					continue

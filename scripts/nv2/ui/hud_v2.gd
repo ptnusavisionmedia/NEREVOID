@@ -7,6 +7,8 @@ extends CanvasLayer
 
 signal panel_berubah(terbuka: bool)
 
+const Gaya = preload("res://scripts/ui/gaya_ui.gd")
+
 const ABU := Color(0.77, 0.85, 0.87)
 const PUTIH := Color(0.94, 0.98, 1.0)
 const BIRU := Color(0.57, 0.85, 0.98)
@@ -64,8 +66,8 @@ var _prompt_lbl: Label
 var _takarir_box: VBoxContainer
 var _toast_box: VBoxContainer
 var _status_lbl: Label
-var _hp_bar: ColorRect
-var _hp_fill: ColorRect
+var _hp_bar: Panel
+var _hp_fill: TextureRect
 var _k2_lbl: Label
 var _mesin_lbl: Label
 var _pesan_lbl: Label
@@ -75,7 +77,8 @@ var _left_col: VBoxContainer
 var _right_col: VBoxContainer
 var _bottom_col: VBoxContainer
 var _overlay: Control
-var _tepi: Array[ColorRect] = []
+var _tepi: Array[TextureRect] = []
+var _pelat: Array[Label] = []         # label berlatar pelat yang lebarnya mengikuti teks
 
 var _tujuan_cur: Dictionary = {}
 var _antri_takarir: Array = []
@@ -116,7 +119,7 @@ var _akhir_lihat: bool = false
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 10
-	_theme = Theme.new()
+	_theme = Gaya.tema_baru()
 	_muat_jurnal_db()
 	_bangun_hud()
 	get_viewport().size_changed.connect(_layout)
@@ -186,9 +189,9 @@ func _lbl(parent: Node, teks: String, mult: float = 1.0, warna: Color = PUTIH, b
 	var l := Label.new()
 	l.text = teks
 	l.add_theme_font_size_override("font_size", _fsz(mult))
-	l.add_theme_color_override("font_color", warna)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	l.add_theme_constant_override("outline_size", 3)
+	l.add_theme_color_override("font_color", Gaya.tinta(warna) if _di_kertas(parent) else warna)
+	if mult > 1.05 or mult < 0.85:                         # judul dan keterangan kecil lebih tebal agar terbaca
+		l.add_theme_font_override("font", Gaya.fon(700 if mult > 1.05 else 600))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if bungkus:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -196,6 +199,43 @@ func _lbl(parent: Node, teks: String, mult: float = 1.0, warna: Color = PUTIH, b
 	parent.add_child(l)
 	_reg.append([l, mult])
 	return l
+
+
+## induk berada di atas kertas (teks memakai tinta gelap, tombol tercetak)
+func _di_kertas(n: Node) -> bool:
+	while n != null and n != _modal_root:
+		if n.has_meta("kertas"):
+			return bool(n.get_meta("kertas"))
+		n = n.get_parent()
+	return false
+
+
+## label HUD di atas pelat baja kecil yang pas dengan teksnya
+func _beri_pelat(l: Label, gaya: StyleBox, rata: int) -> Label:
+	l.add_theme_stylebox_override("normal", gaya)
+	l.size_flags_horizontal = rata
+	_pelat.append(l)
+	_ukur_pelat(l)
+	return l
+
+
+func _ukur_pelat(l: Label) -> void:
+	var kolom: Node = l.get_parent()
+	while kolom != null and not kolom.has_meta("maks"):
+		kolom = kolom.get_parent()
+	var maks: float = float(kolom.get_meta("maks")) if kolom != null else 0.0
+	var kunci := "%s|%d|%d" % [l.text, int(maks), l.get_theme_font_size("font_size")]
+	if maks > 60.0 and String(l.get_meta("ukuran", "")) != kunci:
+		l.set_meta("ukuran", kunci)
+		Gaya.pas(l, maks)
+
+
+func _ukur_semua_pelat() -> void:
+	for i in range(_pelat.size() - 1, -1, -1):
+		if not is_instance_valid(_pelat[i]) or _pelat[i].is_queued_for_deletion():
+			_pelat.remove_at(i)
+		elif _pelat[i].visible:
+			_ukur_pelat(_pelat[i])
 
 
 func _rtl(parent: Node, teks: String, mult: float = 1.0, warna: Color = PUTIH) -> RichTextLabel:
@@ -206,7 +246,10 @@ func _rtl(parent: Node, teks: String, mult: float = 1.0, warna: Color = PUTIH) -
 	r.scroll_active = false
 	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	r.add_theme_font_size_override("normal_font_size", _fsz(mult))
-	r.add_theme_color_override("default_color", warna)
+	r.add_theme_color_override("default_color", Gaya.tinta(warna) if _di_kertas(parent) else warna)
+	if _di_kertas(parent):                                 # isi dokumen diketik mesin
+		r.add_theme_font_override("normal_font", Gaya.fon_ketik())
+		r.add_theme_constant_override("line_separation", 5)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(r)
 	_reg.append([r, mult])
@@ -218,6 +261,8 @@ func _tombol(parent: Node, teks: String, cb: Callable, lebar: float = 0.0) -> Bu
 	b.text = teks
 	b.custom_minimum_size = Vector2(lebar, 48)
 	b.add_theme_font_size_override("font_size", _fsz(1.0))
+	if _di_kertas(parent):
+		b.theme_type_variation = &"Cetak"
 	if cb.is_valid():
 		b.pressed.connect(cb)
 	parent.add_child(b)
@@ -233,6 +278,7 @@ func _fokus(c: Control) -> void:
 
 func _tombol_aman(parent: Node, teks: String, cb: Callable, tunda_ms: int = 450) -> Button:
 	var b := _tombol(parent, teks, Callable())
+	b.theme_type_variation = &"Bahaya"
 	for c in b.pressed.get_connections():
 		b.pressed.disconnect(c.callable)
 	var t0: int = Time.get_ticks_msec()
@@ -262,16 +308,7 @@ func _terapkan_skala_teks() -> void:
 
 
 func _gaya_panel(p: PanelContainer, tembus: float = 0.96) -> void:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.03, 0.06, 0.09, tembus)
-	sb.border_color = Color(0.35, 0.58, 0.68, 0.9)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(4)
-	sb.content_margin_left = 10
-	sb.content_margin_right = 10
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 8
-	p.add_theme_stylebox_override("panel", sb)
+	p.add_theme_stylebox_override("panel", Gaya.hud() if tembus < 0.9 else Gaya.hud(18.0, 12.0))
 
 
 func _nama_tombol(aksi: String) -> String:
@@ -306,8 +343,17 @@ func _bangun_hud() -> void:
 
 	# tepi bahaya (kiri, kanan, atas, bawah)
 	for i in 4:
-		var c := ColorRect.new()
-		c.color = Color(1, 0.3, 0.2, 0)
+		var c := TextureRect.new()                         # pijar merah memudar ke arah tengah layar
+		var gt := GradientTexture2D.new()
+		gt.gradient = Gradient.new()
+		gt.gradient.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0)])
+		gt.width = 32
+		gt.height = 32
+		gt.fill_from = [Vector2(0, 0), Vector2(1, 0), Vector2(0, 0), Vector2(0, 1)][i]
+		gt.fill_to = [Vector2(1, 0), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0)][i]
+		c.texture = gt
+		c.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		c.self_modulate = Color(1, 0.3, 0.2, 0)
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_hud.add_child(c)
 		_tepi.append(c)
@@ -330,23 +376,26 @@ func _bangun_hud() -> void:
 	_proses_lbl = _lbl(ov, "", 0.85, HIJAU)
 	_bantuan_lbl = _lbl(ov, "", 0.9, BIRU)
 	_hint_lbl = _lbl(ov, "", 0.75, ABU)
-	_k2_lbl = _lbl(_left_col, "", 0.85, AMBER)
-	_mesin_lbl = _lbl(_left_col, "", 0.8, BIRU)
+	_k2_lbl = _beri_pelat(_lbl(_left_col, "", 0.85, AMBER), Gaya.hud(12, 5), Control.SIZE_SHRINK_BEGIN)
+	_mesin_lbl = _beri_pelat(_lbl(_left_col, "", 0.8, BIRU), Gaya.hud(12, 5), Control.SIZE_SHRINK_BEGIN)
 
 	_right_col = VBoxContainer.new()
 	_right_col.add_theme_constant_override("separation", 6)
 	_right_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud.add_child(_right_col)
-	_status_lbl = _lbl(_right_col, "", 0.85, PUTIH)
+	_status_lbl = _beri_pelat(_lbl(_right_col, "", 0.85, PUTIH), Gaya.hud(12, 5), Control.SIZE_SHRINK_END)
 	_status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_hp_bar = ColorRect.new()
-	_hp_bar.color = Color(0, 0, 0, 0.55)
-	_hp_bar.custom_minimum_size = Vector2(120, 10)
+	_hp_bar = Panel.new()
+	_hp_bar.add_theme_stylebox_override("panel", Gaya.kotak("batang", 5, [0, 0, 0, 0]))
+	_hp_bar.custom_minimum_size = Vector2(150, 14)
 	_hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hp_bar.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_right_col.add_child(_hp_bar)
-	_hp_fill = ColorRect.new()
-	_hp_fill.color = Color(0.4, 0.9, 0.6)
+	_hp_fill = TextureRect.new()
+	_hp_fill.texture = Gaya.tek("batang_isi")
+	_hp_fill.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hp_fill.position = Vector2(3, 3)
+	_hp_fill.self_modulate = Color(0.4, 0.9, 0.6)
 	_hp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hp_bar.add_child(_hp_fill)
 	_toast_box = VBoxContainer.new()
@@ -359,13 +408,13 @@ func _bangun_hud() -> void:
 	_bottom_col.alignment = BoxContainer.ALIGNMENT_END
 	_bottom_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud.add_child(_bottom_col)
-	_pesan_lbl = _lbl(_bottom_col, "", 1.1, AMBER)
+	_pesan_lbl = _beri_pelat(_lbl(_bottom_col, "", 1.1, AMBER), Gaya.pita(), Control.SIZE_SHRINK_CENTER)
 	_pesan_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_takarir_box = VBoxContainer.new()
 	_takarir_box.add_theme_constant_override("separation", 3)
 	_takarir_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bottom_col.add_child(_takarir_box)
-	_prompt_lbl = _lbl(_bottom_col, "", 1.05, Color(1, 0.92, 0.7))
+	_prompt_lbl = _beri_pelat(_lbl(_bottom_col, "", 1.05, Color(1, 0.92, 0.7)), Gaya.hud(18, 7), Control.SIZE_SHRINK_CENTER)
 	_prompt_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	_overlay = Control.new()
@@ -376,7 +425,7 @@ func _bangun_hud() -> void:
 
 	# banner simpan gagal (dapat diklik saat kursor bebas)
 	_banner = PanelContainer.new()
-	_gaya_panel(_banner, 0.95)
+	_banner.add_theme_stylebox_override("panel", Gaya.panel(true))
 	_banner.visible = false
 	_hud.add_child(_banner)
 	var bh := HBoxContainer.new()
@@ -384,7 +433,8 @@ func _bangun_hud() -> void:
 	_banner.add_child(bh)
 	_banner_lbl = _lbl(bh, "Progres belum tersimpan. Coba lagi sebelum keluar.", 0.9, MERAH)
 	_banner_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_tombol(bh, "Coba lagi", _coba_simpan)
+	_tombol(bh, "Coba lagi", _coba_simpan).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_banner_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 	_modal_root = Control.new()
 	_modal_root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -403,25 +453,31 @@ func _layout() -> void:
 	var sentuh: bool = _sentuh_aktif()
 	_left_col.position = Vector2(m, m)
 	_left_col.size = Vector2(minf(v.x * 0.46, 560.0), 10)
+	_left_col.set_meta("maks", _left_col.size.x)
 	_susun_kolom(sentuh)
 	var atas_kanan: float = m
-	var lebar_k: float = clampf(v.x * 0.28, 200.0, 360.0)
+	var sesak: bool = v.y < 500.0 and float(opsi.teks) > 1.1 and not sentuh      # layar pendek dengan teks besar
+	var lebar_k: float = clampf(v.x * (0.36 if sesak else 0.28), 200.0, 360.0)
 	_right_col.position = Vector2(v.x - m - lebar_k, atas_kanan)
 	_right_col.size = Vector2(lebar_k, 10)
-	_status_lbl.custom_minimum_size.x = lebar_k
+	_right_col.set_meta("maks", lebar_k)
 	var bw: float = v.x * 0.5
 	var bx: float = (v.x - bw) * 0.5
 	if sentuh:
 		bw = v.x * 0.32
 		bx = v.x * 0.27
+	elif sesak:                                        # takarir di kanan kolom tujuan, tidak menimpanya
+		bx = m + _left_col.size.x + 6.0
+		bw = v.x - bx - m
 	_bottom_col.custom_minimum_size = Vector2(bw, 0)
+	_bottom_col.set_meta("maks", bw)
 	_bottom_col.size = Vector2(bw, 10)
 	_bottom_col.position = Vector2(bx, v.y - m - _bottom_col.size.y)
 	_banner.position = Vector2(m, v.y * 0.5 - 40.0)
 	_banner.size = Vector2(minf(v.x - 2.0 * m, 640.0), 10)
 	_banner.position.x = (v.x - _banner.size.x) * 0.5
 	_banner.position.y = (m + 70.0) if v.y > 500.0 else (m + 52.0)
-	var tebal: float = 16.0
+	var tebal: float = 34.0
 	_tepi[0].position = Vector2(0, 0)
 	_tepi[0].size = Vector2(tebal, v.y)
 	_tepi[1].position = Vector2(v.x - tebal, 0)
@@ -443,8 +499,12 @@ func _susun_kolom(sentuh: bool) -> void:
 			tujuan_col.add_child(n)
 	_status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if sentuh else HORIZONTAL_ALIGNMENT_RIGHT
 	_hp_bar.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if sentuh else Control.SIZE_SHRINK_END
-	_toast_maks = 1 if sentuh else 3
-	_takarir_maks = 2 if (sentuh and _layar().y < 500.0) else 3
+	_status_lbl.size_flags_horizontal = _hp_bar.size_flags_horizontal
+	for t in _toast_box.get_children():
+		(t as Control).size_flags_horizontal = _hp_bar.size_flags_horizontal
+	var sesak: bool = _layar().y < 500.0 and float(opsi.teks) > 1.1      # layar pendek dengan teks besar
+	_toast_maks = 1 if sentuh or sesak else 3
+	_takarir_maks = 1 if sesak else (2 if (sentuh and _layar().y < 500.0) else 3)
 	while _toast_aktif.size() > _toast_maks:
 		var tua: Array = _toast_aktif.pop_front()
 		(tua[0] as Node).queue_free()
@@ -459,8 +519,19 @@ func _atur_margin(root: Control) -> void:
 		return
 	var v: Vector2 = _layar()
 	var m: int = 16 if v.y > 500.0 else 4
-	for s in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-		(mc as MarginContainer).add_theme_constant_override(s, m)
+	var maks: Vector2 = root.get_meta("maks", Vector2(1080, 680))
+	maks.x *= lerpf(1.0, 1.25, clampf(float(opsi.teks) - 1.0, 0.0, 0.5) * 2.0)
+	var sisi: int = maxi(m, int((v.x - maks.x) / 2.0))
+	for s in ["margin_left", "margin_right"]:
+		(mc as MarginContainer).add_theme_constant_override(s, sisi)
+	# panel menu setinggi isinya; buku dan laporan memakai tinggi penuh
+	var tegak: int = maxi(m, int((v.y - maks.y) / 2.0))
+	if root.has_meta("isi"):
+		var isi: Control = root.get_meta("isi")
+		var pc: Control = (mc as MarginContainer).get_child(0)
+		tegak = maxi(m, int((v.y - pc.get_combined_minimum_size().y - isi.get_combined_minimum_size().y - 2.0) / 2.0))
+	for s2 in ["margin_top", "margin_bottom"]:
+		(mc as MarginContainer).add_theme_constant_override(s2, tegak)
 
 
 # =============================================================== sinyal sesi
@@ -548,7 +619,8 @@ func _pada_toast(teks: String, jenis: String) -> void:
 
 func _tampil_toast(teks: String, jenis: String) -> void:
 	var l := _lbl(_toast_box, teks, 0.85, AMBER if jenis in ["bahaya", "peringatan"] else PUTIH)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_beri_pelat(l, Gaya.hud(12, 5), Control.SIZE_SHRINK_BEGIN if _sentuh_aktif() else Control.SIZE_SHRINK_END)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_toast_aktif.append([l, 4.0])
 	while _toast_aktif.size() > _toast_maks:
 		var tua: Array = _toast_aktif.pop_front()
@@ -594,6 +666,7 @@ func _sisi_dari(sumber: Vector3) -> int:
 
 func _tampil_takarir(teks: String, sumber: Vector3, jenis: String) -> void:
 	var l := _lbl(_takarir_box, arah_takarir(sumber) + teks, 1.0, MERAH if jenis == "bahaya" else PUTIH)
+	_beri_pelat(l, Gaya.pita(), Control.SIZE_SHRINK_CENTER)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_takarir_aktif.append([l, 5.0])
 	while _takarir_aktif.size() > _takarir_maks:
@@ -709,8 +782,8 @@ func _refresh_status() -> void:
 	_status_lbl.visible = teks != ""
 	_hp_bar.visible = luka
 	var f: float = clampf(hp / hpm, 0.0, 1.0)
-	_hp_fill.size = Vector2(_hp_bar.custom_minimum_size.x * f, _hp_bar.custom_minimum_size.y)
-	_hp_fill.color = Color(0.4, 0.9, 0.6) if f > 0.4 else MERAH
+	_hp_fill.size = Vector2((_hp_bar.custom_minimum_size.x - 6.0) * f, _hp_bar.custom_minimum_size.y - 6.0)
+	_hp_fill.self_modulate = Color(0.4, 0.9, 0.6) if f > 0.4 else MERAH
 
 
 func _refresh_mesin() -> void:
@@ -800,7 +873,7 @@ func penanda_dunia() -> Variant:
 
 
 func _gambar_overlay() -> void:
-	var font: Font = ThemeDB.fallback_font
+	var font: Font = Gaya.fon(700)
 	var v: Vector2 = _layar()
 	var pn: Variant = penanda_dunia()
 	if pn != null and not is_modal():
@@ -878,13 +951,16 @@ func _process(delta: float) -> void:
 		var a2: float = 0.0
 		if _tepi_t[i] > 0.0:
 			a2 = 0.55 if bool(opsi.kilat_kurang) else 0.25 + 0.3 * absf(sin(_tepi_t[i] * 7.0))
-		_tepi[i].color = Color(1, 0.3, 0.2, a2)
-	_naikkan_bawah()
+		_tepi[i].self_modulate = Color(1, 0.3, 0.2, a2)
 	_refresh_k2()
 	_refresh_mesin_ringan()
 	_prompt_lbl.text = _prompt_teks()
 	_prompt_lbl.visible = _prompt_lbl.text != "" and not is_modal() and not _sentuh_aktif()
 	_hint_ikon()
+	_ukur_semua_pelat()
+	if _banner.visible:                                    # tinggi mengikuti teks sesudah lebarnya diketahui
+		_banner.size.y = _banner.get_combined_minimum_size().y
+	_naikkan_bawah()
 	_overlay.queue_redraw()
 
 
@@ -1050,12 +1126,13 @@ func _sinkron_modal() -> void:
 
 
 ## Rangka panel: {root, body (di dalam scroll), head, foot}
-func _cangkang(judul: String, tutup: String = "Tutup") -> Dictionary:
+## jenis: "baja" = pelat menu, "jilid" = buku berlidah pembatas dengan halaman kertas, "jepit" = laporan di papan jepit
+func _cangkang(judul: String, tutup: String = "Tutup", jenis: String = "baja", lebar: float = 720.0) -> Dictionary:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_STOP
 	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.72)
+	dim.color = Color(0, 0.01, 0.015, 0.74)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(dim)
@@ -1064,27 +1141,64 @@ func _cangkang(judul: String, tutup: String = "Tutup") -> Dictionary:
 	mc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	mc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(mc)
+	var kecil: bool = _layar().y < 500.0
 	var pc := PanelContainer.new()
-	_gaya_panel(pc)
+	pc.add_theme_stylebox_override("panel", Gaya.panel(kecil) if jenis == "baja" else (Gaya.jilid(kecil) if jenis == "jilid" else Gaya.kotak("papan_jepit", 24, [10, 8, 10, 8] if kecil else [24, 34, 24, 18], true)))
 	mc.add_child(pc)
+	root.set_meta("maks", Vector2(lebar, 660.0))
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", 0 if jenis == "jilid" else (6 if kecil else 12))
 	pc.add_child(vb)
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 6)
-	vb.add_child(head)
+	head.add_theme_constant_override("separation", 4 if jenis == "jilid" else 6)
+	var wadah: Container = vb
+	var halaman: PanelContainer = null
+	if jenis != "baja":                                    # halaman kertas: tinta gelap, tombol tercetak
+		halaman = PanelContainer.new()
+		halaman.add_theme_stylebox_override("panel", Gaya.kertas(kecil) if jenis == "jilid" else Gaya.lembar(kecil))
+		if jenis == "jepit" and not kecil:
+			(halaman.get_theme_stylebox("panel") as StyleBoxTexture).content_margin_top = 46     # di bawah penjepit
+		halaman.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		halaman.set_meta("kertas", true)
+		if jenis == "jilid":
+			vb.add_child(head)
+		vb.add_child(halaman)
+		wadah = VBoxContainer.new()
+		wadah.add_theme_constant_override("separation", 6)
+		halaman.add_child(wadah)
+	if jenis != "jilid":
+		wadah.add_child(head)
 	if judul != "":
-		var t := _lbl(head, judul, 1.3, BIRU, false)
-		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		t.clip_text = true
+		var t := _lbl(head, judul, 1.3, PUTIH if jenis != "jilid" else Color(0.86, 0.80, 0.62), false)
+		t.add_theme_font_override("font", Gaya.fon(800))
+		if jenis == "jilid":
+			var renggang := Control.new()
+			renggang.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			renggang.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			head.add_child(renggang)
+		else:
+			t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			t.clip_text = true
+			var garis := ColorRect.new()                   # garis bawah judul
+			garis.color = Color(Gaya.TINTA, 0.7) if halaman != null else Color(0.98, 0.74, 0.30, 0.8)
+			garis.custom_minimum_size.y = 2
+			garis.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			wadah.add_child(garis)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	vb.add_child(sc)
+	wadah.add_child(sc)
 	var body := VBoxContainer.new()
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 8)
-	sc.add_child(body)
+	if halaman != null or not kecil:                      # isi tidak menempel ke batang gulir
+		var jarak := MarginContainer.new()
+		jarak.add_theme_constant_override("margin_right", 10)
+		jarak.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.add_child(jarak)
+		jarak.add_child(body)
+	else:
+		sc.add_child(body)
 	var foot := HFlowContainer.new()
 	foot.add_theme_constant_override("h_separation", 8)
 	foot.add_theme_constant_override("v_separation", 6)
@@ -1093,6 +1207,27 @@ func _cangkang(judul: String, tutup: String = "Tutup") -> Dictionary:
 	if tutup != "":
 		var tb := _tombol(head, tutup, func() -> void: tutup_atas())
 		tb.name = "tutup"
+		if jenis == "jilid":
+			tb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if jenis == "jilid" and not kecil:
+		(halaman.get_theme_stylebox("panel") as StyleBoxTexture).content_margin_left = 46
+		var cincin := Control.new()                        # cincin jilid di tepi kiri halaman
+		cincin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cincin.draw.connect(func() -> void: Gaya.cincin(cincin, -cincin.position, halaman.size.y))
+		halaman.add_child(cincin)
+	elif jenis == "jepit" and not kecil:
+		var jepit := TextureRect.new()                     # penjepit logam di tengah atas papan
+		jepit.texture = Gaya.tek("penjepit")
+		jepit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root.add_child(jepit)
+		var letak := func() -> void: jepit.position = pc.global_position - root.global_position + Vector2((pc.size.x - 360.0) / 2.0, -26.0)
+		pc.resized.connect(letak)
+		root.ready.connect(func() -> void: letak.call_deferred(), CONNECT_ONE_SHOT)
+	elif jenis == "baja":
+		root.set_meta("isi", body)
+		body.minimum_size_changed.connect(func() -> void:
+			if is_instance_valid(root) and root.is_inside_tree():
+				_atur_margin.call_deferred(root))
 	return {"root": root, "body": body, "head": head, "foot": foot, "scroll": sc}
 
 
@@ -1174,7 +1309,7 @@ func buka_buku(tab: String = "tujuan") -> void:
 		_isi_buku()
 		return
 	_buku_tab = tab
-	var s := _cangkang("Buku", "Tutup")
+	var s := _cangkang("Buku", "Tutup", "jilid", 1120.0)
 	var head: HBoxContainer = s.head
 	var daftar: Array = [["tujuan", "Tujuan"], ["peta", "Peta"], ["catatan", "Catatan"]]
 	_buku_tabbtn.clear()
@@ -1185,6 +1320,8 @@ func buka_buku(tab: String = "tujuan") -> void:
 			_buku_tab = kunci
 			_isi_buku())
 		b.toggle_mode = false
+		b.size_flags_vertical = Control.SIZE_SHRINK_END
+		b.theme_type_variation = &"Tab"
 		head.move_child(b, idx)
 		idx += 1
 		_buku_tabbtn[kunci] = b
@@ -1203,6 +1340,7 @@ func _isi_buku() -> void:
 	for k in _buku_tabbtn:
 		var b: Button = _buku_tabbtn[k]
 		b.text = ("● " if k == _buku_tab else "") + String({"tujuan": "Tujuan", "peta": "Peta", "catatan": "Catatan"}[k])
+		b.theme_type_variation = &"TabAktif" if k == _buku_tab else &"Tab"
 	match _buku_tab:
 		"tujuan":
 			_isi_tujuan(_buku_body)
@@ -1284,7 +1422,7 @@ func _isi_peta(body: VBoxContainer) -> void:
 	_denah.custom_minimum_size = Vector2(0, clampf(v.y * 0.55, 150.0, 460.0))
 	_denah.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(_denah)
-	_lbl(body, "%s  ·  U di atas  ·  Kotak berkedip emas = tujuan" % String(NV2Denah.DEK_NAMA.get(pos_dek, "")), 0.8, ABU)
+	_lbl(body, "%s  ·  U di atas  ·  Lingkaran merah = tujuan" % String(NV2Denah.DEK_NAMA.get(pos_dek, "")), 0.8, ABU)
 	if ruang != "" and _akhir_id == "":
 		var dek_t: Array = NV2Denah.dek_ruang(ruang)
 		var di_dek: String = "" if dek_t.is_empty() else "  (dek %s)" % ", ".join(dek_t)
@@ -1348,10 +1486,17 @@ func _isi_catatan(body: VBoxContainer) -> void:
 	kanan.add_theme_constant_override("separation", 6)
 	kanan.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	kanan.size_flags_stretch_ratio = 1.2
-	if not (sempit and detail_mode):
-		kolom.add_child(kiri)
+	var lembar := PanelContainer.new()                     # catatan yang dibaca: lembar lepas di atas halaman
+	lembar.add_theme_stylebox_override("panel", Gaya.lembar(v.y < 500.0))
+	lembar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lembar.size_flags_stretch_ratio = 1.5
+	lembar.add_child(kanan)
+	kolom.add_child(kiri)
+	kiri.visible = not (sempit and detail_mode)
 	if not sempit or detail_mode:
-		kolom.add_child(kanan)
+		kolom.add_child(lembar)
+	else:
+		lembar.queue_free()
 	if pilih != "":
 		_tombol(kiri, "Bacaan terakhir", func() -> void:
 			body.set_meta("detail", true)
@@ -1385,6 +1530,11 @@ func _isi_catatan(body: VBoxContainer) -> void:
 			_lbl(kanan, "Pilih satu catatan.", 0.95, ABU)
 		else:
 			_lbl(kanan, String(e2.get("judul", "")), 1.2, PUTIH)
+			var garis := ColorRect.new()
+			garis.color = Color(Gaya.TINTA, 0.6)
+			garis.custom_minimum_size.y = 1.5
+			garis.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			kanan.add_child(garis)
 			var sumber: String = String(e2.get("sumber", ""))
 			var tag: String = "REKAMAN · " if sumber.to_lower().contains("rekaman") else ""
 			_lbl(kanan, "%s%s  ·  ditemukan di %s" % [tag, sumber, String(e2.get("lokasi", ""))], 0.8, AMBER)
@@ -1409,7 +1559,7 @@ func _pilih_entri(id: String) -> void:
 func buka_jeda() -> void:
 	if ada_panel("jeda"):
 		return
-	var s := _cangkang("Jeda", "")
+	var s := _cangkang("Jeda", "", "baja", 480.0)
 	var body: VBoxContainer = s.body
 	if simpan_gagal_aktif:
 		_lbl(body, "Progres belum tersimpan. Coba lagi sebelum keluar.", 0.95, MERAH)
@@ -1429,7 +1579,7 @@ func buka_jeda() -> void:
 
 
 func _konfirmasi(judul: String, teks: String, label_ok: String, cb: Callable) -> void:
-	var s := _cangkang(judul, "")
+	var s := _cangkang(judul, "", "baja", 640.0)
 	_lbl(s.body, teks, 1.0, PUTIH)
 	var batal := _tombol(s.foot, "Batal", func() -> void: tutup_atas())
 	_tombol_aman(s.foot, label_ok, func() -> void:
@@ -1458,7 +1608,7 @@ func _muat_slot(slot: int) -> void:
 func buka_pengaturan() -> void:
 	if ada_panel("pengaturan"):
 		return
-	var s := _cangkang("Pengaturan", "Kembali")
+	var s := _cangkang("Pengaturan", "Kembali", "baja", 820.0)
 	var body: VBoxContainer = s.body
 	_lbl(body, "Permainan", 0.9, AMBER)
 	var ob := OptionButton.new()
@@ -1781,7 +1931,7 @@ func _bangun_akhir() -> void:
 		(e.node as Node).get_parent().remove_child(e.node)
 		(e.node as Node).queue_free()
 	var en: Dictionary = _gabung_entri(_akhir_id)
-	var s := _cangkang(String(en.get("judul", "Akhir")), "")
+	var s := _cangkang(String(en.get("judul", "Akhir")), "", "jepit", 860.0)
 	var body: VBoxContainer = s.body
 	_lbl(body, String(en.get("ringkas", "")), 1.1, HIJAU)
 	if _akhir_lihat:

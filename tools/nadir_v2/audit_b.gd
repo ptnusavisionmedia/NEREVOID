@@ -637,9 +637,10 @@ func _g07(jt: Variant) -> void:
 	var nst := 0
 	var wrong := 0
 	for rt in _roots():
-		for l0 in (rt as Node).find_children("*", "Label3D", true, false):
-			var l := l0 as Label3D
-			if not defaults.has(l.text):
+		for l0 in (rt as Node).find_children("*", "Node3D", true, false):
+			var l := l0 as Node3D
+			var tl := String(l.get_meta("teks", ""))      # papan Blender menyimpan tulisannya sebagai meta
+			if not defaults.has(tl):
 				continue
 			# ruang pemilik: nama node ruang di bawah dek (mis. B03_LABORATORIUM)
 			var cur: Node = l
@@ -652,10 +653,10 @@ func _g07(jt: Variant) -> void:
 			if rid == "" or not sten.has(rid):
 				continue
 			nst += 1
-			var okw: bool = (sten[rid] as Array).has(l.text)
+			var okw: bool = (sten[rid] as Array).has(tl)
 			if not okw:
 				wrong += 1
-			_chk("G07", okw, "stensil '%s' tampil di ruang %s (kosakata ruang: %s)" % [l.text, rid, str(sten[rid])])
+			_chk("G07", okw, "stensil '%s' tampil di ruang %s (kosakata ruang: %s)" % [tl, rid, str(sten[rid])])
 	_chk("G07", nst > 0, "cakupan: tidak ada stensil ditemukan untuk diperiksa")
 	# lampu: jumlah lampu lokal per ruang dek B (info) dan batas peringatan 8 per kelompok dari log build
 	var lcount := 0

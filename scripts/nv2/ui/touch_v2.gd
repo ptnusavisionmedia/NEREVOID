@@ -7,6 +7,7 @@ extends CanvasLayer
 ##   - Sasaran sentuh >= 48 px (radius minimal 24) dengan sela >= 8 px pada skala 1.
 ## Semua aksi dikirim sebagai InputEventAction sehingga sama dengan papan ketik.
 
+const Gaya = preload("res://scripts/ui/gaya_ui.gd")
 const STICK_RADIUS := 74.0
 const DEAD_ZONE := 0.14
 const SPRINT_ON := 0.93
@@ -386,41 +387,29 @@ func _draw_ui() -> void:
 	if not _active:
 		return
 	var a := _alpha
-	var font: Font = ThemeDB.fallback_font
 	var r := stick_radius()
 	if _stick_idx >= 0:
-		_ui.draw_circle(_stick_origin, r, Color(0, 0, 0, 0.30 * a + 0.1))
-		_ui.draw_arc(_stick_origin, r, 0, TAU, 48, Color(1, 1, 1, 0.55 * a + 0.1), 2.5)
-		var col := Color(1.0, 0.75, 0.3, 0.85) if _stick_sprint else Color(1, 1, 1, 0.55 * a + 0.2)
-		_ui.draw_circle(_stick_pos, r * 0.42, Color(col.r, col.g, col.b, 0.35))
-		_ui.draw_arc(_stick_pos, r * 0.42, 0, TAU, 32, col, 3.0)
+		Gaya.gelang(_ui, _stick_origin, r, "gelang_alas", 0.6 * a + 0.3)
+		Gaya.gelang(_ui, _stick_pos, r * 0.42, "gelang_utama" if _stick_sprint else "gelang", 0.5 * a + 0.45)
 	else:
 		var sr := safe_rect()
 		var ghost := Vector2(sr.position.x + 120.0 * skala, sr.end.y - 100.0 * skala)
-		_ui.draw_arc(ghost, r, 0, TAU, 48, Color(1, 1, 1, 0.14 * a + 0.04), 2.0)
-		_ui.draw_arc(ghost, r * 0.42, 0, TAU, 32, Color(1, 1, 1, 0.10 * a + 0.04), 2.0)
+		Gaya.gelang(_ui, ghost, r, "gelang_alas", 0.35 * a + 0.12)
+		Gaya.gelang(_ui, ghost, r * 0.42, "gelang", 0.35 * a + 0.12)
 	for b in _btns:
 		if not btn_visible(b):
 			continue
 		var c := btn_center(b)
 		var rr := btn_radius(b)
+		var id := String(b.id)
 		var pressed := int(b.idx) >= 0
-		var fill := Color(0, 0, 0, 0.42 * a + 0.08)
-		if pressed:
-			fill = Color(1, 1, 1, 0.30)
-		_ui.draw_circle(c, rr, fill)
-		var ring := Color(1, 1, 1, 0.6 * a + 0.15)
-		if String(b.id) == "interaksi":
-			ring = Color(1.0, 0.78, 0.3, 0.95)
-		_ui.draw_arc(c, rr, 0, TAU, 40, ring, 2.5)
+		Gaya.gelang(_ui, c, rr, "gelang_tekan" if pressed else ("gelang_utama" if id == "interaksi" else "gelang"), 1.0 if pressed else 0.5 * a + 0.45)
+		Gaya.ikon(_ui, id, c, rr, Color(0.97, 0.97, 0.93, 1.0 if pressed else 0.35 * a + 0.6))
 		var cap := String(b.cap)
-		var fs := 15
-		var sz := font.get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-		while sz.x > rr * 1.7 and fs > 9:
-			fs -= 1
-			sz = font.get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-		_ui.draw_string(font, c + Vector2(-sz.x * 0.5, sz.y * 0.3), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, 0.95 if pressed else 0.85))
-		if String(b.id) == "interaksi" and player != null:
+		var fs := clampi(int(rr * 0.42), 11, 14)
+		var sz: Vector2 = Gaya.fon(600).get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+		Gaya.tulis(_ui, c + Vector2(-sz.x * 0.5, rr + fs * 0.55), cap, fs, Color(0.97, 0.97, 0.93, 0.95))
+		if id == "interaksi" and player != null:
 			var txt := ""
 			var f: Variant = player.get("focus")
 			if f != null and f is Object and (f as Object).get("prompt") != null:
@@ -428,9 +417,4 @@ func _draw_ui() -> void:
 			elif player.get("interact_prompt") != null:
 				txt = String(player.get("interact_prompt"))
 			if txt != "":
-				var tsz := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 17)
-				var sr2 := safe_rect()
-				var px := clampf(c.x - tsz.x / 2.0, sr2.position.x + 6.0, sr2.end.x - tsz.x - 6.0)
-				var p := Vector2(px, c.y - rr - 10.0)
-				_ui.draw_string(font, p + Vector2(1, 1), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0, 0, 0, 0.85))
-				_ui.draw_string(font, p, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(1, 0.92, 0.7, 0.95))
+				Gaya.papan_teks(_ui, c, rr, txt, 17, safe_rect())

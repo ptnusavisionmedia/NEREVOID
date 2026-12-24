@@ -93,35 +93,35 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_yg050")
 
-[node name="safe_door_closed" type="Node3D" unique_id=939060472]
+[node name="safe_door_closed" type="Node3D" unique_id=2017434914]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=431407795]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1778039323]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=2142626049]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=625402033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.5)
 shape = SubResource("BoxShape3D_vnta0")
 
-[node name="safe_door_closed__bake" type="MeshInstance3D" parent="." unique_id=1084403263]
+[node name="safe_door_closed__bake" type="MeshInstance3D" parent="." unique_id=293306423]
 material_override = ExtResource("1_lpei7")
 mesh = SubResource("ArrayMesh_s7ghk")
 metadata/gabung = true
 
-[node name="safe_door_closed__bake2" type="MeshInstance3D" parent="." unique_id=1563255060]
+[node name="safe_door_closed__bake2" type="MeshInstance3D" parent="." unique_id=844909076]
 material_override = ExtResource("1_lpei7")
 mesh = SubResource("ArrayMesh_ngl8q")
 metadata/gabung = true
 
-[node name="safe_door_closed__bake3" type="MeshInstance3D" parent="." unique_id=1525951542]
+[node name="safe_door_closed__bake3" type="MeshInstance3D" parent="." unique_id=119467508]
 material_override = ExtResource("1_lpei7")
 mesh = SubResource("ArrayMesh_uvj7v")
 metadata/gabung = true
 
-[node name="safe_door_closed__bake4" type="MeshInstance3D" parent="." unique_id=1916474992]
+[node name="safe_door_closed__bake4" type="MeshInstance3D" parent="." unique_id=758074102]
 material_override = ExtResource("1_lpei7")
 mesh = SubResource("ArrayMesh_5l0ku")
 metadata/gabung = true
 
-[node name="safe_door_closed__led_r" type="MeshInstance3D" parent="." unique_id=877319611]
+[node name="safe_door_closed__led_r" type="MeshInstance3D" parent="." unique_id=357562363]
 material_override = ExtResource("2_c4f2j")
 mesh = SubResource("ArrayMesh_4dtor")
 metadata/gabung = true

@@ -39,9 +39,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_13w4s")
 
-[node name="fire_ext" type="Node3D" unique_id=1739309831]
+[node name="fire_ext" type="Node3D" unique_id=2024853915]
 
-[node name="fire_ext__bake" type="MeshInstance3D" parent="." unique_id=1091384755]
+[node name="fire_ext__bake" type="MeshInstance3D" parent="." unique_id=4634523]
 material_override = ExtResource("1_g47a6")
 mesh = SubResource("ArrayMesh_v3kso")
 metadata/gabung = true

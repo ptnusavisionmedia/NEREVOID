@@ -100,7 +100,7 @@ static func _bay(n: Node3D, nm: String, xa: float, xb: float, north: bool, end_w
 		Kit.cyl(n, nm + "_Bollard", Vector3(bx, Y + 0.45, zf + sgn * 0.45), 0.09, 0.9, Kit.mat("yellow"), true, Vector3.ZERO, 10)
 	# marka lantai ceruk
 	Rm.floor_strip(n, Vector3(xa + 0.1, Y, zw + sgn * 1.0), Vector3(xb - 0.1, Y, zw + sgn * 1.0), 1.5, "stripe_c")
-	var l := Kit.label(n, "AMAN", Vector3((xa + xb) / 2.0, Y + 0.013, zw + sgn * 1.0), 0, 0.007, Color(0.9, 1.0, 0.95), 64)
+	var l := Kit.label(n, "AMAN", Vector3((xa + xb) / 2.0, Y + 0.013, zw + sgn * 1.0), 0, 0.007, Color(0.9, 1.0, 0.95), 64, "lantai")
 	l.rotation_degrees = Vector3(-90, 0 if north else 180, 0)
 
 
@@ -141,19 +141,15 @@ static func _niche_w(n: Node3D) -> void:
 	# denah dan dua tombol umpan di muka barat penahan (menghadap barat ke pintu masuk)
 	var g := Kit.node3d(pm, "PapanUmpan", Vector3(-0.12, 0, 0), Vector3(0, 0, 0))
 	Kit.item(g, "denah_umpan", "utuh", Vector3(0, 1.55, 0), Vector3(0, -90, 0))
-	Kit.box(g, "DenahLayar", Vector3(-0.02, 1.6, 0), Vector3(0.012, 0.8, 1.38), Kit.mat("nv2_layar"))
+	Kit.Papan.gambar(Kit, g, "umpan_denah", "rata", Vector3(-0.026, 1.6, 0), Vector3(0, -90, 0), 1.38, 0.8, "DenahLayar")
 	Kit.sign_plate(g, "DENAH HANGGAR", Vector3(-0.025, 2.15, 0), -90, 1.4, 0.2, Color(0.6, 1.0, 0.9), "black", 0.003)
-	# ikon sederhana pada denah: palka (barat daya), panel (timur), peti 2 (selatan)
-	Kit.box(g, "IkonPalka", Vector3(-0.03, 1.38, 0.5), Vector3(0.012, 0.12, 0.12), Kit.mat("lamp_warm"))
-	Kit.box(g, "IkonPanel", Vector3(-0.03, 1.72, -0.55), Vector3(0.012, 0.12, 0.12), Kit.mat("lamp_cyan"))
-	Kit.box(g, "IkonPeti2", Vector3(-0.03, 1.38, 0.1), Vector3(0.012, 0.1, 0.16), Kit.mat("nv2_putih"))
-	Nb.label_fit(g, "▶ PANEL 39 m", Vector3(-0.03, 1.26, -0.3), -90, 0.6, Color(1.0, 0.85, 0.3), 40)
+	Nb.label_fit(g, "▶ PANEL 39 m", Vector3(-0.036, 1.265, -0.3), -90, 0.6, Color(1.0, 0.85, 0.3), 40)
 	for i in 2:
 		var z: float = -0.4 + i * 0.8
 		var tu := Kit.node3d(g, "TombolUmpan_%s" % ("U" if i == 0 else "S"), Vector3(-0.04, 0.95, z))
 		Kit.item(tu, "tombol_umpan")
 		Kit.item(tu, "tombol_umpan", "kap", Vector3.ZERO, Vector3.ZERO, {} if i == 0 else {"lamp_cyan": "lamp_warm"})
-		Nb.label_fit(g, "K-2 UTARA\n══" if i == 0 else "K-2 SELATAN\n▲", Vector3(-0.03, 0.78, z), -90, 0.6, Color(0.8, 0.95, 1.0), 40)
+		Nb.label_fit(g, "K-2 UTARA\n══" if i == 0 else "K-2 SELATAN\n▲", Vector3(-0.03, 0.73, z), -90, 0.6, Color(0.8, 0.95, 1.0), 40)
 	# lampu kerja kecil di atas papan
 	Kit.omni(n, Vector3(15.9, Y + 2.3, 11.0), Color(0.5, 0.95, 0.85), 0.9, 4.0, false, "LuzCeruk")
 
@@ -168,7 +164,7 @@ static func _bak(n: Node3D) -> void:
 	for sx in [-1, 1]:
 		for sz in [-1, 1]:
 			Kit.cyl(n, "KakiBak", c + Vector3(sx * 1.1, 0.04, sz * 1.1), 0.12, 0.08, Kit.mat("metal"), false, Vector3.ZERO, 8)
-	Kit.sign_plate(n, "BAK PENAMPUNGAN", c + Vector3(0, 0.65, 1.22), 0, 1.5, 0.28, Color(0.6, 1.0, 0.9), "black", 0.003)
+	Kit.sign_plate(n, "BAK PENAMPUNGAN", c + Vector3(1.22, 0.65, 0.66), 90, 0.95, 0.28, Color(0.6, 1.0, 0.9), "black", 0.003)
 	# kaca ukur bak di sisi timur (akses aman di timur bak)
 	Kit.box(n, "PelatUkurBak", c + Vector3(1.26, 0.62, 0.0), Vector3(0.04, 0.9, 0.22), Kit.mat("black"))
 	Kit.box(n, "KacaUkurBak", c + Vector3(1.285, 0.62, 0.0), Vector3(0.012, 0.8, 0.12), Kit.mat("glass"))
@@ -186,7 +182,7 @@ static func _east_niche(n: Node3D) -> void:
 		Kit.cyl(n, "AlasTiangTimur", Vector3(34.5, Y + 0.04, bz), 0.3, 0.08, Kit.mat("metal"), false, Vector3.ZERO, 12)
 	Rm.floor_strip(n, Vector3(34.5, Y, 9.5), Vector3(34.5, Y, 12.6), 0.7, "hazard")
 	Rm.floor_strip(n, Vector3(36.7, Y, 11.0), Vector3(39.3, Y, 11.0), 2.6, "stripe_c")
-	var l := Kit.label(n, "PULIH", Vector3(38.0, Y + 0.013, 11.0), 0, 0.007, Color(0.9, 1.0, 0.95), 64)
+	var l := Kit.label(n, "PULIH", Vector3(38.0, Y + 0.013, 11.0), 0, 0.007, Color(0.9, 1.0, 0.95), 64, "lantai")
 	l.rotation_degrees = Vector3(-90, 90, 0)
 	# pelat dinding panel
 	Kit.box(n, "PelatPanelTimur", Vector3(39.57, Y + 1.5, 11.1), Vector3(0.04, 2.4, 2.8), Kit.mat("metal_dark"))
@@ -208,12 +204,12 @@ static func _peti(n: Node3D) -> void:
 	Kit.box(n, "Peti2PitaA", c + Vector3(0, 1.91, 0), Vector3(2.42, 0.03, 0.18), Kit.mat("metal_dark"))
 	Kit.box(n, "Peti2Tutup", c + Vector3(0, 1.915, 0), Vector3(2.3, 0.02, 1.3), mm)
 	# nomor 2 pada muka timur dan atas (stensil putih; 3 mm di atas permukaan)
-	var l1 := Kit.label(n, "2", c + Vector3(1.204, 0.95, 0.0), -90, 0.02, Color(0.92, 0.94, 0.95), 64)
+	var l1 := Kit.label(n, "2", c + Vector3(1.204, 0.95, 0.0), 90, 0.02, Color(0.92, 0.94, 0.95), 64, "nomor")
 	l1.name = "Nomor2_Timur"
-	var l2 := Kit.label(n, "2", c + Vector3(0.0, 1.926, 0.0), 0, 0.02, Color(0.92, 0.94, 0.95), 64)
+	var l2 := Kit.label(n, "2", c + Vector3(0.0, 1.931, 0.0), 0, 0.02, Color(0.92, 0.94, 0.95), 64, "nomor")
 	l2.rotation_degrees = Vector3(-90, 0, 0)
 	l2.name = "Nomor2_Atas"
-	var l3 := Kit.label(n, "2", c + Vector3(-1.204, 0.95, 0.0), 90, 0.02, Color(0.92, 0.94, 0.95), 64)
+	var l3 := Kit.label(n, "2", c + Vector3(-1.204, 0.95, 0.0), -90, 0.02, Color(0.92, 0.94, 0.95), 64, "nomor")
 	l3.name = "Nomor2_Barat"
 	# dua pegangan putih terbenam pada muka selatan (jalur bersih tetap 1,8 m)
 	for sx in [-1, 1]:
@@ -267,7 +263,7 @@ static func _k2_unit(n: Node3D, nm: String, wall: Vector3, yaw: float, lines: in
 		for i in 2:
 			Kit.box(g, "LambangGaris", Vector3(-0.2 + i * 0.4, 1.95, 0.21), Vector3(0.16, 0.5, 0.012), Kit.mat("nv2_putih"))
 	else:
-		Kit.label(g, "▲", Vector3(0, 1.95, 0.21), 0, 0.02, Color(0.92, 0.94, 0.95), 64)
+		Kit.label(g, "▲", Vector3(0, 1.95, 0.21), 0, 0.02, Color(0.92, 0.94, 0.95), 64, "nomor")
 	Kit.sign_plate(g, "K-2 " + nm, Vector3(0, 2.45, 0.19), 0, 1.3, 0.24, Color(0.6, 1.0, 0.9), "black", 0.003)
 	# dua lampu denyut (cahaya nyata di titik fisik umpan)
 	for i in 2:
@@ -290,7 +286,7 @@ static func _pockets(n: Node3D) -> void:
 		Nb.plate(n, "KantongTimurB_%d" % k, 15.7, (zc + 0.9 + z1 + 0.2) / 2.0, z1 + 0.2 - (zc + 0.9), 0.2, Y, PH, false)
 		Kit.box(n, "LubangServis", Vector3(13.65, Y + 0.45, zc), Vector3(0.06, 0.8, 1.0), Kit.mat("black"))
 		Kit.box(n, "KisiLubangServis", Vector3(13.68, Y + 0.45, zc), Vector3(0.03, 0.8, 0.98), Kit.mat("grate"))
-		Kit.sign_plate(n, "SERVIS", Vector3(15.58, Y + 2.3, zc), 90, 0.9, 0.2, Color(1.0, 0.45, 0.3), "black", 0.0028)
+		Kit.sign_plate(n, "SERVIS", Vector3(14.2, Y + 2.56, 7.0 if zc < 11.0 else 16.8), 90, 0.9, 0.2, Color(1.0, 0.45, 0.3), "black", 0.0028)
 
 
 # ---------------------------------------------------------------- perabot lain
@@ -311,7 +307,7 @@ static func _props(n: Node3D) -> void:
 		Kit.pipe(n, "Selang", Vector3(30.0, Y + 0.05, 14.0 + i * 0.12), Vector3(32.4, Y + 0.05, 14.8 - i * 0.2), 0.045, Kit.mat("black"))
 	for p in [Vector3(20.0, Y, 9.2), Vector3(31.0, Y, 14.5), Vector3(36.0, Y, 7.5), Vector3(18.0, Y, 15.0)]:
 		Dress.puddle(n, p, 2.2)
-	Kit.label(n, "ARAH MASUK ▼", Vector3(35.0, Y + 0.013, 7.0), 0, 0.006, Color(0.9, 0.2, 0.15), 64).rotation_degrees = Vector3(-90, 0, 0)
+	Kit.label(n, "ARAH MASUK ▼", Vector3(35.0, Y + 0.013, 7.0), 0, 0.006, Color(0.9, 0.2, 0.15), 64, "lantai").rotation_degrees = Vector3(-90, 0, 0)
 
 
 static func _lights_signs(n: Node3D) -> void:
