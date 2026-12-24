@@ -5,6 +5,7 @@ extends RefCounted
 
 const Kit = preload("res://tools/nadir_v2/kit.gd")
 const Rm = preload("res://tools/nadir_v2/rooms.gd")
+const Pipa = preload("res://tools/pipa_hd/pipa.gd")
 const Dress = preload("res://tools/nadir_v2/dress.gd")
 const Props = preload("res://tools/nadir_v2/props.gd")
 const Paths = preload("res://tools/nadir_v2/paths.gd")
@@ -124,8 +125,7 @@ static func _partition(n: Node3D, x: float, z0: float, z1: float, hgt := 1.9) ->
 	Kit.box(n, "PartisiStripe", Vector3(x, 1.0, zc), Vector3(0.14, 0.1, z1 - z0 - 0.1), Kit.mat("stripe_a"))
 	# dudukan pipa: pipa tegak menyambung lantai ke balok atas pada ujung terjauh dari dinding utara/selatan
 	var zp: float = z0 + 0.1 if zc < 5.5 else z1 - 0.1
-	Kit.pipe(n, "PartisiPipa", Vector3(x + 0.12, 0.1, zp), Vector3(x + 0.12, hgt, zp), 0.06, Kit.mat("metal_light"), false, false)
-	Kit.cyl(n, "PartisiPipaKlem", Vector3(x + 0.12, hgt * 0.5, zp), 0.09, 0.08, Kit.mat("yellow"), false, Vector3.ZERO, 14)
+	Pipa.modul(Kit, n, Pipa.per_tinggi("partisi", hgt), Vector3(x + 0.2, 0, zp))
 
 
 # ---------------------------------------------------------------- mekanisme: daun geser

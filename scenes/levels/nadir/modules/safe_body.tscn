@@ -213,31 +213,31 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_2ur8n")
 
-[node name="safe_body" type="Node3D" unique_id=675882219]
+[node name="safe_body" type="Node3D" unique_id=1478394146]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=695620075]
+[node name="Col" type="StaticBody3D" parent="." unique_id=117198199]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=541428420]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=176414126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
 shape = SubResource("BoxShape3D_dumwq")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=525141539]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=1743340974]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("BoxShape3D_dumwq")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Col" unique_id=683796833]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Col" unique_id=704790845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.1, 0)
 shape = SubResource("BoxShape3D_ybwbt")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Col" unique_id=243099920]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Col" unique_id=1578936150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.1, 0)
 shape = SubResource("BoxShape3D_ybwbt")
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="Col" unique_id=1792074801]
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Col" unique_id=150983603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.4)
 shape = SubResource("BoxShape3D_hpdnw")
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=782543656]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1643240045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0.2)
 light_color = Color(1, 0.85, 0.6, 1)
 light_energy = 0.9
@@ -249,62 +249,62 @@ distance_fade_length = 8.0
 omni_range = 3.2
 omni_attenuation = 1.3
 
-[node name="safe_body__bake" type="MeshInstance3D" parent="." unique_id=1717371392]
+[node name="safe_body__bake" type="MeshInstance3D" parent="." unique_id=333866816]
 material_override = ExtResource("1_gvx8t")
 mesh = SubResource("ArrayMesh_142mq")
 metadata/gabung = true
 
-[node name="safe_body__bake2" type="MeshInstance3D" parent="." unique_id=1269200076]
+[node name="safe_body__bake2" type="MeshInstance3D" parent="." unique_id=2071181279]
 material_override = ExtResource("1_gvx8t")
 mesh = SubResource("ArrayMesh_iuiah")
 metadata/gabung = true
 
-[node name="safe_body__bake3" type="MeshInstance3D" parent="." unique_id=584402648]
+[node name="safe_body__bake3" type="MeshInstance3D" parent="." unique_id=1468136042]
 material_override = ExtResource("1_gvx8t")
 mesh = SubResource("ArrayMesh_d4juv")
 metadata/gabung = true
 
-[node name="safe_body__bake4" type="MeshInstance3D" parent="." unique_id=886808780]
+[node name="safe_body__bake4" type="MeshInstance3D" parent="." unique_id=2045172144]
 material_override = ExtResource("1_gvx8t")
 mesh = SubResource("ArrayMesh_1cqu5")
 metadata/gabung = true
 
-[node name="safe_body__bake5" type="MeshInstance3D" parent="." unique_id=1038672326]
+[node name="safe_body__bake5" type="MeshInstance3D" parent="." unique_id=131290323]
 material_override = ExtResource("1_gvx8t")
 mesh = SubResource("ArrayMesh_8axju")
 metadata/gabung = true
 
-[node name="safe_body__bake6" type="MeshInstance3D" parent="." unique_id=391898049]
+[node name="safe_body__bake6" type="MeshInstance3D" parent="." unique_id=1355079747]
 material_override = ExtResource("1_gvx8t")
 mesh = SubResource("ArrayMesh_pmm8m")
 metadata/gabung = true
 
-[node name="safe_body__bake7" type="MeshInstance3D" parent="." unique_id=922010576]
+[node name="safe_body__bake7" type="MeshInstance3D" parent="." unique_id=2035351169]
 material_override = ExtResource("1_gvx8t")
 mesh = SubResource("ArrayMesh_3bk0o")
 metadata/gabung = true
 
-[node name="safe_body__bake8" type="MeshInstance3D" parent="." unique_id=1032903797]
+[node name="safe_body__bake8" type="MeshInstance3D" parent="." unique_id=612579317]
 material_override = ExtResource("1_gvx8t")
 mesh = SubResource("ArrayMesh_rsg1e")
 metadata/gabung = true
 
-[node name="safe_body__bake9" type="MeshInstance3D" parent="." unique_id=454711257]
+[node name="safe_body__bake9" type="MeshInstance3D" parent="." unique_id=985273553]
 material_override = ExtResource("1_gvx8t")
 mesh = SubResource("ArrayMesh_x6i35")
 metadata/gabung = true
 
-[node name="safe_body__bake10" type="MeshInstance3D" parent="." unique_id=1491076448]
+[node name="safe_body__bake10" type="MeshInstance3D" parent="." unique_id=1728824688]
 material_override = ExtResource("1_gvx8t")
 mesh = SubResource("ArrayMesh_hfjek")
 metadata/gabung = true
 
-[node name="safe_body__glass_dirty" type="MeshInstance3D" parent="." unique_id=1783128993]
+[node name="safe_body__glass_dirty" type="MeshInstance3D" parent="." unique_id=352702508]
 material_override = ExtResource("2_gxt0f")
 mesh = SubResource("ArrayMesh_mx4wt")
 metadata/gabung = true
 
-[node name="safe_body__lamp_warm" type="MeshInstance3D" parent="." unique_id=2093337284]
+[node name="safe_body__lamp_warm" type="MeshInstance3D" parent="." unique_id=481528448]
 material_override = ExtResource("3_kqra6")
 mesh = SubResource("ArrayMesh_81em6")
 metadata/gabung = true

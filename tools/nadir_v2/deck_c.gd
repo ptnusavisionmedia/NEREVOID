@@ -4,6 +4,7 @@ extends RefCounted
 
 const Kit = preload("res://tools/nadir_v2/kit.gd")
 const Rm = preload("res://tools/nadir_v2/rooms.gd")
+const Pipa = preload("res://tools/pipa_hd/pipa.gd")
 const Dress = preload("res://tools/nadir_v2/dress.gd")
 const Nm = preload("res://tools/nadir_v2/nv2_mech.gd")
 const Nb = preload("res://tools/nadir_v2/nv2_build.gd")
@@ -65,12 +66,8 @@ static func _manifest() -> void:
 # ---------------------------------------------------------------- C02 lorong drainase
 static func _c02() -> void:
 	var n := Rm.enter("C02")
-	var pm := Kit.mat("metal_light")
 	# jalur P-03 menyusuri dinding utara di bawah plafon menuju hanggar; pipa lain dan rak kabel di sisi selatan
-	Nb.p03_run(n, Vector3(-3.3, -11.25, 9.75), Vector3(13.3, -11.25, 9.75))
-	Dress.sleeve(n, Vector3(-3.0, -11.25, 9.75), 0.12, false)
-	Dress.sleeve(n, Vector3(13.0, -11.25, 9.75), 0.12, false)
-	Nb.pipe_run(n, "PipaPlafon", Vector3(-2.9, -11.1, 12.2), Vector3(12.9, -11.1, 12.2), 0.06, Kit.mat("metal_dark"), 4.0)
+	Pipa.ruang(Kit, n, "v2", "C02")
 	Nb.tray_run(n, Vector3(-2.9, -10.95, 11.9), Vector3(12.9, -10.95, 11.9), 0.3, 4.0)
 	for x in [1.0, 5.0, 9.0]:
 		Rm.lamp("C02", x, 11.0, 0, "cyan")

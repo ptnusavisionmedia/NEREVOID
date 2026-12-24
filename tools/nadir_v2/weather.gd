@@ -7,6 +7,7 @@ extends RefCounted
 
 const Kit = preload("res://tools/nadir_v2/kit.gd")
 const Rm = preload("res://tools/nadir_v2/rooms.gd")
+const Pipa = preload("res://tools/pipa_hd/pipa.gd")
 
 const SIDES := ["N", "S", "W", "E"]
 const YAW := {"N": 0.0, "S": 180.0, "W": 90.0, "E": -90.0}
@@ -151,7 +152,7 @@ static func _detail(R: Dictionary, side: String, rg: RandomNumberGenerator, obs:
 			ext = Vector3(0.34, (top - y) + 0.3, 0.16)
 			cy = (top - y) / 2.0 - 0.15
 		if kind == 4:
-			ext = Vector3(0.3, R.h - 0.1, 0.16)
+			ext = Vector3(0.3, R.h - 0.1, 0.27)
 		var local := AABB(Vector3(-ext.x / 2.0, cy - ext.y / 2.0, 0.015), ext)
 		if not _free(obs, xf * local):
 			continue
@@ -160,13 +161,13 @@ static func _detail(R: Dictionary, side: String, rg: RandomNumberGenerator, obs:
 			0:
 				_vent(g)
 			1:
-				_junction(g, top - y)
+				Pipa.modul(Kit, g, Pipa.per_tinggi("kotak", R.h))
 			2:
-				_conduit(g, half * 2.0)
+				Pipa.modul(Kit, g, "konduit")
 			3:
 				_stencil(g, R, rg)
 			4:
-				_riser(g, R.h, rg)
+				Pipa.modul(Kit, g, Pipa.per_tinggi("tegak", R.h))
 		_dec(n, along_x, face, u, y - 0.7 if kind != 2 else y - 0.4, nrm, Vector2(0.9, 1.3), "streak", 0.0, Color(0.5, 0.45, 0.4, 0.55))
 		obs.append(xf * local)
 		stat.detail += 1
@@ -181,37 +182,6 @@ static func _vent(g: Node3D) -> void:
 	for sx in [-1, 1]:
 		for sy in [-1, 1]:
 			Kit.box(g, "Parafuso", Vector3(sx * 0.4, sy * 0.21, 0.065), Vector3(0.03, 0.03, 0.02), Kit.mat("metal_light"))
-
-
-static func _junction(g: Node3D, up: float) -> void:
-	Kit.box(g, "Caixa", Vector3(0, 0, 0.07), Vector3(0.32, 0.42, 0.14), Kit.mat("metal_dark"))
-	Kit.box(g, "Porta", Vector3(0, -0.02, 0.145), Vector3(0.28, 0.34, 0.012), Kit.mat("metal_light"))
-	Kit.box(g, "Trava", Vector3(0.1, -0.02, 0.155), Vector3(0.03, 0.06, 0.02), Kit.mat("black"))
-	Kit.box(g, "LED", Vector3(-0.09, 0.13, 0.155), Vector3(0.025, 0.025, 0.01), Kit.mat("led_a"))
-	Kit.pipe(g, "Konduit", Vector3(0, 0.21, 0.05), Vector3(0, up, 0.05), 0.022, Kit.mat("metal_light"), false, true)
-	Kit.pipe(g, "KonduitBawah", Vector3(0.1, -0.21, 0.05), Vector3(0.1, -0.5, 0.05), 0.018, Kit.mat("black"))
-
-
-static func _conduit(g: Node3D, length: float) -> void:
-	Kit.pipe(g, "Konduit", Vector3(-length / 2.0, 0, 0.04), Vector3(length / 2.0, 0, 0.04), 0.028, Kit.mat("metal_light"), false, true)
-	Kit.pipe(g, "KonduitB", Vector3(-length / 2.0, -0.11, 0.035), Vector3(length / 2.0, -0.11, 0.035), 0.015, Kit.mat("black"))
-	Kit.box(g, "KotakUjung", Vector3(-length / 2.0 - 0.04, 0, 0.05), Vector3(0.1, 0.1, 0.09), Kit.mat("metal_dark"))
-	Kit.box(g, "KotakUjung", Vector3(length / 2.0 + 0.04, 0, 0.05), Vector3(0.1, 0.1, 0.09), Kit.mat("metal_dark"))
-
-
-## pipa tegak dari lantai ke plafon dengan braket dan roda katup
-static func _riser(g: Node3D, hgt: float, rg: RandomNumberGenerator) -> void:
-	var h2 := hgt / 2.0 - 0.1
-	Kit.pipe(g, "Pipa", Vector3(0, -h2, 0.07), Vector3(0, h2, 0.07), 0.05, Kit.mat("metal_light"))
-	for i in 4:
-		var yy := -h2 + 0.3 + i * (2.0 * h2 - 0.6) / 3.0
-		Kit.box(g, "Braket", Vector3(0, yy, 0.04), Vector3(0.14, 0.05, 0.06), Kit.mat("metal_dark"))
-		Kit.cyl(g, "Cinta", Vector3(0, yy, 0.07), 0.065, 0.05, Kit.mat("metal_dark"), false, Vector3.ZERO, 10)
-	var vy := rg.randf_range(-0.4, 0.5)
-	Kit.cyl(g, "BadanKatup", Vector3(0, vy, 0.07), 0.075, 0.12, Kit.mat("metal_dark"), false, Vector3.ZERO, 10)
-	Kit.cyl(g, "BatangKatup", Vector3(0, vy, 0.14), 0.012, 0.1, Kit.mat("metal"), false, Vector3(90, 0, 0), 6)
-	Kit.torus(g, "RodaKatup", Vector3(0, vy, 0.2), 0.09, 0.012, Kit.mat("yellow"), Vector3(90, 0, 0))
-	Kit.cyl(g, "Sambungan", Vector3(0, -h2 + 0.02, 0.07), 0.08, 0.05, Kit.mat("metal_dark"), false, Vector3.ZERO, 10)
 
 
 static func _stencil(g: Node3D, R: Dictionary, rg: RandomNumberGenerator) -> void:

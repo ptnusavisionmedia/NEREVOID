@@ -43,7 +43,6 @@ static func build() -> void:
 	_pockets(n)
 	_props(n)
 	_lights_signs(n)
-	_pipes(n)
 	_mechs(n)
 	_markers()
 
@@ -331,21 +330,13 @@ static func _lights_signs(n: Node3D) -> void:
 	Rm.cage("C03", Vector3(31.9, Y + 3.4, 2.1), 0, true)
 	Rm.cage("C03", Vector3(24.0, Y + 2.9, 21.9), 180)
 	Kit.omni(n, Vector3(26.4, Y + 2.4, 19.6), Color(0.9, 0.95, 1.0), 0.6, 3.5, false, "LuzPeti2")
-	Nb.ceiling_pipes(n, "C03", true)
-	Nb.duct_run(n, Vector3(13.8, Y + 6.5, 3.4), Vector3(39.4, Y + 6.5, 3.4), 1.0, 0.7)
+	Dress.pipes_ceiling(n, "C03", true)
 	Kit.sign_plate(n, "C03  HANGGAR", Vector3(26.0, Y + 6.0, 21.96), 180, 3.0, 0.6, Color(0.6, 1.0, 0.9), "black", 0.0055)
 	Kit.sign_plate(n, "PERAWATAN ALAT BERAT\nJALUR KHUSUS ▼", Vector3(35.0, Y + 4.5, 2.0 + 0.04), 0, 2.4, 0.5, Color(1.0, 0.45, 0.3), "black", 0.0035)
 	Kit.sign_plate(n, "PALKA ▼ BARAT DAYA", Vector3(15.9, Y + 3.9, 12.9), 180, 1.7, 0.3, Color(1.0, 0.82, 0.2), "black", 0.0032)
 	Kit.sign_plate(n, "PANEL ▸ TIMUR", Vector3(37.0, Y + 3.9, 9.4), 180, 1.5, 0.3, Color(1.0, 0.82, 0.2), "black", 0.0032)
 	Kit.sign_plate(n, "◂ RUTE UTARA", Vector3(14.2, Y + 2.9, 7.0), 90, 1.2, 0.26, Color(1.0, 0.82, 0.2), "black", 0.003)
 	Kit.sign_plate(n, "RUTE SELATAN ◂", Vector3(14.2, Y + 2.9, 16.8), 90, 1.4, 0.26, Color(1.0, 0.82, 0.2), "black", 0.003)
-
-
-static func _pipes(n: Node3D) -> void:
-	Rm.p03(n, [Vector3(13.3, -11.25, 9.75), Vector3(15.4, -11.25, 9.75), Vector3(15.4, -11.25, 5.0), Vector3(15.4, -12.92, 5.0)])
-	Dress.sleeve(n, Vector3(13.6, -11.25, 9.75), 0.12, false)
-	Kit.cyl(n, "FlangeBak", Vector3(15.4, -12.92, 5.0), 0.26, 0.06, Kit.mat("black"), false, Vector3.ZERO, 14)
-	Kit.cyl(n, "KlemP03Bak", Vector3(15.4, -11.9, 5.0), 0.16, 0.12, Kit.mat("metal_dark"), false, Vector3.ZERO, 10)
 
 
 # ---------------------------------------------------------------- mekanisme

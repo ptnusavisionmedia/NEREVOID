@@ -125,58 +125,9 @@ static func label_fit(parent: Node3D, text: String, pos: Vector3, yaw: float, w:
 	return Kit.label(parent, text, pos, yaw, px, col, size)
 
 
-## pipa lurus dipecah menjadi ruas <= seg m (batas jumlah lampu per mesh pada renderer Mobile); klem di tiap sambungan
-static func pipe_run(parent: Node3D, nm: String, a: Vector3, b: Vector3, r: float, m: Material, seg := 4.0) -> void:
-	var n := maxi(1, ceili(a.distance_to(b) / seg))
-	for i in n:
-		var p0 := a.lerp(b, float(i) / n)
-		var p1 := a.lerp(b, float(i + 1) / n)
-		Kit.pipe(parent, nm, p0, p1, r, m, false, false)
-		if i > 0:
-			var d := (b - a).normalized()
-			var q := Quaternion(Vector3.UP, d) if absf(d.dot(Vector3.UP)) < 0.9999 else Quaternion()
-			Kit.cyl(parent, nm + "_Klem", p0, r + 0.035, 0.08, Kit.mat("metal_dark"), false, Basis(q).get_euler() * (180.0 / PI), 14)
-
-
-## dua pipa plafon + rak kabel sejajar sisi terpanjang, dipecah ruas (salinan Dress.pipes_ceiling dengan ruas pendek)
-static func ceiling_pipes(n: Node3D, id: String, cable := true, seg := 4.3) -> void:
-	var R: Dictionary = Rm.ROOMS[id]
-	var w: float = R.x1 - R.x0
-	var d: float = R.z1 - R.z0
-	var y: float = R.y + R.h - 0.32
-	var along_x := w >= d
-	var mm := Kit.mat("metal_light")
-	var ym := Kit.mat("metal_dark")
-	if along_x:
-		var a := Vector3(R.x0 + 0.1, y, R.z0 + 0.35)
-		var b := Vector3(R.x1 - 0.1, y, R.z0 + 0.35)
-		pipe_run(n, "PipaPlafon", a, b, 0.08, mm, seg)
-		pipe_run(n, "PipaPlafon", a + Vector3(0, 0.2, 0.22), b + Vector3(0, 0.2, 0.22), 0.055, ym, seg)
-		if cable:
-			tray_run(n, Vector3(R.x0 + 0.1, y + 0.02, R.z1 - 0.4), Vector3(R.x1 - 0.1, y + 0.02, R.z1 - 0.4), 0.36, seg)
-	else:
-		var a2 := Vector3(R.x0 + 0.35, y, R.z0 + 0.1)
-		var b2 := Vector3(R.x0 + 0.35, y, R.z1 - 0.1)
-		pipe_run(n, "PipaPlafon", a2, b2, 0.08, mm, seg)
-		pipe_run(n, "PipaPlafon", a2 + Vector3(0.22, 0.2, 0), b2 + Vector3(0.22, 0.2, 0), 0.055, ym, seg)
-		if cable:
-			tray_run(n, Vector3(R.x1 - 0.4, y + 0.02, R.z0 + 0.1), Vector3(R.x1 - 0.4, y + 0.02, R.z1 - 0.1), 0.36, seg)
-
-
 static func tray_run(parent: Node3D, a: Vector3, b: Vector3, w: float, seg := 4.3) -> void:
 	var n := maxi(1, ceili(a.distance_to(b) / seg))
 	for i in n:
 		Rm.cable_tray(parent, a.lerp(b, float(i) / n), a.lerp(b, float(i + 1) / n), w)
 
 
-static func duct_run(parent: Node3D, a: Vector3, b: Vector3, w: float, h: float, seg := 4.3) -> void:
-	var n := maxi(1, ceili(a.distance_to(b) / seg))
-	for i in n:
-		Rm.duct(parent, a.lerp(b, float(i) / n), a.lerp(b, float(i + 1) / n), w, h, "metal_light", i > 0)
-
-
-## jalur P-03 lurus panjang: dipecah menjadi beberapa Rm.p03 (tanpa siku antar ruas)
-static func p03_run(parent: Node3D, a: Vector3, b: Vector3, seg := 4.3) -> void:
-	var n := maxi(1, ceili(a.distance_to(b) / seg))
-	for i in n:
-		Rm.p03(parent, [a.lerp(b, float(i) / n), a.lerp(b, float(i + 1) / n)])

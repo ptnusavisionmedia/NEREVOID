@@ -3,6 +3,7 @@ extends RefCounted
 
 const Kit = preload("res://tools/nadir/kit.gd")
 const Rm = preload("res://tools/nadir/rooms.gd")
+const Pipa = preload("res://tools/pipa_hd/pipa.gd")
 const Dress = preload("res://tools/nadir/dress.gd")
 
 const ST := {"wall": "wall_c", "floor": "floor_c", "stripe": "stripe_c"}
@@ -46,7 +47,7 @@ static func _c01() -> void:
 	Rm.catwalk(n, -25.6, 2.0, -23.6, 20.0, cy)
 	Rm.catwalk(n, -23.6, 2.0, -11.5, 4.0, cy)
 	Rm.catwalk(n, -23.6, 18.0, -11.5, 20.0, cy)
-	for z in [2.4, 7.0, 11.5, 16.0, 19.6]:
+	for z in [2.4, 7.0, 12.0, 16.0, 19.6]:     # 12,0: di selatan pipa hisap (sumbu Z 11)
 		Kit.cyl(n, "Pilar", Vector3(-24.6, (cy + Y) / 2.0, z), 0.13, cy - Y, Kit.mat("yellow"), true, Vector3.ZERO, 10)
 	for x in [-20.0, -16.0, -12.0]:
 		Kit.cyl(n, "Pilar", Vector3(x, (cy + Y) / 2.0, 3.0), 0.13, cy - Y, Kit.mat("yellow"), true, Vector3.ZERO, 10)
@@ -67,20 +68,11 @@ static func _c01() -> void:
 	Kit.box(n, "Lubang", Vector3(-20.5, Y - 0.2, 15.6), Vector3(3.1, 0.3, 3.3), Kit.mat("black"))
 	Kit.omni(n, Vector3(-20.5, Y - 0.1, 15.6), Color(0.3, 0.9, 0.7), 0.8, 4.5)
 	# pipa pembuangan dari pompa -> katup -> menembus ke lorong drainase menuju bak penampungan
-	var pm := Kit.mat("metal_light")
-	Kit.pipe(n, "PipaBuang", Vector3(-14.6, Y + 1.6, 15.2), Vector3(-14.6, Y + 2.1, 15.2), 0.5, pm)
-	Kit.flange(n, Vector3(-14.6, Y + 2.1, 15.2), Vector3.UP, 0.46)
-	Kit.pipe_path(n, "PipaBuang", [Vector3(-14.6, Y + 2.1, 15.2), Vector3(-14.6, Y + 2.7, 15.2), Vector3(-7.0, Y + 2.7, 15.2), Vector3(-7.0, Y + 2.7, 11.0), Vector3(-2.7, Y + 2.7, 11.0)], 0.3, pm, true, 1.5)
-	Kit.pipe(n, "CabangKatup", Vector3(-7.0, Y + 2.7, 15.2), Vector3(-7.0, Y + 1.0, 15.2), 0.1, pm)
-	Kit.flange(n, Vector3(-7.0, Y + 2.36, 15.2), Vector3.UP, 0.11)
-	Dress.sleeve(n, Vector3(-3.6, Y + 2.7, 11.0), 0.3, false)
+	# (model pipa: tools/pipa_hd)
 	# pipa masuk pompa menuju dinding barat
-	Kit.pipe(n, "PipaMasuk", Vector3(-19.4, Y + 1.6, 11.0), Vector3(-25.0, Y + 1.6, 11.0), 0.55, pm, true, true)
-	Kit.cyl(n, "FlangeDinding", Vector3(-25.3, Y + 1.6, 11.0), 0.8, 0.14, Kit.mat("metal_dark"), false, Vector3(0, 0, 90), 20)
+	Pipa.kolisi(Kit, n, Vector3(-22.3, Y + 1.2, 11.0), 0.52, 6.6, Vector3(0, 0, 90))
+	Pipa.kolisi(Kit, n, Vector3(-8.2, Y + 1.0, 15.32), 0.1, 2.0)
 	# P-03: berakhir di mesin yang harus dihidupkan kembali
-	Rm.p03(n, [Vector3(-25.9, -7.6, 14.0), Vector3(-16.4, -7.6, 14.0), Vector3(-16.4, -7.6, 11.8), Vector3(-16.35, Y + 3.6, 11.8)])
-	Kit.box(n, "NosleP03", Vector3(-16.1, Y + 3.6, 11.6), Vector3(0.7, 0.42, 0.42), Kit.mat("pipe_p03"), false, Vector3(0, 20, 0))
-	Kit.cyl(n, "FlangeP03", Vector3(-16.4, Y + 3.6, 11.8), 0.26, 0.08, Kit.mat("black"), false, Vector3(0, 0, 90), 14)
 	Kit.sign_plate(n, "P-03  ▸  MESIN POMPA", Vector3(-24.9, -7.0, 14.0), 90, 1.8, 0.3, Color(1.0, 0.82, 0.1), "black", 0.003)
 	# lainnya
 	Rm.put("C01", "crate_m", Vector3(-8.5, Y, 4.9), 5)
@@ -112,7 +104,7 @@ static func _c01() -> void:
 		var rad := deg_to_rad(a)
 		var off := Vector3(sin(rad), 0, cos(rad)) * 1.82
 		Rm.cage("C01", pc + off + Vector3(0, 1.15, 0), a)
-	for p2 in [Vector3(-7.0, Y + 2.4, 16.0)]:
+	for p2 in [Vector3(-10.4, Y + 2.62, 16.0)]:
 		Rm.cage("C01", p2, 0)
 	# cahaya darurat merah pada badan pompa: bersumber dari lampu indikator (lubang kaca merah), tanpa fixture yang menempel di silinder
 	Kit.omni(n, Vector3(-14.6, Y + 3.2, 13.4), Color(1.0, 0.12, 0.07), 1.3, 4.6)
@@ -120,7 +112,6 @@ static func _c01() -> void:
 	for zz in [5.0, 14.5]:
 		Rm.cage("C01", Vector3(-24.5, Y + 2.2, zz), 90)
 	Dress.pipes_ceiling(n, "C01", true)
-	Rm.duct(n, Vector3(-25.0, Y + 6.6, 20.0 - 0.5), Vector3(-4.0, Y + 6.6, 20.0 - 0.5), 0.9, 0.7)
 	Kit.sign_plate(n, "C01  RUANG POMPA", Vector3(-6.0, Y + 6.0, 2.04), 0, 2.6, 0.5, Color(0.6, 1.0, 0.9), "black", 0.0045)
 	Kit.sign_plate(n, "GERBANG DRAINASE ▸", Vector3(-3.64, Y + 3.5, 11.0), -90, 1.7, 0.3, Color(0.6, 1.0, 0.9), "black", 0.0035)
 	Kit.sign_plate(n, "KATUP P-03", Vector3(-7.0, Y + 3.5, 16.2), 180, 1.1, 0.26, Color(1.0, 0.82, 0.1), "black", 0.0032)
@@ -135,9 +126,6 @@ static func _c01() -> void:
 static func _c02() -> void:
 	var n := Rm.enter("C02")
 	# pipa pembuangan menyusuri plafon menuju bak penampungan di hanggar
-	var pm := Kit.mat("metal_light")
-	Kit.pipe(n, "PipaBuang", Vector3(-3.0, Y + 2.7, 11.0), Vector3(13.0, Y + 2.7, 11.0), 0.3, pm, false, true)
-	Dress.sleeve(n, Vector3(13.0, Y + 2.7, 11.0), 0.3, false)
 	for x in [1.0, 5.0, 9.0]:
 		Rm.lamp("C02", x, 11.0, 0, "cyan")
 	Rm.cage("C02", Vector3(-2.95, Y + 2.2, 10.1), 90)
@@ -150,8 +138,8 @@ static func _c02() -> void:
 	for i in 5:
 		Dress.puddle(n, Vector3(-1.0 + i * 3.2, Y, 11.0 + (i % 2) * 0.6 - 0.3), 1.8)
 	Rm.floor_patch("C02", -3.0, 9.5, 13.0, 12.5, "floor_wet", 0.01)
-	Kit.sign_plate(n, "C02  LORONG DRAINASE", Vector3(5.0, Y + 2.7, 9.54), 0, 2.2, 0.3, Color(0.6, 1.0, 0.9), "black", 0.004)
-	Kit.sign_plate(n, "HANGGAR ▸", Vector3(10.5, Y + 2.3, 9.54), 0, 1.2, 0.26, Color(0.6, 1.0, 0.9), "black", 0.003)
+	Kit.sign_plate(n, "C02  LORONG DRAINASE", Vector3(5.0, Y + 2.2, 9.54), 0, 2.2, 0.3, Color(0.6, 1.0, 0.9), "black", 0.004)
+	Kit.sign_plate(n, "HANGGAR ▸", Vector3(10.5, Y + 2.2, 9.54), 0, 1.2, 0.26, Color(0.6, 1.0, 0.9), "black", 0.003)
 	# air (kondisi: terisi pada kondisi 0..3; terkuras pada Inspeksi penuh)
 	var w := Kit.node3d(n, "Kond_AirDrainase", Vector3(5.0, Y + 1.6, 11.0))
 	Kit.kond(w, [Rm.K_KEDATANGAN, Rm.K_SERANGAN, Rm.K_DAYA, Rm.K_ARSIP])
@@ -183,8 +171,6 @@ static func _c03() -> void:
 	Kit.box(n, "BakPenampung", Vector3(14.25, Y + 0.5, 5.9), Vector3(1.0, 1.0, 2.2), Kit.mat("metal_dark"), true)
 	Kit.box(n, "TutupBak", Vector3(14.25, Y + 1.03, 5.9), Vector3(1.1, 0.06, 2.3), Kit.mat("grate"))
 	Kit.box(n, "PalkaBak", Vector3(14.25, Y + 1.08, 5.4), Vector3(0.6, 0.06, 0.6), Kit.mat("yellow"))
-	var pm := Kit.mat("metal_light")
-	Kit.pipe_path(n, "PipaBuang", [Vector3(13.6, Y + 2.7, 11.0), Vector3(14.25, Y + 2.7, 11.0), Vector3(14.25, Y + 2.7, 5.9), Vector3(14.25, Y + 1.1, 5.9)], 0.3, pm, true)
 	Kit.sign_plate(n, "BAK PENAMPUNGAN", Vector3(14.25, Y + 1.6, 4.76), 0, 1.4, 0.26, Color(0.6, 1.0, 0.9), "black", 0.003)
 	# garis lantai: rute tengah (pendek) dan tepi
 	Rm.floor_strip(n, Vector3(14.2, Y, 11.0), Vector3(28.8, Y, 11.0), 0.14, "stripe_c")
@@ -221,7 +207,6 @@ static func _c03() -> void:
 	Rm.cage("C03", Vector3(28.95, Y + 3.0, 4.5), -90, true)
 	Rm.cage("C03", Vector3(28.95, Y + 3.0, 19.5), -90, true)
 	Dress.pipes_ceiling(n, "C03", true)
-	Rm.duct(n, Vector3(13.8, Y + 6.5, 3.2), Vector3(28.8, Y + 6.5, 3.2), 1.0, 0.7)
 	Rm.mark("Marker_Monster_Tank_Jalur", Vector3(21.0, Y, 3.4), 180)
 	Rm.mark("Marker_Palka", Vector3(28.7, Y, 12.0), -90)
 	Rm.mark("Marker_BakPenampung", Vector3(14.25, Y + 1.1, 5.9), 0)

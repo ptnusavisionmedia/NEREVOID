@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/pipa/besi_a.jpg" id="1_b6nf4"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/pipa/besi_o.jpg" id="2_mb210"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/pipa/besi_n.jpg" id="3_0nc5d"]
+
+[resource]
+resource_name = "pipa_besi"
+albedo_texture = ExtResource("1_b6nf4")
+metallic = 1.0
+metallic_texture = ExtResource("2_mb210")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_mb210")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_0nc5d")
+texture_filter = 5

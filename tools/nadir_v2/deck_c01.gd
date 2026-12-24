@@ -4,6 +4,7 @@ extends RefCounted
 
 const Kit = preload("res://tools/nadir_v2/kit.gd")
 const Rm = preload("res://tools/nadir_v2/rooms.gd")
+const Pipa = preload("res://tools/pipa_hd/pipa.gd")
 const Dress = preload("res://tools/nadir_v2/dress.gd")
 const Nm = preload("res://tools/nadir_v2/nv2_mech.gd")
 const Nb = preload("res://tools/nadir_v2/nv2_build.gd")
@@ -37,7 +38,6 @@ static func build() -> void:
 	_catwalk(n)
 	_stairs(n)
 	_pump(n)
-	_pipes(n)
 	_poros(n)
 	_lane(n)
 	_panel_atas(n)
@@ -123,17 +123,10 @@ static func _pump(n: Node3D) -> void:
 	Kit.cyl(n, "Topo", pc + Vector3(0, 6.7, 0), 0.7, 0.25, Kit.mat("metal"), false, Vector3.ZERO, 20)
 	# pipa masuk dari bawah lantai (barat dan timur), pipa keluar ke selatan; semua berakhir pada flensa lantai
 	for sx in [-1, 1]:
-		var xe: float = sx * 3.4
-		Kit.cyl(n, "Entrada", pc + Vector3(sx * 2.6, 1.6, 0), 0.65, 1.6, ml, true, Vector3(0, 0, 90), 20)
-		Kit.cyl(n, "FlangeE", pc + Vector3(sx * 1.84, 1.6, 0), 0.8, 0.12, md, false, Vector3(0, 0, 90), 20)
-		Kit.sph(n, "SikuEntrada", pc + Vector3(xe, 1.6, 0), 0.65, ml)
-		Kit.cyl(n, "TurunEntrada", pc + Vector3(xe, 0.8, 0), 0.65, 1.6, ml, true, Vector3.ZERO, 20)
-		Kit.cyl(n, "FlangeLantaiE", pc + Vector3(xe, 0.07, 0), 0.9, 0.14, md, false, Vector3.ZERO, 20)
-	Kit.cyl(n, "Saida", pc + Vector3(0, 1.6, 3.0), 0.5, 2.4, ml, true, Vector3(90, 0, 0), 20)
-	Kit.sph(n, "SikuSaida", pc + Vector3(0, 1.6, 4.2), 0.5, ml)
-	Kit.cyl(n, "TurunSaida", pc + Vector3(0, 0.8, 4.2), 0.5, 1.6, ml, true, Vector3.ZERO, 20)
-	Kit.cyl(n, "FlangeLantai", pc + Vector3(0, 0.07, 4.2), 0.72, 0.14, md, false, Vector3.ZERO, 20)
-	Kit.cyl(n, "FlangeSiku", pc + Vector3(0, 1.6, 1.9), 0.62, 0.1, md, false, Vector3(90, 0, 0), 20)
+		Pipa.kolisi(Kit, n, pc + Vector3(sx * 2.6, 1.6, 0), 0.65, 1.6, Vector3(0, 0, 90))
+		Pipa.kolisi(Kit, n, pc + Vector3(sx * 3.4, 0.8, 0), 0.65, 1.6)
+	Pipa.kolisi(Kit, n, pc + Vector3(0, 1.6, 3.0), 0.5, 2.4, Vector3(90, 0, 0))
+	Pipa.kolisi(Kit, n, pc + Vector3(0, 0.8, 4.2), 0.5, 1.6)
 	# manometer di badan (menghadap selatan); jarum tengah merah
 	for i in 3:
 		Kit.cyl(n, "Manometro", pc + Vector3(-1.0 + i * 1.0, 3.3, 1.77), 0.17, 0.06, ml, false, Vector3(90, 0, 0), 16)
@@ -154,32 +147,10 @@ static func _pump(n: Node3D) -> void:
 	# lantai kisi di sekeliling tepi plinto bukan bagian denah; cat nomor
 
 
-# ---------------------------------------------------------------- pipa P-03 kuning dua cincin gelap
-static func _pipes(n: Node3D) -> void:
-	var yy := -7.6
-	# BC -> persimpangan T1 -> motor
-	Rm.p03(n, [Vector3(-25.9, yy, 14.0), Vector3(-21.2, yy, 14.0), Vector3(-14.6, yy, 14.0), Vector3(-14.6, yy, 12.1)])
-	Kit.flange(n, Vector3(-21.2, yy, 14.18), Vector3.BACK, 0.12)    # sambungan T cabang katup
-	# cabang ke katup poros: turun tepat di atas tepi barat pelat poros (tidak memotong lorong), masuk badan katup dari barat
-	Rm.p03(n, [Vector3(-21.2, yy, 14.0), Vector3(-21.2, yy, 14.8), Vector3(-21.2, Y + 0.75, 14.8), Vector3(-21.0, Y + 0.75, 14.8)])
-	Kit.cyl(n, "TiangRiserP03", Vector3(-21.2, Y + 0.5, 14.8), 0.15, 1.0, Kit.mat("pipe_p03"), true, Vector3.ZERO, 12)
-	Kit.cyl(n, "FlangeMotorP03", Vector3(-14.6, yy, 12.2), 0.26, 0.08, Kit.mat("black"), false, Vector3(90, 0, 0), 14)
-	Dress.sleeve(n, Vector3(-25.9, yy, 14.0), 0.12, false)
-	# dari motor menerus: sisi timur motor -> ke utara -> timur di atas jalur uap -> turun di dekat sekat C02
-	Rm.p03(n, [Vector3(-13.5, yy, 11.0), Vector3(-12.0, yy, 11.0), Vector3(-12.0, yy, 9.75), Vector3(-5.6, yy, 9.75), Vector3(-5.6, -11.25, 9.75), Vector3(-3.3, -11.25, 9.75)])
-	Kit.cyl(n, "FlangeMotorP03B", Vector3(-13.45, yy, 11.0), 0.26, 0.08, Kit.mat("black"), false, Vector3(0, 0, 90), 14)
-	Dress.sleeve(n, Vector3(-3.6, -11.25, 9.75), 0.12, false)
-	# pipa kecil kaca ukur bak -> bergabung ke pipa turun P-03
-	var sm := Kit.mat("metal_light")
-	Kit.pipe_path(n, "PipaUkur", [Vector3(-3.95, -11.4, 13.6), Vector3(-3.95, -9.3, 13.6), Vector3(-3.95, -9.3, 9.75), Vector3(-5.6, -9.3, 9.75)], 0.04, sm)
-	Kit.cyl(n, "KlemTee", Vector3(-5.6, -9.3, 9.75), 0.19, 0.13, Kit.mat("metal_dark"), false, Vector3.ZERO, 12)
-
-
 # ---------------------------------------------------------------- poros barat (roda, cabang aliran, panel poros)
 static func _poros(n: Node3D) -> void:
 	var p := POROS
 	var md := Kit.mat("metal_dark")
-	var ym := Kit.mat("yellow")
 	Kit.box(n, "PlatPoros", p + Vector3(0, 0.03, 0), Vector3(1.8, 0.06, 1.7), md, false)
 	Kit.box(n, "PlatPorosBingkai", p + Vector3(0, 0.07, 0), Vector3(1.9, 0.02, 1.8), Kit.mat("hazard"))
 	# badan katup: silinder rebah sepanjang X, tiga cabang
@@ -188,12 +159,10 @@ static func _poros(n: Node3D) -> void:
 	kol.get_parent().remove_child(kol)      # hanya kolisinya yang dipakai
 	kol.free()
 	# cabang: KE BAK (lurus ke timur lalu masuk lantai), BALIK KE LORONG (cabang ke selatan lalu masuk lantai)
-	Kit.pipe(n, "CabangBak", p + Vector3(0.7, 0.75, 0), p + Vector3(1.5, 0.75, 0), 0.17, Kit.mat("pipe_p03"), false, false)
-	Kit.cyl(n, "FlangeCabangBak", p + Vector3(1.55, 0.75, 0), 0.26, 0.08, md, false, Vector3(0, 0, 90), 14)
-	Kit.pipe(n, "CabangLorong", p + Vector3(0, 0.75, 0.2), p + Vector3(0, 0.75, 0.85), 0.17, Kit.mat("wall_c"), false, false)
-	Kit.cyl(n, "FlangeCabangLorong", p + Vector3(0, 0.75, 0.9), 0.26, 0.08, md, false, Vector3(90, 0, 0), 14)
-	Kit.cyl(n, "LuvaLantaiBak", p + Vector3(1.8, 0.07, 0), 0.34, 0.14, md, false, Vector3.ZERO, 14)
-	Kit.cyl(n, "LuvaLantaiLorong", p + Vector3(0, 0.07, 1.15), 0.34, 0.14, md, false, Vector3.ZERO, 14)
+	# (model: tools/pipa_hd ruas KeBak, KeLorong, P03Poros) kolisi kaki pipa di lantai dan pipa turun
+	Pipa.kolisi(Kit, n, p + Vector3(1.15, 0.4, 0), 0.18, 0.8)
+	Pipa.kolisi(Kit, n, p + Vector3(0, 0.4, 1.18), 0.18, 0.8)
+	Pipa.kolisi(Kit, n, Vector3(-21.46, Y + 1.1, p.z), 0.13, 2.2)
 	# papan arah pada badan katup (menghadap utara, ke pemain)
 	# pemain menghadap selatan: timur (bak) berada di kiri layar
 	Nb.label_fit(n, "◂ KE BAK", p + Vector3(0.0, 0.645, -0.27), 180, 0.4, Color(0.5, 1.0, 0.85), 44)
@@ -241,7 +210,6 @@ static func _lane(n: Node3D) -> void:
 		Kit.box(n, "LubangUap", Vector3(vx, Y + 0.0, 7.5), Vector3(0.44, 0.02, 1.94), Kit.mat("black"))
 		# katup dan indikator peringatan di sekat balik (sisi jalur balik) dan di dinding selatan jalur
 		Kit.item(n, "katup_uap", "utuh", Vector3(vx, Y + 1.4, 6.2))
-		Kit.pipe(n, "PipaUap", Vector3(vx, Y + 1.4, 6.2), Vector3(vx, Y + 0.02, 6.2), 0.06, Kit.mat("metal_light"), false, false)
 		Kit.sign_plate(n, "UAP", Vector3(vx, Y + 2.0, 8.47), 180, 0.8, 0.24, Color(1.0, 0.82, 0.1), "black", 0.003)
 		Kit.sign_plate(n, "AKAN MENYEMBUR", Vector3(vx, Y + 1.7, 8.47), 180, 1.3, 0.2, Color(1.0, 0.45, 0.3), "black", 0.0028)
 	# tanda satu arah di gerbang (sisi jalur: dari ceruk keluar; sisi balik: dilarang masuk)
@@ -296,8 +264,6 @@ static func _segel_side(n: Node3D) -> void:
 	for i in 5:
 		Kit.box(n, "SkalaUkur", Vector3(-3.58, Y + 0.8 + i * 0.35, 13.78), Vector3(0.02, 0.012, 0.12), Kit.mat("nv2_putih"))
 	Kit.sign_plate(n, "BAK PENAMPUNGAN\n(UKUR JARAK JAUH)", Vector3(-3.62, Y + 2.65, 13.6), -90, 1.1, 0.3, Color(0.6, 1.0, 0.9), "black", 0.0028)
-	Kit.cyl(n, "KlemUkur", Vector3(-3.95, Y + 2.6, 13.6), 0.07, 0.1, md, false, Vector3(0, 0, 90), 8)
-	Kit.pipe(n, "PipaUkurAtas", Vector3(-3.6, Y + 2.35, 13.6), Vector3(-3.95, Y + 2.6, 13.6), 0.04, Kit.mat("metal_light"), false, false)
 
 
 # ---------------------------------------------------------------- perabot, noda
@@ -320,8 +286,7 @@ static func _dressing(n: Node3D) -> void:
 		Kit.decal(n, Vector3(-14.6, Y + 1.25, wz + (0.01 if k == 0 else -0.01)), Vector3(0, 0, 1 if k == 0 else -1), Vector2(21.0, 0.7), "stain", 0.0, Color(0.1, 0.25, 0.25, 0.8))
 	Kit.sign_plate(n, "C01  RUANG POMPA", Vector3(-14.5, Y + 6.0, 2.04), 0, 2.6, 0.5, Color(0.6, 1.0, 0.9), "black", 0.0045)
 	Kit.sign_plate(n, "KATUP P-03 • POROS", Vector3(-20.4, Y + 2.7, 17.6), 180, 1.7, 0.26, Color(1.0, 0.82, 0.1), "black", 0.0032)
-	Nb.ceiling_pipes(n, "C01", true)
-	Nb.duct_run(n, Vector3(-25.0, Y + 6.6, 19.5), Vector3(-4.0, Y + 6.6, 19.5), 0.9, 0.7)
+	Dress.pipes_ceiling(n, "C01", true)
 
 
 static func _lights(n: Node3D) -> void:

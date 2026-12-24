@@ -3,6 +3,7 @@ extends RefCounted
 
 const Kit = preload("res://tools/nadir/kit.gd")
 const Rm = preload("res://tools/nadir/rooms.gd")
+const Pipa = preload("res://tools/pipa_hd/pipa.gd")
 const Dress = preload("res://tools/nadir/dress.gd")
 
 const ST := {"wall": "wall_b", "floor": "floor_b", "stripe": "stripe_b"}
@@ -85,7 +86,6 @@ static func _b01() -> void:
 		Rm.lamp("B01", x, 17.8, 0, "warm")
 	Rm.cage("B01", Vector3(14.0, Y + 2.6, 8.05), 0)
 	Rm.cage("B01", Vector3(20.8, Y + 2.6, 8.05), 0)
-	Rm.duct(n, Vector3(9.6, Y + 4.0, 9.0), Vector3(25.2, Y + 4.0, 9.0), 0.7, 0.5)
 	Dress.pipes_ceiling(n, "B01", true)
 	# trilho derek tambahan, tumpahan minyak
 	for i in 4:
@@ -178,9 +178,7 @@ static func _b03() -> void:
 	Rm.put("B03", "rack_equip", Vector3(-15.1, Y, 11.5), 90)
 	Rm.put("B03", "chair", Vector3(-14.5, Y, 13.2), 40, Vector3(0, 0, 70))
 	# pipa besar pemutus pandangan + panel pecah
-	Kit.cyl(n, "PipaBesar", Vector3(-9.0, Y + 2.5, 11.4), 0.5, 5.0, Kit.mat("wall_c"), true, Vector3.ZERO, 20)
-	for y in [0.6, 2.4, 4.2]:
-		Kit.cyl(n, "FlangePipa", Vector3(-9.0, Y + y, 11.4), 0.62, 0.14, Kit.mat("metal_dark"), false, Vector3.ZERO, 20)
+	Pipa.kolisi(Kit, n, Vector3(-9.0, Y + 2.5, 11.4), 0.5, 5.0)
 	Kit.box(n, "PanelPecah", Vector3(-7.4, Y + 1.5, 6.4), Vector3(1.8, 2.6, 0.12), Kit.mat("metal_light"), true, Vector3(14, 8, 0))
 	Kit.box(n, "PanelPecahB", Vector3(-8.4, Y + 0.6, 6.7), Vector3(0.9, 1.2, 0.08), Kit.mat("metal_dark"), false, Vector3(70, 20, 0))
 	# jejak benturan: seretan cairan dan goresan menuju koridor
@@ -195,16 +193,11 @@ static func _b03() -> void:
 	Rm.put("B03", "debris_pile", Vector3(-4.8, Y, 7.4), 10)
 	Rm.put("B03", "med_box", Vector3(-0.1 - 0.2, Y + 1.5, 11.4), -90)
 	# P-03: patah dekat tangki pertama (tangki kecil utara)
-	var ym := Kit.mat("pipe_p03")
-	Kit.pipe(n, "P03Patah", Vector3(-8.4, Y + 4.55, 7.6), Vector3(-8.4, Y + 5.0 - 0.2, 7.6), 0.12, ym)
-	Kit.pipe(n, "P03Patah", Vector3(-8.4, Y + 4.55, 7.6), Vector3(-9.3, Y + 4.1, 7.0), 0.12, ym, false)
 	Kit.decal(n, Vector3(-8.4, Y + 4.0, 6.02), Vector3(0, 0, 1), Vector2(1.0, 2.4), "streak", 0.0, Color(0.15, 0.5, 0.4, 0.9))
-	Rm.p03(n, [Vector3(-11.4, Y + 3.0, 6.45), Vector3(-15.5, Y + 3.0, 6.45)])
-	Kit.sph(n, "BocorP03", Vector3(-10.0, Y + 4.1, 6.8), 0.14, Kit.mat("liquid"))
-	Dress.sleeve(n, Vector3(-15.5, Y + 3.0, 6.0), 0.12, true)
+	Kit.decal(n, Vector3(-11.3, Y + 0.008, 6.7), Vector3.UP, Vector2(1.3, 0.9), "stain", 20.0, Color(0.15, 0.5, 0.4, 0.9))
 	# lampu: sian lab, merah darurat di titik jebol
 	Rm.lamps_line("B03", Vector2(-18.0, 8.0), Vector2(-9.0, 8.0), 3, 0, "cyan")
-	Rm.lamps_line("B03", Vector2(-18.0, 20.0), Vector2(-9.0, 20.0), 3, 0, "cyan")
+	Rm.lamps_line("B03", Vector2(-18.0, 20.5), Vector2(-9.0, 20.5), 3, 0, "cyan")
 	Rm.lamp("B03", -14.0, 14.0, 90, "cyan")
 	Rm.lamp("B03", -5.0, 14.0, 90, "red")
 	Rm.lamp("B03", -2.5, 8.0, 0, "cyan")
@@ -213,7 +206,6 @@ static func _b03() -> void:
 	Rm.cage("B03", Vector3(-5.7, Y + 3.6, 16.8), 90, true)
 	Kit.omni(n, Vector3(-12.0, Y + 4.4, 14.0), Color(0.5, 1.0, 0.85), 1.1, 13.0, true)
 	Dress.pipes_ceiling(n, "B03", true)
-	Rm.duct(n, Vector3(-21.0, Y + 4.55, 14.0), Vector3(-6.4, Y + 4.55, 14.0), 0.9, 0.5)
 	Kit.sign_plate(n, "B03  LABORATORIUM OBSERVASI", Vector3(-2.7, Y + 4.0, 6.04), 0, 2.6, 0.4, Color(0.6, 1.0, 0.9), "black", 0.0045)
 	Kit.sign_plate(n, "ARSIP ▲", Vector3(-17.8, Y + 3.4, 6.04), 0, 1.0, 0.3, Color(1.0, 0.8, 0.4), "black", 0.0035)
 	Kit.sign_plate(n, "RUANG SUBJEK BERAT  ◂  AKSES DITUTUP", Vector3(-21.7, Y + 3.3, 18.5), 90, 2.4, 0.3, Color(1.0, 0.4, 0.3), "black", 0.003)
@@ -255,9 +247,6 @@ static func _b04() -> void:
 	Rm.cage("B04", Vector3(-17.8, Y + 2.9, -2.55), 0)
 	Dress.pipes_ceiling(n, "B04", false)
 	# jalur P-03 melintasi arsip (di plafon)
-	Rm.p03(n, [Vector3(-15.5, Y + 3.0, 5.4), Vector3(-15.5, Y + 3.0, -1.0), Vector3(-21.8, Y + 3.0, -1.0)])
-	Dress.sleeve(n, Vector3(-15.5, Y + 3.0, 5.4), 0.12, true)
-	Dress.sleeve(n, Vector3(-21.8, Y + 3.0, -1.0), 0.12, false)
 	Kit.sign_plate(n, "B04  ARSIP  -  AREA KERING", Vector3(-17.8, Y + 3.1, 5.34), 180, 2.0, 0.36, Color(0.95, 0.9, 0.75), "black", 0.004)
 	Kit.sign_plate(n, "GUDANG ◂", Vector3(-21.74, Y + 2.9, 0.2), 90, 1.0, 0.3, Color(1.0, 0.8, 0.4), "black", 0.0035)
 	Rm.mark("Marker_Brankas", sp + Vector3(0, 1.1, 0.8), 180)
@@ -287,9 +276,6 @@ static func _b05() -> void:
 	Rm.lamp("B05", -25.5, 1.0, 0, "warm")
 	Rm.cage("B05", Vector3(-31.9, Y + 2.7, 3.4), 90)
 	Dress.pipes_ceiling(n, "B05", false)
-	Rm.p03(n, [Vector3(-22.4, Y + 3.0, -1.0), Vector3(-28.5, Y + 3.0, -1.0), Vector3(-28.5, Y + 3.0, 5.4)])
-	Dress.sleeve(n, Vector3(-22.4, Y + 3.0, -1.0), 0.12, false)
-	Dress.sleeve(n, Vector3(-28.5, Y + 3.0, 5.4), 0.12, true)
 	Kit.sign_plate(n, "B05  GUDANG AKTUATOR", Vector3(-27.4, Y + 3.0, -2.54), 0, 2.2, 0.36, Color(1.0, 0.8, 0.4), "black", 0.004)
 	Kit.sign_plate(n, "TANGGA BC  ▼  C", Vector3(-28.0, Y + 3.0, 5.34), 180, 1.7, 0.3, Color(0.6, 1.0, 0.9), "black", 0.0035)
 	Rm.mark("Marker_Aktuator", Vector3(-25.2, Y + 1.0, 3.4), 0)

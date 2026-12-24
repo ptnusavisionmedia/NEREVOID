@@ -3,6 +3,7 @@ extends RefCounted
 
 const Kit = preload("res://tools/nadir/kit.gd")
 const Rm = preload("res://tools/nadir/rooms.gd")
+const Pipa = preload("res://tools/pipa_hd/pipa.gd")
 const Dress = preload("res://tools/nadir/dress.gd")
 
 const ST := {"wall": "wall_dark", "floor": "concrete", "stripe": "stripe_a", "noribs": true}
@@ -41,8 +42,7 @@ static func _ab() -> void:
 	Rm.hand_slope(n, Vector3(27.5, 0, 12.2), Vector3(27.5, -3.0, 12.2 + L))
 	Rm.hand_slope(n, Vector3(28.1, -3.0, 12.2 + L), Vector3(28.1, -6.0, 12.2))
 	# pipa vertikal dan kabel sepanjang poros
-	Kit.pipe(n, "PipaPoros", Vector3(26.3, -6.0, 10.3), Vector3(26.3, 3.2, 10.3), 0.08, Kit.mat("metal_light"), false, true)
-	Kit.pipe(n, "KabelPoros", Vector3(29.3, -6.0, 10.25), Vector3(29.3, 3.2, 10.25), 0.04, Kit.mat("black"))
+	Pipa.ruang(Kit, n, "v1", "AB")
 	# penanda dek
 	Kit.label(n, "DEK A", Vector3(26.02, 1.9, 14.5), 90, 0.012, Color(0.7, 0.88, 1.0), 64)
 	Kit.label(n, "▲  KONTROL", Vector3(26.02, 1.35, 14.5), 90, 0.005, Color(0.7, 0.88, 1.0), 64)
@@ -68,9 +68,7 @@ static func _bc() -> void:
 	Rm.hand_slope(n, Vector3(-28.3, -6.0, 8.2), Vector3(-28.3, -8.0, 8.2 + L))
 	Rm.hand_slope(n, Vector3(-27.7, -8.0, 8.2 + L), Vector3(-27.7, -10.0, 8.2))
 	# jalur P-03 turun mengikuti poros, menembus dinding timur menuju ruang pompa
-	Rm.p03(n, [Vector3(-28.5, -3.0, 6.05), Vector3(-28.5, -3.0, 14.0), Vector3(-26.7, -3.0, 14.0), Vector3(-26.7, -7.6, 14.0), Vector3(-25.9, -7.6, 14.0)])
-	Dress.sleeve(n, Vector3(-28.5, -3.0, 6.0), 0.12, true)
-	Dress.sleeve(n, Vector3(-26.2, -7.6, 14.0), 0.12, false)
+	Pipa.ruang(Kit, n, "v1", "BC")
 	Kit.label(n, "DEK B", Vector3(-29.78, -4.3, 12.6), 90, 0.012, Color(1.0, 0.75, 0.35), 64)
 	Kit.label(n, "▼  POMPA", Vector3(-29.78, -4.85, 12.6), 90, 0.005, Color(0.5, 1.0, 0.85), 64)
 	Kit.label(n, "DEK C  CATWALK", Vector3(-29.78, -8.8, 12.6), 90, 0.007, Color(0.5, 1.0, 0.85), 64)

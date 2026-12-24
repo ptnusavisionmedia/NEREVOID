@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "pipa_tetes"
+albedo_color = Color(0.12, 0.5, 0.44, 1)
+roughness = 0.08
+texture_filter = 5

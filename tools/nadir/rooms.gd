@@ -548,43 +548,6 @@ static func hand_slope(parent: Node3D, a: Vector3, b: Vector3) -> void:
 	Kit.cyl(parent, "PosteM", m + Vector3(0, 0.5, 0), 0.025, 1.0, Kit.mat("yellow"), false, Vector3.ZERO, 8)
 
 
-## pipa P-03: amarela com dois aneis pretos e codigo; pts = lista de Vector3
-static func p03(parent: Node3D, pts: Array, r := 0.12) -> void:
-	var ym := Kit.mat("pipe_p03")
-	var bm := Kit.mat("black")
-	for i in pts.size() - 1:
-		var a: Vector3 = pts[i]
-		var b: Vector3 = pts[i + 1]
-		var d := b - a
-		var l := d.length()
-		var q := Quaternion(Vector3.UP, d.normalized()) if absf(d.normalized().dot(Vector3.UP)) < 0.9999 else Quaternion()
-		var eul := Basis(q).get_euler() * (180.0 / PI)
-		var cnt := 0 if l < 1.6 else maxi(1, int(l / 2.6))    # ruas pendek tanpa cincin agar tidak menembus siku
-		for k in cnt:
-			var t := (k + 0.5) / cnt
-			var p := a + d * t
-			Kit.cyl(parent, "AnelP03", p - d.normalized() * 0.1, r + 0.02, 0.07, bm, false, eul, 14)
-			Kit.cyl(parent, "AnelP03", p + d.normalized() * 0.1, r + 0.02, 0.07, bm, false, eul, 14)
-			if k % 2 == 0:
-				var perp := d.normalized().cross(Vector3.UP)
-				if perp.length() < 0.1:
-					perp = Vector3.RIGHT
-				perp = perp.normalized()
-				Kit.label(parent, "P-03", p + perp * (r + 0.02) + Vector3(0, 0, 0), rad_to_deg(atan2(perp.x, perp.z)), 0.0045, Color(0.05, 0.05, 0.05), 48)
-	Kit.pipe_path(parent, "P03", pts, r, ym)
-
-
-static func duct(parent: Node3D, a: Vector3, b: Vector3, w: float, h: float, matkey := "metal_light") -> void:
-	var d := b - a
-	var yaw := atan2(-d.z, d.x) * 180.0 / PI
-	var l := d.length()
-	Kit.box(parent, "Duto", (a + b) / 2.0, Vector3(l, h, w), Kit.mat(matkey), false, Vector3(0, yaw, 0))
-	var n := maxi(1, int(l / 2.0))
-	for i in n + 1:
-		var p := a + d * (float(i) / n)
-		Kit.box(parent, "FlangeDuto", p, Vector3(0.06, h + 0.08, w + 0.08), Kit.mat("metal_dark"), false, Vector3(0, yaw, 0))
-
-
 static func cable_tray(parent: Node3D, a: Vector3, b: Vector3, w := 0.4) -> void:
 	var d := b - a
 	var yaw := atan2(-d.z, d.x) * 180.0 / PI

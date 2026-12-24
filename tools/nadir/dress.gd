@@ -3,32 +3,21 @@ extends RefCounted
 
 const Kit = preload("res://tools/nadir/kit.gd")
 const Rm = preload("res://tools/nadir/rooms.gd")
+const Pipa = preload("res://tools/pipa_hd/pipa.gd")
 const Props = preload("res://tools/nadir/props.gd")
 
 
-## dua pipa dan satu rak kabel di plafon, sejajar sisi terpanjang
+## seluruh pipa ruangan (model Blender, tools/pipa_hd) dan satu rak kabel di plafon, sejajar sisi terpanjang
 static func pipes_ceiling(n: Node3D, id: String, cable := true) -> void:
 	var R: Dictionary = Rm.ROOMS[id]
-	var w: float = R.x1 - R.x0
-	var d: float = R.z1 - R.z0
-	var y: float = R.y + R.h - 0.32
-	var along_x := w >= d
-	var mm := Kit.mat("metal_light")
-	var ym := Kit.mat("metal_dark")
-	if along_x:
-		var a := Vector3(R.x0 + 0.1, y, R.z0 + 0.35)
-		var b := Vector3(R.x1 - 0.1, y, R.z0 + 0.35)
-		Kit.pipe(n, "PipaPlafon", a, b, 0.08, mm, false, true)
-		Kit.pipe(n, "PipaPlafon", a + Vector3(0, 0.2, 0.22), b + Vector3(0, 0.2, 0.22), 0.055, ym, false, true)
-		if cable:
-			Rm.cable_tray(n, Vector3(R.x0 + 0.1, y + 0.02, R.z1 - 0.4), Vector3(R.x1 - 0.1, y + 0.02, R.z1 - 0.4), 0.36)
+	Pipa.ruang(Kit, n, "v1", id)
+	if not cable:
+		return
+	var y: float = R.y + R.h - 0.3
+	if R.x1 - R.x0 >= R.z1 - R.z0:
+		Rm.cable_tray(n, Vector3(R.x0 + 0.1, y, R.z1 - 0.4), Vector3(R.x1 - 0.1, y, R.z1 - 0.4), 0.36)
 	else:
-		var a2 := Vector3(R.x0 + 0.35, y, R.z0 + 0.1)
-		var b2 := Vector3(R.x0 + 0.35, y, R.z1 - 0.1)
-		Kit.pipe(n, "PipaPlafon", a2, b2, 0.08, mm, false, true)
-		Kit.pipe(n, "PipaPlafon", a2 + Vector3(0.22, 0.2, 0), b2 + Vector3(0.22, 0.2, 0), 0.055, ym, false, true)
-		if cable:
-			Rm.cable_tray(n, Vector3(R.x1 - 0.4, y + 0.02, R.z0 + 0.1), Vector3(R.x1 - 0.4, y + 0.02, R.z1 - 0.1), 0.36)
+		Rm.cable_tray(n, Vector3(R.x1 - 0.4, y, R.z0 + 0.1), Vector3(R.x1 - 0.4, y, R.z1 - 0.1), 0.36)
 
 
 static func puddle(n: Node3D, pos: Vector3, size: float) -> void:
@@ -97,13 +86,6 @@ static func schema_panel(n: Node3D, pos: Vector3, yaw: float) -> void:
 	Kit.box(g, "Kapal", Vector3(1.05, -0.85, 0.05), Vector3(1.5, 0.2, 0.012), Kit.mat("screen_g"))
 	Kit.label(g, "KAPAL INSPEKSI: TERSEDIA", Vector3(1.05, -0.85, 0.06), 0, 0.0017, Color(0.02, 0.05, 0.03), 40)
 	Kit.label(g, "DEK A > B  TANGGA AB   B > C  TANGGA BC", Vector3(-0.5, -0.85, 0.06), 0, 0.0014, Color(0.7, 0.85, 1.0), 40)
-
-
-## luva penetrasi pipa pada dinding; sumbu_z = true bila dinding tegak lurus Z
-static func sleeve(n: Node3D, pos: Vector3, r: float, sumbu_z: bool) -> void:
-	var rot := Vector3(90, 0, 0) if sumbu_z else Vector3(0, 0, 90)
-	Kit.cyl(n, "Luva", pos, r + 0.07, 0.1, Kit.mat("metal_dark"), false, rot, 16)
-	Kit.cyl(n, "LuvaB", pos, r + 0.03, 0.16, Kit.mat("black"), false, rot, 16)
 
 
 ## lampu gantung dengan rantai dari plafon
