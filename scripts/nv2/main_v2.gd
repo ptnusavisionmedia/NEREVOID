@@ -66,6 +66,8 @@ func _ready() -> void:
 		lanjutkan()
 	elif auto:
 		mulai_baru(mode_pilihan, OS.get_environment("NV2_KAMPANYE") == "1" or "--kampanye" in args)
+	elif EngineDebugger.is_active() or "--langsung" in args:      # tombol Start di editor Godot
+		main_langsung()
 	else:
 		_tampil_menu()
 
@@ -173,20 +175,50 @@ func _tutup_menu() -> void:
 
 
 # ================================================================== alur
-func mulai_baru(mode: int, penuh := false) -> bool:
+func mulai_baru(mode: int, penuh := false, slot := 0) -> bool:
 	_tutup_menu()
 	_buat_sesi()
 	_bersihkan_dunia()
-	sesi.baru(mode, 0, penuh)
+	sesi.baru(mode, slot, penuh)
 	_bangun_dunia()
 	return true
 
 
-func lanjutkan() -> Dictionary:
+## Tombol Start di editor: langsung masuk Kampanye penuh. Lanjut dari simpanan kampanye terbaru yang belum tamat;
+## bila tidak ada, mulai baru di slot kosong. Simpanan yang sudah ada tidak pernah ditimpa.
+func main_langsung() -> void:
+	var lanjut := -1
+	var kosong := -1
+	var baru_t := -1
+	for i in 3:
+		var pil: Dictionary = NV2Simpan.pilih_terbaik(i)
+		if not pil["ada_berkas"]:
+			if kosong < 0:
+				kosong = i
+			continue
+		var t: Dictionary = pil["terbaik"]
+		if t.is_empty() or not ((t["data"]["S"] as Dictionary).get("k3") is Dictionary):
+			continue
+		var lap: Dictionary = NV2Simpan.baca_berkas_laporan(NV2Simpan.path_laporan(i))
+		if lap["ok"] and str(lap["data"].get("trip_id", "")) == str(t["data"].get("trip_id", "")) and int(lap["data"].get("percobaan", 1)) == int(t["data"]["S"].get("percobaan", 1)):
+			continue
+		var waktu: int = FileAccess.get_modified_time(t["path"])
+		if waktu > baru_t:
+			baru_t = waktu
+			lanjut = i
+	if lanjut >= 0:
+		lanjutkan(lanjut)
+	elif kosong >= 0:
+		mulai_baru(mode_pilihan, true, kosong)
+	else:
+		_tampil_menu()
+
+
+func lanjutkan(slot := 0) -> Dictionary:
 	_tutup_menu()
 	_buat_sesi()
 	_bersihkan_dunia()
-	var r: Dictionary = sesi.muat(0)
+	var r: Dictionary = sesi.muat(slot)
 	if not bool(r.get("ok", false)):
 		push_warning("NV2: " + str(r.get("pesan", "")))
 		_tampil_menu()
@@ -279,6 +311,7 @@ func _bangun_dunia() -> void:
 	hud.name = "NV2Hud"
 	add_child(hud)
 	hud.pasang(sesi, pemain)
+	hud.slot_aktif = sesi.slot_aktif
 	runtime.siapkan(sesi, peta, pemain, hud)
 	ancaman = NV2Threat.new()
 	ancaman.name = "NV2Threat"
