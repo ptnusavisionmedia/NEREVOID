@@ -226,7 +226,7 @@ func ke_sayap(w: String) -> void:
 	var l: Vector3 = d3.lewat_lift(w)
 	if l == Vector3.INF:
 		return
-	var asal := "LFH" if K3Denah.sayap(d3.ruang) in ["", "H"] else "LF" + K3Denah.sayap(d3.ruang)
+	var asal := "LFH" if d3.sayap_pemain() in ["", "H"] else "LF" + str(d3.sayap_pemain())
 	var tuju := "LFH" if w in ["", "H"] else "LF" + w
 	if tuju == asal or not k.lantai_boleh(tuju) or not ida.zona.has("K3:K_LIFT_" + asal):
 		return
@@ -287,6 +287,8 @@ func pekerjaan() -> Array:
 			if k.pintu_terbuka(n) or p["cara"] == "fakta" or (p["cara"] == "kunci" and not k.punya(p["kunci"])):
 				continue
 			var sisi: Array = [p["sisi"]] if p["cara"] == "palang" else [p["a"], p["b"]]
+			if not k.palang_bebas(n):
+				continue
 			if n == "D_M01_M06" and sesi.tujuan_id != "K15":
 				continue
 			if sisi.any(func(x: String) -> bool: return r.has(x)) and not n in _gagal:

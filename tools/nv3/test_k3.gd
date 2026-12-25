@@ -204,7 +204,7 @@ func jelajah(benih: int) -> void:
 		for d in D.PINTU:
 			var pd: Dictionary = D.PINTU[d]
 			for sisi in [pd["a"], pd["b"]]:
-				if r.has(sisi) and not k.pintu_terbuka(d) and (pd["cara"] != "kunci" or k.punya(pd["kunci"])) and (pd["cara"] != "palang" or sisi == pd["sisi"]) and pd["cara"] != "fakta":
+				if r.has(sisi) and not k.pintu_terbuka(d) and (pd["cara"] != "kunci" or k.punya(pd["kunci"])) and (pd["cara"] != "palang" or sisi == pd["sisi"]) and pd["cara"] != "fakta" and k.palang_bebas(d):
 					aksi.append(func() -> void: k.coba_pintu(d, sisi))
 		if r.has("H04") and not k.fakta("daya_klinik"):
 			aksi.append(func() -> void:

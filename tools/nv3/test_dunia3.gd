@@ -3,7 +3,7 @@ extends SceneTree
 ##   NV2_SAVE_DIR=<folder> godot --headless --path . --script res://tools/nv3/test_dunia3.gd -- [kotak] [bagian=benda,musuh,bos,...]
 const D := preload("res://scripts/nv3/data_k3.gd")
 const PetaUji := preload("res://tools/nv3/peta_uji.gd")
-const SEMUA := ["benda", "pintu", "panel", "musuh", "pemburu", "lift", "bos", "gugur", "jaring", "ambang"]
+const SEMUA := ["benda", "pintu", "panel", "musuh", "pemburu", "lift", "bos", "gugur", "jaring", "ambang", "bekal"]
 var lulus := 0
 var gagal := 0
 var m: Node
@@ -162,6 +162,16 @@ func u_pintu() -> void:
 			var h: Dictionary = m.ida.tekan_sekali()
 			cek(not h["ok"] and not k.pintu_terbuka(n), "palang menolak dari sisi lain " + n)
 			await tik(20)
+			if p.has("mesin"):
+				cek(not k.palang_bebas(n) and k.coba_pintu(n, p["sisi"])["alasan"] == p["pesan"] and not k.pintu_terbuka(n), "palang tertahan sebelum jalurnya terbuka " + n)
+				k.s["pintu"].append(n)
+				k.hubungkan()
+				cek(not k.pintu_terbuka(n), "simpanan lama dirapikan " + n)
+				m.sesi.S["barang"]["aktuator"] = "tas"
+				k.s["pintu"].append(n)
+				k.hubungkan()
+				cek(k.pintu_terbuka(n), "jalan pintas yang sah dipertahankan " + n)
+				k.s["pintu"].erase(n)
 		m.pemain.taruh_di_kaki(asal)
 		await tik(30)
 		hadap(r["asal"] + Vector3(0, 1.25, 0))
@@ -545,3 +555,51 @@ func u_ambang() -> void:
 			keluar = true
 			break
 	cek(keluar, "makhluk yang masuk ruang aman berjalan keluar (akhir %s)" % str(mk.global_position))
+
+
+## Mati dengan simpanan tanpa peluru: harus ada bekal yang bisa diambil di dekat tempat bangkit, dan tidak menumpuk saat persediaan cukup.
+func u_bekal() -> void:
+	tanpa_musuh()
+	var lapar := func() -> void:
+		k.s["tas"] = (k.s["tas"] as Array).filter(func(x: Dictionary) -> bool: return not k.D.BARANG[x["id"]]["jenis"] in ["peluru", "obat"])
+		for id: String in k.s["mag"]:
+			k.s["mag"][id] = 0
+	if not k.punya("p9"):
+		k.terima("p9", 1)
+	for mode in 3:
+		m.sesi.mode = mode
+		m.sesi.hp = 100.0
+		lapar.call()
+		k.simpan_di("M03")
+		cek(k.daya_tembak() == 0.0, "simpanan tanpa peluru")
+		m.sesi.matikan("uji")
+		await tik(200)
+		cek(not m.sesi.sedang_mati(), "bangkit mode %d" % mode)
+		var isi := {}
+		for n: String in d.lepas:
+			isi[d.lepas[n]["id"]] = int(d.lepas[n]["n"])
+			var st: Vector3 = m.ida.zona["K3:" + n]["stand"]
+			cek(st.distance_to(d.kaki_pemain()) < 3.0, "bekal dekat: %s %.1f m" % [n, st.distance_to(d.kaki_pemain())])
+		cek(isi.has("peluru_p9") and isi.get("perban", 0) == 1, "bekal lengkap mode %d: %s" % [mode, isi])
+		for n: String in d.lepas.keys():
+			d.aktifkan("K3:" + n)
+		cek(k.daya_tembak() >= 360.0 and k.punya("perban"), "bekal terambil, daya %.0f" % k.daya_tembak())
+		k.terima("peluru_p9", 10)
+		k.simpan_di("M03")
+		m.sesi.matikan("uji")
+		await tik(200)
+		cek(d.lepas.is_empty(), "tidak ada bekal saat persediaan cukup")
+	# gudang B05 yang dimasuki dari Karantina: petunjuk harus kembali ke lift, bukan ke pintu gudang yang terkunci
+	m.sesi.autosimpan = false
+	m.sesi.S["daya_dialirkan"] = true
+	k._set_fakta("daya_lift")
+	if not "D_R05_B05" in k.s["pintu"]:
+		k.s["pintu"].append("D_R05_B05")
+	m.sesi.S["barang"]["koper"] = "B04_dudukan"
+	m.pemain.taruh_di_kaki(Vector3(-25.5, -6, 4.0))
+	await tik(30)
+	cek(m.ancaman.ruang_di(d.kaki_pemain()) == "B05" and d.sayap_pemain() == "R", "B05 terkunci dihitung Karantina")
+	var lift: Vector3 = d._v3(d.penanda["K_LIFT_LFR"], "stand", Vector3.INF)
+	cek(d.lewat_lift("") == lift and d.lewat_lift("M") == lift and d.lewat_lift("R") == Vector3.INF, "petunjuk dari B05 menuju lift Karantina")
+	m.sesi.S["barang"]["koper"] = "tas"
+	cek(d.sayap_pemain() == "" and d.lewat_lift("") == Vector3.INF, "gudang terbuka: petunjuk biasa")

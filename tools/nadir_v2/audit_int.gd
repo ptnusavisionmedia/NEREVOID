@@ -235,10 +235,11 @@ func _g02() -> void:
 					continue
 				if ia == ib:
 					continue
-				var pk := ia * 1000003 + ib if ia < ib else ib * 1000003 + ia
-				if seen_pair.has(pk):
-					continue
-				seen_pair[pk] = true
+				if not _hanya.is_empty():      # tanpa saringan tiap pasangan hanya bertemu sekali; mencatat semuanya memakan 6 GB
+					var pk := ia * 1000003 + ib if ia < ib else ib * 1000003 + ia
+					if seen_pair.has(pk):
+						continue
+					seen_pair[pk] = true
 				var tb: Dictionary = _tris[ib]
 				if absf((ta.n as Vector3).dot(tb.n)) < 0.9998:
 					continue

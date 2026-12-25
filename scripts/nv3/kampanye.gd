@@ -49,6 +49,9 @@ func hubungkan() -> void:
 			s[k][j] = int(s[k][j])
 	for k in ["v", "kap", "pita", "gugur"]:
 		s[k] = int(s[k])
+	for d: String in (s["pintu"] as Array).duplicate():      # simpanan lama: jalan pintas yang terbuka terlalu dini
+		if D.PINTU.has(d) and not palang_bebas(d):
+			s["pintu"].erase(d)
 	_cermin()
 
 
@@ -404,6 +407,12 @@ func pintu_terbuka(d: String) -> bool:
 	return d in s["pintu"]
 
 
+## Jalan pintas ke ruang V2 baru bisa dibuka setelah ruang itu punya jalan keluar sendiri; tanpa ini ujungnya buntu.
+func palang_bebas(d: String) -> bool:
+	var mesin: String = D.PINTU[d].get("mesin", "")
+	return mesin == "" or sesi.keadaan_mesin(mesin) == "terbuka"
+
+
 ## Mencoba membuka dari ruang tempat pemain berdiri.
 func coba_pintu(d: String, dari: String) -> Dictionary:
 	if pintu_terbuka(d):
@@ -415,6 +424,8 @@ func coba_pintu(d: String, dari: String) -> Dictionary:
 		"palang":
 			if dari != p["sisi"]:
 				return {"ok": false, "alasan": "Terpalang dari sisi lain."}
+			if not palang_bebas(d):
+				return {"ok": false, "alasan": p["pesan"]}
 			s["pintu"].append(d)
 			pesan.emit("Jalan pintas terbuka.", "jurnal")
 			_simpan("pintu")

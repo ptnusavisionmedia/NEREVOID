@@ -570,6 +570,23 @@ func titik_bangkit() -> Marker3D:
 	return null
 
 
+## Permainan menyimpan di tengah baku tembak, jadi simpanan bisa berisi nol peluru. Yang bangkit dengan tangan kosong
+## menemukan bekal secukupnya di dekatnya, supaya tidak mati berulang di tempat yang sama.
+func bekal_bangkit() -> void:
+	var p: Vector3 = kaki_pemain()
+	var cukup: float = [480.0, 420.0, 360.0][clampi(int(sesi.mode), 0, 2)]
+	var kurang: float = cukup - k.daya_tembak()
+	var ada := false
+	if kurang > 0.0 and k.punya_senjata("p9"):
+		jatuhkan(p + Vector3(0.7, 0, 0), "peluru_p9", ceili(kurang / float(D.SENJATA["p9"]["dmg"])))
+		ada = true
+	if not k.punya("perban") and not k.punya("p3k"):
+		jatuhkan(p - Vector3(0.7, 0, 0), "perban", 1)
+		ada = true
+	if ada:
+		sesi.toast.emit("Ada sisa perbekalan di dekatmu.", "info")
+
+
 # ================================================================== layanan untuk musuh dan pemain
 func kaki_pemain() -> Vector3:
 	return pemain.kaki()
@@ -713,6 +730,8 @@ func jatuhkan(p: Vector3, id: String, n: int) -> void:
 	_seq += 1
 	var nama := "JATUH_%d" % _seq
 	var q: Vector3 = NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, p)
+	if q.distance_to(p) > 3.0:                             # peta navigasi belum siap: jangan melempar barang ke tempat lain
+		q = p
 	var h: Dictionary = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(q + Vector3(0, 0.8, 0), q - Vector3(0, 1.0, 0), 1))
 	if not h.is_empty():
 		q = h.position
@@ -935,8 +954,16 @@ func _bos_kalah() -> void:
 
 # ================================================================== penunjuk arah
 ## Titik antara menuju sasaran di sayap lain: panel lift di sayap pemain. Vector3.INF = tuju langsung.
+## Sayap tempat pemain berada menurut jalan keluarnya: gudang B05 yang dimasuki dari R05 masih bagian Karantina
+## selama pintu gudangnya terkunci.
+func sayap_pemain() -> String:
+	if ruang == "" and k.pintu_terbuka("D_R05_B05") and sesi.keadaan_mesin("PINTU_GUDANG") == "terkunci" and ancaman.ruang_di(kaki_pemain()) == "B05":
+		return "R"
+	return Denah.sayap(ruang)
+
+
 func lewat_lift(sasaran_sayap: String) -> Vector3:
-	var w: String = Denah.sayap(ruang)
+	var w: String = sayap_pemain()
 	if w == sasaran_sayap or (w in ["", "H"] and sasaran_sayap in ["", "H"]):
 		return Vector3.INF
 	var l := "LFH" if w in ["", "H"] else "LF" + w

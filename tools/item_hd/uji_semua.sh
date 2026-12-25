@@ -19,7 +19,7 @@ export -f satu
   for t in pecah A B C D lab simpan kendali mode opsi sentuh; do echo "play_$t|nv2/playtest_v2|$t"; done
   for t in audit_a audit_b audit_c audit_penanda uji_nav_pintu uji_nav_jarak route_a route_b route_c route_all; do echo "$t|nadir_v2/$t|"; done
   for i in 0 1 2 3; do echo "k3_inti$i|nv3/test_k3|bagi=$i/4"; done
-  for b in benda pintu panel,lift musuh,pemburu bos,gugur jaring ambang; do echo "k3_${b/,/_}|nv3/test_dunia3|bagian=$b"; done
+  for b in benda pintu panel,lift musuh,pemburu bos,gugur jaring ambang bekal; do echo "k3_${b/,/_}|nv3/test_dunia3|bagian=$b"; done
   for m in 0 1 2; do echo "k3_tamat$m|nv3/tamat_k3|mode=$m benih=$((m+1))"; done
   echo "k3_audit|nadir_v2/audit_v3|"
   echo "smoke|nv2/smoke_v2|"; echo "tanda|nv2/test_tanda|"; echo "v1_tanda|nv2/test_tanda|v1"

@@ -49,6 +49,9 @@ func _jalan() -> void:
 		await bot.ke_sayap("")
 		if bot.mati_flag:
 			continue
+		await _pungut_ruang_lama()
+		if bot.mati_flag:
+			continue
 		if await jalankan_langkah([daftar[i]], "K3", 2):
 			i += 1
 			ulang = 0
@@ -62,6 +65,11 @@ func _jalan() -> void:
 	for t: String in ["K01", "K02", "K03", "K04", "K14", "K15"]:
 		cek(tuju.has(t) or k.fakta("akumulator"), "tujuan " + t)
 	cek(k.fakta("segel_lengkap") and k.fakta("induk_mati") and k.fakta("akumulator"), "tiga segel, Induk, akumulator")
+	if dari == "":
+		cek(int(k.s["pita"]) == bot.D.PITA_TOTAL, "12 pita terkumpul (%d)" % int(k.s["pita"]))
+		cek(bot.d3.ui.laporan().contains("DUA BELAS SUARA"), "bab tambahan ada di laporan akhir")
+		var sisa: Array = bot.D.TARUH.keys().filter(func(x: String) -> bool: return bot.ida.zona.has("K3:" + x) and not x in k.s["diambil"])
+		print("belum diambil: " + str(sisa))
 	cek(NV2Simpan.periksa(s._ke_dict()).is_empty(), "simpanan akhir sah")
 	cek(s.pelanggaran.is_empty(), "tanpa aksi ditolak yang mengubah status: " + str(s.pelanggaran))
 	print("jarak=%d m  waktu permainan=%d mnt  tembakan=%d  musuh mati=%d  obat=%d  mati=%d  catatan=%d  pita=%d" % [int(bot.jalan_m), int(k.s["waktu"]) / 60,
@@ -69,6 +77,37 @@ func _jalan() -> void:
 	print("RINGKASAN tamat_k3 mode=%d benih=%d: LULUS=%d GAGAL=%d (%.0f dtk)" % [mode, benih, lulus, gagal, (Time.get_ticks_msec() - t0_nyata) / 1000.0])
 	bot.bersih()
 	quit(1 if gagal > 0 else 0)
+
+
+var _coba := {}
+
+
+## Barang kampanye di ruang V2 (A, B, C) yang sedang terjangkau dan dekat (jalan kaki < 25 m); dicoba paling banyak tiga kali.
+func _pungut_ruang_lama() -> void:
+	if daftar_modal() != "":
+		return
+	for n: String in bot.D.TARUH:
+		if bot.mati_flag:
+			return
+		if K3Denah.sayap(n.split("_")[1]) != "" or not bot.ida.zona.has("K3:" + n) or int(_coba.get(n, 0)) >= 3:
+			continue
+		var st: Vector3 = bot.ida.zona["K3:" + n]["stand"]
+		if st.distance_to(bot.kaki()) > 25.0:
+			continue
+		var jalur: PackedVector3Array = NavigationServer3D.map_get_path(bot.peta_nav(), bot.kaki(), st, true)
+		if jalur.is_empty() or jalur[-1].distance_to(st) > 1.2:
+			continue
+		var l := 0.0
+		for i in jalur.size() - 1:
+			l += jalur[i].distance_to(jalur[i + 1])
+		if l > 25.0:
+			continue
+		_coba[n] = int(_coba.get(n, 0)) + 1
+		await bot.pakai(n)
+
+
+func daftar_modal() -> String:
+	return bot.hud.panel_atas() if bot.hud.is_modal() else ""
 
 
 ## Satu pekerjaan kampanye: jelajahi yang terdekat dulu, lalu tujuan aktif.

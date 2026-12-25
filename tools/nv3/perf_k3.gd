@@ -17,8 +17,8 @@ func _run() -> void:
 	for r: String in ["H02", "R05", "M03"]:
 		ruang[r] = "T_" + r
 	for r: String in ruang:
-		if r == "M06":
-			k.s["fakta"].append("tekanan") if not "tekanan" in k.s["fakta"] else null
+		if r == "M06" and not "tekanan" in k.s["fakta"]:
+			k.s["fakta"].append("tekanan")
 		var p: Vector3 = d.penanda[ruang[r]].global_position
 		m.pemain.taruh_di_kaki(p)
 		if not m.pemain.is_flashlight_on():

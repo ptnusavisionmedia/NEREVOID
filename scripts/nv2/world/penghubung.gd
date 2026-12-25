@@ -203,6 +203,8 @@ func pulih() -> Dictionary:
 	if hud != null and is_instance_valid(hud) and hud.has_method("tutup_semua"):
 		hud.tutup_semua()
 	log_hubung.append("pulih")
+	if k3 != null:
+		k3.bekal_bangkit()
 	pulih_selesai.emit(r)
 	return r
 

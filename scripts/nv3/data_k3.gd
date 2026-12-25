@@ -80,7 +80,7 @@ const PINTU := {
 	"D_M04_M05": {"a": "M04", "b": "M05", "cara": "palang", "sisi": "M05"},
 	"D_M01_M05": {"a": "M01", "b": "M05", "cara": "terbuka"},
 	"D_M01_M06": {"a": "M01", "b": "M06", "cara": "kunci", "kunci": "kunci_aki", "berat": true},
-	"D_M01_C01": {"a": "M01", "b": "C01", "cara": "palang", "sisi": "M01"},
+	"D_M01_C01": {"a": "M01", "b": "C01", "cara": "palang", "sisi": "M01", "mesin": "PINTU_BC", "pesan": "Palang ditahan kunci pompa. Lepaskan aktuator di gudang B05 dulu."},
 }
 const RUANG_AMAN: Array[String] = ["H02", "R05", "M03", "LFH", "LFR", "LFM"]
 const NAMA_RUANG := {
