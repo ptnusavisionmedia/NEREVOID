@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_sekering_soket_a.jpg" id="1_o3fqk"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_sekering_soket_o.jpg" id="2_wsitd"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_sekering_soket_n.jpg" id="3_gsdh2"]
+
+[resource]
+resource_name = "i_k3_sekering_soket"
+albedo_texture = ExtResource("1_o3fqk")
+metallic = 1.0
+metallic_texture = ExtResource("2_wsitd")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_wsitd")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_gsdh2")
+texture_filter = 5

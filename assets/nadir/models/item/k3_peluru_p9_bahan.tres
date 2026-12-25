@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_peluru_p9_a.jpg" id="1_orrib"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_peluru_p9_o.jpg" id="2_0ro2d"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_peluru_p9_n.jpg" id="3_dglso"]
+
+[resource]
+resource_name = "i_k3_peluru_p9"
+albedo_texture = ExtResource("1_orrib")
+metallic = 1.0
+metallic_texture = ExtResource("2_0ro2d")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_0ro2d")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_dglso")
+texture_filter = 5

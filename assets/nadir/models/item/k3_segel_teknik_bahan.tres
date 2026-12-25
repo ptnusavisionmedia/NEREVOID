@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_segel_teknik_a.jpg" id="1_a376o"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_segel_teknik_o.jpg" id="2_jg6mt"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_segel_teknik_n.jpg" id="3_ob8r1"]
+
+[resource]
+resource_name = "i_k3_segel_teknik"
+albedo_texture = ExtResource("1_a376o")
+metallic = 1.0
+metallic_texture = ExtResource("2_jg6mt")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_jg6mt")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_ob8r1")
+texture_filter = 5

@@ -119,6 +119,12 @@ func toggle_flashlight() -> void:
 		get_node("/root/Sfx").play_ui("klik", -8.0)
 
 
+## Pada layar sentuh kursor tidak pernah ditangkap; tombol Tembak di layar yang memegang aksi "tembak".
+func _layar_sentuh() -> bool:
+	var g: Node = get_node_or_null("/root/Game")
+	return g != null and bool(g.get("touch_mode"))
+
+
 func _aksi(nama: String) -> float:
 	return Input.get_action_strength(nama) if _semua_input else 0.0
 
@@ -167,7 +173,7 @@ func _physics_process(delta: float) -> void:
 	speed_now = Vector2(velocity.x, velocity.z).length()
 	_bunyi_langkah(delta, moving)
 	_camera_fx(delta, moving)
-	if not locked and _semua_input and Input.is_action_pressed("tembak") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if not locked and _semua_input and Input.is_action_pressed("tembak") and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or _layar_sentuh()):
 		shoot()
 	_perbarui_cincin(delta)
 

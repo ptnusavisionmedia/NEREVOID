@@ -76,6 +76,7 @@ var sesi: Node = null
 var pemain: Node3D = null
 var runtime: Node = null
 var hud: Node = null
+var k3: Node = null                      # dunia kampanye V3; memegang zona berkunci "K3:"
 var zona: Dictionary = {}                # kunci (mis. "B01_MODUL_ALT") -> rekaman
 var tak_dikenal: Array[String] = []      # marker I_* tanpa padanan di NV2Session.AKSI
 var turunan_aktif: bool = true           # false: tanpa zona turunan (dunia uji kecil)
@@ -200,6 +201,8 @@ func _tanda_kembar(k: String, z: Dictionary) -> bool:
 
 ## Benar bila titik itu tidak punya kegunaan lagi (sudah diambil, dibaca, dipasang), menurut fakta sesi. Hanya untuk tanda.
 func titik_selesai(titik: String) -> bool:
+	if titik.begins_with("K3:"):
+		return false          # zona V3 yang selesai langsung dihapus dunia V3
 	if sesi == null or not (sesi.get("S") is Dictionary) or (sesi.get("S") as Dictionary).is_empty():
 		return false
 	var s: Dictionary = sesi.get("S")
@@ -310,6 +313,8 @@ func _zona_aktif(titik: String) -> Dictionary:
 
 ## Aksi yang boleh dipilih pemain di zona ini.
 func aksi_zona(z: Dictionary, titik: String) -> Array:
+	if titik.begins_with("K3:"):
+		return ["k3"]
 	var kunci: String = "%s:%s" % [titik, str(z.get("cara", ""))]
 	if AKSI_CARA.has(kunci):
 		return (AKSI_CARA[kunci] as Array).duplicate()
@@ -317,6 +322,8 @@ func aksi_zona(z: Dictionary, titik: String) -> Array:
 
 
 func _prompt_zona(z: Dictionary, titik: String) -> String:
+	if titik.begins_with("K3:"):
+		return k3.prompt(titik)
 	return str(PROMPT_CARA.get("%s:%s" % [titik, str(z.get("cara", ""))], prompt_untuk(titik)))
 
 
@@ -659,6 +666,10 @@ func aktifkan(z: Dictionary, aksi: String = "", sesi_id: int = -1) -> Dictionary
 		return {"ok": false, "alasan": "terlalu cepat", "diterapkan": false, "lokal": true}
 	_frame_terakhir = frame
 	_jeda_sampai = _jam + JEDA_MIN
+	if titik.begins_with("K3:"):
+		jumlah_permintaan += 1
+		hasil_terakhir = k3.aktifkan(titik)
+		return hasil_terakhir
 	if AKSI_CARA.has("%s:%s" % [titik, str(z.get("cara", ""))]):
 		var boleh: Array = aksi_zona(z, titik)
 		if aksi == "":

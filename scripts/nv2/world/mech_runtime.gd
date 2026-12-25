@@ -10,6 +10,8 @@ signal terhalang(id: String)
 signal tiba(id: String, keadaan: String)
 
 const NAV_PATH := "res://data/nav_v2/nadir_v2_nav_%d.res"
+var nav_path: String = NAV_PATH             # kampanye V3 memakai jaring petanya sendiri
+var jejak_tambahan: Callable = Callable()   # dunia V3: jejak pintu terkunci yang memutus jalur
 const NavBerat := preload("res://scripts/nv2/world/nav_berat.gd")
 const MASK_TUBUH := 4 | 8 | 16        # makhluk, pemain, benda lepas
 const T_KURAS := 12.0                 # = NV2Session.T_KURAS
@@ -393,7 +395,7 @@ func terapkan_kondisi(k: int) -> void:
 	if nav_override != null:
 		nav_dasar = nav_override
 	elif k != kondisi_nav or nav_dasar == null:
-		var nm: Resource = load(NAV_PATH % k) if ResourceLoader.exists(NAV_PATH % k) else null
+		var nm: Resource = load(nav_path % k) if ResourceLoader.exists(nav_path % k) else null
 		if nm is NavigationMesh:
 			nav_dasar = nm
 		else:
@@ -406,7 +408,7 @@ func terapkan_kondisi(k: int) -> void:
 		NavigationServer3D.map_set_cell_height(peta_id, nav_dasar.cell_height)
 	if nav_override == null and akar != null:
 		if nav_berat.is_empty():
-			nav_berat = NavBerat.buat(akar, k)
+			nav_berat = NavBerat.buat(akar, k, nav_path)
 		else:
 			NavBerat.ganti_kondisi(nav_berat, k)
 	susun_navigasi()
@@ -438,6 +440,8 @@ func susun_navigasi() -> void:
 					var w: Vector3 = tf * v
 					poli.append(Vector2(w.x, w.z))
 				jejak.append({"poli": poli, "y0": tf.origin.y - 0.5, "y1": tf.origin.y + maxf(o.height, 1.0)})
+	if jejak_tambahan.is_valid():
+		jejak.append_array(jejak_tambahan.call())
 	nav_terpotong = 0
 	nav_dilewati_besar = 0
 	if jejak.is_empty():

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kunci_senjata_a.jpg" id="1_81ipd"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kunci_senjata_o.jpg" id="2_8ksv0"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kunci_senjata_n.jpg" id="3_n0wfh"]
+
+[resource]
+resource_name = "i_k3_kunci_senjata"
+albedo_texture = ExtResource("1_81ipd")
+metallic = 1.0
+metallic_texture = ExtResource("2_8ksv0")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_8ksv0")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_n0wfh")
+texture_filter = 5

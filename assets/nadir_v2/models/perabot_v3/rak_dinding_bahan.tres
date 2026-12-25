@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/rak_dinding_a.jpg" id="1_vgibi"]
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/rak_dinding_o.jpg" id="2_3e6k1"]
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/rak_dinding_n.jpg" id="3_ks25j"]
+
+[resource]
+resource_name = "p3_rak_dinding"
+albedo_texture = ExtResource("1_vgibi")
+metallic = 1.0
+metallic_texture = ExtResource("2_3e6k1")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_3e6k1")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_ks25j")
+texture_filter = 5

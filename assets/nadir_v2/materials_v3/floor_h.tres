@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/textures_v3/lino_a.png" id="1_loqru"]
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/textures_v3/lino_n.png" id="2_k7msh"]
+
+[resource]
+albedo_color = Color(1.05, 1.02, 0.95, 1)
+albedo_texture = ExtResource("1_loqru")
+roughness = 0.6
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("2_k7msh")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

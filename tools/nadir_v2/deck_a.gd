@@ -51,7 +51,8 @@ static func define() -> void:
 	Rm.link("A05a", "A05", 14.0, 2.0, 2.6, NAN, "arch")
 	Rm.link("A05a", "A05b", 23.4, 1.8, 2.6, NAN, "arch")
 	# jendela ke laut
-	Rm.window("A02", "N", -20.4, 2.6, 1.1, 1.3)
+	if not Rm.Kit.Paths.v3():                 # V3: dinding utara menjadi pintu ke sayap hunian
+		Rm.window("A02", "N", -20.4, 2.6, 1.1, 1.3)
 	Rm.window("A04", "N", -2.2, 9.0, 0.9, 2.5)
 	Rm.window("A03r", "S", -24.0, 2.4, 1.0, 1.3)
 	Rm.window("A03r", "S", -14.0, 2.4, 1.0, 1.3)
@@ -386,15 +387,17 @@ static func _a01() -> void:
 static func _a02() -> void:
 	var n := Rm.enter("A02")
 	# meja X -22.9..-19.5, Z 8.7..9.8 (M01 §3.2)
+	var v3: bool = Rm.Kit.Paths.v3()          # V3: meja lebih ramping agar ada jalan ke pintu utara (x -21.9)
 	var mx := -21.2
-	var mz := 9.25
+	var mz := 9.5 if v3 else 9.25
+	var md := 0.6 if v3 else 1.1
 	Kit.begin_body(n, "ColMeja")
-	Kit.box(n, "MejaPapan", Vector3(mx, 0.96, mz), Vector3(3.4, 0.06, 1.1), Kit.mat("metal_dark"), true)
-	Kit.box(n, "MejaDepan", Vector3(mx, 0.46, mz + 0.5), Vector3(3.4, 0.9, 0.06), Kit.mat("wall_dark"), true)
-	Kit.box(n, "MejaSisiB", Vector3(mx - 1.67, 0.46, mz), Vector3(0.06, 0.9, 1.1), Kit.mat("wall_dark"), true)
-	Kit.box(n, "MejaSisiT", Vector3(mx + 1.67, 0.46, mz), Vector3(0.06, 0.9, 1.1), Kit.mat("wall_dark"), true)
+	Kit.box(n, "MejaPapan", Vector3(mx, 0.96, mz), Vector3(3.4, 0.06, md), Kit.mat("metal_dark"), true)
+	Kit.box(n, "MejaDepan", Vector3(mx, 0.46, mz + md / 2.0 - 0.05), Vector3(3.39 if v3 else 3.4, 0.9, 0.06), Kit.mat("wall_dark"), true)
+	Kit.box(n, "MejaSisiB", Vector3(mx - 1.67, 0.46, mz), Vector3(0.06, 0.9, md), Kit.mat("wall_dark"), true)
+	Kit.box(n, "MejaSisiT", Vector3(mx + 1.67, 0.46, mz), Vector3(0.06, 0.9, md), Kit.mat("wall_dark"), true)
 	Kit.end_body()
-	Kit.box(n, "MejaBelakang", Vector3(mx, 0.46, mz - 0.52), Vector3(3.3, 0.9, 0.04), Kit.mat("black"))
+	Kit.box(n, "MejaBelakang", Vector3(mx, 0.46, mz - md / 2.0 + 0.03), Vector3(3.3, 0.9, 0.04), Kit.mat("black"))
 	# barang di muka meja, bentuk berbeda: senter, denah, kunci pas (garis putih), surat P01
 	var ty := 0.99
 	var tz := 9.45
@@ -403,9 +406,10 @@ static func _a02() -> void:
 	Kit.item(n, "kunci_pas", "utuh", Vector3(-20.75, ty, tz), Vector3(0, -12, 0))
 	Kit.item(n, "surat", "utuh", Vector3(-19.95, ty, tz - 0.02), Vector3(0, 16, 0))
 	Rm.put("A02", "chair", Vector3(-21.3, 0, 10.5), 0)
-	Rm.put("A02", "chair", Vector3(-18.6, 0, 9.4), 200)
+	if not v3:
+		Rm.put("A02", "chair", Vector3(-18.6, 0, 9.4), 200)
 	Rm.put("A02", "locker_row", Vector3(-23.15, 0, 9.5), 90)
-	Rm.put("A02", "diving_suit", Vector3(-18.0, 0, 8.7), 0)
+	Rm.put("A02", "diving_suit", Vector3(-17.82, 0, 10.35) if v3 else Vector3(-18.0, 0, 8.7), -90 if v3 else 0)
 	Rm.put("A02", "radio_charger", Vector3(-17.43, 1.3, 9.0), -90)
 	# denah evakuasi di dinding selatan (timur leher), menghadap utara; skala 0,88 agar muat di antara leher dan sudut timur
 	var g := Kit.node3d(n, "DenahEvakuasi", Vector3(-18.43, 1.75, 15.96), Vector3(0, 180, 0))
@@ -418,7 +422,8 @@ static func _a02() -> void:
 	_wall_btn(n, "SakelarSekatJauh", Vector3(-17.4, 1.15, 13.1), -90.0, "led_a")
 	_plate(n, "SEKAT SERVIS", Vector3(-17.43, 1.7, 13.1), -90, 0.9, 0.2, Color(1.0, 0.75, 0.3), 0.003)
 	# gelembung di balik jendela utara
-	Dress.bubbles(n, Vector3(-20.4, 0.4, 6.6), 6)
+	if not v3:
+		Dress.bubbles(n, Vector3(-20.4, 0.4, 6.6), 6)
 	# jejak air dari arah koridor
 	for i in 6:
 		Kit.decal(n, Vector3(-17.8 - i * 0.55, 0, 14.5 - i * 0.55), Vector3.UP, Vector2(0.5, 0.75), "stain", 40.0 + i * 9, Color(0.35, 0.5, 0.6, 0.8))
@@ -426,7 +431,7 @@ static func _a02() -> void:
 	Rm.lamp("A02", -20.4, 10.8)
 	Rm.lamp("A02", -20.4, 14.0)
 	Dress.pipes_ceiling(n, "A02", true)
-	_plate(n, "POS JAGA\nPERIKSA KARTU", Vector3(-22.6, 2.5, 8.04), 0, 1.4, 0.4, Color(0.9, 0.95, 1), 0.0035)
+	_plate(n, "POS JAGA\nPERIKSA KARTU", Vector3(-19.2 if v3 else -22.6, 2.5, 8.04), 0, 1.4, 0.4, Color(0.9, 0.95, 1), 0.0035)
 	# lambang perisai di dinding sebelah pintu pos (sisi A02) dan petunjuk ke simpang
 	var sh := Kit.node3d(n, "LambangPerisai", Vector3(-23.385, 2.15, 15.0), Vector3(0, 90, 0))
 	Kit.Papan.gambar(Kit, sh, "perisai", "perisai", Vector3.ZERO, Vector3.ZERO, 0.5, 0.56)
@@ -708,7 +713,7 @@ static func _vec(v: Vector3) -> Array:
 
 static func nv2_manifest() -> void:
 	# nv2_ (INT-PETA): manifes dek A ditulis ke data/nv2 dengan struktur yang sama dengan dek B dan C
-	var dir := "res://data/nv2/"
+	var dir := Rm.Kit.Paths.data_dir()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	var f := FileAccess.open(dir + "mech_a.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify({"versi": "2.2", "dek": "A", "mekanisme": MECHS}, "  "))

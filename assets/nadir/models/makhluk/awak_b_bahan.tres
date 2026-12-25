@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/awak_b_a.jpg" id="1_ldy6w"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/awak_b_e.jpg" id="2_wmghh"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/awak_b_o.jpg" id="3_3b8ny"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/awak_b_n.jpg" id="4_a6xwl"]
+
+[resource]
+resource_name = "awak_b_bahan"
+albedo_texture = ExtResource("1_ldy6w")
+metallic = 1.0
+metallic_texture = ExtResource("3_3b8ny")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_3b8ny")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 1.4
+emission_texture = ExtResource("2_wmghh")
+normal_enabled = true
+normal_texture = ExtResource("4_a6xwl")
+texture_filter = 5

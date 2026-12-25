@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kunci_lift_a.jpg" id="1_r3rsc"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kunci_lift_o.jpg" id="2_15uyh"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kunci_lift_n.jpg" id="3_i8agc"]
+
+[resource]
+resource_name = "i_k3_kunci_lift"
+albedo_texture = ExtResource("1_r3rsc")
+metallic = 1.0
+metallic_texture = ExtResource("2_15uyh")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_15uyh")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_i8agc")
+texture_filter = 5

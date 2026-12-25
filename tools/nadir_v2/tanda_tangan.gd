@@ -21,7 +21,7 @@ func _v(v: Vector3) -> String:
 
 
 func _meta(n: Node) -> String:
-	var keys := n.get_meta_list()
+	var keys := Array(n.get_meta_list()).map(func(k): return String(k))     # StringName terurut menurut alamat, bukan abjad
 	keys.sort()
 	var parts: Array = []
 	for k in keys:
@@ -101,7 +101,7 @@ func _run() -> void:
 				hs = (hs * 31 + int(round(v.x * 100.0)) * 7 + int(round(v.y * 100.0)) * 13 + int(round(v.z * 100.0))) & 0x7fffffff
 			_lines.append("nav %d%s poligon=%d vertex=%d hash=%d" % [k, suf, nm.get_polygon_count(), vs.size(), hs])
 	for f in ["mech_a", "mech_b", "mech_c", "titik_a", "titik_b", "titik_c", "titik_int", "nav_int"]:
-		var txt := FileAccess.get_file_as_string("res://data/nv2/%s.json" % f)
+		var txt := FileAccess.get_file_as_string(Paths.data_dir() + "%s.json" % f)
 		_lines.append("json %s len=%d md5=%s" % [f, txt.length(), txt.md5_text()])
 	var all := "\n".join(_lines)
 	var sig := all.sha256_text()

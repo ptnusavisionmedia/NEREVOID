@@ -13,6 +13,8 @@ const SIDES := ["N", "S", "W", "E"]
 const YAW := {"N": 0.0, "S": 180.0, "W": 90.0, "E": -90.0}
 const NORMAL := {"N": Vector3(0, 0, 1), "S": Vector3(0, 0, -1), "W": Vector3(1, 0, 0), "E": Vector3(-1, 0, 0)}
 
+const ADA_MODUL := [30, 32, 34, 38, 40, 42, 44, 46, 50, 70, 72, 74, 94]   # tinggi modul "kotak"/"tegak" (tools/pipa_hd)
+
 static var _z := 0.0          # penambah offset kecil agar decal bertumpuk tidak z-fight
 static var stat := {"decal": 0, "detail": 0, "kertas": 0}
 
@@ -138,6 +140,8 @@ static func _detail(R: Dictionary, side: String, rg: RandomNumberGenerator, obs:
 	var n: Node3D = R.node
 	var top: float = R.y + R.h
 	var kind := rg.randi_range(0, 4)
+	if kind in [1, 4] and not ADA_MODUL.has(roundi(float(R.h) * 10.0)):   # ruang V3: modul pipa setinggi ini belum ada
+		kind = 0
 	var half: float = [0.4, 0.2, 1.3, 0.7, 0.15][kind]
 	var y: float = [R.y + 2.05, R.y + 1.45, top - 0.62, R.y + 1.9, R.y + R.h / 2.0][kind]
 	var yaw: float = YAW[side]

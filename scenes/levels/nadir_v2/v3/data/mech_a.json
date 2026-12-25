@@ -1,0 +1,86 @@
+{
+  "dek": "A",
+  "mekanisme": [
+    {
+      "default": "terbuka",
+      "id": "SEKAT_A03A",
+      "jenis": "daun_geser",
+      "keterangan": "Sekat servis geser manual A03a-A03; tombol kedua sisi dan sakelar jauh di pos A02",
+      "node": "MECH_SEKAT_A03A",
+      "room": "A03",
+      "states": [
+        "terbuka",
+        "tertutup"
+      ],
+      "sweep": [
+        -8.55000019073486,
+        1.39999997615814,
+        16.25,
+        0.899999976158142,
+        2.79999995231628,
+        5.09999990463257
+      ]
+    },
+    {
+      "default": "tertutup",
+      "id": "KISI_A03R",
+      "jenis": "kisi",
+      "keterangan": "Kisi relung Perayap A03-02",
+      "node": "MECH_KISI_A03R",
+      "room": "A03r",
+      "states": [
+        "tertutup",
+        "terbuka"
+      ],
+      "sweep": [
+        -27.4,
+        1.4,
+        19.3,
+        1.4,
+        2.8,
+        1.4
+      ]
+    },
+    {
+      "default": "terbuka",
+      "id": "SEKAT_KONTROL",
+      "jenis": "daun_geser",
+      "keterangan": "Sekat otomatis A03-A04; menunggu ambang kosong, tombol balik di kedua sisi",
+      "node": "MECH_SEKAT_KONTROL",
+      "room": "A04",
+      "states": [
+        "terbuka",
+        "tertutup"
+      ],
+      "sweep": [
+        -3.25,
+        1.39999997615814,
+        11.3500003814697,
+        5.19999980926514,
+        2.79999995231628,
+        1.29999995231628
+      ]
+    },
+    {
+      "default": "terkunci",
+      "id": "PINTU_A04_TIMUR",
+      "jenis": "daun_geser",
+      "keterangan": "Pintu timur A04-A05a; terkunci sampai J03, terminal di (3.6,7.4) dan konsol utama",
+      "node": "MECH_PINTU_A04_TIMUR",
+      "room": "A04",
+      "states": [
+        "terkunci",
+        "terbuka"
+      ],
+      "sweep": [
+        3.90000009536743,
+        1.39999997615814,
+        4.25,
+        1.0,
+        2.79999995231628,
+        5.40000009536743
+      ]
+    }
+  ],
+  "versi": "2.2"
+}

@@ -7,8 +7,12 @@ extends RefCounted
 const D := "res://assets/nadir/models/papan/"
 const T := "res://assets/nadir/textures/papan/"
 const BAHAN := D + "bahan_papan.tres"
+## tulisan yang hanya ada di peta V3 punya atlas sendiri; atlas bersama V1/V2 tidak bergeser
+const D3 := "res://assets/nadir_v2/papan_v3/"
+const BAHAN3 := D3 + "bahan_papan_v3.tres"
 
 static var _atlas := {}
+static var _atlas3 := {}
 static var _posisi := {}
 static var _bentuk := {}          # nama -> [[verts, normals, uvs, idx, bahan], ...]
 static var _mesh := {}
@@ -21,6 +25,7 @@ static func reset() -> void:
 	papan.clear()
 	_mesh.clear()
 	_atlas = _json(D + "atlas.json")
+	_atlas3 = _json(D3 + "atlas.json") if OS.get_environment("NV2_WORK").begins_with("v3") else {}
 	_posisi = {"v1": _json(D + "posisi_v1.json"), "v2": _json(D + "posisi_v2.json")}
 
 
@@ -78,6 +83,8 @@ static func bangun(nama: String, w: float, h: float, uv: Array, belakang := 0.0)
 	if _mesh.has(k):
 		return _mesh[k]
 	_muat_bentuk()
+	var tiga := uv.size() > 4
+	var warna: Dictionary = _atlas3.warna if tiga else _atlas.warna
 	var info: Dictionary = (_atlas.get("bentuk", {}) as Dictionary).get(nama, {"w": 1.0, "h": 1.0})
 	var dx: float = (w - float(info.w)) / 2.0
 	var dy: float = (h - float(info.h)) / 2.0
@@ -86,8 +93,8 @@ static func bangun(nama: String, w: float, h: float, uv: Array, belakang := 0.0)
 	var U := PackedVector2Array()
 	var I := PackedInt32Array()
 	for s: Array in _bentuk[nama]:
-		var r: Array = uv if String(s[4]) == "muka" else (_atlas.warna as Dictionary).get(String(s[4]), [0, 0, 0, 0])
-		if String(s[4]) != "muka" and not (_atlas.warna as Dictionary).has(String(s[4])):
+		var r: Array = uv if String(s[4]) == "muka" else warna.get(String(s[4]), [0, 0, 0, 0])
+		if String(s[4]) != "muka" and not warna.has(String(s[4])):
 			push_error("papan: contoh warna %s tidak ada di atlas" % s[4])
 		var b := V.size()
 		for i in (s[0] as PackedVector3Array).size():
@@ -110,6 +117,8 @@ static func bangun(nama: String, w: float, h: float, uv: Array, belakang := 0.0)
 	a[Mesh.ARRAY_INDEX] = I
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	if tiga:
+		m.set_meta("atlas3", true)
 	_mesh[k] = m
 	return m
 
@@ -118,7 +127,7 @@ static func _pasang(kit: GDScript, g: Node, nm: String, mesh: Mesh, xf := Transf
 	var mi := MeshInstance3D.new()
 	mi.name = nm
 	mi.mesh = mesh
-	mi.material_override = load(BAHAN)
+	mi.material_override = load(BAHAN3 if mesh.has_meta("atlas3") else BAHAN)
 	mi.transform = xf
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if nm != "Tulisan" else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.set_meta("gabung", true)
@@ -132,6 +141,9 @@ static func _cetakan(gaya: String, teks: String, w: float, h: float, col: Color)
 	var c: Dictionary = _atlas.get("cetak", {})
 	if c.has(k):
 		return c[k]
+	var c3: Dictionary = _atlas3.get("cetak", {})
+	if c3.has(k):
+		return (c3[k] as Array) + [3]
 	if OS.get_environment("NV_PAPAN_CATAT") == "":
 		push_error("papan: cetakan belum ada di atlas (jalankan tools/papan_hd/pasang_papan.sh): " + k)
 	return [0, 0, 0, 0]

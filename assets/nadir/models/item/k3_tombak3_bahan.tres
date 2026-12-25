@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_tombak3_a.jpg" id="1_2jo48"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_tombak3_o.jpg" id="2_dgnr0"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_tombak3_n.jpg" id="3_ahues"]
+
+[resource]
+resource_name = "i_k3_tombak3"
+albedo_texture = ExtResource("1_2jo48")
+metallic = 1.0
+metallic_texture = ExtResource("2_dgnr0")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_dgnr0")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_ahues")
+texture_filter = 5

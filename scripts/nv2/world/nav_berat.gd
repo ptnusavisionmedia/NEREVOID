@@ -6,8 +6,9 @@ extends RefCounted
 const NAV_BERAT := "res://data/nav_v2/nadir_v2_nav_%d_berat.res"
 
 
-static func buat(station: Node, kondisi: int) -> Dictionary:
-	var path: String = NAV_BERAT % clampi(kondisi, 0, 4)
+static func buat(station: Node, kondisi: int, jaring := "") -> Dictionary:
+	var pola: String = NAV_BERAT if jaring == "" else jaring.replace("%d.res", "%d_berat.res")
+	var path: String = pola % clampi(kondisi, 0, 4)
 	if not ResourceLoader.exists(path):
 		return {}
 	var nm: NavigationMesh = load(path) as NavigationMesh
@@ -36,13 +37,13 @@ static func buat(station: Node, kondisi: int) -> Dictionary:
 		NavigationServer3D.link_set_start_position(rid, xf * nl.start_position)
 		NavigationServer3D.link_set_end_position(rid, xf * nl.end_position)
 		links.append([nl, rid])
-	return {"map": map, "region": rg, "links": links, "kondisi": kondisi}
+	return {"map": map, "region": rg, "links": links, "kondisi": kondisi, "pola": pola}
 
 
 static func ganti_kondisi(info: Dictionary, kondisi: int) -> void:
 	if info.is_empty() or int(info["kondisi"]) == kondisi:
 		return
-	var path: String = NAV_BERAT % clampi(kondisi, 0, 4)
+	var path: String = str(info.get("pola", NAV_BERAT)) % clampi(kondisi, 0, 4)
 	if ResourceLoader.exists(path):
 		NavigationServer3D.region_set_navigation_mesh(info["region"], load(path) as NavigationMesh)
 		info["kondisi"] = kondisi

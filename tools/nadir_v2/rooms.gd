@@ -22,7 +22,11 @@ static var MARKERS: Array = []   # [nama, posisi, yaw]
 static var MARKERS_NV2: Array = []   # [nama, posisi, yaw, meta] -> Marcadores/NV2 (KONTRAK §3)
 
 
+static var MARKERS_NV3: Array = []   # sama, untuk peta V3 -> Marcadores/NV3 (docs/nv3/KONTRAK.md §2)
+
+
 static func reset() -> void:
+	MARKERS_NV3.clear()
 	ROOMS.clear()
 	LINKS.clear()
 	MARKERS.clear()
@@ -36,6 +40,18 @@ static func nv2_marker(nama: String, pos: Vector3, meta: Dictionary) -> void:
 			push_error("nv2_marker: nama ganda " + nama)
 			return
 	MARKERS_NV2.append([nama, pos, float(meta.get("yaw", 0.0)), meta])
+
+
+## Penanda NV3 (K_*, P_*, L_*, S_*, T_*, D_*). -Z penanda menghadap ke pemain: yaw dihitung pemanggil.
+static func nv3_marker(nama: String, pos: Vector3, meta: Dictionary) -> void:
+	for m in MARKERS_NV3:
+		if m[0] == nama:
+			push_error("nv3_marker: nama ganda " + nama)
+			return
+	for k in ["room", "yaw", "stand", "pasang"]:
+		if not meta.has(k):
+			push_error("nv3_marker: %s tanpa meta %s" % [nama, k])
+	MARKERS_NV3.append([nama, pos, float(meta.get("yaw", 0.0)), meta])
 
 
 # ---------------------------------------------------------------- definisi

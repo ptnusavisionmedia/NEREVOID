@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_loker_a.jpg" id="1_dt8cf"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_loker_o.jpg" id="2_erepi"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_loker_n.jpg" id="3_3p48m"]
+
+[resource]
+resource_name = "i_k3_loker"
+albedo_texture = ExtResource("1_dt8cf")
+metallic = 1.0
+metallic_texture = ExtResource("2_erepi")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_erepi")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_3p48m")
+texture_filter = 5

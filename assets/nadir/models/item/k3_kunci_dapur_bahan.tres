@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kunci_dapur_a.jpg" id="1_ksu6x"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kunci_dapur_o.jpg" id="2_l7rev"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kunci_dapur_n.jpg" id="3_ppaxu"]
+
+[resource]
+resource_name = "i_k3_kunci_dapur"
+albedo_texture = ExtResource("1_ksu6x")
+metallic = 1.0
+metallic_texture = ExtResource("2_l7rev")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_l7rev")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_ppaxu")
+texture_filter = 5

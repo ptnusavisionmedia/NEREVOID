@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/anakan_a.jpg" id="1_artld"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/anakan_e.jpg" id="2_sn30p"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/anakan_o.jpg" id="3_bht4e"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/anakan_n.jpg" id="4_s3fgo"]
+
+[resource]
+resource_name = "anakan_bahan"
+albedo_texture = ExtResource("1_artld")
+metallic = 1.0
+metallic_texture = ExtResource("3_bht4e")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_bht4e")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 1.4
+emission_texture = ExtResource("2_sn30p")
+normal_enabled = true
+normal_texture = ExtResource("4_s3fgo")
+texture_filter = 5

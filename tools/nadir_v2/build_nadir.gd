@@ -15,7 +15,9 @@ const Int = preload("res://tools/nadir_v2/nv2_int.gd")
 var OPTIMIZE := OS.get_environment("NV2_NOOPT") == ""   # NV2_NOOPT=1: build diagnostik tanpa penggabungan (hanya build pribadi)
 const Paths = preload("res://tools/nadir_v2/paths.gd")
 var OUT := Paths.out_dir()
-const DECKS := ["a", "b", "c", "poros"]
+var DECKS: Array = ["a", "b", "c", "poros"] + (["h", "r", "m"] if Paths.v3() else [])
+const NAMA := {"a": "DekA", "b": "DekB", "c": "DekC", "poros": "PorosTangga", "h": "DekH", "r": "DekR", "m": "DekM"}
+const BERKAS := {"a": "dek_a", "b": "dek_b", "c": "dek_c", "poros": "poros_tangga", "h": "dek_h", "r": "dek_r", "m": "dek_m"}
 
 
 func _init() -> void:
@@ -26,6 +28,8 @@ func _init() -> void:
 	Batch.nv2_reset()
 	print("[nadir] modul prop...")
 	Props.build_all()
+	if Paths.v3():
+		load("res://tools/nadir_v2/props_v3.gd").build_all()
 
 	var roots := {}
 	var scripts := {}
@@ -34,7 +38,7 @@ func _init() -> void:
 		if ResourceLoader.exists(p):
 			scripts[d] = load(p)
 			var r := Node3D.new()
-			r.name = {"a": "DekA", "b": "DekB", "c": "DekC", "poros": "PorosTangga"}[d]
+			r.name = NAMA[d]
 			roots[d] = r
 	for d in scripts:
 		scripts[d].define()
@@ -68,7 +72,7 @@ func _init() -> void:
 			var os: Dictionary = Batch.optimize(roots[d])
 			print("[nadir] optimasi %s: instance diratakan %d | mesh %d -> %d chunk | lampu %d | maks lampu/chunk %d | chunk >8 lampu: %d | muka tersembunyi dibuang %d dari %d | muka sebidang diangkat %d" % [d, os.flattened, os.meshes_before, os.chunks, os.lights, os.max_lights, os.over_limit, os.muka_dibuang, os.muka_total, os.muka_diangkat])
 	for d in roots:
-		var path: String = OUT + {"a": "dek_a", "b": "dek_b", "c": "dek_c", "poros": "poros_tangga"}[d] + (".scn" if OPTIMIZE else ".tscn")
+		var path: String = OUT + BERKAS[d] + (".scn" if OPTIMIZE else ".tscn")
 		var err := Kit.save_scene(roots[d], path)
 		print("[nadir] simpan ", path, " err=", err, " node=", _count(roots[d]))
 	_station(roots.keys())
@@ -82,6 +86,8 @@ func _init() -> void:
 func _deck_of(id: String) -> String:
 	if id == "AB" or id == "BC":
 		return "poros"
+	if id.begins_with("LF"):             # sel lift V3: LFH, LFR, LFM
+		return id.substr(2, 1).to_lower()
 	return id.substr(0, 1).to_lower()
 
 
@@ -127,7 +133,7 @@ func _station(decks: Array) -> void:
 	if ResourceLoader.exists("res://tools/nadir_v2/exterior.gd"):
 		load("res://tools/nadir_v2/exterior.gd").build(root)
 	for d in decks:
-		var p: String = OUT + {"a": "dek_a", "b": "dek_b", "c": "dek_c", "poros": "poros_tangga"}[d] + (".scn" if OPTIMIZE else ".tscn")
+		var p: String = OUT + BERKAS[d] + (".scn" if OPTIMIZE else ".tscn")
 		Kit.inst(root, p)
 	Int.kamera(root)
 	var mk := Kit.node3d(root, "Marcadores")
@@ -139,6 +145,12 @@ func _station(decks: Array) -> void:
 		var mm := Kit.marker(mk2, m[0], m[1], m[2])
 		for k in (m[3] as Dictionary):
 			mm.set_meta(k, (m[3] as Dictionary)[k])
+	if not Rm.MARKERS_NV3.is_empty():
+		var mk3 := Kit.node3d(mk, "NV3")
+		for m in Rm.MARKERS_NV3:
+			var m3 := Kit.marker(mk3, m[0], m[1], m[2])
+			for k in (m[3] as Dictionary):
+				m3.set_meta(k, (m[3] as Dictionary)[k])
 	var err := Kit.save_scene(root, OUT + "stasiun_nadir.tscn")
 	print("[nadir] simpan stasiun_nadir.tscn err=", err)
 	root.free()

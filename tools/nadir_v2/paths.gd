@@ -6,6 +6,16 @@ static func work() -> String:
 	return OS.get_environment("NV2_WORK")
 
 
+## peta V3 (dek H, R, M dan sambungannya di A02, B05, C01) hanya ada bila nama kerja diawali "v3"
+static func v3() -> bool:
+	return work().begins_with("v3")
+
+
+## manifes mekanisme/titik; build pribadi (V3 dan uji) menulis ke foldernya sendiri supaya data/nv2 tidak tersentuh
+static func data_dir() -> String:
+	return out_dir() + "data/" if work() != "" else "res://data/nv2/"
+
+
 static func out_dir() -> String:
 	var w := work()
 	return "res://scenes/levels/nadir_v2/" + (w + "/" if w != "" else "")

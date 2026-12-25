@@ -1,0 +1,260 @@
+"""Bahan makhluk (Cycles, dipanggang). Atribut titik 'm' (0..1) berasal dari Medan.tanda."""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "perabot_hd"))
+import hp
+from hp import N, srgb
+
+
+def _m(n):
+    return n.node("ShaderNodeAttribute", attribute_name="m").outputs["Fac"]
+
+
+def _lekuk(n):
+    """(rusuk, cekungan) dari kelengkungan mesh rapat"""
+    p = n.node("ShaderNodeNewGeometry").outputs["Pointiness"]
+    return n.ramp(p, 0.505, 0.60), n.ramp(n.math("SUBTRACT", 1.0, p), 0.505, 0.60)
+
+
+def _retak(n, skala, tebal, liuk=0.35, vec=None):
+    c = n.koordinat()
+    geser = n.node("ShaderNodeTexNoise")
+    n.link(c, geser.inputs["Vector"])
+    geser.inputs["Scale"].default_value = skala * 0.7
+    geser.inputs["Detail"].default_value = 4
+    ad = n.node("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
+    n.link(geser.outputs["Color"], ad.inputs[0])
+    ad.inputs[1].default_value = (liuk,) * 3
+    n.link(c, ad.inputs[2])
+    vr = n.node("ShaderNodeTexVoronoi", feature="DISTANCE_TO_EDGE")
+    n.link(ad.outputs[0], vr.inputs["Vector"])
+    vr.inputs["Scale"].default_value = skala
+    return n.math("SUBTRACT", 1.0, n.ramp(vr.outputs[0], 0.0, tebal))
+
+
+def _sel(n, skala):
+    vr = n.node("ShaderNodeTexVoronoi", feature="F1")
+    n.link(n.koordinat(), vr.inputs["Vector"])
+    vr.inputs["Scale"].default_value = skala
+    return vr.outputs["Distance"]
+
+
+def _nyala(n, warna, kuat):
+    n.isi(n.bsdf.inputs["Emission Color"], warna)
+    n.isi(n.bsdf.inputs["Emission Strength"], kuat)
+
+
+def kulit(nm, dasar, lebam, urat, halus=0.42, s=1.0):
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    d = srgb(dasar)
+    w = n.campur(n.ramp(n.noise(9 * s, 6), 0.35, 0.68), d, tuple(c * 0.62 for c in d[:3]) + (1,))
+    w = n.campur(n.math("MULTIPLY", n.ramp(n.noise(4.5 * s, 7, 0.7), 0.52, 0.7), 0.75), w, srgb(lebam))
+    ur = n.math("MULTIPLY", _retak(n, 13 * s, 0.07), n.ramp(n.noise(5 * s), 0.42, 0.62))
+    w = n.campur(n.math("MULTIPLY", ur, 0.6), w, srgb(urat))
+    kt = n.math("MULTIPLY", n.ramp(n.noise(15 * s, 9, 0.75), 0.5, 0.68), 0.6)       # lumpur dan ganggang kering
+    w = n.campur(kt, w, srgb(0x2A2A20))
+    w = n.campur(n.math("MULTIPLY", _m(n), 0.92), w, srgb(0x15100F))
+    w = n.campur(n.math("MULTIPLY", cek, 0.75), w, srgb(0x1C1D22))
+    w = n.campur(n.math("MULTIPLY", n.celah(0.06 / s), 0.7), w, srgb(0x0F0E10))
+    w = n.campur(n.math("MULTIPLY", rus, 0.3), w, tuple(min(1, c * 1.5 + 0.03) for c in d[:3]) + (1,))
+    r = n.math("ADD", n.math("MULTIPLY", n.noise(26 * s, 5), 0.35), halus - 0.15)
+    nor = n.bump(n.noise(320 * s, 3), 0.22, 0.0014 / s)
+    nor = n.bump(n.noise(70 * s, 6, 0.7), 0.35, 0.004 / s, nor)
+    nor = n.bump(ur, 0.3, 0.002 / s, nor)
+    return n.pakai(w, r, 0.0, nor)
+
+
+def kain(nm, hx, anyam=150, basah=0.62):
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    d = srgb(hx)
+    b = n.ramp(n.noise(3.1, 7, 0.65), 0.38, 0.62)
+    w = n.campur(b, d, tuple(c * 0.38 for c in d[:3]) + (1,))
+    # garis garam di batas basah dan kering
+    gr = n.math("MULTIPLY", n.math("PINGPONG", n.math("MULTIPLY", b, 2.0, False), 1.0), n.ramp(n.noise(17, 6), 0.45, 0.7))
+    w = n.campur(n.math("MULTIPLY", gr, 0.28), w, srgb(0xA9AFA6))
+    w = n.campur(n.math("MULTIPLY", n.ramp(n.noise(7, 9, 0.72), 0.48, 0.68), 0.85), w, srgb(0x1B1712))
+    lel = n.ramp(n.noise(11, 5, 0.6, n.koordinat((1, 1, 0.12))), 0.56, 0.74)
+    w = n.campur(n.math("MULTIPLY", lel, 0.5), w, srgb(0x141816))
+    w = n.campur(n.math("MULTIPLY", _m(n), 0.9), w, srgb(0x0D0C0C))
+    w = n.campur(n.math("MULTIPLY", rus, 0.45), w, tuple(min(1, c * 1.7 + 0.03) for c in d[:3]) + (1,))
+    w = n.campur(n.math("MULTIPLY", cek, 0.7), w, srgb(0x0C0D0D))
+    w = n.campur(n.math("MULTIPLY", n.celah(0.05), 0.75), w, srgb(0x080808))
+    r = n.math("SUBTRACT", n.math("ADD", n.math("MULTIPLY", n.noise(14), 0.25), 0.68), n.math("MULTIPLY", b, basah * 0.6))
+    nor = n.bump(n.noise(48, 5), 0.3, 0.004)
+    for smb in "XZ":
+        g = n.node("ShaderNodeTexWave", bands_direction=smb)
+        n.link(n.koordinat(), g.inputs["Vector"])
+        g.inputs["Scale"].default_value = anyam
+        nor = n.bump(g.outputs["Fac"], 0.22, 0.0012, nor)
+    return n.pakai(w, r, 0.0, nor)
+
+
+def karang(nm, dasar, ujung, pendar=0x2FE0C8, kuat=0.55, s=1.0):
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    m = _m(n)
+    d = srgb(dasar)
+    w = n.campur(n.ramp(n.noise(16 * s, 7), 0.35, 0.65), d, tuple(c * 0.5 for c in d[:3]) + (1,))
+    w = n.campur(n.math("MULTIPLY", m, 0.85), w, srgb(ujung))
+    w = n.campur(n.math("MULTIPLY", rus, 0.35), w, srgb(0xD9CDBB))
+    w = n.campur(n.math("MULTIPLY", cek, 0.8), w, srgb(0x1D1216))
+    w = n.campur(n.math("MULTIPLY", n.celah(0.03 / s), 0.75), w, srgb(0x120B0E))
+    pol = n.math("SUBTRACT", 1.0, n.ramp(_sel(n, 95 * s), 0.12, 0.42))
+    nor = n.bump(pol, 0.6, 0.003 / s)
+    nor = n.bump(n.noise(60 * s, 6, 0.7), 0.5, 0.004 / s, nor)
+    if kuat:
+        _nyala(n, srgb(pendar), n.math("MULTIPLY", n.math("MULTIPLY", n.ramp(m, 0.55, 1.0), n.math("ADD", n.math("MULTIPLY", pol, 0.7), 0.25)), kuat))
+    return n.pakai(w, n.math("ADD", n.math("MULTIPLY", n.noise(30 * s), 0.35), 0.32), 0.0, nor)
+
+
+def tulang(nm, dasar=0x9A8E74, s=1.0):
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    d = srgb(dasar)
+    w = n.campur(n.ramp(n.noise(6 * s, 8, 0.7), 0.35, 0.68), d, srgb(0x6E5F48))
+    w = n.campur(n.math("MULTIPLY", n.ramp(n.noise(11 * s, 9, 0.75), 0.46, 0.66), 0.75), w, srgb(0x332C24))
+    rt = n.math("MULTIPLY", _retak(n, 10 * s, 0.022, 0.5), n.ramp(n.noise(4 * s), 0.4, 0.55))
+    w = n.campur(n.math("MULTIPLY", rt, 0.85), w, srgb(0x17110D))
+    w = n.campur(n.math("MULTIPLY", rus, 0.5), w, srgb(0xE2D8BE))
+    w = n.campur(n.math("MULTIPLY", cek, 0.8), w, srgb(0x21180F))
+    w = n.campur(n.math("MULTIPLY", n.celah(0.05 / s), 0.75), w, srgb(0x140E0A))
+    w = n.campur(n.math("MULTIPLY", _m(n), 0.9), w, srgb(0x1A1C20))
+    nor = n.bump(n.noise(42 * s, 8, 0.7), 0.45, 0.004 / s)
+    nor = n.bump(n.math("SUBTRACT", 1.0, rt), 0.7, 0.003 / s, nor)
+    return n.pakai(w, n.math("ADD", n.math("MULTIPLY", n.noise(20 * s), 0.35), 0.25), 0.0, nor)
+
+
+def licin(nm, dasar, terang, s=1.0, pendar=None):
+    """kulit gelap basah pemburu/induk"""
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    m = _m(n)
+    w = n.campur(n.ramp(n.noise(5 * s, 7, 0.68), 0.36, 0.66), srgb(dasar), srgb(terang))
+    ur = n.math("MULTIPLY", _retak(n, 11 * s, 0.08), n.ramp(n.noise(4 * s), 0.38, 0.6))
+    w = n.campur(n.math("MULTIPLY", ur, 0.55), w, srgb(0x4A2A33))
+    w = n.campur(n.math("MULTIPLY", rus, 0.55), w, srgb(0x8A9490))
+    w = n.campur(n.math("MULTIPLY", cek, 0.85), w, srgb(0x07090B))
+    w = n.campur(n.math("MULTIPLY", n.celah(0.08 / s), 0.6), w, srgb(0x050607))
+    r = n.math("ADD", n.math("MULTIPLY", n.noise(22 * s, 6), 0.4), 0.14)
+    if pendar:
+        _nyala(n, srgb(pendar), n.math("MULTIPLY", m, 0.5))
+        w = n.campur(n.math("MULTIPLY", m, 0.6), w, srgb(pendar))
+    else:
+        w = n.campur(n.math("MULTIPLY", m, 0.9), w, srgb(0x0A0708))
+    nor = n.bump(n.noise(230 * s, 3), 0.25, 0.0016 / s)
+    nor = n.bump(n.math("SUBTRACT", 1.0, n.ramp(_sel(n, 60 * s), 0.0, 0.7)), 0.35, 0.003 / s, nor)
+    nor = n.bump(ur, 0.45, 0.003 / s, nor)
+    return n.pakai(w, r, 0.0, nor)
+
+
+def mata(nm, hx=0xBFC9BE, pendar=0x9FE8DC, kuat=0.16):
+    n = N(nm)
+    w = n.campur(n.ramp(n.noise(120, 4), 0.4, 0.7), srgb(hx), srgb(0x6E7F7C))
+    w = n.campur(n.math("MULTIPLY", _m(n), 0.8), w, srgb(0x46565A))
+    _nyala(n, srgb(pendar), kuat)
+    return n.pakai(w, 0.08)
+
+
+def rambut(nm, hx=0x14110F):
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    w = n.campur(n.math("MULTIPLY", rus, 0.8), srgb(hx), srgb(0x4C443B))
+    w = n.campur(n.math("MULTIPLY", cek, 0.8), w, srgb(0x040404))
+    nor = n.bump(n.noise(60, 5, 0.6, n.koordinat((5, 5, 0.5))), 0.7, 0.003)
+    return n.pakai(w, n.math("ADD", n.math("MULTIPLY", n.noise(40, 4), 0.35), 0.32), 0.0, nor)
+
+
+def tembaga(nm):
+    """kuningan/tembaga laut tua: patina hijau di cekungan"""
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    w = n.campur(n.ramp(n.noise(7, 6), 0.35, 0.7), srgb(0x7A5228), srgb(0x4A3018))
+    pat = n.math("MAXIMUM", n.math("MULTIPLY", n.celah(0.05), 1.0), n.ramp(n.noise(5, 9, 0.72), 0.50, 0.62))
+    w = n.campur(n.math("MULTIPLY", pat, 0.85), w, n.campur(n.ramp(n.noise(40), 0.4, 0.7), srgb(0x2F5A50), srgb(0x6E9A88)))
+    w = n.campur(n.math("MULTIPLY", rus, 0.75), w, srgb(0xC89A5A))
+    lel = n.ramp(n.noise(13, 5, 0.6, n.koordinat((1, 1, 0.1))), 0.58, 0.72)
+    w = n.campur(n.math("MULTIPLY", lel, 0.5), w, srgb(0x16201D))
+    r = n.math("ADD", n.math("MULTIPLY", pat, 0.35), n.math("ADD", n.math("MULTIPLY", n.noise(30), 0.2), 0.24))
+    return n.pakai(w, r, n.math("SUBTRACT", 0.9, n.math("MULTIPLY", pat, 0.75)), n.bump(n.noise(80, 6, 0.7), 0.35, 0.003))
+
+
+def kaca_helm(nm):
+    """jendela helm: cahaya redup dari dalam, retak, siluet wajah (m)"""
+    n = N(nm)
+    rt = _retak(n, 13, 0.055, 0.12)
+    ko = n.ramp(n.noise(18, 7, 0.7), 0.38, 0.72)
+    w = n.campur(ko, srgb(0x4A5A48), srgb(0x20261E))
+    w = n.campur(rt, w, srgb(0x080808))
+    t = n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.math("MULTIPLY", rt, 0.95)), n.math("SUBTRACT", 1.0, n.math("MULTIPLY", ko, 0.55)))
+    t = n.math("MULTIPLY", t, n.math("SUBTRACT", 1.0, n.math("MULTIPLY", _m(n), 0.93)))
+    _nyala(n, n.campur(n.ramp(n.noise(9), 0.35, 0.7), srgb(0xF0B45C), srgb(0xC87428)), n.math("MULTIPLY", t, 0.75))
+    return n.pakai(w, 0.12, 0.0, n.bump(rt, 0.5, 0.002))
+
+
+def inti(nm, s=1.0):
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    ur = _retak(n, 5.5 * s, 0.13, 0.4)
+    al = n.ramp(n.noise(4 * s, 6), 0.3, 0.7)
+    w = n.campur(al, srgb(0x8E2A12), srgb(0xD8641C))
+    w = n.campur(n.math("MULTIPLY", ur, 0.8), w, srgb(0x2A0A08))
+    t = n.math("ADD", n.math("MULTIPLY", al, 0.55), 0.35)
+    t = n.math("MULTIPLY", t, n.math("SUBTRACT", 1.0, n.math("MULTIPLY", ur, 0.8)))
+    t = n.math("MULTIPLY", t, n.math("SUBTRACT", 1.0, n.math("MULTIPLY", cek, 0.6)))
+    _nyala(n, n.campur(al, srgb(0xE83C10), srgb(0xFFB040)), t)
+    return n.pakai(w, 0.2, 0.0, n.bump(n.math("SUBTRACT", 1.0, ur), 0.6, 0.02))
+
+
+def lampu(nm, hx, kuat):
+    n = N(nm)
+    _nyala(n, srgb(hx), kuat)
+    return n.pakai(tuple(c * 0.5 for c in srgb(hx)[:3]) + (1,), 0.2)
+
+
+DAFTAR = {
+    "kulit_a": lambda k: kulit(k, 0x7E8E8A, 0x3C3B4C, 0x2B3348),
+    "kulit_b": lambda k: kulit(k, 0x74857F, 0x35404A, 0x263A42),
+    "kulit_c": lambda k: kulit(k, 0x909C97, 0x4C4356, 0x343A58),
+    "gigi": lambda k: tulang(k, 0x9C8C68, 4.0),
+    "mata": mata,
+    "rambut": rambut,
+    "rambut_c": lambda k: rambut(k, 0x1E1712),
+    "wearpak": lambda k: kain(k, 0x7C4422),
+    "teknisi": lambda k: kain(k, 0x2B3A50),
+    "rompi": lambda k: kain(k, 0x8B8347, 90),
+    "jas": lambda k: kain(k, 0x99917A),
+    "medis": lambda k: kain(k, 0x2F524D),
+    "celana": lambda k: kain(k, 0x35393C),
+    "kanvas_selam": lambda k: kain(k, 0x7C6E4C, 95, 0.5),
+    "tali": lambda k: kain(k, 0x2B2A26, 70, 0.4),
+    "masker": lambda k: kain(k, 0x8FA8A6, 220),
+    "sepatu": lambda k: kain(k, 0x1E1C1A, 30, 0.75),
+    "karang": lambda k: karang(k, 0x6A413C, 0xC4A890),
+    "karang_b": lambda k: karang(k, 0x4A3F46, 0xA8988C),
+    "teritip": lambda k: tulang(k, 0xA9A595, 2.5),
+    "tulang": tulang,
+    "tulang_induk": lambda k: tulang(k, 0xA79A80, 0.32),
+    "cangkang": lambda k: tulang(k, 0x6E665C, 0.4),
+    "cangkang_kecil": lambda k: tulang(k, 0x54382F, 1.6),
+    "licin": lambda k: licin(k, 0x1D2322, 0x46504C, 1.0, 0x35D8D0),
+    "licin_kecil": lambda k: licin(k, 0x3A2A28, 0x6B5148, 1.8, 0x35D8D0),
+    "licin_induk": lambda k: licin(k, 0x23292E, 0x4F5558, 0.35, 0x35D8D0),
+    "karang_induk": lambda k: karang(k, 0x54403C, 0xB8A48C, 0x2FE0C8, 0.6, 0.35),
+    "mata_induk": lambda k: mata(k, 0xC8A060, 0xFF9A30, 0.8),
+    "gigi_induk": lambda k: tulang(k, 0xA8966E, 0.6),
+    "tabung": lambda k: hp.m_cat(k, 0xC48F12, 1.35),
+    "helm": lambda k: hp.m_cat(k, 0xA87C18, 1.7),
+    "tembaga": tembaga,
+    "kaca_helm": kaca_helm,
+    "inti": lambda k: inti(k, 0.5),
+    "lampu_merah": lambda k: lampu(k, 0xFF4A20, 0.95),
+}
+
+
+def ambil(spec):
+    if spec in DAFTAR:
+        if spec not in hp._MAT:
+            hp._MAT[spec] = DAFTAR[spec]("mk_" + spec)
+        return hp._MAT[spec]
+    return hp.mat(spec)

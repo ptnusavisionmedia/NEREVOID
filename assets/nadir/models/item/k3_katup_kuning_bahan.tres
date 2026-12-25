@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_katup_kuning_a.jpg" id="1_f0v1t"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_katup_kuning_o.jpg" id="2_8t7oa"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_katup_kuning_n.jpg" id="3_t1wsx"]
+
+[resource]
+resource_name = "i_k3_katup_kuning"
+albedo_texture = ExtResource("1_f0v1t")
+metallic = 1.0
+metallic_texture = ExtResource("2_8t7oa")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_8t7oa")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_t1wsx")
+texture_filter = 5

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/turbin_a.jpg" id="1_simsg"]
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/turbin_o.jpg" id="2_bc0rm"]
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/turbin_n.jpg" id="3_h317k"]
+
+[resource]
+resource_name = "p3_turbin"
+albedo_texture = ExtResource("1_simsg")
+metallic = 1.0
+metallic_texture = ExtResource("2_bc0rm")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_bc0rm")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_h317k")
+texture_filter = 5

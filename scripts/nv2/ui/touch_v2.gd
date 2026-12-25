@@ -82,16 +82,24 @@ func _prop_int(o: Object, nama: String) -> int:
 	return int(v) if v != null else 0
 
 
+func _k3() -> bool:
+	return session != null and session.get("kampanye") != null
+
+
 func _build_buttons() -> void:
 	_btn("tembak", "tembak", "br", Vector2(-104, -100), 52.0, "hold", "Tembak", func() -> bool:
-		return _prop_int(session, "peluru") > 0)
+		return _prop_int(session, "peluru") > 0 or _k3())
 	_btn("interaksi", "interaksi", "br", Vector2(-104, -214), 46.0, "hold", "Ambil", func() -> bool:
 		return _fokus_ada())
 	_btn("lempar", "lempar", "br", Vector2(-214, -62), 30.0, "hold", "Lempar", func() -> bool: return true)
 	_btn("senter", "senter", "br", Vector2(-290, -62), 30.0, "hold", "Senter", func() -> bool:
 		return _punya("senter"))
 	_btn("perban", "perban", "br", Vector2(-214, -134), 30.0, "hold", "Perban", func() -> bool:
-		return _prop_int(session, "perban") > 0 and float(session.get("hp")) < float(session.get("hp_max")) - 0.5)
+		return (_prop_int(session, "perban") > 0 or (_k3() and (session.kampanye.punya("perban") or session.kampanye.punya("p3k")))) and float(session.get("hp")) < float(session.get("hp_max")) - 0.5)
+	_btn("isi_ulang", "k3_isi", "br", Vector2(-290, -134), 30.0, "tap", "Isi", func() -> bool: return _k3() and session.kampanye.bisa_isi())
+	_btn("k3_ganti", "k3_ganti", "br", Vector2(-214, -206), 30.0, "tap", "Ganti", _k3)
+	_btn("k3_bidik", "k3_bidik", "br", Vector2(-290, -206), 30.0, "hold", "Bidik", _k3)
+	_btn("k3_tas", "k3_tas", "tr", Vector2(-308, 36), 26.0, "tap", "Tas", _k3)
 	# deret atas kanan: Bantuan, Peta, Catatan, Jeda
 	_btn("jeda", "nv2_jeda", "tr", Vector2(-36, 36), 26.0, "tap", "Jeda", func() -> bool: return true)
 	_btn("jurnal", "nv2_jurnal", "tr", Vector2(-104, 36), 26.0, "tap", "Buku", func() -> bool: return true)

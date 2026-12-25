@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/meja_polos_a.jpg" id="1_a1p4e"]
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/meja_polos_o.jpg" id="2_8odxs"]
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/meja_polos_n.jpg" id="3_4xh3d"]
+
+[resource]
+resource_name = "p3_meja_polos"
+albedo_texture = ExtResource("1_a1p4e")
+metallic = 1.0
+metallic_texture = ExtResource("2_8odxs")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_8odxs")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_4xh3d")
+texture_filter = 5

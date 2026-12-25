@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import alat, hp
 import i_a, i_b, i_c, i_d
+import k3_a, k3_b, k3_c
 from ekspor_item import KHUSUS
 
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -85,6 +86,8 @@ def wilayah_utama(w):
     for k in ("A01", "A02", "A03", "A04", "B01", "B02", "B03", "B04", "B05", "C01", "C02", "C03", "C04"):
         if w.startswith(k):
             return k
+    if w.startswith("V3 "):
+        return w
     return "Lempar & lain"
 
 
@@ -117,8 +120,8 @@ for wil in urut:
             o.data.materials.append(bahan(nama, kunci.split(".")[0]))
         # bagian terpisah disusun berderet di dalam koleksinya
         lebar = 0.0
-        for bg in data[nama]["bagian"]:
-            grup = [o for o in obs if o.name.split("__")[0] == bg]
+        for bg in data[nama]["bagian"] if not nama.startswith("k3_") else ["*"]:      # k3: simpul sudah di porosnya
+            grup = [o for o in obs if bg == "*" or o.name.split("__")[0] == bg]
             lo, hi = batas(grup)
             d = Vector((x + lebar - lo.x, y - (lo.y + hi.y) / 2, -lo.z))
             for o in grup:

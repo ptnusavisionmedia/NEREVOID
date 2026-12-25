@@ -93,10 +93,15 @@ static func corridor_story(id: String, long_x: bool, seed_v: int) -> void:
 	var base := Vector3(R.x0 + at, top, czm) if long_x else Vector3(cxm, top, R.z0 + at)
 	Kit.box(n, "PanelPlafonLepas", base + Vector3(0, -0.04, 0), Vector3(1.0, 0.06, 1.0), Kit.mat("ceil"), false, Vector3(rg.randf_range(-14, 14), rg.randf_range(0, 90), rg.randf_range(-14, 14)))
 	Kit.box(n, "LubangPlafon", base + Vector3(0, 0.016, 0), Vector3(1.0, 0.04, 1.0), bm)
+	var dek_v3 := id.substr(0, 1) in ["H", "R", "M"]
+	var api := base + Vector3(0.1, -1.3, 0.1)
 	for i in 4:
 		var o := Vector3(rg.randf_range(-0.35, 0.35), 0, rg.randf_range(-0.35, 0.35))
-		Kit.pipe(n, "KabelPutus", base + o, base + o + Vector3(rg.randf_range(-0.2, 0.2), -rg.randf_range(0.9, 1.6), rg.randf_range(-0.2, 0.2)), 0.025, bm)
-	Kit.box(n, "BungaApi", base + Vector3(0.1, -1.3, 0.1), Vector3(0.05, 0.05, 0.05), Kit.mat("lamp_warm"))
+		var ujung := base + o + Vector3(rg.randf_range(-0.2, 0.2), -rg.randf_range(0.9, 1.6), rg.randf_range(-0.2, 0.2))
+		Kit.pipe(n, "KabelPutus", base + o, ujung, 0.025, bm)
+		if dek_v3:
+			api = ujung                                   # bunga api di ujung kabel, bukan di udara
+	Kit.box(n, "BungaApi", api, Vector3(0.05, 0.05, 0.05), Kit.mat("lamp_warm"))
 	puddle(n, Vector3(base.x, R.y, base.z), 1.4)
 	# panel dinding terkelupas pada dinding terpanjang
 	var at2: float = rg.randf_range(0.2, 0.8) * L
@@ -114,6 +119,8 @@ static func corridor_story(id: String, long_x: bool, seed_v: int) -> void:
 		if not blocked:
 			break
 		at2 = rg.randf_range(0.2, 0.8) * L
+	if dek_v3:
+		at2 += 0.012                                      # sisi rongga tidak sebidang dengan sisi rusuk
 	if long_x:
 		var px: float = R.x0 + at2
 		Kit.box(n, "RongggaDinding", Vector3(px, R.y + 1.3, R.z0 + 0.02), Vector3(0.9, 1.2, 0.06), bm)

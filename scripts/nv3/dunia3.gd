@@ -1,0 +1,953 @@
+class_name K3Dunia
+extends Node3D
+## Dunia kampanye penuh V3 di atas peta dan sesi V2: pintu, benda, stasiun, ruang aman, lift, musuh, Pemburu, bos.
+## Zona interaksi didaftarkan ke pengikat V2 (`ida.zona`, kunci "K3:<penanda>") supaya fokus, tanda, dan sentuh memakai satu jalur.
+
+const D := preload("res://scripts/nv3/data_k3.gd")
+const Denah := preload("res://scripts/nv3/denah_k3.gd")
+const Model := preload("res://scripts/nv3/model_k3.gd")
+const Induk := preload("res://scripts/nv3/induk3.gd")
+const JAUH_MUNCUL := 26.0
+const JAUH_HILANG := 38.0
+const MAKS_MUSUH := 8
+const STASIUN := {
+	"K_PETI": ["k3_peti", "Buka peti barang."], "K_LOG": ["k3_log", "Catat keadaan (simpan)."],
+	"K_BEBAN": ["k3_beban", "Atur panel beban."], "K_BRANKAS": ["k3_brankas", "Buka brankas."], "K_TAKARAN": ["k3_takaran", "Takar pelarut."],
+	"K_KETUKAN": ["k3_ketukan", "Gunakan kunci ketukan."], "K_TEKANAN": ["k3_tekanan", "Atur regulator."],
+	"K_TURBIN": ["k3_turbin_panel", "Periksa turbin."], "K_LIFT": ["k3_lift_panel", "Gunakan lift."],
+	"K_SEGEL": ["k3_segel_soket", "Pasang segel."], "K_SEKERING": ["k3_sekering_soket", "Periksa soket sekering."],
+	"K_AKUMULATOR": ["k3_akumulator", "Tarik tuas akumulator."], "K_KUNCIAKI": ["k3_kunci_aki", "Ambil kunci akumulator."],
+	"K_UAP": ["k3_katup_merah", "Buka katup uap."],
+}
+
+var sesi: Node
+var k: K3Kampanye
+var pemain: CharacterBody3D
+var ui: Node
+var hud: Node
+var ida: Node
+var ancaman: Node
+var runtime: Node
+var penanda := {}                    # nama -> Marker3D
+var pintu := {}                      # D_* -> rekaman
+var benda := {}                      # penanda P_ / L_ / K_ / lepas -> Node3D
+var lepas := {}                      # id -> {id, n}
+var musuh := {}                      # penanda S_ -> K3Makhluk
+var bos: Node3D = null
+var pemburu: K3Makhluk = null
+var ruang := ""                      # ruang V3 tempat pemain berada ("" = ruang V2)
+var _hp_simpan := {}
+var _hak: Node = null
+var _hak_t := 0.0
+var _seq := 0
+var _tik := 0.0
+var _langkah := 0.0
+var _jangkau := {}
+var _pemburu_id := ""
+var _pemburu_sepi := 0.0
+var _pasok := 0.0
+var _obat := 0.0
+var _naik := false
+var _baru_muat := true
+var _air: Node3D = null
+var _air_y := 0.0
+
+
+func siapkan(utama: Node) -> void:
+	name = "K3Dunia"
+	sesi = utama.sesi
+	k = sesi.kampanye
+	pemain = utama.pemain
+	hud = utama.hud
+	ida = utama.ida
+	ancaman = utama.ancaman
+	runtime = utama.runtime
+	var akar: Node = utama.peta.get_node_or_null("Marcadores/NV3")
+	if akar == null:
+		push_error("K3: peta tanpa penanda NV3")
+		return
+	for m in akar.get_children():
+		if m is Marker3D:
+			penanda[String(m.name)] = m
+	_air = utama.peta.find_child("K3_AIR_R04", true, false)
+	if _air != null:
+		_air_y = _air.position.y
+	for w: String in Denah.pintu:
+		Denah.pintu[w] = []
+	for n: String in penanda:
+		if n.begins_with("D_") and D.PINTU.has(n):
+			_buat_pintu(n)
+	ida.k3 = self
+	runtime.jejak_tambahan = jejak_terkunci
+	k.berubah.connect(_pada_berubah)
+	k.pesan.connect(func(t: String, j: String) -> void: sesi.toast.emit(t, j))
+	k.fakta_baru.connect(func(_f: String) -> void: _jangkau.clear())
+	sesi.dimuat.connect(func(_i: Dictionary) -> void: muat_ulang())
+	segarkan()
+	runtime.susun_navigasi()
+
+
+## Sesudah simpanan dimuat: singkirkan musuh dan jatuhan, susun ulang benda, pintu, dan bos.
+func muat_ulang() -> void:
+	if sesi.kampanye == null:
+		return
+	k = sesi.kampanye
+	for m in musuh.values():
+		if is_instance_valid(m):
+			m.queue_free()
+	musuh.clear()
+	_hp_simpan.clear()
+	_hak = null
+	if pemburu != null and is_instance_valid(pemburu):
+		pemburu.queue_free()
+	pemburu = null
+	_pemburu_id = ""
+	for n: String in lepas.keys():
+		_hapus_benda(n)
+	lepas.clear()
+	if bos != null and is_instance_valid(bos):
+		bos.queue_free()
+	bos = null
+	k.ulang_bos()
+	_jangkau.clear()
+	if _naik:                                  # simpanan dimuat di tengah perjalanan lift
+		pemain.kunci_gerak = false
+	_naik = false
+	_baru_muat = true
+	for d: String in pintu:
+		pintu[d]["paksa"] = false
+	segarkan()
+	runtime.susun_navigasi()
+
+
+var _buka_lalu: Array = []
+
+
+func _pada_berubah(apa: String) -> void:
+	if apa in ["peluru", "senjata", "tas"]:
+		return
+	_jangkau.clear()
+	segarkan()
+	var buka: Array = pintu.keys().filter(func(n: String) -> bool: return k.pintu_terbuka(n) and not pintu[n]["paksa"])
+	if apa == "bos" or buka != _buka_lalu:            # jaring jalan hanya disusun ulang bila ada pintu yang berubah
+		_buka_lalu = buka
+		runtime.nav_kotor = true
+		runtime.susun_navigasi()
+
+
+# ================================================================== pintu
+func _buat_pintu(n: String) -> void:
+	var m: Marker3D = penanda[n]
+	var d: Dictionary = D.PINTU[n]
+	var lebar: float = float(m.get_meta("lebar", 1.8))
+	var tinggi: float = float(m.get_meta("tinggi", 2.6))
+	var sx: bool = str(m.get_meta("sumbu", "x")) == "x"
+	var b := AnimatableBody3D.new()
+	b.name = n
+	b.sync_to_physics = false
+	b.collision_layer = 1
+	b.collision_mask = 0
+	add_child(b)
+	b.global_position = m.global_position
+	b.rotation.y = 0.0 if sx else PI / 2.0
+	var cs := CollisionShape3D.new()
+	var bx := BoxShape3D.new()
+	bx.size = Vector3(lebar, tinggi, 0.12)
+	cs.shape = bx
+	cs.position.y = tinggi / 2.0
+	b.add_child(cs)
+	var daun := Node3D.new()
+	b.add_child(daun)
+	var berat: bool = d.get("berat", false)
+	Model.pasang(daun, "k3_pintu_berat" if berat else "k3_pintu")
+	daun.scale = Vector3(lebar / (3.0 if berat else 1.8), tinggi / (3.0 if berat else 2.6), 1.0)
+	var r := {"badan": b, "asal": b.global_position, "arah": Vector3.RIGHT if sx else Vector3.BACK, "lebar": lebar, "buka": 0.0, "paksa": false,
+		"normal": Vector3.BACK if sx else Vector3.RIGHT, "tambahan": null}
+	if d.get("karang", false) or d["cara"] == "palang":
+		var t := Node3D.new()
+		add_child(t)
+		var karang: bool = d.get("karang", false)
+		Model.pasang(t, "k3_karang" if karang else "k3_palang")
+		t.global_position = m.global_position
+		t.rotation.y = b.rotation.y
+		if not karang:
+			var geser: Vector3 = r["normal"] * 0.12
+			if _sisi_ruang(d, m.global_position + r["normal"]) != d["sisi"]:
+				geser = -geser
+				t.rotation.y += PI
+			t.global_position += geser + Vector3(0, 1.1, 0)
+		r["tambahan"] = t
+	pintu[n] = r
+	var w: String = Denah.sayap(d["a"]) if Denah.sayap(d["a"]) != "" else Denah.sayap(d["b"])
+	Denah.pintu[w].append([d["a"], d["b"], m.global_position.x, m.global_position.z, "x" if sx else "z", lebar])
+
+
+## Ruang (a atau b) di posisi p. Ruang V2 dikenali karena berada di luar persegi V3.
+func _sisi_ruang(d: Dictionary, p: Vector3) -> String:
+	var r: String = Denah.ruang_di(p, 0.0)
+	if r == d["a"] or r == d["b"]:
+		return r
+	r = Denah.ruang_di(p)
+	if r == d["a"] or r == d["b"]:
+		return r
+	return d["a"] if Denah.sayap(d["a"]) == "" else d["b"]
+
+
+func jejak_terkunci() -> Array:
+	var a: Array = []
+	for n: String in pintu:
+		if k.pintu_terbuka(n) and not pintu[n]["paksa"]:
+			continue
+		var r: Dictionary = pintu[n]
+		var p: Vector3 = r["asal"]
+		var u: Vector3 = r["arah"] * (float(r["lebar"]) / 2.0)
+		var v: Vector3 = r["normal"] * 0.15
+		var poli := PackedVector2Array()
+		for q: Vector3 in [p - u - v, p + u - v, p + u + v, p - u + v]:
+			poli.append(Vector2(q.x, q.z))
+		a.append({"poli": poli, "y0": p.y - 0.5, "y1": p.y + 1.5})
+	return a
+
+
+func _gerak_pintu(dt: float) -> void:
+	var kaki: Vector3 = kaki_pemain()
+	for n: String in pintu:
+		var r: Dictionary = pintu[n]
+		var p: Vector3 = r["asal"]
+		var mau := 0.0
+		if k.pintu_terbuka(n) and not r["paksa"]:
+			if absf(kaki.y - p.y) < 2.0 and _datar(kaki, p) < 2.3:
+				mau = 1.0
+			else:
+				var aman: bool = D.PINTU[n]["a"] in D.RUANG_AMAN or D.PINTU[n]["b"] in D.RUANG_AMAN
+				for m: K3Makhluk in semua_musuh():
+					if not aman and _datar(m.global_position, p) < 1.7 and absf(m.global_position.y - p.y) < 2.0:
+						mau = 1.0
+						break
+		if is_equal_approx(r["buka"], mau):
+			continue
+		if r["buka"] == 0.0 or r["buka"] == 1.0:
+			sfx("derit", p)
+		r["buka"] = move_toward(r["buka"], mau, dt * 2.6)
+		var t: float = r["buka"]
+		(r["badan"] as Node3D).global_position = p + r["arah"] * (float(r["lebar"]) + 0.04) * (t * t * (3.0 - 2.0 * t))
+
+
+# ================================================================== benda dan zona
+func _v3(m: Node, kunci: String, bawaan: Vector3) -> Vector3:
+	var v: Variant = m.get_meta(kunci, null)
+	return v if v is Vector3 else bawaan
+
+
+func _zona(n: String, look: Vector3, stand: Vector3, radius := 1.5, r := "") -> void:
+	var kunci := "K3:" + n
+	ida.zona[kunci] = {"kunci": kunci, "titik": kunci, "pos": look, "marker": penanda.get(n), "stand": stand, "look": look, "radius": radius, "room": r, "cara": ""}
+
+
+func _hapus_benda(n: String) -> void:
+	if benda.has(n):
+		if is_instance_valid(benda[n]):
+			(benda[n] as Node).queue_free()
+		benda.erase(n)
+	ida.zona.erase("K3:" + n)
+
+
+func _taruh(n: String, model: String, tf: Transform3D) -> Dictionary:
+	var a := Node3D.new()
+	a.name = n
+	add_child(a)
+	a.global_transform = tf
+	benda[n] = a
+	var bagian: Dictionary = Model.pasang(a, model)
+	a.set_meta("bagian", bagian)
+	if bagian.has("putar") and bagian.has("daun"):        # piringan kode ikut terbuka bersama daun brankas
+		(bagian["putar"] as Node3D).reparent(bagian["daun"])
+	for mi: MeshInstance3D in a.find_children("*", "MeshInstance3D", true, false):
+		mi.visibility_range_end = 30.0
+	return bagian
+
+
+func model_isi(id: String) -> String:
+	if id.begins_with("c:"):
+		return "surat"
+	return "k3_pita" if id == "pita" else str(D.BARANG[id]["model"])
+
+
+## Menyamakan benda di dunia dengan status kampanye.
+func segarkan() -> void:
+	for n: String in penanda:
+		var m: Marker3D = penanda[n]
+		var st: Vector3 = _v3(m, "stand", m.global_position)
+		var r: String = str(m.get_meta("room", ""))
+		if n.begins_with("P_"):
+			var ada: bool = k.ada_di_dunia(n)
+			if ada and not benda.has(n):
+				var tf: Transform3D = m.global_transform
+				if str(m.get_meta("pasang", "")) == "dinding":           # lembar menempel dinding, mukanya ke arah pemain
+					var muka: Vector3 = st - m.global_position
+					muka.y = 0.0
+					muka = muka.normalized()
+					tf.basis = Basis(muka.cross(Vector3.DOWN), muka, Vector3.DOWN)
+				_taruh(n, model_isi(D.TARUH[n][0]), tf)
+				_zona(n, m.global_position + Vector3(0, 0.08, 0), st, 1.5, r)
+			elif not ada and benda.has(n):
+				_hapus_benda(n)
+		elif n.begins_with("L_") and D.LOKER.has(n):
+			if not benda.has(n):
+				_taruh(n, "k3_loker", m.global_transform)
+				_zona(n, m.global_position + Vector3(0, 0.22, 0), st, 1.5, r)
+			if n in k.s["diambil"]:
+				ida.zona.erase("K3:" + n)
+				_buka_bagian(n, "daun", Vector3(0, -1.9, 0))
+		elif n.begins_with("K_"):
+			_segarkan_stasiun(n, m, st, r)
+	for n: String in pintu:
+		var buka: bool = k.pintu_terbuka(n)
+		if buka:
+			ida.zona.erase("K3:" + n)
+		elif not ida.zona.has("K3:" + n):
+			_zona(n, pintu[n]["asal"] + Vector3(0, 1.25, 0), pintu[n]["asal"], 1.9)
+		if pintu[n]["tambahan"] != null:
+			(pintu[n]["tambahan"] as Node3D).visible = not buka
+
+
+func _jenis_stasiun(n: String) -> String:
+	for j: String in STASIUN:
+		if n.begins_with(j):
+			return j
+	return ""
+
+
+func _segarkan_stasiun(n: String, m: Marker3D, st: Vector3, r: String) -> void:
+	var model := ""
+	var j := _jenis_stasiun(n)
+	if n.begins_with("K_KATUP"):
+		model = "k3_katup_" + str(D.WARNA_KATUP[n])
+	elif j != "":
+		model = STASIUN[j][0]
+	else:
+		return
+	if j == "K_KUNCIAKI" and "kunci_aki" in k.s["fakta"]:
+		_hapus_benda(n)
+		return
+	if not benda.has(n):
+		_taruh(n, model, m.global_transform)
+	if stasiun_selesai(n):
+		ida.zona.erase("K3:" + n)
+	elif not ida.zona.has("K3:" + n):
+		var tinggi: float = {"K_PETI": 0.6, "K_AKUMULATOR": 1.1, "K_BRANKAS": 0.35}.get(j, 0.12)
+		_zona(n, m.global_position + Vector3(0, tinggi, 0), st, 1.6, r)
+	_samakan_panel(n, j)
+	match j:
+		"K_BRANKAS":
+			if k.fakta("brankas"):
+				_buka_bagian(n, "daun", Vector3(0, -1.8, 0))
+		"K_AKUMULATOR":
+			if k.fakta("akumulator"):
+				_buka_bagian(n, "tuas", Vector3(-1.1, 0, 0))
+		"K_TURBIN":
+			if k.fakta("turbin"):
+				_geser_bagian(n, "laci", Vector3(0, 0, -0.12))
+		"K_UAP":
+			_buka_bagian(n, "roda", Vector3(0, 0, TAU * 0.75) if n in k.s["uap"] else Vector3.ZERO)
+
+
+## Sakelar, jarum, lampu, dan cairan pada panel mengikuti status teka-tekinya.
+func _samakan_panel(n: String, j: String) -> void:
+	var b: Dictionary = (benda[n] as Node3D).get_meta("bagian", {})
+	var nama := func(dasar: String, i: int) -> Node3D: return b.get(dasar if i == 0 else dasar + str(i + 1))
+	var lampu := func(i: int, nyala: bool) -> void:
+		var l: Node3D = nama.call("lampu", i)
+		if l != null:
+			l.visible = nyala
+	var putar := func(dasar: String, i: int, r: Vector3) -> void:
+		var x: Node3D = nama.call(dasar, i)
+		if x != null:
+			x.rotation_degrees = r
+	match j:
+		"K_BEBAN":
+			for i in 5:
+				putar.call("sakelar", i, Vector3(35.0 if k.s["sakelar"][i] else -35.0, 0, 0))
+				lampu.call(i, k.s["sakelar"][i])
+			putar.call("jarum", 0, Vector3(0, 0, lerpf(-60.0, 60.0, clampf(k.beban_total() / 50.0, 0.0, 1.0))))
+		"K_TEKANAN":
+			for i in 4:
+				putar.call("jarum", i, Vector3(0, 0, -75.0 + 30.0 * float(k.s["tekanan"][i])))
+		"K_KETUKAN":
+			for i in 5:
+				lampu.call(i, k.fakta("ketukan"))
+			putar.call("palu", 0, Vector3(-25, 0, 0))
+		"K_TAKARAN":
+			for x: Array in [["cairan8", 0, 8.0], ["cairan5", 1, 5.0], ["cairan3", 2, 3.0]]:
+				if b.has(x[0]):
+					var isi: float = float(k.s["gelas"][x[1]]) / x[2]
+					(b[x[0]] as Node3D).visible = isi > 0.0
+					(b[x[0]] as Node3D).scale.y = maxf(isi, 0.01)
+		"K_LIFT":
+			for i in 3:
+				lampu.call(i, k.lantai_boleh(["LFH", "LFR", "LFM"][i]))
+		"K_SEKERING":
+			lampu.call(0, k.fakta("sekering_pasang"))
+			if k.fakta("sekering_pasang"):
+				_tempel(n, "k3_sekering", Vector3(0, 0, -0.06), Vector3(0, -90, 90))
+		"K_SEGEL":
+			var urut: Array = [["segel_aman", 0.165], ["segel_ratih", 0.0], ["segel_teknik", -0.165]]
+			for i in 3:
+				var ada: bool = urut[i][0] in k.s["segel"]
+				lampu.call(i, ada)
+				if ada:
+					_tempel(n, "k3_" + str(urut[i][0]), Vector3(urut[i][1], 0.012, -0.072), Vector3(-90, 0, 0))
+		"K_TURBIN":
+			if b.has("sabuk"):
+				(b["sabuk"] as Node3D).visible = "sabuk_pasang" in k.s["fakta"]
+
+
+## Benda yang sudah dipasang pemain ikut tampak pada soketnya.
+func _tempel(n: String, model: String, p: Vector3, r: Vector3) -> void:
+	var a: Node3D = benda[n]
+	if a.has_meta(model):
+		return
+	a.set_meta(model, true)
+	var x := Node3D.new()
+	a.add_child(x)
+	Model.pasang(x, model)
+	x.position = p
+	x.rotation_degrees = r
+
+
+func _geser_bagian(n: String, bagian: String, geser: Vector3) -> void:
+	var a: Node3D = benda[n]
+	var d: Dictionary = a.get_meta("bagian", {})
+	if d.has(bagian) and not a.has_meta("geser_" + bagian):
+		a.set_meta("geser_" + bagian, true)
+		(d[bagian] as Node3D).create_tween().tween_property(d[bagian], "position", (d[bagian] as Node3D).position + geser, 0.7)
+
+
+func stasiun_selesai(n: String) -> bool:
+	match _jenis_stasiun(n):
+		"K_BEBAN": return k.fakta("daya_klinik")
+		"K_BRANKAS": return k.fakta("brankas")
+		"K_TAKARAN": return k.fakta("pelarut_jadi")
+		"K_KETUKAN": return k.fakta("ketukan")
+		"K_TEKANAN": return k.fakta("tekanan")
+		"K_TURBIN": return k.fakta("turbin")
+		"K_SEGEL": return k.fakta("segel_lengkap")
+		"K_SEKERING": return k.fakta("sekering_pasang")
+		"K_AKUMULATOR": return k.fakta("akumulator")
+		"K_UAP": return n in k.s["uap"] or bos == null or k.fakta("induk_mati")
+	return n.begins_with("K_KATUP") and k.fakta("kolam_surut")
+
+
+func _buka_bagian(n: String, bagian: String, putar: Vector3) -> void:
+	var a: Node3D = benda[n]
+	var d: Dictionary = a.get_meta("bagian", {})
+	if d.has(bagian) and a.get_meta("putar_" + bagian, Vector3.ZERO) != putar:
+		a.set_meta("putar_" + bagian, putar)
+		var p: Node3D = d[bagian]
+		if not p.has_meta("awal"):
+			p.set_meta("awal", p.rotation)
+		p.create_tween().tween_property(p, "rotation", (p.get_meta("awal") as Vector3) + putar, 0.7).set_trans(Tween.TRANS_SINE)
+
+
+# ------------------------------------------------------------------ dipanggil pengikat interaksi V2
+func prompt(kunci: String) -> String:
+	var n := kunci.substr(3)
+	if lepas.has(n):
+		return "Ambil %s." % str(D.BARANG[lepas[n]["id"]]["nama"]).to_lower()
+	if n.begins_with("P_"):
+		var id: String = D.TARUH[n][0]
+		if id.begins_with("c:"):
+			return "Baca catatan."
+		return "Ambil pita awak." if id == "pita" else "Ambil %s." % str(D.BARANG[id]["nama"])
+	if n.begins_with("L_"):
+		return "Buka loker kecil."
+	if n.begins_with("K_KATUP"):
+		return "Putar katup %s." % D.WARNA_KATUP[n]
+	if n.begins_with("D_"):
+		var d: Dictionary = D.PINTU[n]
+		var tuju: String = d["b"] if _sisi_ruang(d, kaki_pemain()) == d["a"] else d["a"]
+		var nama: String = D.NAMA_RUANG.get(tuju, tuju)
+		if d["cara"] == "palang" and _sisi_ruang(d, kaki_pemain()) == d["sisi"]:
+			return "Angkat palang ke %s." % nama
+		return "Buka pintu %s." % nama
+	return STASIUN[_jenis_stasiun(n)][1]
+
+
+func aktifkan(kunci: String) -> Dictionary:
+	var n := kunci.substr(3)
+	var h := {"ok": true}
+	if lepas.has(n):
+		var masuk: int = k.ambil_lepas(lepas[n]["id"], int(lepas[n]["n"]))
+		if masuk < 1:
+			sesi.toast.emit("Tas penuh.", "peringatan")
+			return {"ok": false, "alasan": "Tas penuh."}
+		sfx("benda", kaki_pemain())
+		lepas[n]["n"] = int(lepas[n]["n"]) - masuk
+		if int(lepas[n]["n"]) < 1:
+			lepas.erase(n)
+			_hapus_benda(n)
+		else:
+			sesi.toast.emit("Tas penuh. Sisanya tertinggal.", "peringatan")
+		return h
+	if n.begins_with("P_"):
+		h = k.ambil(n)
+		if h["ok"]:
+			sfx("benda", kaki_pemain())
+			if str(h["id"]).begins_with("c:"):
+				ui.baca(str(h["id"]).substr(2))
+	elif n.begins_with("L_"):
+		h = k.buka_loker(n)
+	elif n.begins_with("D_"):
+		h = k.coba_pintu(n, _sisi_ruang(D.PINTU[n], kaki_pemain()))
+		sfx("derit" if h["ok"] else "klik", pintu[n]["asal"])
+	elif n.begins_with("K_KATUP"):
+		h = k.putar_katup(n)
+		sfx("derit", kaki_pemain())
+		_buka_bagian(n, "roda", Vector3(0, 0, (benda[n].get_meta("putar_roda", Vector3.ZERO) as Vector3).z + PI))
+	else:
+		h = _stasiun(n)
+	if not h["ok"]:
+		sesi.toast.emit(str(h.get("alasan", "")), "peringatan")
+	return h
+
+
+func _stasiun(n: String) -> Dictionary:
+	match _jenis_stasiun(n):
+		"K_PETI": ui.buka_peti()
+		"K_LOG":
+			k.simpan_di(str(penanda[n].get_meta("room")))
+			sfx("klik", kaki_pemain())
+		"K_BEBAN": ui.buka_beban()
+		"K_BRANKAS": ui.buka_brankas()
+		"K_TAKARAN": ui.buka_takaran()
+		"K_KETUKAN": ui.buka_ketukan()
+		"K_TEKANAN": ui.buka_tekanan()
+		"K_LIFT": ui.buka_lift(str(penanda[n].get_meta("room")))
+		"K_TURBIN":
+			var h: Dictionary = k.turbin()
+			if h["ok"] and k.fakta("turbin"):
+				sfx("motor", kaki_pemain())
+				pemain.add_trauma(0.5)
+				bunyi(kaki_pemain(), 40.0, "mesin")
+			return h
+		"K_SEGEL": return k.pasang_segel()
+		"K_SEKERING": return k.pasang_sekering()
+		"K_KUNCIAKI": return k.ambil_kunci_aki()
+		"K_AKUMULATOR": return k.akumulator()
+		"K_UAP":
+			if bos != null and k.buka_uap(n):
+				bos.kena_uap(penanda[n].global_position)
+				sfx("derit", kaki_pemain())
+	return {"ok": true}
+
+
+# ================================================================== lift
+func naik_lift(ke: String) -> void:
+	if _naik or not k.lantai_boleh(ke) or not penanda.has("T_" + ke):
+		return
+	_naik = true
+	pemain.kunci_gerak = true
+	sfx("motor", kaki_pemain())
+	ui.gelapkan(0.5, 1.9)
+	var sid: int = int(sesi.sesi_id)
+	await get_tree().create_timer(1.5, false).timeout
+	if not is_inside_tree() or not _naik or int(sesi.sesi_id) != sid:
+		return
+	var t: Marker3D = penanda["T_" + ke]
+	pemain.taruh_di_kaki(t.global_position, t.global_rotation.y)
+	await get_tree().create_timer(0.7, false).timeout
+	if not is_inside_tree():
+		return
+	sfx("dentum", kaki_pemain())
+	pemain.kunci_gerak = false
+	_naik = false
+
+
+## Tempat bangkit: ruang aman terakhir, selama belum ada titik aman V2 yang lebih baru.
+func titik_bangkit() -> Marker3D:
+	if str(k.s["aman"]) != "" and str(k.s.get("aman_cp", "")) == str(sesi.cp):
+		return penanda.get("T_" + str(k.s["aman"]))
+	return null
+
+
+# ================================================================== layanan untuk musuh dan pemain
+func kaki_pemain() -> Vector3:
+	return pemain.kaki()
+
+
+func _datar(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x - b.x, a.z - b.z).length()
+
+
+func semua_musuh() -> Array:
+	var a: Array = []
+	for m in musuh.values():
+		if is_instance_valid(m) and m.hidup():
+			a.append(m)
+	if pemburu != null and is_instance_valid(pemburu):
+		a.append(pemburu)
+	return a
+
+
+func wilayah(m: K3Makhluk) -> Array:
+	var r: String = Denah.ruang_di(m.global_position)
+	if r == "":
+		r = m.ruang_asal
+	if not _jangkau.has(r):
+		var w: String = Denah.sayap(r)
+		_jangkau[r] = k.terjangkau(r).filter(func(x: String) -> bool: return Denah.sayap(x) == w and not (x in D.RUANG_AMAN))
+	return _jangkau[r]
+
+
+func boleh_kejar(m: K3Makhluk) -> bool:
+	return pemain.alive and ruang in wilayah(m)
+
+
+func boleh_ke(m: K3Makhluk, p: Vector3) -> bool:
+	return Denah.ruang_di(p) in wilayah(m)
+
+
+func minta_hak(m: Node) -> bool:
+	if _hak != null and is_instance_valid(_hak) and _hak != m:
+		return false
+	if _hak_t > 0.0:
+		return false
+	_hak = m
+	return true
+
+
+func lepas_hak(m: Node) -> void:
+	if _hak == m:
+		_hak = null
+		_hak_t = 0.55
+
+
+func lukai(m: Node, luka: float) -> bool:
+	_seq += 1
+	var ok: bool = sesi.terima_kerusakan(luka * [0.6, 1.0, 1.25][clampi(int(sesi.mode), 0, 2)], str(m.name), "k3_%d_%d" % [int(sesi.sesi_id), _seq])
+	if ok:
+		pemain.add_trauma(0.55)
+		sfx("sakit", kaki_pemain())
+		ui.kilat_luka()
+	return ok
+
+
+func pisah(m: K3Makhluk) -> Vector3:
+	var v := Vector3.ZERO
+	for x: K3Makhluk in semua_musuh():
+		var d: float = _datar(x.global_position, m.global_position)
+		if x != m and d < 1.3 and d > 0.01:
+			v += (m.global_position - x.global_position) / d * (1.3 - d)
+	v.y = 0.0
+	return v
+
+
+func titik_acak(p: Vector3, r: float) -> Vector3:
+	var a := randf() * TAU
+	var q: Vector3 = p + Vector3(cos(a), 0, sin(a)) * randf_range(1.0, r)
+	return NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, q)
+
+
+func titik_mundur(m: K3Makhluk) -> Vector3:
+	var w: Array = wilayah(m)
+	var t: Vector3 = m.global_position
+	var jauh := -1.0
+	for n: String in penanda:
+		if n.begins_with("S_") and n.split("_")[1] in w:
+			var d: float = _datar(penanda[n].global_position, kaki_pemain())
+			if d > jauh:
+				jauh = d
+				t = penanda[n].global_position
+	return t
+
+
+func tak_terlihat(p: Vector3) -> bool:
+	var cam: Camera3D = pemain.cam
+	if not cam.is_position_in_frustum(p + Vector3(0, 1, 0)):
+		return true
+	var q := PhysicsRayQueryParameters3D.create(cam.global_position, p + Vector3(0, 1.2, 0), 1)
+	return not get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+
+
+func bunyi(p: Vector3, radius: float, jenis: String) -> void:
+	for m: K3Makhluk in semua_musuh():
+		m.dengar(p, radius)
+	if ancaman != null:
+		ancaman.bunyi(p, radius, jenis, null)
+
+
+func sfx(nama: String, p: Vector3) -> void:
+	if ancaman != null:
+		ancaman.sfx(nama, p, -2.0, 30.0)
+
+
+func percik(p: Vector3, _jenis: String) -> void:
+	var c := CPUParticles3D.new()
+	c.emitting = true
+	c.one_shot = true
+	c.amount = 10
+	c.lifetime = 0.45
+	c.explosiveness = 1.0
+	c.direction = Vector3.UP
+	c.spread = 80.0
+	c.initial_velocity_min = 0.8
+	c.initial_velocity_max = 2.2
+	c.scale_amount_min = 0.5
+	var b := SphereMesh.new()
+	b.radius = 0.018
+	b.height = 0.036
+	b.radial_segments = 6
+	b.rings = 3
+	var mt := StandardMaterial3D.new()
+	mt.albedo_color = Color(0.05, 0.13, 0.13)
+	mt.roughness = 0.35
+	b.material = mt
+	c.mesh = b
+	add_child(c)
+	c.global_position = p
+	get_tree().create_timer(1.0).timeout.connect(c.queue_free)
+
+
+# ================================================================== jatuhan
+func jatuhkan(p: Vector3, id: String, n: int) -> void:
+	_seq += 1
+	var nama := "JATUH_%d" % _seq
+	var q: Vector3 = NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, p)
+	var h: Dictionary = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(q + Vector3(0, 0.8, 0), q - Vector3(0, 1.0, 0), 1))
+	if not h.is_empty():
+		q = h.position
+	lepas[nama] = {"id": id, "n": n}
+	_taruh(nama, model_isi(id), Transform3D(Basis(Vector3.UP, randf() * TAU), q))
+	_zona(nama, q + Vector3(0, 0.08, 0), q, 1.6)
+
+
+## Jatuhan mengikuti kebutuhan: hampir pasti saat persediaan menipis, jarang saat berlimpah.
+func _jatuhan_musuh(m: K3Makhluk) -> void:
+	var daya: float = k.daya_tembak()
+	if randf() > (0.75 if daya < 350.0 else (0.35 if daya < 900.0 else 0.15)):
+		return
+	var pilih: Array = ["mesiu", 1]
+	if float(sesi.hp) < 45.0 and not k.punya("perban") and not k.punya("p3k"):
+		pilih = ["perban", 1]
+	elif daya < 350.0:
+		pilih = ["peluru_p9", 6]
+	jatuhkan(m.global_position, pilih[0], pilih[1])
+
+
+func jatuhkan_hadiah(m: K3Makhluk) -> void:
+	jatuhkan(m.global_position + Vector3(0.5, 0, 0), "peluru_sg4" if k.punya("sg4") else "peluru_p9", 6 if k.punya("sg4") else 14)
+	jatuhkan(m.global_position - Vector3(0.5, 0, 0), "p3k", 1)
+	sesi.toast.emit("Pemburu mundur dan menjatuhkan sesuatu.", "info")
+
+
+# ================================================================== pengelolaan musuh
+func _physics_process(dt: float) -> void:
+	if pemain == null or penanda.is_empty():
+		return
+	k.s["waktu"] = float(k.s["waktu"]) + dt
+	_hak_t = maxf(0.0, _hak_t - dt)
+	_gerak_pintu(dt)
+	if _air != null:
+		_air.position.y = move_toward(_air.position.y, _air_y - (0.45 if k.fakta("kolam_surut") else 0.0), dt * 0.12)
+	_tik -= dt
+	if _tik > 0.0:
+		return
+	_tik = 0.2
+	ruang = Denah.ruang_di(kaki_pemain())
+	if ruang != "" and hud != null:
+		hud.visited[ruang] = true
+	for n: String in pintu:                                 # tanda pintu mengikuti sisi tempat pemain berdiri
+		if ida.zona.has("K3:" + n):
+			var r: Dictionary = pintu[n]
+			var s: float = signf((kaki_pemain() - (r["asal"] as Vector3)).dot(r["normal"]))
+			ida.zona["K3:" + n]["stand"] = r["asal"] + r["normal"] * s * 0.7
+	if not pemain.alive:
+		return
+	_langkah -= 0.2
+	if _langkah <= 0.0 and pemain.speed_now > 0.5 and ruang != "":
+		_langkah = 0.6
+		for m: K3Makhluk in semua_musuh():
+			m.dengar(kaki_pemain(), 9.0 if pemain.sprinting else (1.5 if pemain.crouching else 4.0))
+	_urus_musuh()
+	_urus_pemburu()
+	_urus_bos()
+	_baru_muat = false
+
+
+func _urus_musuh() -> void:
+	var kaki: Vector3 = kaki_pemain()
+	for n: String in musuh.keys():
+		var m: Variant = musuh[n]
+		if not is_instance_valid(m):
+			musuh.erase(n)
+		elif m.hidup() and (absf(m.global_position.y - kaki.y) > 4.0 or _datar(m.global_position, kaki) > JAUH_HILANG):
+			_hp_simpan[n] = m.hp
+			lepas_hak(m)
+			m.queue_free()
+			musuh.erase(n)
+	if ruang == "" and Denah.ruang_di(kaki, 3.0) == "":
+		return
+	var hidup: int = semua_musuh().size()
+	for n: String in D.MUSUH:
+		if hidup >= MAKS_MUSUH:
+			return
+		if musuh.has(n) or not penanda.has(n) or not k.musuh_perlu(n):
+			continue
+		var p: Vector3 = penanda[n].global_position
+		var d: float = _datar(p, kaki)
+		if absf(p.y - kaki.y) > 3.0 or d > JAUH_MUNCUL or n.split("_")[1] == ruang and not _baru_muat and d < 6.0:
+			continue
+		if not tak_terlihat(p):
+			continue
+		_munculkan(n, D.MUSUH[n][0], p)
+		hidup += 1
+
+
+func _munculkan(n: String, jenis: String, p: Vector3) -> K3Makhluk:
+	var m: K3Makhluk = K3Makhluk.buat(jenis, n, self)
+	m.ruang_asal = n.split("_")[1]
+	add_child(m)
+	m.global_position = p + Vector3(0, 0.05, 0)
+	m.rumah = p
+	m.pos_tahu = p
+	m.rotation.y = randf() * TAU
+	if _hp_simpan.has(n):
+		m.hp = _hp_simpan[n]
+	musuh[n] = m
+	m.tewas.connect(func(x: K3Makhluk) -> void:
+		if D.MUSUH.has(n):
+			k.musuh_mati(n)
+		lepas_hak(x)
+		_jatuhan_musuh(x))
+	return m
+
+
+func _urus_pemburu() -> void:
+	if pemburu != null and is_instance_valid(pemburu):
+		_pemburu_sepi = _pemburu_sepi + 0.2 if not boleh_kejar(pemburu) else 0.0
+		if _pemburu_sepi > 18.0 and tak_terlihat(pemburu.global_position):
+			_pemburu_pergi(pemburu)
+		return
+	if ruang == "" or ruang in D.RUANG_AMAN or bos != null:
+		return
+	for e: Dictionary in D.PEMBURU:
+		if e["id"] in k.s["pemburu"] or not k.fakta(e["fakta"]) or Denah.sayap(ruang) != e["wilayah"]:
+			continue
+		var w: Array = k.terjangkau(ruang)
+		for n: String in penanda:
+			if not n.begins_with("S_") or not (n.split("_")[1] in e["ruang"]) or not (n.split("_")[1] in w):
+				continue
+			var p: Vector3 = penanda[n].global_position
+			var d: float = _datar(p, kaki_pemain())
+			if d < 9.0 or d > 30.0 or not tak_terlihat(p):
+				continue
+			_pemburu_id = e["id"]
+			_pemburu_sepi = 0.0
+			pemburu = K3Makhluk.buat("pemburu", "PEMBURU", self)
+			pemburu.ruang_asal = n.split("_")[1]
+			add_child(pemburu)
+			pemburu.global_position = p + Vector3(0, 0.05, 0)
+			pemburu.pos_tahu = kaki_pemain()
+			pemburu._ganti(K3Makhluk.S.KEJAR)
+			pemburu.pergi.connect(_pemburu_pergi)
+			sfx("geram", p)
+			sesi.toast.emit("Sesuatu yang berat berjalan ke arahmu.", "bahaya")
+			return
+
+
+func _pemburu_pergi(m: K3Makhluk) -> void:
+	if not (_pemburu_id in k.s["pemburu"]):
+		k.s["pemburu"].append(_pemburu_id)
+	lepas_hak(m)
+	m.queue_free()
+	pemburu = null
+
+
+# ================================================================== bos
+func _urus_bos() -> void:
+	if bos == null:
+		if ruang != "M06" or k.fakta("induk_mati") or not penanda.has("T_INDUK") or _datar(kaki_pemain(), pintu["D_M01_M06"]["asal"]) < 3.0:
+			return
+		k.ulang_bos()
+		pintu["D_M01_M06"]["paksa"] = true
+		bos = Induk.new()
+		bos.dunia = self
+		add_child(bos)
+		var t: Marker3D = penanda["T_INDUK"]
+		bos.global_transform = t.global_transform
+		bos.kalah.connect(_bos_kalah)
+		_pasok = 12.0
+		_obat = 8.0
+		segarkan()
+		runtime.susun_navigasi()
+		sesi.toast.emit("Induk terbangun. Cangkangnya menahan peluru: buka tiga katup uap.", "bahaya")
+		return
+	_pasok -= 0.2
+	if _pasok <= 0.0 and k.daya_tembak() < 260.0 and lepas.size() < 3:
+		_pasok = 14.0
+		var terbaik := ""
+		var jauh := -1.0
+		for n: String in penanda:
+			if n.begins_with("S_M06_"):
+				var d: float = _datar(penanda[n].global_position, bos.global_position)
+				if d > jauh:
+					jauh = d
+					terbaik = n
+		if terbaik != "":
+			jatuhkan(penanda[terbaik].global_position, "peluru_p9", 15)
+			sesi.toast.emit("Ada peluru di tepi sarang.", "info")
+	_obat -= 0.2
+	if _obat <= 0.0 and float(sesi.hp) < 45.0 and not k.punya("perban") and not k.punya("p3k") and lepas.size() < 4:
+		_obat = [20.0, 32.0, 50.0][clampi(int(sesi.mode), 0, 2)]
+		var dekat := ""
+		for n: String in penanda:                    # titik tepi yang dekat pemain tetapi jauh dari Induk
+			if n.begins_with("S_M06_") and _datar(penanda[n].global_position, bos.global_position) > 5.0 and (dekat == "" or _datar(penanda[n].global_position, kaki_pemain()) < _datar(penanda[dekat].global_position, kaki_pemain())):
+				dekat = n
+		if dekat != "":
+			jatuhkan(penanda[dekat].global_position + Vector3(0.4, 0, 0), "perban", 1)
+			sesi.toast.emit("Ada perban di tepi sarang.", "info")
+
+
+## Anakan panggilan bos: paling banyak dua hidup bersamaan.
+func panggil_anakan() -> void:
+	var hidup := 0
+	for m: K3Makhluk in semua_musuh():
+		if m.jenis == "anakan":
+			hidup += 1
+	for n: String in penanda:
+		if hidup >= 2:
+			return
+		if n.begins_with("S_M06_") and not musuh.has(n) and _datar(penanda[n].global_position, kaki_pemain()) > 5.0:
+			_munculkan(n, "anakan", penanda[n].global_position)
+			musuh[n]._ganti(K3Makhluk.S.KEJAR)
+			hidup += 1
+
+
+func _bos_kalah() -> void:
+	for m: K3Makhluk in semua_musuh():
+		m.mati()
+	pintu["D_M01_M06"]["paksa"] = false
+	k.bos_kalah()
+	bos = null
+	segarkan()
+	sesi.toast.emit("Ketukannya berhenti.", "jurnal")
+
+
+# ================================================================== penunjuk arah
+## Titik antara menuju sasaran di sayap lain: panel lift di sayap pemain. Vector3.INF = tuju langsung.
+func lewat_lift(sasaran_sayap: String) -> Vector3:
+	var w: String = Denah.sayap(ruang)
+	if w == sasaran_sayap or (w in ["", "H"] and sasaran_sayap in ["", "H"]):
+		return Vector3.INF
+	var l := "LFH" if w in ["", "H"] else "LF" + w
+	if not k.lantai_boleh(l) or not penanda.has("K_LIFT_" + l):
+		return Vector3.INF
+	return _v3(penanda["K_LIFT_" + l], "stand", penanda["K_LIFT_" + l].global_position)
+
+
+func sasaran(tid: String) -> Vector3:
+	var n: String = D.TUJUAN[tid][3]
+	var t: Vector3 = lewat_lift(Denah.sayap(str(D.TUJUAN[tid][1])))
+	if t != Vector3.INF:
+		return t
+	return _v3(penanda[n], "stand", penanda[n].global_position) if penanda.has(n) else Vector3.INF

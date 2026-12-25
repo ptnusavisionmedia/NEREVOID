@@ -10,6 +10,9 @@ const RuntimeScript := preload("res://scripts/nv2/world/mech_runtime.gd")
 const InteraksiScript := preload("res://scripts/nv2/world/interaksi_dunia.gd")
 const PenghubungScript := preload("res://scripts/nv2/world/penghubung.gd")
 const KameraScript := preload("res://scripts/nv2/world/kamera_bebas.gd")
+const Pemain3Script := preload("res://scripts/nv3/pemain3.gd")
+const PETA_KAMPANYE := "res://scenes/levels/nadir_v2/v3/stasiun_nadir.tscn"
+const NAV_KAMPANYE := "res://data/nav_v2/v3/nadir_v2_nav_%d.res"
 const PETA_BAWAAN := "res://scenes/levels/nadir_v2/stasiun_nadir.tscn"
 
 signal dunia_siap
@@ -30,6 +33,8 @@ var runtime: Node = null
 var ida: Node = null
 var hub: Node = null
 var kamera: Node3D = null
+var dunia3: K3Dunia = null
+var ui3: K3Ui = null
 var menu: CanvasLayer = null
 var mode_pilihan: int = 1
 var sedang_main: bool = false
@@ -60,7 +65,7 @@ func _ready() -> void:
 	elif lanjut:
 		lanjutkan()
 	elif auto:
-		mulai_baru(mode_pilihan)
+		mulai_baru(mode_pilihan, OS.get_environment("NV2_KAMPANYE") == "1" or "--kampanye" in args)
 	else:
 		_tampil_menu()
 
@@ -71,6 +76,15 @@ func _buat_sesi() -> void:
 	sesi = NV2Session.new()
 	sesi.name = "NV2Session"
 	add_child(sesi)
+	sesi.dimuat.connect(_cocokkan_dunia)
+
+
+## Simpanan dari menu jeda bisa berasal dari jenis permainan lain (kampanye atau rute singkat): bangun ulang dunianya.
+func _cocokkan_dunia(_info: Dictionary) -> void:
+	if sedang_main and not pratinjau and (sesi.kampanye != null) != (dunia3 != null):
+		(func() -> void:
+			_bersihkan_dunia()
+			_bangun_dunia()).call_deferred()
 
 
 # ================================================================== menu
@@ -125,10 +139,15 @@ func _tampil_menu() -> void:
 		b.pressed.connect(func() -> void: mode_pilihan = i)
 		baris.add_child(b)
 	var baru := Button.new()
-	baru.text = "Permainan baru"
+	baru.text = "Kampanye penuh"
 	baru.custom_minimum_size = Vector2(0, 56)
-	baru.pressed.connect(func() -> void: mulai_baru(mode_pilihan))
+	baru.pressed.connect(func() -> void: mulai_baru(mode_pilihan, true))
 	kotak.add_child(baru)
+	var singkat := Button.new()
+	singkat.text = "Rute singkat"
+	singkat.custom_minimum_size = Vector2(0, 56)
+	singkat.pressed.connect(func() -> void: mulai_baru(mode_pilihan))
+	kotak.add_child(singkat)
 	var lanjut := Button.new()
 	lanjut.text = "Lanjutkan"
 	lanjut.custom_minimum_size = Vector2(0, 56)
@@ -154,11 +173,11 @@ func _tutup_menu() -> void:
 
 
 # ================================================================== alur
-func mulai_baru(mode: int) -> bool:
+func mulai_baru(mode: int, penuh := false) -> bool:
 	_tutup_menu()
 	_buat_sesi()
 	_bersihkan_dunia()
-	sesi.baru(mode)
+	sesi.baru(mode, 0, penuh)
 	_bangun_dunia()
 	return true
 
@@ -210,16 +229,17 @@ func _buat_peta() -> Node3D:
 		var p: Node3D = peta_instans
 		peta_instans = null
 		return p
-	if not ResourceLoader.exists(peta_path):
-		push_error("NV2: peta tidak ditemukan: " + peta_path)
+	var jalur: String = PETA_KAMPANYE if sesi != null and sesi.kampanye != null and not pratinjau else peta_path
+	if not ResourceLoader.exists(jalur):
+		push_error("NV2: peta tidak ditemukan: " + jalur)
 		return null
-	var ps: PackedScene = load(peta_path)
+	var ps: PackedScene = load(jalur)
 	return ps.instantiate() as Node3D
 
 
 func _buat_pemain() -> CharacterBody3D:
 	var p := CharacterBody3D.new()
-	p.set_script(PlayerScript)
+	p.set_script(Pemain3Script if sesi != null and sesi.kampanye != null else PlayerScript)
 	p.name = "Pemain"
 	var cs := CollisionShape3D.new()
 	cs.name = "CollisionShape3D"
@@ -251,6 +271,9 @@ func _bangun_dunia() -> void:
 	runtime.name = "MechRuntime"
 	runtime.nav_override = nav_override
 	runtime.skala_waktu = skala_waktu
+	if sesi.kampanye != null:
+		runtime.nav_path = NAV_KAMPANYE
+		K3Ui.daftarkan_aksi()
 	add_child(runtime)
 	hud = NV2Hud.new()
 	hud.name = "NV2Hud"
@@ -272,6 +295,8 @@ func _bangun_dunia() -> void:
 	hub.tunda_pulih = tunda_pulih
 	add_child(hub)
 	hub.siapkan(sesi, ancaman, pemain, runtime, ida, hud, peta)
+	if sesi.kampanye != null:
+		_bangun_kampanye()
 	hub.tempatkan_di_cp()
 	if DisplayServer.get_name() != "headless" and not (OS.get_environment("NV2_TANPA_TANGKAP") == "1"):
 		var g: Node = get_node_or_null("/root/Game")
@@ -281,10 +306,30 @@ func _bangun_dunia() -> void:
 	dunia_siap.emit()
 
 
+func _bangun_kampanye() -> void:
+	dunia3 = K3Dunia.new()
+	add_child(dunia3)
+	ui3 = K3Ui.new()
+	add_child(ui3)
+	ui3.siapkan(self, dunia3)
+	dunia3.ui = ui3
+	pemain.ui = ui3
+	hud.k3 = ui3
+	hub.k3 = dunia3
+	dunia3.siapkan(self)
+	for w: String in K3Denah.SAYAP:             # makhluk V2 tidak memasuki sayap V3; sayap itu punya musuhnya sendiri
+		for r: Array in K3Denah.SAYAP[w]:
+			ancaman.ruang_list.append({"kode": r[0], "aabb": AABB(Vector3(r[2], K3Denah.Y[w] - 0.5, r[3]), Vector3(r[4], 4.0, r[5]))})
+			ancaman.aman.append(str(r[0]))
+	pemain.pasang_kampanye(sesi.kampanye, dunia3)
+
+
 func _bersihkan_dunia() -> void:
-	for n in [kamera, hub, ida, ancaman, hud, runtime, pemain, peta]:
+	for n in [dunia3, ui3, kamera, hub, ida, ancaman, hud, runtime, pemain, peta]:
 		if n != null and is_instance_valid(n):
 			(n as Node).queue_free()
+	dunia3 = null
+	ui3 = null
 	kamera = null
 	hub = null
 	ida = null

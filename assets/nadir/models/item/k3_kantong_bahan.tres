@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kantong_a.jpg" id="1_p08hw"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kantong_o.jpg" id="2_vc72k"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_kantong_n.jpg" id="3_5b6ag"]
+
+[resource]
+resource_name = "i_k3_kantong"
+albedo_texture = ExtResource("1_p08hw")
+metallic = 1.0
+metallic_texture = ExtResource("2_vc72k")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_vc72k")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_5b6ag")
+texture_filter = 5

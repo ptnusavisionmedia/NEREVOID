@@ -65,6 +65,8 @@ static func ruang_di(deck_id: String, x: float, z: float) -> String:
 
 static func dek_ruang(kode: String) -> Array:
 	var r: Array = []
+	if K3Denah.sayap(kode) != "" and K3Denah.ada(K3Denah.sayap(kode), kode):
+		return [K3Denah.sayap(kode)]
 	for d in DEKS:
 		for rr in DEKS[d]:
 			if String((rr as Array)[0]) == kode:
@@ -94,6 +96,9 @@ func _tampak(kode: String, dibatasi: bool) -> bool:
 
 
 func _draw() -> void:
+	if K3Denah.SAYAP.has(deck):
+		_gambar_sayap()
+		return
 	var pemain := {}
 	if player_ada and DEK_NAMA.has(deck) and dek_dari_y(player_pos.y) == deck:
 		pemain = {"pos": player_pos, "yaw": player_yaw}
@@ -102,3 +107,14 @@ func _draw() -> void:
 		"skala": font_skala, "pemain": pemain})
 	if jumlah == 0:
 		draw_string(Gaya.fon(560), Vector2(size.x * 0.5 - 110.0, size.y * 0.5), "Belum ada ruang di dek ini.", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Gaya.TINTA_PUDAR)
+
+
+func _gambar_sayap() -> void:
+	var pemain := {}
+	if player_ada and K3Denah.sayap(K3Denah.ruang_di(player_pos - Vector3(0, 1.05, 0))) == deck:
+		pemain = {"pos": player_pos, "yaw": player_yaw}
+	var jumlah: int = Cetak.lukis(self, Rect2(Vector2.ZERO, size), K3Denah.SAYAP[deck], K3Denah.pintu[deck], K3Denah.BATAS[deck], {
+		"tampak": _tampak, "lewat": func(k: String) -> bool: return visited.has(k), "target": target, "waktu": _t,
+		"skala": font_skala, "pemain": pemain})
+	if jumlah == 0:
+		draw_string(Gaya.fon(560), Vector2(size.x * 0.5 - 110.0, size.y * 0.5), "Belum ada ruang di sayap ini.", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Gaya.TINTA_PUDAR)

@@ -121,6 +121,7 @@ var laporan_tertunda: Dictionary = {}     # laporan akhir yang menunggu dibuka s
 ## Bila terpasang: sesi hanya membaca hasilnya (cermin siklus C03, jatah B03 dari balasan umpan_b03) dan menyimpan status ancaman
 ## di dalam berkas simpanannya sendiri (satu transaksi). Tanpa pemilik (uji logika murni) perilaku lama berlaku.
 var pemilik_ancaman: Object = null
+var kampanye: K3Kampanye = null           # kampanye penuh V3; null = rute singkat V2 (perilaku lama)
 var ancaman_tersimpan: Dictionary = {}    # status ancaman terakhir yang dimuat/ditulis bersama simpanan
 var penyedia_penanda: Callable = Callable()   # dunia: (tujuan_id: String) -> Vector3 (titik pintu/tangga menuju sasaran) atau Vector3.INF
 var _antre: Array = []
@@ -267,8 +268,9 @@ func _baru_trip_id() -> String:
 #  Permainan baru / muat / simpan
 # =====================================================================================
 
-func baru(mode_: int, slot: int = 0) -> bool:
+func baru(mode_: int, slot: int = 0, penuh: bool = false) -> bool:
 	_batal_tertunda()
+	kampanye = null
 	ancaman_tersimpan = {}
 	mode = clampi(mode_, 0, 2)
 	slot_aktif = slot
@@ -288,6 +290,9 @@ func baru(mode_: int, slot: int = 0) -> bool:
 	_pulih_selesai = 0
 	_normalisasi_muat()
 	S["di_kabin"] = false
+	if penuh:
+		kampanye = K3Kampanye.new()
+		kampanye.pasang(self)
 	_tambah_jurnal("J01")
 	_ev("cp_tersimpan", ["CP0"])
 	_segarkan_tujuan(true)
@@ -296,6 +301,17 @@ func baru(mode_: int, slot: int = 0) -> bool:
 	_lepas_ev()
 	catat("baru", {"mode": mode, "slot": slot})
 	return true
+
+
+## Simpanan kampanye memuat blok S.k3; objek lama dipertahankan supaya sambungan sinyalnya tidak putus.
+func _pasang_kampanye() -> void:
+	if not (S.get("k3") is Dictionary):
+		kampanye = null
+	elif kampanye == null:
+		kampanye = K3Kampanye.new()
+		kampanye.pasang(self)
+	else:
+		kampanye.hubungkan()
 
 
 func slot_terpakai(slot: int) -> bool:
@@ -326,6 +342,7 @@ func muat(slot: int = 0) -> Dictionary:
 	_dari_dict(terbaik["data"])
 	slot_aktif = slot
 	_normalisasi_muat()
+	_pasang_kampanye()
 	laporan_tertunda = {}
 	var pesan: String = "Simpanan dimuat."
 	var pilihan: Array = []
@@ -796,6 +813,8 @@ func _teks_tahap_pompa() -> String:
 
 
 func _bantuan_untuk(tid: String) -> Array:
+	if kampanye != null and tid.begins_with("K"):
+		return K3Data.TUJUAN[tid][4]
 	var t: Dictionary = NV2Data.tujuan_by_id(tid)
 	var arr: Array = (t.get("bantuan", []) as Array).duplicate()
 	# Setelah kait bebas, hilangkan anjuran mencari peti 2 dari bantuan.
@@ -815,6 +834,8 @@ func _bantuan_untuk(tid: String) -> Array:
 func _bangun_tujuan(tid: String) -> Dictionary:
 	if tid == "":
 		return {"id": "", "bab": 0, "ruang": "", "tujuan": "", "bantuan": ["", "", ""], "kode_ruang": "", "patokan": "", "proses": "", "hasil": "", "alasan": "", "bantuan_tingkat": 0}
+	if kampanye != null and tid.begins_with("K"):
+		return kampanye.bangun_tujuan(tid, _bantuan_tingkat)
 	var t: Dictionary = NV2Data.tujuan_by_id(tid)
 	var it: Dictionary = NV2Data.interaksi_by_id(tid)
 	var bant: Array = _bantuan_untuk(tid)
@@ -832,6 +853,8 @@ func _bangun_tujuan(tid: String) -> Dictionary:
 ## Hitung ulang tujuan; terbitkan tujuan_berubah bila id atau isi (proses/bantuan) berubah.
 func _segarkan_tujuan(paksa: bool = false) -> void:
 	var tid: String = _hitung_tujuan()
+	if kampanye != null:
+		tid = kampanye.tujuan(tid)
 	var d: Dictionary = _bangun_tujuan(tid)
 	var kunci: String = "%s|%s|%s" % [tid, str(d["proses"]), "|".join(PackedStringArray(d["bantuan"]))]
 	if tid != tujuan_id:
@@ -921,6 +944,11 @@ func _proses(titik_id: String, aksi_: String, ctx: Dictionary) -> Dictionary:
 	var sebelum_tujuan: String = tujuan_id
 	var sebelum_kondisi: int = kondisi
 	var h: Dictionary = _validasi_awal(titik, a, ctx)
+	if h.is_empty() and kampanye != null:
+		h = kampanye.cegah(titik, a)
+		if not h.is_empty():
+			_segarkan_tujuan()
+			_lepas_ev()
 	if h.is_empty():
 		if a == "":
 			a = str((AKSI[titik] as Array)[0])
@@ -933,6 +961,8 @@ func _proses(titik_id: String, aksi_: String, ctx: Dictionary) -> Dictionary:
 			h["diterapkan"] = true
 		if bool(h.get("diterapkan", false)):
 			revisi += 1
+			if kampanye != null:
+				kampanye._cermin()
 			_selesai_tx(mesin_lama, h)
 		else:
 			# aksi yang tidak diterapkan tidak boleh mengubah status tersimpan
@@ -942,6 +972,7 @@ func _proses(titik_id: String, aksi_: String, ctx: Dictionary) -> Dictionary:
 				push_error("NV2: aksi ditolak mengubah status: %s/%s" % [titik, a])
 				var ok_lama: bool = bool(h.get("ok", false))
 				_dari_dict(snap)
+				_pasang_kampanye()
 				h["ok"] = ok_lama
 				_antre.clear()
 			else:
@@ -2357,7 +2388,7 @@ func pulih_setelah_mati() -> Dictionary:
 	_mati_id = mid
 	if mid != _pulih_selesai:
 		_pulih_selesai = mid
-		hp = maxf(hp, hp_max * PULIH_MATI_MIN)
+		hp = maxf(hp, hp_max * (PULIH_MATI_MIN if kampanye == null else (0.8 if int(mode) == 2 else 1.0)))
 		peluru = mini(peluru, peluru_mem)
 		perban = mini(perban, perban_mem)
 		hp_berubah.emit(hp)

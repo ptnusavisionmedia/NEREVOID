@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/selam_berat_a.jpg" id="1_x6wog"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/selam_berat_e.jpg" id="2_a6lfx"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/selam_berat_o.jpg" id="3_qd57s"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/selam_berat_n.jpg" id="4_ygxrw"]
+
+[resource]
+resource_name = "selam_berat_lampu_bahan"
+albedo_texture = ExtResource("1_x6wog")
+metallic = 1.0
+metallic_texture = ExtResource("3_qd57s")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_qd57s")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 0.8
+emission_texture = ExtResource("2_a6lfx")
+normal_enabled = true
+normal_texture = ExtResource("4_ygxrw")
+texture_filter = 5

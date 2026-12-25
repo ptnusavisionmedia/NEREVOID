@@ -1,0 +1,1243 @@
+{
+  "dek": "INT",
+  "titik": {
+    "ST_CERUK_A05_CERUK": {
+      "alias_dari": "ST_A05_CERUK",
+      "look": [
+        14.0,
+        1.4,
+        7.6
+      ],
+      "pos": [
+        14.0,
+        0.0,
+        9.4
+      ],
+      "radius": 1.5,
+      "room": "A05",
+      "stand": [
+        14.0,
+        0.0,
+        9.4
+      ]
+    },
+    "ST_CERUK_B03_CERUK_AMAN": {
+      "alias_dari": "ST_B03_CERUK_AMAN",
+      "ket": "ceruk galeri terlindung deflektor",
+      "pos": [
+        -2.5,
+        -6.0,
+        14.0
+      ],
+      "room": "B03"
+    },
+    "ST_CERUK_B04_CERUK_AMAN": {
+      "alias_dari": "ST_B04_CERUK_AMAN",
+      "ket": "ruang kering CP4",
+      "pos": [
+        -17.8,
+        -6.0,
+        2.8
+      ],
+      "room": "B04"
+    },
+    "ST_CERUK_C01_CERUK_UAP_1": {
+      "alias_dari": "ST_C01_CERUK_UAP_1",
+      "keterangan": "area aman jalur uap",
+      "pos": [
+        -18.7,
+        -14.0,
+        7.5
+      ],
+      "room": "C01",
+      "yaw": -90.0
+    },
+    "ST_CERUK_C01_CERUK_UAP_2": {
+      "alias_dari": "ST_C01_CERUK_UAP_2",
+      "keterangan": "area aman jalur uap",
+      "pos": [
+        -15.1,
+        -14.0,
+        7.5
+      ],
+      "room": "C01",
+      "yaw": -90.0
+    },
+    "ST_CERUK_C01_CERUK_UAP_3": {
+      "alias_dari": "ST_C01_CERUK_UAP_3",
+      "keterangan": "area aman jalur uap",
+      "pos": [
+        -10.6,
+        -14.0,
+        7.5
+      ],
+      "room": "C01",
+      "yaw": -90.0
+    },
+    "ST_CERUK_C03_CERUK_BARAT": {
+      "alias_dari": "ST_C03_CERUK_BARAT",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        15.6,
+        -14.0,
+        11.0
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_C03_CERUK_PALKA": {
+      "alias_dari": "ST_C03_CERUK_PALKA",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        18.5,
+        -14.0,
+        20.9
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_C03_CERUK_PELINDUNG_TIMUR": {
+      "alias_dari": "ST_C03_CERUK_PELINDUNG_TIMUR",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        28.8,
+        -14.0,
+        12.6
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_C03_CERUK_PETI2": {
+      "alias_dari": "ST_C03_CERUK_PETI2",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        24.0,
+        -14.0,
+        21.0
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_C03_CERUK_PILAR_BARAT": {
+      "alias_dari": "ST_C03_CERUK_PILAR_BARAT",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        24.4,
+        -14.0,
+        12.6
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_C03_CERUK_SELATAN_DALAM_K2": {
+      "alias_dari": "ST_C03_CERUK_SELATAN_DALAM_K2",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        36.1,
+        -14.0,
+        21.0
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_C03_CERUK_SELATAN_SETELAH_PETI": {
+      "alias_dari": "ST_C03_CERUK_SELATAN_SETELAH_PETI",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        27.9,
+        -14.0,
+        21.0
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_C03_CERUK_TIMUR_CP7": {
+      "alias_dari": "ST_C03_CERUK_TIMUR_CP7",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        38.0,
+        -14.0,
+        11.0
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_C03_CERUK_TIMUR_DINDING": {
+      "alias_dari": "ST_C03_CERUK_TIMUR_DINDING",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        38.6,
+        -14.0,
+        3.0
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_C03_CERUK_UTARA_BAK": {
+      "alias_dari": "ST_C03_CERUK_UTARA_BAK",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        19.1,
+        -14.0,
+        3.0
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_C03_CERUK_UTARA_BARAT": {
+      "alias_dari": "ST_C03_CERUK_UTARA_BARAT",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        23.9,
+        -14.0,
+        3.0
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_C03_CERUK_UTARA_TIMUR": {
+      "alias_dari": "ST_C03_CERUK_UTARA_TIMUR",
+      "keterangan": "ceruk bersih >= 1,8 x 2 m",
+      "pos": [
+        29.7,
+        -14.0,
+        3.0
+      ],
+      "room": "C03",
+      "yaw": 0.0
+    },
+    "ST_CERUK_TRIG_CERUK_DILEWATI": {
+      "alias_dari": "ST_TRIG_CERUK_DILEWATI",
+      "pos": [
+        14.0,
+        0.0,
+        6.2
+      ],
+      "radius": 2.2,
+      "room": "A05a"
+    },
+    "ST_K2_B03_TRANSDUSER": {
+      "ket": "titik pengalih K-2 di sisi dalam lab (tingkat lantai); jalur Penyelam ke sini tidak boleh melewati ST_PINTU_LAB",
+      "pos": [
+        -8.8,
+        -6.0,
+        16.4
+      ],
+      "room": "B03",
+      "stand": [
+        -8.8,
+        -6.0,
+        16.4
+      ]
+    },
+    "ST_LINDUNG_A03_KONTROL": {
+      "ket": "terdekat ke sekat kontrol A04 (ruang aman)",
+      "pos": [
+        -4.5,
+        0.0,
+        12.8
+      ],
+      "room": "A03"
+    },
+    "ST_LINDUNG_A05_PANTAU": {
+      "ket": "ceruk pantau A05",
+      "pos": [
+        14.0,
+        0.0,
+        9.4
+      ],
+      "room": "A05"
+    },
+    "ST_LINDUNG_B01_BORDES": {
+      "ket": "dekat bordes AB (jalan keluar)",
+      "pos": [
+        25.0,
+        -6.0,
+        11.0
+      ],
+      "room": "B01"
+    },
+    "ST_LINDUNG_B05_AMBANG": {
+      "ket": "ambang ke B04 (ruang kering)",
+      "pos": [
+        -23.0,
+        -6.0,
+        2.8
+      ],
+      "room": "B05"
+    },
+    "ST_PINTU_LAB": {
+      "pos": [
+        0.5,
+        -6.0,
+        14.0
+      ],
+      "radius": 1.2,
+      "room": "B02"
+    },
+    "ST_RUANG_A00": {
+      "max": [
+        -34.6,
+        3.4,
+        16.0
+      ],
+      "min": [
+        -40.6,
+        0.0,
+        8.0
+      ],
+      "pos": [
+        -37.6,
+        0.0,
+        12.0
+      ],
+      "room": "A00"
+    },
+    "ST_RUANG_A01": {
+      "max": [
+        -24.0,
+        3.4,
+        18.0
+      ],
+      "min": [
+        -34.0,
+        0.0,
+        6.0
+      ],
+      "pos": [
+        -29.0,
+        0.0,
+        12.0
+      ],
+      "room": "A01"
+    },
+    "ST_RUANG_A02": {
+      "max": [
+        -17.4,
+        3.4,
+        16.0
+      ],
+      "min": [
+        -23.4,
+        0.0,
+        8.0
+      ],
+      "pos": [
+        -20.4,
+        0.0,
+        12.0
+      ],
+      "room": "A02"
+    },
+    "ST_RUANG_A03": {
+      "max": [
+        -0.4,
+        4.2,
+        22.0
+      ],
+      "min": [
+        -8.4,
+        0.0,
+        12.0
+      ],
+      "pos": [
+        -4.4,
+        0.0,
+        17.0
+      ],
+      "room": "A03"
+    },
+    "ST_RUANG_A03a": {
+      "max": [
+        -9.0,
+        3.2,
+        16.5
+      ],
+      "min": [
+        -16.8,
+        0.0,
+        13.5
+      ],
+      "pos": [
+        -12.9,
+        0.0,
+        15.0
+      ],
+      "room": "A03a"
+    },
+    "ST_RUANG_A03n": {
+      "max": [
+        -19.6,
+        3.2,
+        18.0
+      ],
+      "min": [
+        -21.6,
+        0.0,
+        16.6
+      ],
+      "pos": [
+        -20.6,
+        0.0,
+        17.3
+      ],
+      "room": "A03n"
+    },
+    "ST_RUANG_A03r": {
+      "max": [
+        -9.0,
+        3.2,
+        21.6
+      ],
+      "min": [
+        -29.0,
+        0.0,
+        18.6
+      ],
+      "pos": [
+        -19.0,
+        0.0,
+        20.1
+      ],
+      "room": "A03r"
+    },
+    "ST_RUANG_A03s": {
+      "max": [
+        3.2,
+        3.2,
+        19.0
+      ],
+      "min": [
+        0.2,
+        0.0,
+        16.0
+      ],
+      "pos": [
+        1.7,
+        0.0,
+        17.5
+      ],
+      "room": "A03s"
+    },
+    "ST_RUANG_A04": {
+      "max": [
+        3.8,
+        4.0,
+        11.4
+      ],
+      "min": [
+        -8.2,
+        0.0,
+        1.4
+      ],
+      "pos": [
+        -2.2,
+        0.0,
+        6.4
+      ],
+      "room": "A04"
+    },
+    "ST_RUANG_A05": {
+      "max": [
+        16.0,
+        3.2,
+        10.6
+      ],
+      "min": [
+        12.0,
+        0.0,
+        7.6
+      ],
+      "pos": [
+        14.0,
+        0.0,
+        9.1
+      ],
+      "room": "A05"
+    },
+    "ST_RUANG_A05a": {
+      "max": [
+        24.4,
+        3.2,
+        7.0
+      ],
+      "min": [
+        4.4,
+        0.0,
+        4.0
+      ],
+      "pos": [
+        14.4,
+        0.0,
+        5.5
+      ],
+      "room": "A05a"
+    },
+    "ST_RUANG_A05b": {
+      "max": [
+        25.4,
+        3.2,
+        16.6
+      ],
+      "min": [
+        22.4,
+        0.0,
+        7.6
+      ],
+      "pos": [
+        23.9,
+        0.0,
+        12.1
+      ],
+      "room": "A05b"
+    },
+    "ST_RUANG_AB": {
+      "max": [
+        29.6,
+        3.4,
+        18.4
+      ],
+      "min": [
+        26.0,
+        -6.0,
+        10.0
+      ],
+      "pos": [
+        27.8,
+        -6.0,
+        14.2
+      ],
+      "room": "AB"
+    },
+    "ST_RUANG_B01": {
+      "max": [
+        25.4,
+        -1.6,
+        20.0
+      ],
+      "min": [
+        9.4,
+        -6.0,
+        8.0
+      ],
+      "pos": [
+        17.4,
+        -6.0,
+        14.0
+      ],
+      "room": "B01"
+    },
+    "ST_RUANG_B02": {
+      "max": [
+        8.8,
+        -2.6,
+        17.0
+      ],
+      "min": [
+        0.8,
+        -6.0,
+        11.0
+      ],
+      "pos": [
+        4.8,
+        -6.0,
+        14.0
+      ],
+      "room": "B02"
+    },
+    "ST_RUANG_B03": {
+      "max": [
+        0.2,
+        -1.0,
+        22.0
+      ],
+      "min": [
+        -21.8,
+        -6.0,
+        6.0
+      ],
+      "pos": [
+        -10.8,
+        -6.0,
+        14.0
+      ],
+      "room": "B03"
+    },
+    "ST_RUANG_B04": {
+      "max": [
+        -13.8,
+        -2.6,
+        5.4
+      ],
+      "min": [
+        -21.8,
+        -6.0,
+        -2.6
+      ],
+      "pos": [
+        -17.8,
+        -6.0,
+        1.4
+      ],
+      "room": "B04"
+    },
+    "ST_RUANG_B05": {
+      "max": [
+        -22.4,
+        -2.2,
+        5.4
+      ],
+      "min": [
+        -32.4,
+        -6.0,
+        -2.6
+      ],
+      "pos": [
+        -27.4,
+        -6.0,
+        1.4
+      ],
+      "room": "B05"
+    },
+    "ST_RUANG_B06": {
+      "max": [
+        -22.4,
+        -1.6,
+        23.0
+      ],
+      "min": [
+        -32.4,
+        -6.0,
+        15.0
+      ],
+      "pos": [
+        -27.4,
+        -6.0,
+        19.0
+      ],
+      "room": "B06"
+    },
+    "ST_RUANG_B06T": {
+      "max": [
+        -33.0,
+        -3.0,
+        21.0
+      ],
+      "min": [
+        -37.0,
+        -6.0,
+        17.0
+      ],
+      "pos": [
+        -35.0,
+        -6.0,
+        19.0
+      ],
+      "room": "B06T"
+    },
+    "ST_RUANG_BC": {
+      "max": [
+        -26.2,
+        -2.6,
+        14.4
+      ],
+      "min": [
+        -29.8,
+        -10.0,
+        6.0
+      ],
+      "pos": [
+        -28.0,
+        -10.0,
+        10.2
+      ],
+      "room": "BC"
+    },
+    "ST_RUANG_C01": {
+      "max": [
+        -3.6,
+        -6.8,
+        20.0
+      ],
+      "min": [
+        -25.6,
+        -14.0,
+        2.0
+      ],
+      "pos": [
+        -14.6,
+        -14.0,
+        11.0
+      ],
+      "room": "C01"
+    },
+    "ST_RUANG_C02": {
+      "max": [
+        13.0,
+        -10.8,
+        12.5
+      ],
+      "min": [
+        -3.0,
+        -14.0,
+        9.5
+      ],
+      "pos": [
+        5.0,
+        -14.0,
+        11.0
+      ],
+      "room": "C02"
+    },
+    "ST_RUANG_C03": {
+      "max": [
+        39.6,
+        -7.0,
+        22.0
+      ],
+      "min": [
+        13.6,
+        -14.0,
+        2.0
+      ],
+      "pos": [
+        26.6,
+        -14.0,
+        12.0
+      ],
+      "room": "C03"
+    },
+    "ST_RUANG_C04": {
+      "max": [
+        25.6,
+        -7.0,
+        32.6
+      ],
+      "min": [
+        13.6,
+        -42.0,
+        22.6
+      ],
+      "pos": [
+        19.6,
+        -14.0,
+        27.6
+      ],
+      "room": "C04"
+    },
+    "ST_RUANG_C05": {
+      "max": [
+        38.0,
+        -9.4,
+        1.4
+      ],
+      "min": [
+        32.0,
+        -14.0,
+        -5.2
+      ],
+      "pos": [
+        35.0,
+        -14.0,
+        -1.9
+      ],
+      "room": "C05"
+    },
+    "ST_RUANG_H01": {
+      "max": [
+        -20.4,
+        3.2,
+        7.4
+      ],
+      "min": [
+        -23.4,
+        0.0,
+        -20.0
+      ],
+      "pos": [
+        -21.9,
+        0.0,
+        -6.3
+      ],
+      "room": "H01"
+    },
+    "ST_RUANG_H02": {
+      "max": [
+        -13.8,
+        3.2,
+        7.4
+      ],
+      "min": [
+        -19.8,
+        0.0,
+        1.4
+      ],
+      "pos": [
+        -16.8,
+        0.0,
+        4.4
+      ],
+      "room": "H02"
+    },
+    "ST_RUANG_H03": {
+      "max": [
+        -9.8,
+        3.6,
+        0.8
+      ],
+      "min": [
+        -19.8,
+        0.0,
+        -9.2
+      ],
+      "pos": [
+        -14.8,
+        0.0,
+        -4.2
+      ],
+      "room": "H03"
+    },
+    "ST_RUANG_H04": {
+      "max": [
+        -9.8,
+        3.2,
+        -9.8
+      ],
+      "min": [
+        -19.8,
+        0.0,
+        -16.8
+      ],
+      "pos": [
+        -14.8,
+        0.0,
+        -13.3
+      ],
+      "room": "H04"
+    },
+    "ST_RUANG_H05": {
+      "max": [
+        -24.0,
+        3.2,
+        5.4
+      ],
+      "min": [
+        -33.0,
+        0.0,
+        -4.6
+      ],
+      "pos": [
+        -28.5,
+        0.0,
+        0.4
+      ],
+      "room": "H05"
+    },
+    "ST_RUANG_H06": {
+      "max": [
+        -24.0,
+        3.2,
+        -5.2
+      ],
+      "min": [
+        -33.0,
+        0.0,
+        -13.2
+      ],
+      "pos": [
+        -28.5,
+        0.0,
+        -9.2
+      ],
+      "room": "H06"
+    },
+    "ST_RUANG_H07": {
+      "max": [
+        -24.0,
+        3.2,
+        -13.8
+      ],
+      "min": [
+        -31.0,
+        0.0,
+        -20.0
+      ],
+      "pos": [
+        -27.5,
+        0.0,
+        -16.9
+      ],
+      "room": "H07"
+    },
+    "ST_RUANG_LFH": {
+      "max": [
+        -16.2,
+        3.0,
+        -17.4
+      ],
+      "min": [
+        -19.8,
+        0.0,
+        -21.0
+      ],
+      "pos": [
+        -18.0,
+        0.0,
+        -19.2
+      ],
+      "room": "LFH"
+    },
+    "ST_RUANG_LFM": {
+      "max": [
+        -16.2,
+        -11.0,
+        -17.4
+      ],
+      "min": [
+        -19.8,
+        -14.0,
+        -21.0
+      ],
+      "pos": [
+        -18.0,
+        -14.0,
+        -19.2
+      ],
+      "room": "LFM"
+    },
+    "ST_RUANG_LFR": {
+      "max": [
+        -16.2,
+        -3.0,
+        -17.4
+      ],
+      "min": [
+        -19.8,
+        -6.0,
+        -21.0
+      ],
+      "pos": [
+        -18.0,
+        -6.0,
+        -19.2
+      ],
+      "room": "LFR"
+    },
+    "ST_RUANG_M01": {
+      "max": [
+        -20.4,
+        -10.4,
+        1.4
+      ],
+      "min": [
+        -23.4,
+        -14.0,
+        -21.0
+      ],
+      "pos": [
+        -21.9,
+        -14.0,
+        -9.8
+      ],
+      "room": "M01"
+    },
+    "ST_RUANG_M02": {
+      "max": [
+        -9.8,
+        -7.6,
+        -3.0
+      ],
+      "min": [
+        -19.8,
+        -14.0,
+        -16.8
+      ],
+      "pos": [
+        -14.8,
+        -14.0,
+        -9.9
+      ],
+      "room": "M02"
+    },
+    "ST_RUANG_M03": {
+      "max": [
+        -12.8,
+        -10.8,
+        1.4
+      ],
+      "min": [
+        -19.8,
+        -14.0,
+        -2.4
+      ],
+      "pos": [
+        -16.3,
+        -14.0,
+        -0.5
+      ],
+      "room": "M03"
+    },
+    "ST_RUANG_M04": {
+      "max": [
+        -24.0,
+        -10.4,
+        1.4
+      ],
+      "min": [
+        -33.0,
+        -14.0,
+        -6.0
+      ],
+      "pos": [
+        -28.5,
+        -14.0,
+        -2.3
+      ],
+      "room": "M04"
+    },
+    "ST_RUANG_M05": {
+      "max": [
+        -24.0,
+        -10.4,
+        -6.6
+      ],
+      "min": [
+        -33.0,
+        -14.0,
+        -14.0
+      ],
+      "pos": [
+        -28.5,
+        -14.0,
+        -10.3
+      ],
+      "room": "M05"
+    },
+    "ST_RUANG_M06": {
+      "max": [
+        -24.0,
+        -7.2,
+        -14.6
+      ],
+      "min": [
+        -43.0,
+        -14.0,
+        -32.6
+      ],
+      "pos": [
+        -33.5,
+        -14.0,
+        -23.6
+      ],
+      "room": "M06"
+    },
+    "ST_RUANG_R01": {
+      "max": [
+        -20.4,
+        -2.8,
+        -3.2
+      ],
+      "min": [
+        -23.4,
+        -6.0,
+        -21.0
+      ],
+      "pos": [
+        -21.9,
+        -6.0,
+        -12.1
+      ],
+      "room": "R01"
+    },
+    "ST_RUANG_R02": {
+      "max": [
+        -9.8,
+        -2.6,
+        -3.2
+      ],
+      "min": [
+        -19.8,
+        -6.0,
+        -9.2
+      ],
+      "pos": [
+        -14.8,
+        -6.0,
+        -6.2
+      ],
+      "room": "R02"
+    },
+    "ST_RUANG_R03": {
+      "max": [
+        -9.8,
+        -2.6,
+        -9.8
+      ],
+      "min": [
+        -19.8,
+        -6.0,
+        -16.8
+      ],
+      "pos": [
+        -14.8,
+        -6.0,
+        -13.3
+      ],
+      "room": "R03"
+    },
+    "ST_RUANG_R04": {
+      "max": [
+        -24.0,
+        -1.6,
+        -9.4
+      ],
+      "min": [
+        -36.0,
+        -6.0,
+        -19.4
+      ],
+      "pos": [
+        -30.0,
+        -6.0,
+        -14.4
+      ],
+      "room": "R04"
+    },
+    "ST_RUANG_R05": {
+      "max": [
+        -24.0,
+        -2.8,
+        -3.2
+      ],
+      "min": [
+        -32.4,
+        -6.0,
+        -8.8
+      ],
+      "pos": [
+        -28.2,
+        -6.0,
+        -6.0
+      ],
+      "room": "R05"
+    },
+    "ST_RUANG_R06": {
+      "max": [
+        -16.4,
+        -2.8,
+        -21.6
+      ],
+      "min": [
+        -23.4,
+        -6.0,
+        -27.6
+      ],
+      "pos": [
+        -19.9,
+        -6.0,
+        -24.6
+      ],
+      "room": "R06"
+    },
+    "ST_RUANG_R07": {
+      "max": [
+        -24.0,
+        -2.6,
+        -20.0
+      ],
+      "min": [
+        -36.0,
+        -6.0,
+        -27.0
+      ],
+      "pos": [
+        -30.0,
+        -6.0,
+        -23.5
+      ],
+      "room": "R07"
+    },
+    "ST_TRIG_BENGKEL_TERLIHAT": {
+      "pos": [
+        24.0,
+        -6.0,
+        11.4
+      ],
+      "radius": 3.0,
+      "room": "B01"
+    },
+    "ST_TRIG_CERUK_DILEWATI": {
+      "pos": [
+        14.0,
+        0.0,
+        6.2
+      ],
+      "radius": 2.2,
+      "room": "A05a"
+    },
+    "ST_TRIG_GALERI_AMAN": {
+      "pos": [
+        -1.8,
+        -6.0,
+        14.0
+      ],
+      "radius": 3.0,
+      "room": "B03"
+    },
+    "ST_TRIG_GUDANG_DIMASUKI": {
+      "pos": [
+        -23.0,
+        -6.0,
+        2.8
+      ],
+      "radius": 2.5,
+      "room": "B05"
+    },
+    "ST_TRIG_LAB_DILALUI": {
+      "pos": [
+        -12.0,
+        -6.0,
+        14.0
+      ],
+      "radius": 3.5,
+      "room": "B03"
+    },
+    "ST_TRIG_LORONG_DIMASUKI": {
+      "pos": [
+        5.0,
+        0.0,
+        5.5
+      ],
+      "radius": 2.0,
+      "room": "A05a"
+    },
+    "ST_TRIG_PINTU_BERAT": {
+      "pos": [
+        35.0,
+        -14.0,
+        1.85
+      ],
+      "radius": 3.0,
+      "room": "C03"
+    },
+    "ST_TRIG_POS_DILEWATI": {
+      "pos": [
+        -25.2,
+        0.0,
+        12.0
+      ],
+      "radius": 3.0,
+      "room": "A02"
+    },
+    "ST_TRIG_SIMPANG_DITINGGALKAN": {
+      "pos": [
+        -4.5,
+        0.0,
+        10.4
+      ],
+      "radius": 2.0,
+      "room": "A04"
+    }
+  },
+  "versi": "2.2"
+}

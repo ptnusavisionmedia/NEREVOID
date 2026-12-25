@@ -104,13 +104,13 @@ static func tulis_manifes() -> void:
 			var val: Variant = meta[k]
 			e[k] = _v(val) if val is Vector3 else val
 		t[n] = e
-	var f := FileAccess.open("res://data/nv2/titik_int.json", FileAccess.WRITE)
+	var f := FileAccess.open(Kit.Paths.data_dir() + "titik_int.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify({"versi": "2.2", "dek": "INT", "titik": t}, "  "))
 	f.close()
 	var ids: Array = []
 	for e in LAPORAN:
 		ids.append(e)
-	var f2 := FileAccess.open("res://data/nv2/nav_int.json", FileAccess.WRITE)
+	var f2 := FileAccess.open(Kit.Paths.data_dir() + "nav_int.json", FileAccess.WRITE)
 	f2.store_string(JSON.stringify({"versi": "2.2", "tautan": ids}, "  "))
 	f2.close()
 	print("[nadir] INT: %d penanda tambahan, %d tautan navigasi" % [NAMA_INT.size(), LAPORAN.size()])

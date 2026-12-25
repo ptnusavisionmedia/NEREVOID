@@ -7,6 +7,9 @@ import hp
 from mathutils import Matrix, Vector
 
 ITEM = {}      # nama -> (fungsi, batas segitiga, ukuran tekstur, wilayah)
+ULUR = {}      # nama -> jarak sangkar panggang (bila bukan 6 mm)
+BOBOT = {}     # nama -> arah muka penting (ruang Blender): pulau UV lain diperkecil supaya tulisan tajam
+RENGGANG = {}  # nama -> (batas sebidang, jarak geser) untuk benda kecil
 JARAK = 6.0    # bagian dijauhkan saat dipanggang supaya sinar tidak menembus bagian lain
 
 

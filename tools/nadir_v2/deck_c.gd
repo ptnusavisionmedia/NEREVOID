@@ -59,7 +59,7 @@ static func _trim_lights_c04() -> void:
 
 
 static func _manifest() -> void:
-	var dir := ProjectSettings.globalize_path("res://data/nv2")
+	var dir := ProjectSettings.globalize_path(Kit.Paths.data_dir()).trim_suffix("/")
 	Nm.write_manifest(dir, "c")
 
 

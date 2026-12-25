@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pelarut_a.jpg" id="1_djmer"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pelarut_o.jpg" id="2_0hnr7"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pelarut_n.jpg" id="3_6ee0h"]
+
+[resource]
+resource_name = "i_k3_pelarut"
+albedo_texture = ExtResource("1_djmer")
+metallic = 1.0
+metallic_texture = ExtResource("2_0hnr7")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_0hnr7")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_6ee0h")
+texture_filter = 5

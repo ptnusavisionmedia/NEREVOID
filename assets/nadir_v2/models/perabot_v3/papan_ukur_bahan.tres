@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/papan_ukur_a.jpg" id="1_mioum"]
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/papan_ukur_o.jpg" id="2_dyi46"]
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/papan_ukur_n.jpg" id="3_es3oc"]
+
+[resource]
+resource_name = "p3_papan_ukur"
+albedo_texture = ExtResource("1_mioum")
+metallic = 1.0
+metallic_texture = ExtResource("2_dyi46")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_dyi46")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_es3oc")
+texture_filter = 5

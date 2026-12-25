@@ -1,0 +1,1170 @@
+{
+	"versi": "2.2",
+	"dek": "C",
+	"titik": {
+		"CP5B": {
+			"pos": [
+				-20.4,
+				-14.0,
+				13.4
+			],
+			"room": "C01",
+			"yaw": 180.0,
+			"keterangan": "poros kering, menghadap roda; di luar celah uap dan daun pengaman"
+		},
+		"CP6": {
+			"pos": [
+				-1.5,
+				-14.0,
+				11.0
+			],
+			"room": "C02",
+			"yaw": -90.0,
+			"keterangan": "ambang kering sisi C02, setelah kunci lepas"
+		},
+		"CP7": {
+			"pos": [
+				38.0,
+				-14.0,
+				11.0
+			],
+			"room": "C03",
+			"yaw": 90.0,
+			"keterangan": "ceruk timur dengan penahan solid, menghadap barat"
+		},
+		"CP8": {
+			"pos": [
+				19.4,
+				-40.0,
+				28.0
+			],
+			"room": "C04",
+			"yaw": 180.0,
+			"lokal": [
+				-0.2,
+				0.0,
+				0.4
+			],
+			"asal_kabin": [
+				19.6,
+				-40.0,
+				27.6
+			],
+			"keterangan": "di depan kursi dan rak koper, menghadap rak (selatan), di luar volume pintu dan perpindahan kursi"
+		},
+		"I_C01_ALIRAN": {
+			"pos": [
+				-20.4,
+				-13.23,
+				14.531
+			],
+			"stand": [
+				-20.4,
+				-14.0,
+				13.4
+			],
+			"look": [
+				-20.4,
+				-13.23,
+				14.531
+			],
+			"room": "C01",
+			"radius": 1.6
+		},
+		"I_C01_ALIRAN_ALT": {
+			"pos": [
+				-23.705,
+				-9.48,
+				5.5
+			],
+			"stand": [
+				-24.6,
+				-10.0,
+				5.5
+			],
+			"look": [
+				-23.705,
+				-9.48,
+				5.5
+			],
+			"room": "C01",
+			"radius": 1.6
+		},
+		"I_C01_CATWALK": {
+			"pos": [
+				-25.5,
+				-8.85,
+				5.4
+			],
+			"stand": [
+				-24.5,
+				-10.0,
+				5.6
+			],
+			"look": [
+				-25.58,
+				-8.85,
+				5.4
+			],
+			"room": "C01",
+			"radius": 2.2
+		},
+		"I_C01_CATWALK_ALT": {
+			"pos": [
+				-9.3,
+				-9.5,
+				18.3
+			],
+			"stand": [
+				-9.3,
+				-10.0,
+				18.5
+			],
+			"look": [
+				-9.3,
+				-11.0,
+				16.0
+			],
+			"room": "C01",
+			"radius": 2.2
+		},
+		"I_C01_GARIS": {
+			"pos": [
+				-3.65,
+				-12.75,
+				11.0
+			],
+			"stand": [
+				-5.4,
+				-14.0,
+				11.0
+			],
+			"look": [
+				-3.6,
+				-12.75,
+				11.0
+			],
+			"room": "C01",
+			"radius": 2.4
+		},
+		"I_C01_GARIS_ALT": {
+			"pos": [
+				-23.705,
+				-9.05,
+				5.5
+			],
+			"stand": [
+				-24.6,
+				-10.0,
+				5.5
+			],
+			"look": [
+				-23.705,
+				-9.05,
+				5.5
+			],
+			"room": "C01",
+			"radius": 1.6
+		},
+		"I_C01_LEPAS": {
+			"pos": [
+				-23.705,
+				-9.48,
+				5.84
+			],
+			"stand": [
+				-24.6,
+				-10.0,
+				5.9
+			],
+			"look": [
+				-23.705,
+				-9.48,
+				5.84
+			],
+			"room": "C01",
+			"radius": 1.6,
+			"cara": "atas"
+		},
+		"I_C01_LEPAS_ALT": {
+			"pos": [
+				-9.735,
+				-13.05,
+				7.5
+			],
+			"stand": [
+				-10.6,
+				-14.0,
+				7.5
+			],
+			"look": [
+				-9.78,
+				-12.95,
+				7.5
+			],
+			"room": "C01",
+			"radius": 1.4,
+			"cara": "bawah",
+			"kisi_uap": [
+				[
+					-17.5,
+					-14.0,
+					7.5
+				],
+				[
+					-12.7,
+					-14.0,
+					7.5
+				]
+			]
+		},
+		"I_C01_MOTOR": {
+			"pos": [
+				-22.112,
+				-13.22,
+				14.228
+			],
+			"stand": [
+				-21.7,
+				-14.0,
+				13.2
+			],
+			"look": [
+				-22.112,
+				-13.22,
+				14.228
+			],
+			"room": "C01",
+			"radius": 1.6
+		},
+		"I_C01_MOTOR_ALT": {
+			"pos": [
+				-23.705,
+				-9.7,
+				5.25
+			],
+			"stand": [
+				-24.6,
+				-10.0,
+				5.1
+			],
+			"look": [
+				-23.705,
+				-9.7,
+				5.25
+			],
+			"room": "C01",
+			"radius": 1.6
+		},
+		"I_C01_POROS": {
+			"pos": [
+				-20.4,
+				-12.95,
+				14.8
+			],
+			"stand": [
+				-20.4,
+				-14.0,
+				13.4
+			],
+			"look": [
+				-20.4,
+				-12.83,
+				14.8
+			],
+			"room": "C01",
+			"radius": 1.6
+		},
+		"I_C02_KAMERA": {
+			"pos": [
+				11.2,
+				-12.5,
+				9.55
+			],
+			"stand": [
+				11.4,
+				-14.0,
+				11.0
+			],
+			"look": [
+				11.2,
+				-12.5,
+				9.55
+			],
+			"room": "C02",
+			"radius": 2.4
+		},
+		"I_C02_KAMERA_ALT": {
+			"pos": [
+				17.18,
+				-12.4,
+				11.0
+			],
+			"stand": [
+				14.8,
+				-14.0,
+				11.0
+			],
+			"look": [
+				17.18,
+				-12.4,
+				11.0
+			],
+			"room": "C03",
+			"radius": 2.0,
+			"keterangan": "ambang masuk C03 memanggil data J15 yang sama"
+		},
+		"I_C02_SEGEL": {
+			"pos": [
+				-3.64,
+				-10.95,
+				11.0
+			],
+			"stand": [
+				-5.4,
+				-14.0,
+				11.0
+			],
+			"look": [
+				-3.64,
+				-10.95,
+				11.0
+			],
+			"room": "C01",
+			"radius": 2.4
+		},
+		"I_C02_SEGEL_ALT": {
+			"pos": [
+				-21.953,
+				-13.02,
+				14.295
+			],
+			"stand": [
+				-21.7,
+				-14.0,
+				13.2
+			],
+			"look": [
+				-21.953,
+				-13.02,
+				14.295
+			],
+			"room": "C01",
+			"radius": 1.8
+		},
+		"I_C03_AKTUATOR": {
+			"pos": [
+				39.2,
+				-12.9,
+				10.4
+			],
+			"stand": [
+				38.0,
+				-14.0,
+				10.4
+			],
+			"look": [
+				39.3,
+				-12.9,
+				10.4
+			],
+			"room": "C03",
+			"radius": 1.8
+		},
+		"I_C03_KAIT": {
+			"pos": [
+				24.0,
+				-12.8,
+				20.22
+			],
+			"stand": [
+				24.0,
+				-14.0,
+				21.0
+			],
+			"look": [
+				24.0,
+				-12.8,
+				20.24
+			],
+			"room": "C03",
+			"radius": 1.6
+		},
+		"I_C03_PALKA": {
+			"pos": [
+				18.6,
+				-12.8,
+				22.0
+			],
+			"stand": [
+				18.6,
+				-14.0,
+				20.8
+			],
+			"look": [
+				18.6,
+				-12.8,
+				22.1
+			],
+			"room": "C03",
+			"radius": 2.0
+		},
+		"I_C03_REL": {
+			"pos": [
+				39.0,
+				-12.9,
+				11.8
+			],
+			"stand": [
+				38.0,
+				-14.0,
+				11.8
+			],
+			"look": [
+				38.9,
+				-12.8,
+				11.8
+			],
+			"room": "C03",
+			"radius": 1.8
+		},
+		"I_C04_AMBANG": {
+			"pos": [
+				18.0,
+				-12.05,
+				26.04
+			],
+			"stand": [
+				18.0,
+				-13.05,
+				25.2
+			],
+			"look": [
+				18.0,
+				-12.05,
+				26.3
+			],
+			"room": "C04",
+			"radius": 1.8,
+			"keterangan": "titik masuk kabin; keluar lewat tabung yang sama"
+		},
+		"I_C04_DARURAT": {
+			"pos": [
+				20.98,
+				-38.82,
+				27.25
+			],
+			"stand": [
+				20.1,
+				-40.0,
+				27.25
+			],
+			"look": [
+				20.98,
+				-38.82,
+				27.25
+			],
+			"room": "C04",
+			"radius": 1.6,
+			"kabin_lokal": true,
+			"keterangan": "dialog J17; fokus awal Batal"
+		},
+		"I_C04_KUNCI": {
+			"pos": [
+				19.3,
+				-39.0,
+				28.8
+			],
+			"stand": [
+				19.4,
+				-40.0,
+				28.0
+			],
+			"look": [
+				19.3,
+				-39.0,
+				28.8
+			],
+			"room": "C04",
+			"radius": 1.8,
+			"kabin_lokal": true
+		},
+		"I_C04_LUNCUR": {
+			"pos": [
+				20.98,
+				-38.82,
+				27.95
+			],
+			"stand": [
+				20.1,
+				-40.0,
+				27.95
+			],
+			"look": [
+				20.98,
+				-38.82,
+				27.95
+			],
+			"room": "C04",
+			"radius": 1.6,
+			"kabin_lokal": true
+		},
+		"I_C04_RAK": {
+			"pos": [
+				19.3,
+				-39.1,
+				28.8
+			],
+			"stand": [
+				19.4,
+				-40.0,
+				28.0
+			],
+			"look": [
+				19.3,
+				-39.1,
+				28.8
+			],
+			"room": "C04",
+			"radius": 1.8,
+			"kabin_lokal": true
+		},
+		"SP_C03-01": {
+			"pos": [
+				14.6,
+				-14.0,
+				7.2
+			],
+			"room": "C03",
+			"yaw": -90.0,
+			"patrol": [
+				[
+					14.6,
+					-14.0,
+					7.2
+				],
+				[
+					17.0,
+					-14.0,
+					6.4
+				],
+				[
+					21.4,
+					-14.0,
+					5.6
+				],
+				[
+					17.0,
+					-14.0,
+					6.4
+				]
+			],
+			"escape": [
+				14.6,
+				-14.0,
+				7.2
+			],
+			"slot": "C03-01",
+			"asal": "kantong awal utara"
+		},
+		"SP_C03-02": {
+			"pos": [
+				14.6,
+				-14.0,
+				16.6
+			],
+			"room": "C03",
+			"yaw": -90.0,
+			"patrol": [
+				[
+					14.6,
+					-14.0,
+					16.6
+				],
+				[
+					17.2,
+					-14.0,
+					16.4
+				],
+				[
+					19.6,
+					-14.0,
+					17.2
+				],
+				[
+					17.2,
+					-14.0,
+					16.4
+				]
+			],
+			"escape": [
+				14.6,
+				-14.0,
+				16.6
+			],
+			"slot": "C03-02",
+			"asal": "kantong awal selatan"
+		},
+		"SP_C03-03": {
+			"pos": [
+				35.0,
+				-14.0,
+				-3.2
+			],
+			"room": "C05",
+			"yaw": 180.0,
+			"patrol": [
+				[
+					35.0,
+					-14.0,
+					-3.2
+				],
+				[
+					35.0,
+					-14.0,
+					0.4
+				],
+				[
+					35.0,
+					-14.0,
+					4.6
+				],
+				[
+					32.0,
+					-14.0,
+					8.0
+				],
+				[
+					32.0,
+					-14.0,
+					12.0
+				],
+				[
+					21.0,
+					-14.0,
+					12.0
+				]
+			],
+			"escape": [
+				35.0,
+				-14.0,
+				-3.2
+			],
+			"slot": "C03-03",
+			"asal": "B06 -> terowongan -> C05 -> C03"
+		},
+		"ST_C01_CERUK_UAP_1": {
+			"pos": [
+				-18.7,
+				-14.0,
+				7.5
+			],
+			"room": "C01",
+			"yaw": -90.0,
+			"keterangan": "area aman jalur uap"
+		},
+		"ST_C01_CERUK_UAP_2": {
+			"pos": [
+				-15.1,
+				-14.0,
+				7.5
+			],
+			"room": "C01",
+			"yaw": -90.0,
+			"keterangan": "area aman jalur uap"
+		},
+		"ST_C01_CERUK_UAP_3": {
+			"pos": [
+				-10.6,
+				-14.0,
+				7.5
+			],
+			"room": "C01",
+			"yaw": -90.0,
+			"keterangan": "area aman jalur uap"
+		},
+		"ST_C01_JALUR_BALIK": {
+			"pos": [
+				-12.0,
+				-14.0,
+				5.3
+			],
+			"room": "C01",
+			"yaw": 90.0,
+			"keterangan": "jalur balik kering Z 4,3..6,3"
+		},
+		"ST_C01_KAKI_BARAT": {
+			"pos": [
+				-20.4,
+				-14.0,
+				10.9
+			],
+			"room": "C01",
+			"yaw": 180.0
+		},
+		"ST_C01_KAKI_TIMUR": {
+			"pos": [
+				-9.3,
+				-14.0,
+				11.1
+			],
+			"room": "C01",
+			"yaw": 0.0
+		},
+		"ST_C01_PELAMPUNG": {
+			"pos": [
+				-3.6,
+				-13.65,
+				11.0
+			],
+			"room": "C01",
+			"yaw": -90.0
+		},
+		"ST_C02_KACA_TIMUR": {
+			"pos": [
+				11.6,
+				-14.0,
+				11.0
+			],
+			"room": "C02",
+			"yaw": -90.0,
+			"keterangan": "zona kamera J15 (11,6/11)"
+		},
+		"ST_C03_CERUK_BARAT": {
+			"pos": [
+				15.6,
+				-14.0,
+				11.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_CERUK_PALKA": {
+			"pos": [
+				18.5,
+				-14.0,
+				20.9
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_CERUK_PELINDUNG_TIMUR": {
+			"pos": [
+				28.8,
+				-14.0,
+				12.6
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_CERUK_PETI2": {
+			"pos": [
+				24.0,
+				-14.0,
+				21.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_CERUK_PILAR_BARAT": {
+			"pos": [
+				24.4,
+				-14.0,
+				12.6
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_CERUK_SELATAN_DALAM_K2": {
+			"pos": [
+				36.1,
+				-14.0,
+				21.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_CERUK_SELATAN_SETELAH_PETI": {
+			"pos": [
+				27.9,
+				-14.0,
+				21.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_CERUK_TIMUR_CP7": {
+			"pos": [
+				38.0,
+				-14.0,
+				11.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_CERUK_TIMUR_DINDING": {
+			"pos": [
+				38.6,
+				-14.0,
+				3.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_CERUK_UTARA_BAK": {
+			"pos": [
+				19.1,
+				-14.0,
+				3.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_CERUK_UTARA_BARAT": {
+			"pos": [
+				23.9,
+				-14.0,
+				3.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_CERUK_UTARA_TIMUR": {
+			"pos": [
+				29.7,
+				-14.0,
+				3.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"keterangan": "ceruk bersih >= 1,8 x 2 m"
+		},
+		"ST_C03_LARANG_CERUK_BARAT": {
+			"pos": [
+				15.6,
+				-14.0,
+				11.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"kotak": [
+				3.6,
+				2.6,
+				3.8
+			],
+			"alasan": "ceruk barat dan ambang C02"
+		},
+		"ST_C03_LARANG_CP7": {
+			"pos": [
+				38.0,
+				-14.0,
+				11.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"kotak": [
+				3.4,
+				2.6,
+				3.6
+			],
+			"alasan": "CP7 dan panel"
+		},
+		"ST_C03_LARANG_KANTONG_SELATAN": {
+			"pos": [
+				14.6,
+				-14.0,
+				16.6
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"kotak": [
+				2.0,
+				2.6,
+				2.8
+			],
+			"alasan": "kantong servis selatan"
+		},
+		"ST_C03_LARANG_KANTONG_UTARA": {
+			"pos": [
+				14.6,
+				-14.0,
+				7.2
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"kotak": [
+				2.0,
+				2.6,
+				2.8
+			],
+			"alasan": "kantong servis utara"
+		},
+		"ST_C03_LINGKAR_BARAT": {
+			"pos": [
+				21.0,
+				-14.0,
+				12.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"radius": 3.0
+		},
+		"ST_C03_LINGKAR_TIMUR": {
+			"pos": [
+				32.0,
+				-14.0,
+				12.0
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"radius": 3.0
+		},
+		"ST_C03_PINTU_BERAT": {
+			"pos": [
+				35.0,
+				-14.0,
+				1.85
+			],
+			"room": "C03",
+			"yaw": 180.0,
+			"keterangan": "bukaan C05; Penghantam masuk ke arah selatan"
+		},
+		"ST_C03_PITA_SELATAN": {
+			"pos": [
+				27.0,
+				-14.0,
+				17.15
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"z0": 15.6,
+			"z1": 18.7
+		},
+		"ST_C03_PITA_UTARA": {
+			"pos": [
+				27.0,
+				-14.0,
+				5.95
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"z0": 4.2,
+			"z1": 7.7
+		},
+		"ST_C04_AMBANG_MASUK": {
+			"pos": [
+				18.0,
+				-14.0,
+				24.0
+			],
+			"room": "C04",
+			"yaw": 180.0,
+			"keterangan": "kaki platform ambang kabin"
+		},
+		"ST_C04_GERBANG_LAUT": {
+			"pos": [
+				25.1,
+				-14.0,
+				27.6
+			],
+			"room": "C04",
+			"yaw": -90.0,
+			"keterangan": "gerbang laut X 25,6; kapal bergerak ke +X"
+		},
+		"ST_C04_KABIN_MASUK": {
+			"pos": [
+				18.6,
+				-40.0,
+				27.6
+			],
+			"room": "C04",
+			"yaw": -90.0,
+			"keterangan": "posisi pendek setelah ambang, menghadap haluan"
+		},
+		"ST_C04_KAPAL": {
+			"pos": [
+				19.6,
+				-14.0,
+				27.6
+			],
+			"room": "C04",
+			"yaw": 0.0,
+			"keterangan": "tengah awal NADIR-2, haluan ke timur (+X)",
+			"panjang": 7.0
+		},
+		"ST_C04_PALKA_DALAM": {
+			"pos": [
+				18.6,
+				-14.0,
+				23.4
+			],
+			"room": "C04",
+			"yaw": 180.0,
+			"keterangan": "sisi C04 dari palka C03"
+		},
+		"ST_C05_DALAM": {
+			"pos": [
+				35.0,
+				-14.0,
+				-2.0
+			],
+			"room": "C05",
+			"yaw": 180.0,
+			"keterangan": "ruang tunggu Penghantam sebelum pintu melengkung"
+		},
+		"ST_C05_TEROWONGAN": {
+			"pos": [
+				35.0,
+				-14.0,
+				-4.6
+			],
+			"room": "C05",
+			"yaw": 180.0,
+			"keterangan": "mulut terowongan dari B06; hanya makhluk"
+		},
+		"ST_K2_C03_SELATAN": {
+			"pos": [
+				32.0,
+				-14.0,
+				19.6
+			],
+			"room": "C03",
+			"yaw": 180.0,
+			"pemukul": [
+				32.0,
+				-12.8,
+				21.8
+			],
+			"lambang": "segitiga",
+			"kaki_awal": [
+				32.0,
+				-14.0,
+				19.6
+			],
+			"arah_tubuh": 0.0,
+			"terpisah_dari_peti2": true
+		},
+		"ST_K2_C03_TOMBOL_SELATAN": {
+			"pos": [
+				16.4,
+				-14.0,
+				11.0
+			],
+			"room": "C03",
+			"yaw": -90.0,
+			"tombol": [
+				17.18,
+				-13.05,
+				11.4
+			],
+			"keterangan": "tombol umpan selatan di ceruk barat"
+		},
+		"ST_K2_C03_TOMBOL_UTARA": {
+			"pos": [
+				16.4,
+				-14.0,
+				11.0
+			],
+			"room": "C03",
+			"yaw": -90.0,
+			"tombol": [
+				17.18,
+				-13.05,
+				10.6
+			],
+			"keterangan": "tombol umpan utara di ceruk barat"
+		},
+		"ST_K2_C03_UTARA": {
+			"pos": [
+				26.6,
+				-14.0,
+				4.4
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"pemukul": [
+				26.6,
+				-12.8,
+				2.2
+			],
+			"lambang": "dua garis",
+			"kaki_awal": [
+				26.6,
+				-14.0,
+				4.4
+			],
+			"arah_tubuh": 180.0
+		},
+		"ST_K2_ULANG_PETI2_BARAT": {
+			"pos": [
+				22.1,
+				-14.0,
+				19.5
+			],
+			"room": "C03",
+			"yaw": -90.0,
+			"panel": [
+				22.8,
+				-12.8,
+				19.5
+			],
+			"keterangan": "kendali ulang K-2, kedua pilihan tersedia"
+		},
+		"ST_K2_ULANG_PETI2_TIMUR": {
+			"pos": [
+				25.9,
+				-14.0,
+				19.5
+			],
+			"room": "C03",
+			"yaw": 90.0,
+			"panel": [
+				25.2,
+				-12.8,
+				19.5
+			],
+			"keterangan": "kendali ulang K-2, kedua pilihan tersedia"
+		},
+		"ST_K2_ULANG_TENGAH_SELATAN": {
+			"pos": [
+				26.6,
+				-14.3,
+				16.75
+			],
+			"room": "C03",
+			"yaw": 0.0,
+			"panel": [
+				26.6,
+				-13.1,
+				16.05
+			],
+			"keterangan": "kendali ulang K-2, kedua pilihan tersedia"
+		},
+		"ST_K2_ULANG_TENGAH_UTARA": {
+			"pos": [
+				26.6,
+				-14.3,
+				7.25
+			],
+			"room": "C03",
+			"yaw": 180.0,
+			"panel": [
+				26.6,
+				-13.1,
+				7.95
+			],
+			"keterangan": "kendali ulang K-2, kedua pilihan tersedia"
+		}
+	}
+}

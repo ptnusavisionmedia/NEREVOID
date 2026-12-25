@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pita_a.jpg" id="1_vyqoy"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pita_o.jpg" id="2_2ccjd"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pita_n.jpg" id="3_32xch"]
+
+[resource]
+resource_name = "i_k3_pita"
+albedo_texture = ExtResource("1_vyqoy")
+metallic = 1.0
+metallic_texture = ExtResource("2_2ccjd")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_2ccjd")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_32xch")
+texture_filter = 5

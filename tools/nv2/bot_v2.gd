@@ -368,7 +368,7 @@ func jalan_ke(tujuan: Vector3, toleransi: float = 0.35, opsi: Dictionary = {}) -
 		while idx < path.size() - 1 and Vector2(p.x - path[idx].x, p.z - path[idx].z).length() < 0.45:
 			idx += 1
 		var wp: Vector3 = tujuan if path.size() == 0 else path[mini(idx, path.size() - 1)]
-		if sisa_xz < 1.2 and not langsung:
+		if sisa_xz < 1.2 and absf(p.y - tujuan.y) < 1.6 and not langsung:
 			wp = tujuan
 		elif not langsung and path.size() > 2 and f % 6 == 0:
 			# tarik tali: lompati titik jalur yang membuat berbelok/mundur bila garis lurus ke titik lebih jauh bebas bagi kapsul
@@ -459,7 +459,8 @@ func jalan_ke(tujuan: Vector3, toleransi: float = 0.35, opsi: Dictionary = {}) -
 						cs.append("%s@%s n=%s" % [str((c.get_collider() as Node).get_path()) if c.get_collider() is Node else "?", str(c.get_position()), str(c.get_normal())])
 					var ms: Array = []
 					for mm in monster_dekat(8.0):
-						ms.append("%s[%s](%.1f,%.1f)" % [str(mm.id), NV2Monster.S.keys()[mm.state], mm.global_position.x, mm.global_position.z])
+						ms.append("%s[%s](%.1f,%.1f) t=%.2f cd=%.2f fisika=%s melee=%s jejak=%s" % [str(mm.id), NV2Monster.S.keys()[mm.state], mm.global_position.x, mm.global_position.z, mm._t, mm._cd, str(mm.is_physics_processing() and mm.can_process()), str(mm._melee),
+							str(mm.jejak.slice(-5).map(func(j: Dictionary) -> String: return "%.1f:%s" % [j["t"], j["aksi"]]))])
 					catat("  macet: tabrak " + str(cs) + " wp=" + str(path[mini(idx, path.size() - 1)] if path.size() > 0 else "-") + " idx=" + str(idx) + " makhluk=" + str(ms) + " | v=" + str(pemain.velocity) + " lantai=" + str(pemain.is_on_floor()) + " terkunci=" + str(pemain.terkunci()) + " jongkok=" + str(pemain.crouching) + " heal=" + str(pemain.healing) + " hold=" + str(pemain.hold_progress) + " maju=" + str(Input.is_action_pressed("maju")) + " yaw=" + str(snappedf(pemain.rotation.y, 0.01)))
 					sebab = "macet di (%.2f, %.2f, %.2f) tujuan (%.2f, %.2f, %.2f) path=%d" % [p.x, p.y, p.z, tujuan.x, tujuan.y, tujuan.z, path.size()]
 					break

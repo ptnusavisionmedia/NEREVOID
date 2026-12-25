@@ -9,6 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import alat, hp
 import i_a, i_b, i_c, i_d
+import k3_a, k3_b, k3_c
+import renggang
 from renggang import renggangkan
 
 KHUSUS = {"led_g": "led_g", "led_r": "led_r", "led_a": "led_a", "lampu_putih": "lamp_w", "lampu_hangat": "lamp_warm",
@@ -146,6 +148,37 @@ def panggang(rendah, tinggi, ukuran, nama, ulur, dtex):
         im.save()
 
 
+def bobot_uv(me, arah):
+    """perkecil pulau UV yang tidak menghadap arah penting: samping 0,55, belakang 0,2"""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    uv = bm.loops.layers.uv.active
+    sudah = set()
+    for f in bm.faces:
+        if f in sudah:
+            continue
+        tumpuk, isi = [f], [f]
+        sudah.add(f)
+        while tumpuk:
+            for l in tumpuk.pop().loops:
+                for k in l.link_loops:          # sambung bila UV kedua ujung rusuk sama
+                    if k.face not in sudah and (k[uv].uv - l.link_loop_next[uv].uv).length < 1e-5 and (k.link_loop_next[uv].uv - l[uv].uv).length < 1e-5:
+                        sudah.add(k.face)
+                        tumpuk.append(k.face)
+                        isi.append(k.face)
+        n = sum((g.normal * g.calc_area() for g in isi), Vector())
+        n = n.normalized() if n.length > 1e-9 else Vector((0, 0, 1))
+        d = max(n.dot(a) for a in arah)
+        s = 1.0 if d > 0.35 else 0.55 if d > -0.35 else 0.2
+        if s < 1.0:
+            L = [l for g in isi for l in g.loops]
+            c = sum((l[uv].uv for l in L), Vector((0, 0))) / len(L)
+            for l in L:
+                l[uv].uv = c + (l[uv].uv - c) * s
+    bm.to_mesh(me)
+    bm.free()
+
+
 def pisah(o, bagian_list, nama_bahan):
     """pisahkan mesh gabungan per bagian memakai atribut muka, kembalikan ke porosnya"""
     hasil = []
@@ -214,6 +247,8 @@ if __name__ == "__main__":
                 segitigakan(badan)
                 if sum(map(tri, jadi.values())) <= batas:
                     break
+        renggang.TOL, renggang.JARAK = alat.RENGGANG.get(nama, (0.0027, 0.0034))
+        renggang.LUAS_MIN = 0.00001 if nama in alat.RENGGANG else 0.00035
         sis = renggangkan([o.data for o in jadi.values()])
         if sis:
             print("SEBIDANG", nama, sis, flush=True)
@@ -229,9 +264,15 @@ if __name__ == "__main__":
             bpy.ops.mesh.select_all(action="SELECT")
             bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.0, area_weight=0.0, scale_to_bounds=False)
             bpy.ops.uv.average_islands_scale()
+            if nama in alat.BOBOT:
+                bpy.ops.object.mode_set(mode="OBJECT")
+                bobot_uv(me, [Vector(v) for v in alat.BOBOT[nama]])
+                bpy.ops.object.mode_set(mode="EDIT")
+                bpy.ops.mesh.select_all(action="SELECT")
+                bpy.ops.uv.select_all(action="SELECT")
             bpy.ops.uv.pack_islands(margin=0.004, rotate=True)
             bpy.ops.object.mode_set(mode="OBJECT")
-            panggang(badan, tinggi, ukuran, nama, 0.006, dtex)
+            panggang(badan, tinggi, ukuran, nama, alat.ULUR.get(nama, 0.006), dtex)
         total = sum(map(tri, jadi.values()))
         akhir = []
         for k, o in jadi.items():

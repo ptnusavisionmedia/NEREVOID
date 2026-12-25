@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_segel_ratih_a.jpg" id="1_p8uhd"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_segel_ratih_o.jpg" id="2_ji7j3"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_segel_ratih_n.jpg" id="3_hm6ng"]
+
+[resource]
+resource_name = "i_k3_segel_ratih"
+albedo_texture = ExtResource("1_p8uhd")
+metallic = 1.0
+metallic_texture = ExtResource("2_ji7j3")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ji7j3")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_hm6ng")
+texture_filter = 5

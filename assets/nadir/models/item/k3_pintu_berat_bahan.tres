@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pintu_berat_a.jpg" id="1_baoj4"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pintu_berat_o.jpg" id="2_g4dra"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pintu_berat_n.jpg" id="3_43c1h"]
+
+[resource]
+resource_name = "i_k3_pintu_berat"
+render_priority = -100
+albedo_texture = ExtResource("1_baoj4")
+metallic = 1.0
+metallic_texture = ExtResource("2_g4dra")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_g4dra")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_43c1h")
+texture_filter = 5

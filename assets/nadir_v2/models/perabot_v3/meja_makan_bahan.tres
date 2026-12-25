@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/meja_makan_a.jpg" id="1_wjgce"]
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/meja_makan_o.jpg" id="2_s8eyi"]
+[ext_resource type="Texture2D" path="res://assets/nadir_v2/models/perabot_v3/tekstur/meja_makan_n.jpg" id="3_6kqdp"]
+
+[resource]
+resource_name = "p3_meja_makan"
+albedo_texture = ExtResource("1_wjgce")
+metallic = 1.0
+metallic_texture = ExtResource("2_s8eyi")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_s8eyi")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_6kqdp")
+texture_filter = 5

@@ -5,6 +5,7 @@ const Papan = preload("res://tools/papan_hd/papan.gd")
 ## Konvensi: 1 unit = 1 m, +Y atas, +X timur, -Z utara.
 
 const TEX := "res://assets/nadir/textures/"
+const TEX3 := "res://assets/nadir_v2/textures_v3/"
 const Paths = preload("res://tools/nadir_v2/paths.gd")
 
 static var OWN: Node                # pemilik node untuk scene yang sedang dibangun
@@ -47,11 +48,27 @@ const TEXMATS := {
 	"sub_cat": ["yellow", Color(0.92, 0.88, 0.8), 0.7, 0.05, 0.5, 1.0, true],
 	"sub_karat": ["rust", Color(1, 1, 1), 0.88, 0.45, 0.5, 1.0, true],
 	"sub_baja": ["panel", Color(0.34, 0.36, 0.40), 0.58, 0.8, 0.5, 0.8, true],
+	# peta V3 (hunian, karantina, dek mesin, sarang); tekstur dari tools/nadir_v2/tekstur_v3.py
+	"wall_h": ["panel", Color(0.90, 0.86, 0.72), 0.7, 0.1, 0.5, 0.7],
+	"wall_r": [TEX3 + "ubin", Color(0.80, 0.90, 0.88), 0.38, 0.0, 0.5, 0.7],
+	"wall_m": ["panel", Color(0.70, 0.60, 0.50), 0.62, 0.3, 0.5, 0.9],
+	"wall_s": ["panel", Color(0.46, 0.36, 0.34), 0.5, 0.3, 0.5, 1.0],
+	"floor_h": [TEX3 + "lino", Color(1.05, 1.02, 0.95), 0.6, 0.0, 0.5, 0.6],
+	"floor_r": [TEX3 + "ubin_lantai", Color(0.95, 1.0, 1.0), 0.32, 0.0, 0.5, 0.7],
+	"floor_m": ["plate", Color(1.35, 1.2, 1.05), 0.5, 0.4, 0.5, 0.9],
+	"daging": [TEX3 + "daging", Color(1, 1, 1), 0.36, 0.0, 0.5, 1.4],
 	"sub_logam": ["panel", Color(0.62, 0.64, 0.68), 0.46, 1.0, 0.5, 0.8, true],
 }
 
 # bahan sederhana: nama: [albedo, roughness, metallic, emisi(Color atau null), energi, alpha]
 const FLATMATS := {
+	"stripe_h": [Color(0.56, 0.25, 0.17), 0.5, 0.1, null, 0.0, 1.0],
+	"stripe_r": [Color(0.20, 0.52, 0.62), 0.45, 0.1, null, 0.0, 1.0],
+	"stripe_m": [Color(0.80, 0.42, 0.10), 0.5, 0.1, null, 0.0, 1.0],
+	"tirai": [Color(0.70, 0.80, 0.78, 0.38), 0.22, 0.0, null, 0.0, 0.38],
+	"air_kolam": [Color(0.035, 0.17, 0.15, 0.80), 0.04, 0.1, Color(0.02, 0.16, 0.13), 0.35, 0.80],
+	"k3_biru": [Color(0.08, 0.20, 0.62), 0.45, 0.3, null, 0.0, 1.0],
+	"kain_h": [Color(0.20, 0.25, 0.27), 0.95, 0.0, null, 0.0, 1.0],
 	"lamp_w": [Color(0.9, 0.95, 1.0), 0.3, 0.0, Color(0.85, 0.93, 1.0), 3.0, 1.0],
 	"lamp_warm": [Color(1.0, 0.75, 0.4), 0.3, 0.0, Color(1.0, 0.7, 0.35), 3.0, 1.0],
 	"lamp_cyan": [Color(0.5, 0.95, 0.85), 0.3, 0.0, Color(0.4, 0.95, 0.8), 3.0, 1.0],
@@ -103,7 +120,8 @@ static func mat(key: String) -> Material:
 	var m: StandardMaterial3D = StandardMaterial3D.new()
 	if TEXMATS.has(key):
 		var d: Array = TEXMATS[key]
-		m.albedo_texture = load(TEX + d[0] + "_a.png")
+		var asal: String = d[0] if String(d[0]).begins_with("res://") else TEX + d[0]
+		m.albedo_texture = load(asal + "_a.png")
 		m.albedo_color = d[1]
 		m.roughness = d[2]
 		m.metallic = d[3]
@@ -111,7 +129,7 @@ static func mat(key: String) -> Material:
 		m.uv1_scale = Vector3(s, s, s)
 		m.uv1_triplanar = true
 		m.uv1_world_triplanar = true
-		var nt = load(TEX + d[0] + "_n.png")
+		var nt = load(asal + "_n.png")
 		if nt != null:
 			m.normal_enabled = true
 			m.normal_texture = nt
@@ -142,7 +160,7 @@ static func mat(key: String) -> Material:
 		if f[5] < 1.0:
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
-			m.cull_mode = BaseMaterial3D.CULL_DISABLED if key.begins_with("glass") else BaseMaterial3D.CULL_BACK
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED if key.begins_with("glass") or key == "tirai" else BaseMaterial3D.CULL_BACK
 		if key == "nv2_air":
 			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED   # air C02 tidak menambah beban lampu pada mesh panjang
 		if key == "sea":

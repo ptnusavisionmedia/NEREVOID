@@ -15,6 +15,7 @@ var runtime: Node = null
 var ida: Node = null
 var hud: Node = null
 var akar: Node = null
+var k3: Node = null                       # dunia kampanye V3 (null pada rute singkat)
 var tunda_pulih: float = 1.6              # jeda animasi gugur sebelum memulihkan
 var markers: Dictionary = {}              # nama -> Marker3D (CP*, SP_*, ST_*)
 var pulih_ke: Vector3 = Vector3.ZERO      # titik pulih terakhir (kaki)
@@ -279,6 +280,9 @@ func tempatkan_di_cp() -> void:
 	if pemain == null or sesi == null:
 		return
 	var t: Dictionary = titik_cp(str(sesi.cp))
+	if k3 != null and k3.titik_bangkit() != null:
+		var a: Marker3D = k3.titik_bangkit()
+		t = {"pos": a.global_position, "yaw": a.global_rotation.y}
 	if t.is_empty():
 		log_hubung.append("cp_tak_ada:" + str(sesi.cp))
 		return
@@ -296,6 +300,11 @@ func tempatkan_di_cp() -> void:
 func penanda_untuk(tid: String) -> Vector3:
 	if ida == null or pemain == null or tid == "":
 		return Vector3.INF
+	if k3 != null and tid.begins_with("K"):
+		var s3: Vector3 = k3.sasaran(tid)
+		return s3 if s3 == Vector3.INF else _arah_jalur(s3)
+	if k3 != null and k3.lewat_lift("") != Vector3.INF:
+		return _arah_jalur(k3.lewat_lift(""))
 	var titik: String = str(NV2Data.interaksi_by_id(tid).get("titik", ""))
 	if titik == "":
 		return Vector3.INF
@@ -313,6 +322,11 @@ func penanda_untuk(tid: String) -> Vector3:
 			terbaik = st
 	if terbaik == Vector3.INF:
 		return Vector3.INF
+	return _arah_jalur(terbaik)
+
+
+func _arah_jalur(terbaik: Vector3) -> Vector3:
+	var kaki_p: Vector3 = (pemain as Node3D).global_position - Vector3(0, KAKI, 0)
 	var peta_nav: RID = (pemain as Node3D).get_world_3d().navigation_map
 	var jalur: PackedVector3Array = NavigationServer3D.map_get_path(peta_nav, kaki_p, terbaik, true)
 	if jalur.size() < 2 or jalur[jalur.size() - 1].distance_to(terbaik) > 2.0:

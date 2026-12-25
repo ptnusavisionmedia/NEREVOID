@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_tangan_a.jpg" id="1_hwg4i"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_tangan_o.jpg" id="2_i5wla"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_tangan_n.jpg" id="3_bhmi1"]
+
+[resource]
+resource_name = "i_k3_tangan"
+albedo_texture = ExtResource("1_hwg4i")
+metallic = 1.0
+metallic_texture = ExtResource("2_i5wla")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_i5wla")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_bhmi1")
+texture_filter = 5

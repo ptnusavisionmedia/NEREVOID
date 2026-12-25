@@ -366,19 +366,26 @@ var _ruang_cache: Dictionary = {}
 
 
 func ruang_di(pos: Vector3) -> String:
-	var kunci := Vector3i(floori(pos.x), floori(pos.y * 2.0), floori(pos.z))
-	if _ruang_cache.has(kunci):
-		return _ruang_cache[kunci]
-	var r := _ruang_di_hitung(pos)
-	_ruang_cache[kunci] = r
-	return r
+	var r := _ruang_pasti(pos)
+	if r != "":
+		return r
+	# ambang pintu dan tebal dinding: penanda terdekat, disimpan per petak 0,25 m dan dihitung dari pusat petak,
+	# jadi jawabannya tidak bergantung pada titik mana yang ditanya lebih dulu
+	var kunci := Vector3i(floori(pos.x * 4.0), floori(pos.y * 2.0), floori(pos.z * 4.0))
+	if not _ruang_cache.has(kunci):
+		_ruang_cache[kunci] = _ruang_terdekat((Vector3(kunci) + Vector3(0.5, 0.5, 0.5)) * Vector3(0.25, 0.5, 0.25))
+	return _ruang_cache[kunci]
 
 
-func _ruang_di_hitung(pos: Vector3) -> String:
+## Ruang yang benar-benar memuat titik ini; "" di ambang pintu atau di luar semua ruang.
+func _ruang_pasti(pos: Vector3) -> String:
 	for r in ruang_list:
 		if (r.aabb as AABB).has_point(pos + Vector3(0, 0.5, 0)):
 			return str(r.kode)
-	# cadangan: penanda ber-meta room terdekat
+	return ""
+
+
+func _ruang_terdekat(pos: Vector3) -> String:
 	var best := ""
 	var bd := 10.0
 	for k in markers:
@@ -1077,10 +1084,11 @@ func _tegakkan_sektor_aman() -> void:
 	for m in daftar_aktif():
 		if m.state in [MonsterScript.S.MUNDUR, MonsterScript.S.KEDATANGAN, MonsterScript.S.K2_MENUJU, MonsterScript.S.K2_TERPIKAT, MonsterScript.S.K2_PULIH]:
 			continue
-		var r := ruang_di(m.global_position)
-		if r != "" and aman.has(r):
+		var r := _ruang_pasti(m.global_position)      # ambang pintu bukan ruang aman
+		if r != "" and aman.has(r) and not m.sedang_diusir():
 			_catat_peristiwa("paksa_keluar_sektor_aman", m.id, r)
 			m.batalkan_serangan("sektor_aman")
+			m.usir(3.0)
 			m.set_state(MonsterScript.S.PATROL)
 			m._pilih_patroli(false)
 

@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/nadir/models/sub_mini.glb" id="1_tfbgk"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/streak_a.png" id="2_h3117"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/stain_a.png" id="3_5shu5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lbupf"]
+size = Vector3(6.9, 2.1, 2.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfutl"]
+resource_name = "decal"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0.9)
+albedo_texture = ExtResource("2_h3117")
+metallic_specular = 0.8
+roughness = 0.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_crfgy"]
+size = Vector2(3.5, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_27df5"]
+resource_name = "decal"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0.7)
+albedo_texture = ExtResource("3_5shu5")
+metallic_specular = 0.8
+roughness = 0.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_t5dyt"]
+size = Vector2(2.5, 1.3)
+
+[node name="sub_mini" type="Node3D" unique_id=1170332690]
+
+[node name="Col" type="StaticBody3D" parent="." unique_id=1786313013]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1899636280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+shape = SubResource("BoxShape3D_lbupf")
+
+[node name="ModelBlender" type="Node3D" parent="." unique_id=1731561275 instance=ExtResource("1_tfbgk")]
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1620931560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.35, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 1.3
+light_specular = 0.6
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_shadow = 14.0
+distance_fade_length = 8.0
+omni_range = 3.0
+omni_attenuation = 1.3
+
+[node name="Noda" type="MeshInstance3D" parent="." unique_id=1773787662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 1.084)
+material_override = SubResource("StandardMaterial3D_wfutl")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_crfgy")
+
+[node name="Noda2" type="MeshInstance3D" parent="." unique_id=1343624154]
+transform = Transform3D(-0.9396926, 0.34202012, 0, 0.34202012, 0.9396926, 0, 0, 0, -1, -1.5, 1.7, -1.084)
+material_override = SubResource("StandardMaterial3D_27df5")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_t5dyt")
+
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=1064236379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.4, 2)
+light_color = Color(0.95, 0.93, 0.85, 1)
+light_energy = 1.4
+light_specular = 0.6
+distance_fade_enabled = true
+distance_fade_begin = 26.0
+distance_fade_shadow = 14.0
+distance_fade_length = 8.0
+omni_range = 7.0
+omni_attenuation = 1.3

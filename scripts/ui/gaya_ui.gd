@@ -281,6 +281,17 @@ static func ikon(ci: CanvasItem, id: String, c: Vector2, r: float, col: Color) -
 			ci.draw_circle(c + Vector2(0, u * 0.45), u * 0.68, col)
 			ci.draw_line(c + Vector2(-u * 0.4, u * 0.6), c + Vector2(-u * 1.15, -u * 0.05), col, u * 0.32, true)
 			ci.draw_circle(c + Vector2(-u * 1.15, -u * 0.05), u * 0.16, col)
+		"k3_tas":
+			ci.draw_rect(Rect2(c + Vector2(-u, -u * 0.35), Vector2(u * 2.0, u * 1.35)), col, false, t)
+			ci.draw_arc(c + Vector2(0, -u * 0.35), u * 0.5, PI, TAU, 16, col, t, true)
+			ci.draw_line(c + Vector2(-u, u * 0.2), c + Vector2(u, u * 0.2), col, t, true)
+		"k3_ganti":
+			for s in [-1.0, 1.0]:
+				ci.draw_line(c + Vector2(-u * s, u * 0.4 * s), c + Vector2(u * s, u * 0.4 * s), col, t, true)
+				ci.draw_line(c + Vector2(u * s, u * 0.4 * s), c + Vector2(u * 0.5 * s, u * (0.4 * s - 0.4)), col, t, true)
+		"k3_bidik":
+			ci.draw_arc(c, u * 0.9, 0, TAU, 28, col, t, true)
+			ci.draw_circle(c, u * 0.22, col)
 		"kunci_koper":
 			ci.draw_rect(Rect2(c + Vector2(-u * 0.85, -u * 0.1), Vector2(u * 1.7, u * 1.2)), col)
 			ci.draw_arc(c + Vector2(0, -u * 0.1), u * 0.55, PI, TAU, 18, col, t * 1.2, true)

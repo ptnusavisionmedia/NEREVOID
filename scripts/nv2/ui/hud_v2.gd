@@ -37,6 +37,7 @@ const ENAM_NAMA := "Ratih, Jati, Mirna, Luki, Hana, Seno"
 var session: Node
 var player: Node
 var touch: Node
+var k3: Node = null                   # antarmuka kampanye V3 (null pada rute singkat)
 
 var opsi: Dictionary = {
 	"takarir": true, "kilat_kurang": false, "teks": 1.0, "volume": 1.0, "sens": 1.0,
@@ -1031,7 +1032,9 @@ func _lacak_ruang() -> void:
 		if d is Array:
 			for k in d:
 				visited[String(k)] = true
-	if player is Node3D:
+	if k3 != null and k3.dunia.ruang != "":
+		visited[k3.dunia.ruang] = true
+	elif player is Node3D:
 		var pos: Vector3 = (player as Node3D).global_position
 		var dek: String = NV2Denah.dek_dari_y(pos.y)
 		var kode: String = NV2Denah.ruang_di(dek, pos.x, pos.z)
@@ -1402,9 +1405,9 @@ func _isi_peta(body: VBoxContainer) -> void:
 	var baris := HBoxContainer.new()
 	baris.add_theme_constant_override("separation", 6)
 	body.add_child(baris)
-	for d in ["A", "B", "C"]:
+	for d in ["A", "B", "C"] + (["H", "R", "M"] if k3 != null else []):
 		var dk: String = d
-		var b := _tombol(baris, ("● " if dk == _deck_peta else "") + "Dek " + dk, func() -> void:
+		var b := _tombol(baris, ("● " if dk == _deck_peta else "") + ("Dek " + dk if dk in ["A", "B", "C"] else String({"H": "Hunian", "R": "Karantina", "M": "Mesin"}[dk])), func() -> void:
 			_deck_peta = dk
 			_isi_buku())
 		b.custom_minimum_size.x = 96
@@ -1422,7 +1425,7 @@ func _isi_peta(body: VBoxContainer) -> void:
 	_denah.custom_minimum_size = Vector2(0, clampf(v.y * 0.55, 150.0, 460.0))
 	_denah.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(_denah)
-	_lbl(body, "%s  ·  U di atas  ·  Lingkaran merah = tujuan" % String(NV2Denah.DEK_NAMA.get(pos_dek, "")), 0.8, ABU)
+	_lbl(body, "%s  ·  U di atas  ·  Lingkaran merah = tujuan" % String(NV2Denah.DEK_NAMA.get(pos_dek, K3Denah.NAMA.get(pos_dek, ""))), 0.8, ABU)
 	if ruang != "" and _akhir_id == "":
 		var dek_t: Array = NV2Denah.dek_ruang(ruang)
 		var di_dek: String = "" if dek_t.is_empty() else "  (dek %s)" % ", ".join(dek_t)
@@ -1432,6 +1435,8 @@ func _isi_peta(body: VBoxContainer) -> void:
 func _awal_deck_peta() -> void:
 	if player is Node3D:
 		_deck_peta = NV2Denah.dek_dari_y((player as Node3D).global_position.y)
+		if k3 != null and k3.dunia.ruang != "":
+			_deck_peta = K3Denah.sayap(k3.dunia.ruang)
 
 
 # =============================================================== catatan
@@ -1462,6 +1467,8 @@ func _daftar_jurnal() -> Array:
 		return r
 	for x in session.call("jurnal"):
 		r.append(_gabung_entri(x))
+	if k3 != null:
+		r.append_array(k3.entri_buku())
 	return r
 
 
@@ -1501,7 +1508,7 @@ func _isi_catatan(body: VBoxContainer) -> void:
 		_tombol(kiri, "Bacaan terakhir", func() -> void:
 			body.set_meta("detail", true)
 			_isi_buku())
-	var grup: Array = [["utama", "Bukti utama"], ["pribadi", "Lembar pribadi"], ["epilog", "Akhir"]]
+	var grup: Array = [["utama", "Bukti utama"], ["pribadi", "Lembar pribadi"], ["stasiun", "Arsip stasiun"], ["pita", "Pita awak"], ["epilog", "Akhir"]]
 	for g in grup:
 		var ada: bool = false
 		for e in daftar:
@@ -1526,6 +1533,9 @@ func _isi_catatan(body: VBoxContainer) -> void:
 				body.set_meta("detail", false)
 				_isi_buku())
 		var e2: Dictionary = _gabung_entri(pilih) if pilih != "" else {}
+		for e3 in daftar:
+			if String(e3.get("id", "")) == pilih:
+				e2 = e3
 		if e2.is_empty() or not _ada_di(daftar, pilih):
 			_lbl(kanan, "Pilih satu catatan.", 0.95, ABU)
 		else:
@@ -1551,7 +1561,7 @@ func _ada_di(daftar: Array, id: String) -> bool:
 
 func _pilih_entri(id: String) -> void:
 	_jurnal_terakhir = id
-	if id.begins_with("P") and session != null and session.has_method("jurnal_dibaca"):
+	if id.begins_with("P0") and session != null and session.has_method("jurnal_dibaca"):
 		session.call("jurnal_dibaca", id)
 
 
@@ -1939,6 +1949,8 @@ func _bangun_akhir() -> void:
 		_rtl(body, String(en.get("teks", "")), 0.95, PUTIH)
 		if _akhir_id in ["E01", "E02"]:
 			_lbl(body, "Keenam awak: " + ENAM_NAMA, 0.95, ABU)
+			if k3 != null:
+				_rtl(body, k3.laporan(), 0.95, PUTIH)
 			if _p_lengkap():
 				_tombol(body, "Lanjutkan — Untuk Nisa", func() -> void:
 					_akhir_id = "E03"
@@ -1985,7 +1997,8 @@ func _dialog_permainan_baru() -> void:
 func _mulai_baru(mode: int, slot: int) -> void:
 	if session == null or not session.has_method("baru"):
 		return
-	if bool(session.call("baru", mode, slot)):
+	var arg: Array = [mode, slot, true] if k3 != null else [mode, slot]
+	if bool(session.callv("baru", arg)):
 		slot_aktif = slot
 		_akhir_id = ""
 		_keputusan_selesai = false

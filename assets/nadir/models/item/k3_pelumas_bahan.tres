@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pelumas_a.jpg" id="1_q3goy"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pelumas_o.jpg" id="2_0qobx"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_pelumas_n.jpg" id="3_l6b55"]
+
+[resource]
+resource_name = "i_k3_pelumas"
+albedo_texture = ExtResource("1_q3goy")
+metallic = 1.0
+metallic_texture = ExtResource("2_0qobx")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_0qobx")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_l6b55")
+texture_filter = 5

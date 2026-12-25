@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_sg4_a.jpg" id="1_8dvl3"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_sg4_o.jpg" id="2_octwe"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_sg4_n.jpg" id="3_bxvh3"]
+
+[resource]
+resource_name = "i_k3_sg4"
+albedo_texture = ExtResource("1_8dvl3")
+metallic = 1.0
+metallic_texture = ExtResource("2_octwe")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_octwe")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_bxvh3")
+texture_filter = 5

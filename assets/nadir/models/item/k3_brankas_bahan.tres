@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_brankas_a.jpg" id="1_cl23y"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_brankas_o.jpg" id="2_1i6vr"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_brankas_n.jpg" id="3_3tltj"]
+
+[resource]
+resource_name = "i_k3_brankas"
+albedo_texture = ExtResource("1_cl23y")
+metallic = 1.0
+metallic_texture = ExtResource("2_1i6vr")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_1i6vr")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_3tltj")
+texture_filter = 5

@@ -843,8 +843,9 @@ static func _b04() -> void:
 static func _b05() -> void:
 	var n := Rm.enter("B05")
 	# dua baris rak utara membentuk dua lorong (utara Z -2.0..-0.3, selatan 0.3..)
-	Rm.put("B05", "shelf_unit", V(-29.0, Y, -2.3), 0)
-	Rm.put("B05", "shelf_unit", V(-26.6, Y, -2.3), 0)
+	var v3: bool = Rm.Kit.Paths.v3()          # V3: rak utara bergeser, ada pintu ke R05 di x -25.2
+	Rm.put("B05", "shelf_unit", V(-29.35 if v3 else -29.0, Y, -2.3), 0)
+	Rm.put("B05", "shelf_unit", V(-27.3 if v3 else -26.6, Y, -2.3), 0)
 	Rm.put("B05", "shelf_unit", V(-29.4, Y, 0.0), 0)
 	Rm.put("B05", "shelf_unit", V(-27.2, Y, 0.0), 0)
 	Rm.put("B05", "shelf_unit", V(-32.1, Y, 0.0), 90)
@@ -879,7 +880,7 @@ static func _b05() -> void:
 	Rm.lamp("B05", -25.5, 1.0, 0, "warm")
 	Rm.cage("B05", V(-31.9, Y + 2.7, 3.4), 90)
 	Dress.pipes_ceiling(n, "B05", false)
-	Kit.sign_plate(n, "B05  GUDANG AKTUATOR", V(-27.4, Y + 3.0, -2.54), 0, 2.2, 0.36, Color(1.0, 0.8, 0.4), "black", 0.004)
+	Kit.sign_plate(n, "B05  GUDANG AKTUATOR", V(-28.4 if v3 else -27.4, Y + 3.0, -2.54), 0, 2.2, 0.36, Color(1.0, 0.8, 0.4), "black", 0.004)
 	Kit.sign_plate(n, "TANGGA BC  ▼  C", V(-28.0, Y + 3.0, 5.34), 180, 1.7, 0.3, Color(0.6, 1.0, 0.9), "black", 0.0035)
 	Rm.mark("Marker_Aktuator", V(-26.2, Y + 1.0, 3.7), 0)
 
@@ -1093,8 +1094,8 @@ static func _js(v: Variant) -> Variant:
 
 
 static func _tulis_manifes() -> void:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://data/nv2"))
-	var f := FileAccess.open("res://data/nv2/mech_b.json", FileAccess.WRITE)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(Kit.Paths.data_dir()))
+	var f := FileAccess.open(Kit.Paths.data_dir() + "mech_b.json", FileAccess.WRITE)
 	var mk: Array = _js(MECH)
 	for e in mk:
 		e["node"] = String(e["node"]).get_file()   # nv2_ (INT-PETA): nama simpul saja (seragam dengan dek A/C)
@@ -1112,6 +1113,6 @@ static func _tulis_manifes() -> void:
 		if String(rid).begins_with("B"):
 			sten[String(rid)] = rr.st.get("stencil", [])
 	var out: Dictionary = {"titik": _js(TITIK), "_support": _js(SUPPORT), "_bukaan": _js(bk), "_stensil": sten}
-	f = FileAccess.open("res://data/nv2/titik_b.json", FileAccess.WRITE)
+	f = FileAccess.open(Kit.Paths.data_dir() + "titik_b.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(out, "  ", false))
 	f.close()

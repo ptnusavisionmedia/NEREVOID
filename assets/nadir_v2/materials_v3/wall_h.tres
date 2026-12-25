@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/panel_a.png" id="1_5fbup"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/panel_n.png" id="2_02p36"]
+
+[resource]
+albedo_color = Color(0.9, 0.86, 0.72, 1)
+albedo_texture = ExtResource("1_5fbup")
+metallic = 0.1
+roughness = 0.7
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_02p36")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

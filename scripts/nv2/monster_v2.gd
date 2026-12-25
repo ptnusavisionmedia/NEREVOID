@@ -747,8 +747,22 @@ func _pilih_patroli(maju: bool) -> void:
 	_go(patrol_points[_patrol_i])
 
 
+var _usir_sampai := 0.0
+
+
+## Diusir dari ruang aman: selama beberapa detik hanya berjalan pulang ke patroli, tidak mengincar pemain.
+func usir(detik: float) -> void:
+	_usir_sampai = _clock + detik
+
+
+func sedang_diusir() -> bool:
+	return _clock < _usir_sampai
+
+
 func _persepsi(delta: float) -> void:
 	## dipanggil saat IDLE/PATROL/SEARCH/SELIDIK: kontak langsung, lalu sasaran terlihat
+	if sedang_diusir():
+		return
 	if parkir or not _pemain_ada() or not _pemain_hidup():
 		return
 	if _kontak_langsung():

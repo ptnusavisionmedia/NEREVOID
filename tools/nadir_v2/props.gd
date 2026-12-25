@@ -61,6 +61,8 @@ static func _kulit(r: Node3D) -> void:
 static func _bahan_panggang(nama: String) -> StandardMaterial3D:
 	var tex := "res://assets/nadir/textures/perabot/" + nama
 	var path := KULIT + nama + "_bahan.tres"
+	if Paths.work() != "" and ResourceLoader.exists(path):      # build pribadi hanya membaca bahan bersama
+		return load(path)
 	var m := StandardMaterial3D.new()
 	m.resource_name = "p_" + nama
 	m.albedo_texture = load(tex + "_a.jpg")

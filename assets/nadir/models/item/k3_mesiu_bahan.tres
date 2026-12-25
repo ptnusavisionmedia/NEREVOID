@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_mesiu_a.jpg" id="1_eckws"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_mesiu_o.jpg" id="2_ad4os"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_mesiu_n.jpg" id="3_eor0i"]
+
+[resource]
+resource_name = "i_k3_mesiu"
+albedo_texture = ExtResource("1_eckws")
+metallic = 1.0
+metallic_texture = ExtResource("2_ad4os")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ad4os")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_eor0i")
+texture_filter = 5
