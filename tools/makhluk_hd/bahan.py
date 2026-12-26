@@ -212,7 +212,59 @@ def lampu(nm, hx, kuat):
     return n.pakai(tuple(c * 0.5 for c in srgb(hx)[:3]) + (1,), 0.2)
 
 
+def selaput(nm, dasar, terang, pendar, kuat=0.35, s=1.0):
+    """selaput tipis berurat (telinga, sirip): m = pendar"""
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    m = _m(n)
+    w = n.campur(n.ramp(n.noise(8 * s, 7, 0.68), 0.34, 0.68), srgb(dasar), srgb(terang))
+    ur = _retak(n, 24 * s, 0.10, 0.25)
+    w = n.campur(n.math("MULTIPLY", ur, 0.6), w, srgb(0x3A1418))
+    w = n.campur(n.math("MULTIPLY", rus, 0.45), w, srgb(0xD8B888))
+    w = n.campur(n.math("MULTIPLY", cek, 0.75), w, srgb(0x1A0C0A))
+    w = n.campur(n.math("MULTIPLY", n.ramp(n.noise(5 * s, 8, 0.7), 0.54, 0.7), 0.6), w, srgb(0x241C16))
+    _nyala(n, srgb(pendar), n.math("MULTIPLY", n.math("MULTIPLY", m, n.math("SUBTRACT", 1.0, n.math("MULTIPLY", ur, 0.85))), kuat))
+    nor = n.bump(n.noise(120 * s, 4), 0.25, 0.002 / s)
+    nor = n.bump(ur, 0.5, 0.003 / s, nor)
+    return n.pakai(w, n.math("ADD", n.math("MULTIPLY", n.noise(24 * s), 0.3), 0.22), 0.0, nor)
+
+
+def lambung(nm, hx, s=1.0):
+    """pelat lambung kapal: cat terkelupas, karat berlapis, garam"""
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    d = srgb(hx)
+    ct = n.campur(n.ramp(n.noise(4 * s, 6), 0.35, 0.65), d, tuple(c * 0.5 for c in d[:3]) + (1,))
+    kr = n.campur(n.ramp(n.noise(18 * s, 8, 0.7), 0.35, 0.65), srgb(0x5A2A14), srgb(0x2A1710))
+    kr = n.campur(n.math("MULTIPLY", n.ramp(n.noise(45 * s, 5), 0.5, 0.7), 0.6), kr, srgb(0x8A4A20))
+    pc = n.math("ADD", n.ramp(n.noise(6 * s, 10, 0.74), 0.46, 0.53), n.math("MULTIPLY", rus, 0.8))
+    w = n.campur(pc, ct, kr)
+    lel = n.ramp(n.noise(12 * s, 6, 0.6, n.koordinat((1, 1, 0.09))), 0.54, 0.70)
+    w = n.campur(n.math("MULTIPLY", lel, 0.65), w, srgb(0x2C150B))
+    w = n.campur(n.math("MULTIPLY", n.ramp(rus, 0.75, 1.0), 0.55), w, srgb(0x8C8880))
+    w = n.campur(n.math("MULTIPLY", n.ramp(n.noise(9 * s, 9, 0.75), 0.58, 0.7), 0.5), w, srgb(0x9FA49A))
+    w = n.campur(n.math("MULTIPLY", cek, 0.8), w, srgb(0x0D0907))
+    w = n.campur(n.math("MULTIPLY", n.celah(0.06 / s), 0.8), w, srgb(0x0B0807))
+    w = n.campur(n.math("MULTIPLY", _m(n), 0.85), w, srgb(0xB08A1C))
+    r = n.math("ADD", n.math("MULTIPLY", pc, 0.28), n.math("ADD", n.math("MULTIPLY", n.noise(20 * s), 0.25), 0.34))
+    nor = n.bump(n.noise(60 * s, 8, 0.72), 0.5, 0.004 / s)
+    nor = n.bump(n.math("SUBTRACT", 1.0, pc), 0.6, 0.003 / s, nor)
+    return n.pakai(w, r, n.math("MULTIPLY", n.ramp(rus, 0.75, 1.0), 0.6), nor)
+
+
 DAFTAR = {
+    "kulit_hanyut": lambda k: kulit(k, 0x7D8A6E, 0x3D3A46, 0x2A3A30, 0.34),
+    "kulit_pucat": lambda k: kulit(k, 0xA29E94, 0x57424E, 0x4A3444, 0.44, 1.0),
+    "kulit_badak": lambda k: kulit(k, 0x77705F, 0x40343A, 0x3A2A28, 0.5, 0.6),
+    "telinga": lambda k: selaput(k, 0x4A3328, 0x80604A, 0x9A2A1C, 0.10),
+    "sirip": lambda k: selaput(k, 0x1E2C34, 0x4A6468, 0x40D8C8, 0.7),
+    "licin_selam": lambda k: licin(k, 0x26333E, 0x5A6C76, 1.3, 0x40D8C8),
+    "neoprena": lambda k: kain(k, 0x17191B, 260, 0.9),
+    "jaring": lambda k: kain(k, 0x4E5A46, 60, 0.6),
+    "perban": lambda k: kain(k, 0x8E8468, 180, 0.5),
+    "lambung": lambda k: lambung(k, 0x33414A),
+    "lambung_b": lambda k: lambung(k, 0x5A5C54),
+    "mata_bara": lambda k: mata(k, 0xC8A060, 0xFF7A20, 0.6),
     "kulit_a": lambda k: kulit(k, 0x7E8E8A, 0x3C3B4C, 0x2B3348),
     "kulit_b": lambda k: kulit(k, 0x74857F, 0x35404A, 0x263A42),
     "kulit_c": lambda k: kulit(k, 0x909C97, 0x4C4356, 0x343A58),

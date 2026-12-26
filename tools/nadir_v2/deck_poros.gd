@@ -75,7 +75,7 @@ static func _ab() -> void:
 	_ab_flight(n, 28.1, 29.6, 16.5, 12.0, -3.0, -6.0)
 	# pagar: tepi jatuh bordes atas (sisi timur), celah tengah di bordes tengah, tangan rel menyusuri rampa
 	Rm.rail(n, Vector3(27.5, 0, 12.0), Vector3(29.6, 0, 12.0), 1.05, true)
-	Rm.rail(n, Vector3(27.5, -3.0, 16.5), Vector3(28.1, -3.0, 16.5), 1.05, true, false)
+	Rm.rail(n, Vector3(27.5, -3.0, 16.5), Vector3(28.1, -3.0, 16.5), 0.97, true, false)   # ujung rel bertemu tiang tangan rel
 	Rm.hand_slope(n, Vector3(27.5, -0.2, 12.3), Vector3(27.5, -3.0, 16.5))      # mulai 0,3 m di atas rampa: tiang tidak sebidang dengan tiang pagar bordes
 	Rm.hand_slope(n, Vector3(28.1, -3.0, 16.5), Vector3(28.1, -6.0, 12.0))
 	# pipa vertikal dan kabel sepanjang poros (menembus bordes atas dengan kerah)
@@ -119,7 +119,7 @@ static func _bc() -> void:
 	Kit.sign_plate(n, "IKUTI PIPA P-03  ▼", Vector3(-27.0, -7.0, 14.38), 180, 1.7, 0.3, Color(1.0, 0.82, 0.1), "black", 0.0035)
 	Kit.sign_plate(n, "PERHATIAN: TINGGI AIR\nDI RUANG POMPA", Vector3(-26.24, -5.2, 10.2), -90, 1.4, 0.4, Color(1.0, 0.45, 0.3), "black", 0.003)
 	for y in [-3.4, -5.4, -7.4, -9.2]:
-		Rm.cage("BC", Vector3(-28.0, y, 6.05), 0)
+		Rm.cage("BC", Vector3(-26.65 if y == -5.4 else -28.0, y, 6.05), 0)   # -5,4: samping pintu, bukan pada daun
 	Rm.cage("BC", Vector3(-28.0, -6.2, 14.35), 180)
 	Rm.lamp("BC", -28.0, 10.5, 0, "cyan")
 	Rm.lamp("BC", -28.0, 7.2, 0, "warm")

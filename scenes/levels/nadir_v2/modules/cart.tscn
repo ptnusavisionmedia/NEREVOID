@@ -78,20 +78,20 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ds2l6")
 
-[node name="cart" type="Node3D" unique_id=1544473198]
+[node name="cart" type="Node3D" unique_id=1272805061]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1047579544]
+[node name="Col" type="StaticBody3D" parent="." unique_id=620397817]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1833294735]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=464998402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 shape = SubResource("BoxShape3D_0gb70")
 
-[node name="cart__bake" type="MeshInstance3D" parent="." unique_id=605668961]
+[node name="cart__bake" type="MeshInstance3D" parent="." unique_id=1538111283]
 material_override = ExtResource("1_w52ng")
 mesh = SubResource("ArrayMesh_8w4cx")
 metadata/gabung = true
 
-[node name="cart__glass" type="MeshInstance3D" parent="." unique_id=1805207057]
+[node name="cart__glass" type="MeshInstance3D" parent="." unique_id=99777756]
 material_override = ExtResource("2_a4v1p")
 mesh = SubResource("ArrayMesh_ct6xk")
 metadata/gabung = true

@@ -204,6 +204,8 @@ func jalankan_langkah(daftar: Array, nama: String, batas_ulang: int = 10) -> boo
 		else:
 			if bot.mati_flag:
 				continue
+			if str(bot.sesi.tujuan_id).begins_with("K"):      # kampanye memberi tujuan baru: kerjakan itu dulu, jangan mengulang
+				return false
 			if not bot.monster_dekat(16.0).is_empty() and mundur_ct < 14:
 				# jalan tertutup makhluk: mundur ke titik aman, tunggu, coba lagi (taktik pemain; bukan pelemahan uji)
 				mundur_ct += 1
@@ -511,21 +513,29 @@ func t_lab() -> void:
 			cek(s.tujuan_id in ["T13", "T14"], nm + ": tujuan sesudahnya T13", s.tujuan_id)
 			cek(s.pelanggaran.is_empty(), nm + ": tanpa pelanggaran transaksi")
 			akumulasi()
-	# sekat lab: kedua sisi, terhalang tubuh
-	if await muat_snapshot("galeri_lampu"):
+	# sekat lab: kedua sisi, terhalang tubuh. Bila bot dibunuh makhluk di tengah uji, ulangi dari simpanan yang sama.
+	for coba in 4:
+		if not await muat_snapshot("galeri_lampu"):
+			break
 		var s3: NV2Session = bot.sesi
 		var r: Dictionary = await bot.langkah("B03_SEKAT", "")
-		cek(bool(r.get("ok", false)) and str(s3.S["sekat_lab"]) == "B", "sekat lab berputar ke sisi B (tahan)", str(s3.S["sekat_lab"]))
+		var sisi_1: String = str(s3.S["sekat_lab"])
 		await bot.detik(3.0)
 		var benda: Node3D = tubuh_uji(bot.rt.mech["SEKAT_LAB"]["sweep"])
 		var r2: Dictionary = await bot.langkah("B03_SEKAT", "", {"boleh_tolak": true})
-		cek(str(s3.S["sekat_lab"]) == "B" and not bool(r2.get("ok", true)), "sekat lab terhalang tubuh: ditolak, posisi tetap B", str(r2))
+		var sisi_2: String = str(s3.S["sekat_lab"])
 		benda.queue_free()
 		await bot.frames(10)
 		var r3: Dictionary = await bot.langkah("B03_SEKAT", "")
+		if bot.mati_flag and coba < 3:
+			bot.catat("  uji sekat diulang: bot mati di tengah uji")
+			continue
+		cek(bool(r.get("ok", false)) and sisi_1 == "B", "sekat lab berputar ke sisi B (tahan)", sisi_1)
+		cek(sisi_2 == "B" and not bool(r2.get("ok", true)), "sekat lab terhalang tubuh: ditolak, posisi tetap B", str(r2))
 		cek(bool(r3.get("ok", false)) and str(s3.S["sekat_lab"]) == "A", "sekat lab kembali ke sisi A setelah kosong", str(s3.S["sekat_lab"]))
 		await mati_uji("mati setelah sekat", "", "")
 		cek(str(bot.sesi.S["sekat_lab"]) == "A", "posisi sekat lab dipulihkan setelah muat")
+		break
 
 
 func tunggu_sapuan_kosong(id: String, maks_dtk: float = 40.0) -> void:
@@ -750,28 +760,23 @@ func t_kendali() -> void:
 				break
 		cek(str(s3.S["rel"]) == "maju" and str(s3.S["palka"]) == "terbuka", "rel maju sesudah kosong; palka terbuka", str(s3.S["rel"]))
 		akumulasi()
-	# 4. keputusan akhir: klik basi, hilang fokus, tombol darurat tidak bekerja tanpa konfirmasi
+	# 4. peluncuran satu tekan: syarat tetap dijaga, tidak ada layar pilihan
 	if await muat_snapshot("cp8_kunci"):
 		var s4: NV2Session = bot.sesi
-		var r4: Dictionary = await bot.langkah("C04_LUNCUR", "luncurkan")
-		cek(bool(r4.get("ok", false)) and s4.dialog_aktif() == "luncur", "dialog luncur terbuka lewat dunia", s4.dialog_aktif())
-		await bot.frames(5)
-		cek(bot.hud.ada_panel("keputusan"), "panel keputusan tampil dari sinyal sesi")
-		var fok: Control = bot.hud.get_viewport().gui_get_focus_owner()
-		cek(fok != null and fok.name == "batal", "fokus awal pada Batal", str(fok))
-		var ok_btn: Button = bot.cari_tombol(bot._modal(), "ok")
-		await bot.klik(ok_btn)            # terlalu cepat (<450 ms): klik basi tidak menyetujui
-		cek(str(s4.S["akhir"]) == "", "klik terlalu cepat sesudah panel muncul tidak meluncurkan")
-		# hilang fokus aplikasi saat dialog terbuka
-		bot.main.get_tree().root.propagate_notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
-		await bot.frames(10)
-		cek(s4.dialog_aktif() == "" and str(s4.S["akhir"]) == "", "hilang fokus: dialog ditutup, tidak ada peluncuran", s4.dialog_aktif())
 		var jawab: Dictionary = s4.minta_interaksi("C04_LUNCUR", "konfirmasi", {"jangkauan": true, "token": 1})
 		cek(not bool(jawab.get("ok", true)) and str(s4.S["akhir"]) == "", "konfirmasi tanpa dialog/token sah ditolak")
-		cek(bot.hud._keputusan_selesai == false, "layar keputusan dapat dibuka kembali (tidak macet)")
 		# darurat tidak tersedia setelah terkunci
 		var rd: Dictionary = s4.minta_interaksi("C04_RAK", "tinjau_darurat", {"jangkauan": true})
 		cek(not bool(rd.get("ok", true)), "darurat tidak tersedia setelah koper terkunci", str(rd.get("alasan", "")))
+		for syarat: Array in [["rel", "awal"], ["rak", "terbuka"]]:      # satu tekan tetap menuntut rel maju dan koper terkunci
+			var asli: Variant = s4.S[syarat[0]]
+			s4.S[syarat[0]] = syarat[1]
+			var belum: Dictionary = s4.minta_interaksi("C04_LUNCUR", "luncurkan", {"jangkauan": true, "langsung": true})
+			cek(not bool(belum.get("ok", true)) and str(s4.S["akhir"]) == "", "luncur ditolak bila %s = %s" % syarat, str(belum.get("alasan", "")))
+			s4.S[syarat[0]] = asli
+		var r4: Dictionary = await bot.langkah("C04_LUNCUR", "luncurkan")
+		cek(bool(r4.get("ok", false)) and str(s4.S["akhir"]) == "E01", "satu tekan meluncurkan kapal dan menamatkan permainan", str(s4.S["akhir"]))
+		cek(not bot.hud.ada_panel("keputusan"), "tidak ada layar pilihan saat meluncur")
 		bot.hud.tutup_semua()
 		akumulasi()
 	# 5. jeda: waktu dunia beku saat panel terbuka

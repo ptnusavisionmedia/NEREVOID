@@ -40,6 +40,9 @@ func pasang_kampanye(k_: K3Kampanye, dunia_: Node) -> void:
 	dunia = dunia_
 	k.berubah.connect(func(_a: String) -> void: segarkan_senjata())
 	segarkan_senjata()
+	_flash_on = true                                    # senter menyala sejak awal supaya musuh di ruang gelap terlihat
+	if _flash_light != null:
+		_flash_light.visible = true
 
 
 func segarkan_senjata() -> void:
@@ -192,17 +195,19 @@ func shoot() -> void:
 		if k.bisa_isi():
 			start_reload()
 		else:
-			_bunyi("klik", -4.0)
+			_bunyi("kosong", -4.0)
 		return
 	cooldown = float(c["jeda"])
 	if id == "pisau":
 		_ayun = 1.0
-		_bunyi("gesek", -8.0)
+		_bunyi("pisau_ayun", -6.0)
 	else:
 		_kick = {"p9": 0.045, "sg4": 0.13, "tb1": 0.06}[id]
 		add_trauma({"p9": 0.16, "sg4": 0.42, "tb1": 0.15}[id])
 		_muzzle.light_energy = 0.0 if id == "tb1" else 7.0
-		_bunyi("tembak" if id != "tb1" else "benda", 3.0 if id == "sg4" else 0.0)
+		_bunyi("tembak_" + id, 0.0)
+		if id == "sg4":
+			get_tree().create_timer(0.32, false).timeout.connect(_bunyi.bind("pompa_sg4", -5.0))
 	menembak.emit(id)
 	if dunia != null:
 		dunia.bunyi(kaki(), float(c["bunyi"]), "tembakan")
@@ -224,17 +229,27 @@ func shoot() -> void:
 			var jarak: float = asal.distance_to(h.position)
 			var susut: float = clampf(1.25 - jarak / float(c["jangkau"]), 0.25, 1.0) if id == "sg4" else 1.0
 			if not kena.has(h.collider):
-				kena[h.collider] = [0.0, h.position, arah]
+				kena[h.collider] = [0.0, h.position, arah, false]
 			var kali: float = h.collider.pengali(h.position, arah, float(c["kepala"])) if h.collider.has_method("pengali") else 1.0
 			kena[h.collider][0] += float(c["dmg"]) * susut * kali
+			kena[h.collider][3] = kena[h.collider][3] or kali > 1.3
 		elif id != "pisau":
 			_spark(h.position, h.normal)
+			if i == 0 and has_node("/root/Sfx"):
+				get_node("/root/Sfx").play_at("peluru_besi", h.position, -8.0, 25.0)
+	if id == "pisau" and not kena.is_empty():
+		_bunyi("pisau_kena", -4.0)
 	for m in kena:
 		m.hit(kena[m][1], kena[m][0], self)
 		if m.has_method("dorong"):
 			m.dorong(kena[m][2], float(c["dorong"]))
+		var jatuh: bool = m.has_method("hidup") and not m.hidup()
+		if jatuh:
+			_bunyi("bunuh", -4.0)
+		elif kena[m][3]:
+			_bunyi("kena_kepala", -5.0)
 		if ui != null:
-			ui.tanda_kena()
+			ui.tanda_kena(2 if jatuh else int(kena[m][3]))
 
 
 func _bunyi(nama: String, db: float) -> void:
@@ -246,7 +261,7 @@ func start_reload() -> void:
 	if terkunci() or reloading > 0.0 or healing > 0.0 or k == null or not k.bisa_isi():
 		return
 	reloading = k.jeda_isi()
-	_bunyi("isi_ulang", -4.0)
+	_bunyi("isi_" + _pegang, -4.0)
 
 
 func _selesai_isi() -> void:
@@ -260,7 +275,7 @@ func use_bandage() -> void:
 		return
 	if k.pakai_obat():
 		healing = 1.2
-		_bunyi("ambil", -4.0)
+		_bunyi("perban", -4.0)
 
 
 func bangkit() -> void:

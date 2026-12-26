@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/selam_berat_a.jpg" id="1_60wly"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/selam_berat_e.jpg" id="2_34y3k"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/selam_berat_o.jpg" id="3_0gfk8"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/selam_berat_n.jpg" id="4_jos71"]
+
+[resource]
+albedo_texture = ExtResource("1_60wly")
+metallic = 1.0
+metallic_texture = ExtResource("3_0gfk8")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_0gfk8")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 0.8
+emission_texture = ExtResource("2_34y3k")
+normal_enabled = true
+normal_texture = ExtResource("4_jos71")

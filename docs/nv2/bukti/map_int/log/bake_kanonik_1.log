@@ -10,7 +10,7 @@ WARNING: Property agent_max_climb is floored to cell_height voxel units and lose
    at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
    GDScript backtrace (most recent call first):
        [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-kondisi 0: poligon=2276 vertex=2389 (340 ms)
+kondisi 0: poligon=2274 vertex=2387 (353 ms)
 WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
    at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
    GDScript backtrace (most recent call first):
@@ -19,26 +19,12 @@ WARNING: Property agent_radius is ceiled to cell_size voxel units and loses prec
    at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:373)
    GDScript backtrace (most recent call first):
        [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-kondisi 0_berat: poligon=5100 vertex=5173 (906 ms)
+kondisi 0_berat: poligon=5115 vertex=5186 (1058 ms)
 WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
    at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
    GDScript backtrace (most recent call first):
        [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-kondisi 1: poligon=2276 vertex=2389 (348 ms)
-WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
-   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
-   GDScript backtrace (most recent call first):
-       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-WARNING: Property agent_radius is ceiled to cell_size voxel units and loses precision.
-   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:373)
-   GDScript backtrace (most recent call first):
-       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-kondisi 1_berat: poligon=5100 vertex=5173 (684 ms)
-WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
-   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
-   GDScript backtrace (most recent call first):
-       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-kondisi 2: poligon=2276 vertex=2389 (231 ms)
+kondisi 1: poligon=2274 vertex=2387 (532 ms)
 WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
    at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
    GDScript backtrace (most recent call first):
@@ -47,26 +33,12 @@ WARNING: Property agent_radius is ceiled to cell_size voxel units and loses prec
    at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:373)
    GDScript backtrace (most recent call first):
        [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-kondisi 2_berat: poligon=5100 vertex=5173 (655 ms)
+kondisi 1_berat: poligon=5115 vertex=5186 (1312 ms)
 WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
    at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
    GDScript backtrace (most recent call first):
        [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-kondisi 3: poligon=2276 vertex=2389 (294 ms)
-WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
-   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
-   GDScript backtrace (most recent call first):
-       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-WARNING: Property agent_radius is ceiled to cell_size voxel units and loses precision.
-   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:373)
-   GDScript backtrace (most recent call first):
-       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-kondisi 3_berat: poligon=5100 vertex=5173 (648 ms)
-WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
-   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
-   GDScript backtrace (most recent call first):
-       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-kondisi 4: poligon=2276 vertex=2389 (223 ms)
+kondisi 2: poligon=2274 vertex=2387 (363 ms)
 WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
    at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
    GDScript backtrace (most recent call first):
@@ -75,5 +47,33 @@ WARNING: Property agent_radius is ceiled to cell_size voxel units and loses prec
    at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:373)
    GDScript backtrace (most recent call first):
        [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
-kondisi 4_berat: poligon=5100 vertex=5173 (771 ms)
+kondisi 2_berat: poligon=5115 vertex=5186 (1381 ms)
+WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
+kondisi 3: poligon=2274 vertex=2387 (541 ms)
+WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
+WARNING: Property agent_radius is ceiled to cell_size voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:373)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
+kondisi 3_berat: poligon=5115 vertex=5186 (1032 ms)
+WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
+kondisi 4: poligon=2274 vertex=2387 (397 ms)
+WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
+WARNING: Property agent_radius is ceiled to cell_size voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:373)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tools/nadir_v2/bake_nav.gd:53)
+kondisi 4_berat: poligon=5115 vertex=5186 (876 ms)
 exit=0

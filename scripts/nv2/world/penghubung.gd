@@ -300,31 +300,33 @@ func tempatkan_di_cp() -> void:
 ## Titik dunia yang ditunjuk panah petunjuk (petunjuk tingkat 2+): jalur yang benar-benar terbuka menurut navmesh saat ini,
 ## bukan garis lurus menembus dinding. Sasaran = zona interaksi tujuan terdekat; bila jauh, titik di jalur sekitar 8 m di depan.
 func penanda_untuk(tid: String) -> Vector3:
+	var t: Vector3 = sasaran_mentah(tid)
+	return t if t == Vector3.INF else _arah_jalur(t)
+
+
+## Tempat berdiri untuk tujuan ini, atau panel lift bila tujuannya di sayap lain. INF bila tidak ada.
+func sasaran_mentah(tid: String) -> Vector3:
 	if ida == null or pemain == null or tid == "":
 		return Vector3.INF
 	if k3 != null and tid.begins_with("K"):
-		var s3: Vector3 = k3.sasaran(tid)
-		return s3 if s3 == Vector3.INF else _arah_jalur(s3)
+		return k3.sasaran(tid)
 	if k3 != null and k3.lewat_lift("") != Vector3.INF:
-		return _arah_jalur(k3.lewat_lift(""))
+		return k3.lewat_lift("")
 	var titik: String = str(NV2Data.interaksi_by_id(tid).get("titik", ""))
-	if titik == "":
-		return Vector3.INF
+	if k3 != null and K3Data.DASAR.has(tid) and str(K3Data.DASAR[tid][3]) != "":
+		titik = str(K3Data.DASAR[tid][3])
 	var kaki_p: Vector3 = (pemain as Node3D).global_position - Vector3(0, KAKI, 0)
 	var terbaik: Vector3 = Vector3.INF
 	var jarak: float = 1e9
 	for k in ida.zona.keys():
 		var z: Dictionary = ida.zona[k]
-		if str(z["titik"]) != titik:
+		if titik == "" or str(z["titik"]) != titik:
 			continue
-		var st: Vector3 = z["stand"]
-		var d: float = kaki_p.distance_to(st)
+		var d: float = kaki_p.distance_to(z["stand"])
 		if d < jarak:
 			jarak = d
-			terbaik = st
-	if terbaik == Vector3.INF:
-		return Vector3.INF
-	return _arah_jalur(terbaik)
+			terbaik = z["stand"]
+	return terbaik
 
 
 func _arah_jalur(terbaik: Vector3) -> Vector3:

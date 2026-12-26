@@ -125,9 +125,9 @@ static func label_fit(parent: Node3D, text: String, pos: Vector3, yaw: float, w:
 	return Kit.label(parent, text, pos, yaw, px, col, size, "", w)
 
 
-static func tray_run(parent: Node3D, a: Vector3, b: Vector3, w: float, seg := 4.3) -> void:
+static func tray_run(parent: Node3D, a: Vector3, b: Vector3, w: float, seg := 4.3, plafon := NAN) -> void:
 	var n := maxi(1, ceili(a.distance_to(b) / seg))
 	for i in n:
-		Rm.cable_tray(parent, a.lerp(b, float(i) / n), a.lerp(b, float(i + 1) / n), w)
+		Rm.cable_tray(parent, a.lerp(b, float(i) / n), a.lerp(b, float(i + 1) / n), w, plafon)
 
 

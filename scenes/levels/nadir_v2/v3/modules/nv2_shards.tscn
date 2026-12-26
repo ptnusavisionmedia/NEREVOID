@@ -39,9 +39,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7cwxi")
 
-[node name="nv2_shards" type="Node3D" unique_id=944239157]
+[node name="nv2_shards" type="Node3D" unique_id=1459952376]
 
-[node name="nv2_shards__glass_dirty" type="MeshInstance3D" parent="." unique_id=479600781]
+[node name="nv2_shards__glass_dirty" type="MeshInstance3D" parent="." unique_id=1395851967]
 material_override = ExtResource("1_ca3su")
 mesh = SubResource("ArrayMesh_of2pj")
 metadata/gabung = true

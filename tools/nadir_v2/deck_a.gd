@@ -131,6 +131,21 @@ static func _partition(n: Node3D, x: float, z0: float, z1: float, hgt := 1.9) ->
 
 # ---------------------------------------------------------------- mekanisme: daun geser
 ## Membangun MECH_<id> dengan dua S_ (pose daun). poses = {keadaan: pusat Vector3}; ukuran = ukuran daun.
+## siku penyangga rel geser: batang dari muka dinding ke atas rel + tapak; tepi = koordinat muka dinding
+static func _siku_rel(n: Node3D, sumbu_z: bool, rel: float, tepi: float, titik: Array) -> void:
+	var s := signf(rel - tepi)
+	var ujung := rel + s * 0.04
+	for t: float in titik:
+		var c := (ujung + tepi) / 2.0
+		var pj := absf(ujung - tepi)
+		if sumbu_z:
+			Kit.box(n, "SikuRel", Vector3(c, 3.045, t), Vector3(pj, 0.04, 0.06), Kit.mat("metal_dark"))
+			Kit.box(n, "TapakRel", Vector3(tepi + s * 0.01, 3.02, t), Vector3(0.024, 0.2, 0.12), Kit.mat("metal_dark"))
+		else:
+			Kit.box(n, "SikuRel", Vector3(t, 3.045, c), Vector3(0.06, 0.04, pj), Kit.mat("metal_dark"))
+			Kit.box(n, "TapakRel", Vector3(t, 3.02, tepi + s * 0.01), Vector3(0.12, 0.2, 0.024), Kit.mat("metal_dark"))
+
+
 ## Setiap S_ memuat visual + StaticBody3D sendiri; keadaan non-default disembunyikan dan kolisinya dimatikan
 ## (runtime menukar). Sweep = Area3D volume sapuan (lapisan player 8 + makhluk 4).
 static func _leaf_mech(n: Node3D, id: String, room: String, poses: Dictionary, default: String, size: Vector3, sweep_c: Vector3, sweep_s: Vector3, keterangan: String, stat_mat := {}, bake := "") -> Node3D:
@@ -167,9 +182,9 @@ static func _leaf_mech(n: Node3D, id: String, room: String, poses: Dictionary, d
 		var lm: String = String(stat_mat.get(String(k), "led_g"))
 		var lp := c + Vector3(0, 0.2, 0)
 		if size.x > size.z:
-			Kit.box(s, "Status", lp + Vector3(0, 0, size.z * 0.5 + 0.006) + Vector3(size.x * 0.5 - 0.3, 0, 0), Vector3(0.1, 0.1, 0.012), Kit.mat(lm))
+			Kit.box(s, "Status", lp + Vector3(0, 0, size.z * 0.5 - 0.004) + Vector3(size.x * 0.5 - 0.3, 0, 0), Vector3(0.1, 0.1, 0.024), Kit.mat(lm))
 		else:
-			Kit.box(s, "Status", lp + Vector3(size.x * 0.5 + 0.006, 0, size.z * 0.5 - 0.3), Vector3(0.012, 0.1, 0.1), Kit.mat(lm))
+			Kit.box(s, "Status", lp + Vector3(size.x * 0.5 - 0.004, 0, size.z * 0.5 - 0.3), Vector3(0.024, 0.1, 0.1), Kit.mat(lm))
 		if String(k) != default:
 			s.visible = false
 			b.collision_layer = 0
@@ -356,7 +371,7 @@ static func _a01() -> void:
 	Rm.put("A01", "crate_s", Vector3(-32.4, 1.0, 17.1), 25)
 	Rm.put("A01", "barrel", Vector3(-29.9, 0, 17.4))
 	Rm.put("A01", "barrel", Vector3(-29.2, 0, 17.55))
-	Rm.put("A01", "fire_ext", Vector3(-24.1, 0.7, 16.5), -90)
+	Rm.put("A01", "fire_ext", Vector3(-24.0, 0.7, 16.5), -90)
 	Rm.put("A01", "shards", Vector3(-33.0, 0, 9.0), 20)
 	# tembusan lama A01-A03r ditutup: panel servis seragam pada dinding selatan (dinding tetap solid)
 	var ps := Kit.node3d(n, "PanelServisTertutup", Vector3(-26.5, 1.3, 18.0), Vector3(0, 180, 0))
@@ -410,7 +425,7 @@ static func _a02() -> void:
 		Rm.put("A02", "chair", Vector3(-18.6, 0, 9.4), 200)
 	Rm.put("A02", "locker_row", Vector3(-23.15, 0, 9.5), 90)
 	Rm.put("A02", "diving_suit", Vector3(-17.82, 0, 10.35) if v3 else Vector3(-18.0, 0, 8.7), -90 if v3 else 0)
-	Rm.put("A02", "radio_charger", Vector3(-17.43, 1.3, 9.0), -90)
+	Rm.put("A02", "radio_charger", Vector3(-17.4, 1.3, 9.0), -90)
 	# denah evakuasi di dinding selatan (timur leher), menghadap utara; skala 0,88 agar muat di antara leher dan sudut timur
 	var g := Kit.node3d(n, "DenahEvakuasi", Vector3(-18.43, 1.75, 15.96), Vector3(0, 180, 0))
 	g.scale = Vector3(0.88, 0.88, 0.88)
@@ -431,9 +446,9 @@ static func _a02() -> void:
 	Rm.lamp("A02", -20.4, 10.8)
 	Rm.lamp("A02", -20.4, 14.0)
 	Dress.pipes_ceiling(n, "A02", true)
-	_plate(n, "POS JAGA\nPERIKSA KARTU", Vector3(-19.2 if v3 else -22.6, 2.5, 8.04), 0, 1.4, 0.4, Color(0.9, 0.95, 1), 0.0035)
+	_plate(n, "POS JAGA\nPERIKSA KARTU", Vector3(-19.2 if v3 else -22.6, 2.5, 8.01), 0, 1.4, 0.4, Color(0.9, 0.95, 1), 0.0035)
 	# lambang perisai di dinding sebelah pintu pos (sisi A02) dan petunjuk ke simpang
-	var sh := Kit.node3d(n, "LambangPerisai", Vector3(-23.385, 2.15, 15.0), Vector3(0, 90, 0))
+	var sh := Kit.node3d(n, "LambangPerisai", Vector3(-23.395, 2.15, 15.0), Vector3(0, 90, 0))
 	Kit.Papan.gambar(Kit, sh, "perisai", "perisai", Vector3.ZERO, Vector3.ZERO, 0.5, 0.56)
 	_plate(n, "LORONG DOK ▾", Vector3(-20.6, 2.95, 15.97), 180, 1.4, 0.26, Color(0.7, 0.9, 1.0), 0.003)
 
@@ -451,7 +466,7 @@ static func _corridors() -> void:
 	Dress.corridor("A05b", false)
 	var n := Rm.enter("A03a")
 	_plate(n, "SIMPANG 12 m  ▸", Vector3(-12.8, 2.4, 13.54), 0, 1.5, 0.3, Color(1.0, 0.75, 0.3), 0.0035)
-	Rm.put("A03a", "med_box", Vector3(-14.0, 1.4, 16.48), 180)
+	Rm.put("A03a", "med_box", Vector3(-14.0, 1.4, 16.5), 180)
 	Rm.put("A03a", "fire_ext", Vector3(-11.0, 0.7, 16.5), 180)
 	# tombol sekat sisi koridor (barat), menghadap koridor
 	_wall_btn(n, "TombolSekatBarat", Vector3(-10.1, 1.15, 13.5), 0.0, "led_a")
@@ -462,11 +477,11 @@ static func _corridors() -> void:
 	_plate(r, "◂ DOK  via POS A02", Vector3(-9.9, 2.4, 21.56), 180, 1.7, 0.3, Color(0.7, 0.9, 1), 0.0035)
 	Rm.put("A03r", "crate_s", Vector3(-25.0, 0, 21.0), 20)
 	Rm.put("A03r", "cart", Vector3(-11.6, 0, 21.15), 0)
-	Rm.put("A03r", "fire_ext", Vector3(-15.5, 0.7, 18.9), 0)
+	Rm.put("A03r", "fire_ext", Vector3(-15.5, 0.7, 18.6), 0)
 	var s := Rm.enter("A05a")
 	_plate(s, "TANGGA AB  ▸", Vector3(21.0, 2.4, 6.96), 180, 1.5, 0.3, Color(0.7, 0.9, 1), 0.0035)
 	_plate(s, "BENGKEL ▼ B", Vector3(21.0, 2.0, 6.96), 180, 1.5, 0.3, Color(1.0, 0.75, 0.3), 0.0035)
-	Rm.put("A05a", "fire_ext", Vector3(10.5, 0.7, 4.02), 0)
+	Rm.put("A05a", "fire_ext", Vector3(10.5, 0.7, 4.0), 0)
 	# tanpa peti di x 18: lebar tersisa 1,75 m < pemain (1,0 m) + Perayap (0,8 m), koridor tertutup saat makhluk berdiri di sana
 	# tempat sembunyi slot A05a (di sisi, jalur minimum Z 4.9..6.0 tetap bebas): partisi/dudukan pipa
 	_partition(s, 6.8, 6.4, 7.0, 1.6)
@@ -480,7 +495,7 @@ static func _corridors() -> void:
 # ---------------------------------------------------------------- leher A03r
 static func _leher() -> void:
 	var n := Rm.enter("A03n")
-	_plate(Rm.ROOMS["A03r"].node, "POS A02 ▲", Vector3(-20.6, 2.98, 18.64), 0, 1.2, 0.22, Color(0.7, 0.9, 1.0), 0.003)
+	_plate(Rm.ROOMS["A03r"].node, "POS A02 ▲", Vector3(-20.5, 2.88, 18.61), 0, 1.2, 0.22, Color(0.7, 0.9, 1.0), 0.003)
 	Rm.cage("A03n", Vector3(-21.55, 2.4, 17.3), 90)
 	Kit.decal(n, Vector3(-20.6, 0.0, 17.3), Vector3.UP, Vector2(1.4, 1.2), "stain", 20.0, Color(0.3, 0.45, 0.55, 0.7))
 
@@ -501,6 +516,7 @@ static func _a03() -> void:
 		Kit.decal(n, Vector3(px - 0.35 + i * 0.35, 0.0, 15.85 - i * 0.05), Vector3.UP, Vector2(0.28, 0.9), "crack", -10.0 + i * 10.0, Color(0.1, 0.1, 0.12, 0.95))
 	# rel sekat A03a di dinding barat simpang (sisi simpang), panjang menutup kedua pose
 	Kit.box(n, "RelSekatA03a", Vector3(-8.22, 2.99, 16.25), Vector3(0.08, 0.08, 5.1), Kit.mat("metal"))
+	_siku_rel(n, true, -8.22, -8.4, [13.9, 15.05, 16.25, 17.45, 18.6])
 	# rel sekat kontrol di dinding selatan A04 dibuat pada _a04
 	# detail simpang
 	Rm.put("A03", "crate_m", Vector3(-0.95, 0, 21.2), 12)
@@ -509,7 +525,7 @@ static func _a03() -> void:
 	Rm.put("A03", "locker_row", Vector3(-1.7, 0, 12.28), 0)
 	Rm.put("A03", "debris_pile", Vector3(-5.4, 0, 21.2), 30)
 	Rm.put("A03", "shards", Vector3(-4.5, 0, 13.6), 0)
-	Rm.put("A03", "fire_ext", Vector3(-0.5, 0.7, 14.0), -90)
+	Rm.put("A03", "fire_ext", Vector3(-0.4, 0.7, 14.6), -90)
 	Rm.floor_patch("A03", -3.0, 15.4, -0.5, 19.6, "hazard", 0.014)
 	# jejak gelap dari ceruk menuju kontrol
 	for i in 6:
@@ -535,14 +551,14 @@ static func _a03() -> void:
 		var c: Vector3 = poses[k]
 		Kit.box(s, "PantauBingkai", c + Vector3(0.056, 0.4, 0), Vector3(0.04, 0.42, 0.42), Kit.mat("black"))
 		Kit.box(s, "PantauKaca", c + Vector3(0.075, 0.4, 0), Vector3(0.012, 0.34, 0.34), Kit.mat("glass_dirty"))
-		Kit.cyl(s, "Cubo", c + Vector3(0.085, -0.2, 0), 0.04, 0.04, Kit.mat("metal"), false, Vector3(0, 0, 90), 10)
+		Kit.cyl(s, "Cubo", c + Vector3(0.08, -0.2, 0), 0.04, 0.06, Kit.mat("metal"), false, Vector3(0, 0, 90), 10)
 		Kit.torus(s, "Roda", c + Vector3(0.1, -0.2, 0), 0.2, 0.02, Kit.mat("yellow"), Vector3(0, 0, 90))
 		Kit.box(s, "Gagang", c + Vector3(0.1, -0.2, 0), Vector3(0.025, 0.4, 0.025), Kit.mat("yellow"))
 	# ----- ceruk servis A03s
 	var sn := Rm.enter("A03s")
 	Rm.put("A03s", "cabinet_power", Vector3(2.93, 0, 17.5), -90)
 	Rm.put("A03s", "crate_s", Vector3(2.45, 0, 18.55), 20)
-	Rm.put("A03s", "fire_ext", Vector3(1.3, 0.7, 16.02), 0)
+	Rm.put("A03s", "fire_ext", Vector3(1.3, 0.7, 16.0), 0)
 	Rm.cage("A03s", Vector3(0.25, 3.0, 17.5), 90, false)
 	Kit.decal(sn, Vector3(1.7, 0.01, 17.5), Vector3.UP, Vector2(2.4, 2.4), "stain", 0.0, Color(0.5, 0.4, 0.35, 0.8))
 
@@ -570,9 +586,14 @@ static func _a03r_k2() -> void:
 	Kit.box(n, "AlasSolenoid", Vector3(-28.25, 0.03, 20.1), Vector3(0.5, 0.06, 0.5), Kit.mat("black"))
 	# kabel dari tombol menuju pemukul, melalui dasar dinding utara lalu kisi
 	var cy := 0.35
-	Kit.pipe(n, "KabelK2A", Vector3(-18.1, 0.9, 18.64), Vector3(-18.1, cy, 18.64), 0.02, Kit.mat("black"))
-	Kit.pipe(n, "KabelK2B", Vector3(-18.1, cy, 18.64), Vector3(-28.0, cy, 18.64), 0.02, Kit.mat("black"))
-	Kit.pipe(n, "KabelK2C", Vector3(-28.0, cy, 18.64), Vector3(-28.0, cy, 20.1), 0.02, Kit.mat("black"))
+	Kit.pipe(n, "KabelK2A", Vector3(-18.1, 0.9, 18.62), Vector3(-18.1, cy, 18.62), 0.02, Kit.mat("black"))
+	# menempel dinding dan melingkari ambang leher A03n lewat atas kusen
+	var kb := [Vector3(-18.1, cy, 18.62), Vector3(-18.72, cy, 18.62), Vector3(-18.72, 2.74, 18.62), Vector3(-22.2, 2.74, 18.62), Vector3(-22.2, cy, 18.62), Vector3(-28.0, cy, 18.62)]
+	for i in kb.size() - 1:
+		Kit.pipe(n, "KabelK2B", kb[i], kb[i + 1], 0.02, Kit.mat("black"))
+	for p: Vector3 in [Vector3(-18.72, 1.5, 18.61), Vector3(-22.2, 1.5, 18.61)]:
+		Kit.box(n, "KlemK2", p, Vector3(0.09, 0.04, 0.05), Kit.mat("metal"))
+	Kit.pipe(n, "KabelK2C", Vector3(-28.0, cy, 18.62), Vector3(-28.0, cy, 20.1), 0.02, Kit.mat("black"))
 	Kit.pipe(n, "KabelK2D", Vector3(-28.0, cy, 20.1), Vector3(-28.25, 0.6, 20.1), 0.02, Kit.mat("black"))
 	# lampu K-2 berpasangan
 	Rm.cage("A03r", Vector3(-26.2, 2.5, 18.65), 0, true)
@@ -638,9 +659,9 @@ static func _a04() -> void:
 	Rm.put("A04", "cabinet_power", Vector3(-7.95, 0, 6.8), 90)
 	# panel skema fisik tiga dek di dinding timur (Z 7.85..11.35, di luar daun pintu dan terminal)
 	Dress.schema_panel(n, Vector3(3.72, 1.95, 9.6), -90)
-	Rm.put("A04", "fire_ext", Vector3(-7.95, 0.7, 10.7), 90)
+	Rm.put("A04", "fire_ext", Vector3(-8.2, 0.7, 10.7), 90)
 	Rm.put("A04", "chair", Vector3(1.5, 0, 9.4), 120)
-	Rm.put("A04", "med_box", Vector3(2.0, 1.4, 11.36), 180)
+	Rm.put("A04", "med_box", Vector3(2.0, 1.4, 11.4), 180)
 	_plate(n, "A04  KONTROL", Vector3(-7.3, 3.3, 11.34), 180, 1.5, 0.36, Color(0.9, 0.95, 1), 0.0035)
 	_plate(n, "BENGKEL ▼ B  ▸", Vector3(3.75, 3.84, 5.5), -90, 1.6, 0.22, Color(1.0, 0.75, 0.3), 0.003)
 	_plate(n, "TANGGA AB  ▸", Vector3(3.75, 3.58, 5.5), -90, 1.6, 0.22, Color(0.7, 0.9, 1), 0.003)
@@ -665,10 +686,12 @@ static func _a04() -> void:
 	Dress.floor_cables(n, [Vector3(-7.0, 0, 3.6), Vector3(-4.0, 0, 3.0), Vector3(cx, 0, 3.3)])
 	# ----- MECH_SEKAT_KONTROL: daun geser otomatis, sisi kontrol (pose terbuka di timur, X -3.25..-0.75)
 	Kit.box(n, "RelSekatKontrol", Vector3(-3.25, 2.99, 11.22), Vector3(5.2, 0.08, 0.08), Kit.mat("metal"))
+	_siku_rel(n, false, 11.22, 11.4, [-5.6, -4.45, -3.25, -2.05, -0.9])
 	var posesk := {"terbuka": Vector3(-2.0, 1.37, 11.22), "tertutup": Vector3(-4.5, 1.37, 11.22)}
 	_leaf_mech(n, "SEKAT_KONTROL", "A04", posesk, "terbuka", Vector3(2.5, 2.7, 0.14), Vector3(-3.25, 1.4, 11.35), Vector3(5.2, 2.8, 1.3), "Sekat otomatis A03-A04; menunggu ambang kosong, tombol balik di kedua sisi", {"terbuka": "led_g", "tertutup": "led_r"}, "terbuka")
 	# ----- MECH_PINTU_A04_TIMUR: terkunci sampai J03 tercatat, lalu terbuka dua arah (pose terbuka di utara)
 	Kit.box(n, "RelPintuTimur", Vector3(3.62, 2.99, 4.25), Vector3(0.08, 0.08, 5.3), Kit.mat("metal"))
+	_siku_rel(n, true, 3.62, 3.8, [1.8, 3.0, 4.25, 5.5, 6.7])
 	var posesp := {"terkunci": Vector3(3.62, 1.37, 5.5), "terbuka": Vector3(3.62, 1.37, 3.0)}
 	_leaf_mech(n, "PINTU_A04_TIMUR", "A04", posesp, "terkunci", Vector3(0.14, 2.7, 2.5), Vector3(3.9, 1.4, 4.25), Vector3(1.0, 2.8, 5.4), "Pintu timur A04-A05a; terkunci sampai J03, terminal di (3.6,7.4) dan konsol utama", {"terkunci": "led_r", "terbuka": "led_g"}, "terbuka")
 

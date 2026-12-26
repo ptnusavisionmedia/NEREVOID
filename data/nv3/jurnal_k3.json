@@ -1,0 +1,204 @@
+{
+ "versi": 1,
+ "bahasa": "id",
+ "entri": [
+  {
+   "id": "J01",
+   "jenis": "fasilitas",
+   "judul": "Stasiun Nadir",
+   "lokasi": "A01",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Stasiun riset bawah laut dengan enam bagian.",
+   "teks": "Dek A: Dok, Pos Jaga, Ruang Kontrol.\nDek B: Bengkel, Laboratorium, Arsip.\nDek C: Ruang Pompa dan Hanggar.\nSayap Hunian, Sayap Karantina, dan Dek Mesin dicapai lewat pintu atau lift barang."
+  },
+  {
+   "id": "J02",
+   "jenis": "jejak",
+   "judul": "Dok terendam",
+   "lokasi": "A03",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Dok tidak bisa dipakai untuk kembali.",
+   "teks": "Ruang transfer di Dok penuh air. Kapal selam di Hanggar adalah jalan keluar yang tersisa."
+  },
+  {
+   "id": "J03",
+   "jenis": "fasilitas",
+   "judul": "Kapal selam NADIR-2",
+   "lokasi": "A04",
+   "sumber": "Berkas stasiun",
+   "ringkas": "NADIR-2 siap di Hanggar, dek C.",
+   "teks": "Status: utuh.\nLokasi: Hanggar, dek C.\nLorong ke Hanggar terendam. Keringkan dari Ruang Pompa."
+  },
+  {
+   "id": "J04",
+   "jenis": "fasilitas",
+   "judul": "Pemukul K-2",
+   "lokasi": "B01 / B02",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Pemukul dinding ini memancing makhluk dengan bunyi.",
+   "teks": "K-2 mengetuk dinding di tempat lain. Makhluk mendatangi bunyinya, jadi jalanmu lebih kosong."
+  },
+  {
+   "id": "J05",
+   "jenis": "fasilitas",
+   "judul": "Bengkel",
+   "lokasi": "B01",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Modul untuk Ruang Daya. Roda untuk Ruang Pompa.",
+   "teks": "Modul daya dipasang di Ruang Daya.\nRoda katup dipasang di pompa P-03, Ruang Pompa."
+  },
+  {
+   "id": "J06",
+   "jenis": "jejak",
+   "judul": "Dokumen 1: Rekaman motor",
+   "lokasi": "B03",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Pompa menyala sesaat sebelum tangki pecah.",
+   "teks": "02.11: pompa P-03 menyala otomatis.\nGetarannya sampai ke tangki uji di Laboratorium."
+  },
+  {
+   "id": "J07",
+   "jenis": "jejak",
+   "judul": "Dokumen 2: Rekaman tangki",
+   "lokasi": "B03",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Tangki pecah dari dalam.",
+   "teks": "02.12: kaca tangki pecah dari dalam.\nEmpat makhluk keluar ke dek B."
+  },
+  {
+   "id": "J08",
+   "jenis": "jejak",
+   "judul": "Dokumen 3: Rekaman kaca sel",
+   "lokasi": "B03",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Makhluk dipancing ke Dok dengan bunyi.",
+   "teks": "02.16: K-2 dinyalakan di Dok untuk memancing makhluk menjauh dari tangga Hanggar."
+  },
+  {
+   "id": "J09",
+   "jenis": "jejak",
+   "judul": "Urutan kejadian",
+   "lokasi": "B04",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Pompa, tangki, lalu evakuasi.",
+   "teks": "02.11: pompa menyala.\n02.12: tangki pecah.\n02.16: makhluk dipancing ke Dok.\n02.19: evakuasi berhenti."
+  },
+  {
+   "id": "J10",
+   "jenis": "fasilitas",
+   "judul": "Koper dokumen",
+   "lokasi": "B04",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Koper ini melindungi enam dokumen.",
+   "teks": "Koper kedap air dan tahan benturan. Kunci di rak kapal sebelum meluncur."
+  },
+  {
+   "id": "J11",
+   "jenis": "fasilitas",
+   "judul": "Aktuator rel",
+   "lokasi": "B05",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Penggerak rel kapal di Hanggar.",
+   "teks": "Pasang aktuator di soket Hanggar, lalu tarik tuas rel."
+  },
+  {
+   "id": "J12",
+   "jenis": "jejak",
+   "judul": "Evakuasi terhenti",
+   "lokasi": "C01",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Tidak ada kapal yang berangkat.",
+   "teks": "Barang-barang ditinggalkan di jalur Hanggar. Catatan peluncuran NADIR-2 masih nol."
+  },
+  {
+   "id": "J13",
+   "jenis": "fasilitas",
+   "judul": "Pompa P-03",
+   "lokasi": "C01",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Mengeringkan lorong menuju Hanggar.",
+   "teks": "1. Pasang roda.\n2. Nyalakan pompa.\n3. Tarik tuas pelepas tekanan saat air berhenti turun."
+  },
+  {
+   "id": "J14",
+   "jenis": "makhluk",
+   "judul": "Penghantam",
+   "lokasi": "C02",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Kebal peluru. Hindari terjangannya.",
+   "teks": "Bentuk: besar dan berlapis pelindung.\nGerak: menerjang lurus.\n\nCARA MENGHADAPI\nPeluru memantul. Bergeserlah ke samping saat ia bersiap menerjang, lalu berlindung di balik peti."
+  },
+  {
+   "id": "J15",
+   "jenis": "makhluk",
+   "judul": "Penyelam",
+   "lokasi": "C02",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Melompat jauh ke arahmu.",
+   "teks": "Bentuk: merangkak dengan empat kaki dan ekor panjang.\nGerak: menerjang dari jauh.\n\nCARA MELAWAN\nBergeserlah ke samping saat ia merunduk, lalu tembak sebelum ia berdiri lagi."
+  },
+  {
+   "id": "J16",
+   "jenis": "fasilitas",
+   "judul": "Kabin NADIR-2",
+   "lokasi": "C04",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Kunci koper, lalu luncurkan.",
+   "teks": "1. Lepas kait kapal di Hanggar.\n2. Kunci koper di rak kabin.\n3. Tekan tombol luncur."
+  },
+  {
+   "id": "J17",
+   "jenis": "fasilitas",
+   "judul": "Peluncuran darurat",
+   "lokasi": "C04",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Meluncur tanpa mengunci koper merusak dokumen.",
+   "teks": "Koper yang tidak terkunci akan terbanting saat kapal meluncur."
+  },
+  {
+   "id": "P01",
+   "jenis": "makhluk",
+   "judul": "Perayap",
+   "lokasi": "A02",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Menerkam dari jarak dekat.",
+   "teks": "Bentuk: awak yang bergerak merunduk dan patah-patah.\nGerak: cepat, menerkam dari jarak dekat.\n\nCARA MELAWAN\nMundur saat ia bersiap, lalu tembak kepalanya."
+  },
+  {
+   "id": "P02",
+   "jenis": "makhluk",
+   "judul": "Pendengar",
+   "lokasi": "B01",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Buta. Ia mencari lewat bunyi.",
+   "teks": "Bentuk: tinggi, tanpa mata, telinganya melebar.\nGerak: mendatangi langkah, tembakan, dan mesin.\n\nCARA MELAWAN\nJongkok untuk melewatinya, atau tembak kepalanya."
+  },
+  {
+   "id": "P03",
+   "jenis": "jejak",
+   "judul": "Kegiatan di Gudang",
+   "lokasi": "B05",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Aktuator disiapkan untuk peluncuran.",
+   "teks": "Peti aktuator sudah dibuka dan diberi label Hanggar. Pemasangannya tidak pernah selesai."
+  },
+  {
+   "id": "E01",
+   "jenis": "epilog",
+   "judul": "Berhasil kabur",
+   "lokasi": "NADIR-2",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Kamu keluar dari Stasiun Nadir dengan enam dokumen.",
+   "teks": "NADIR-2 mencapai permukaan. Enam Dokumen Nereid selamat di dalam koper."
+  },
+  {
+   "id": "E02",
+   "jenis": "epilog",
+   "judul": "Berhasil kabur, dokumen rusak",
+   "lokasi": "NADIR-2",
+   "sumber": "Berkas stasiun",
+   "ringkas": "Kamu selamat, tetapi dokumennya rusak.",
+   "teks": "NADIR-2 mencapai permukaan. Koper tidak terkunci dan isinya rusak saat peluncuran."
+  }
+ ]
+}

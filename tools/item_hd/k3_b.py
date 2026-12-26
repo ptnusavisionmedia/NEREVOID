@@ -665,3 +665,50 @@ def k3_segel_ratih(m):
 def k3_segel_teknik(m):
     # roda gigi tembaga
     _segel_rebah(m, "teknik")
+
+
+# ------------------------------------------------------------------ dokumen: map arsip bersegel logam, 21 x 28 cm, tebal 2,6 cm
+def dokumen(m, jenis, map_, garis, judul, isi):
+    """rebah, sampul ke atas; kertas mengintip di tiga sisi, dua gelang elastis, segel di tengah sampul"""
+    P, L = 0.210, 0.280
+    kt(m, map_, (0, 0.0014, 0), (P, 0.0028, L), 0.0009, lo=True)
+    kt(m, map_, (-P / 2 + 0.0012, 0.0110, 0), (0.0030, 0.0200, L), 0.0009, lo=True)
+    lembar = [(0.0010, 0.0040, 0.002, 1.2), (-0.0020, 0.0078, -0.003, -1.6), (0.0030, 0.0116, 0.001, 0.8), (0.0, 0.0154, 0.002, -0.6)]
+    for x, y, z, a in lembar:        # empat ikat kertas, agak miring satu sama lain
+        kt(m, "kertas", (x + 0.0020, y, z), (P - 0.0120, 0.0036, L - 0.0140), 0.0004, (0, a, 0))
+    if not m.ringan:
+        with m.halus():
+            for i in range(14):
+                kt(m, "kertas", (0.0025 + 0.0012 * math.sin(i * 2.3), 0.0030 + i * 0.0010, 0.0010 * math.sin(i * 1.7)), (P - 0.0105, 0.00035, L - 0.0125), 0, (0, 0.7 * math.sin(i * 3.1), 0))
+    kt(m, map_, (0, 0.0192, 0), (P, 0.0028, L), 0.0009, lo=True)
+    y = 0.0208
+    for s in (-1, 1):                # sudut logam
+        for q in (-1, 1):
+            kt(m, "k3l:kuningan", (s * (P / 2 - 0.0085), y - 0.0004, q * (L / 2 - 0.0085)), (0.0180, 0.0016, 0.0180), 0.0005)
+    for z in (-0.0930, 0.1020):      # gelang elastis melingkar
+        kt(m, garis, (0, y + 0.0006, z), (P + 0.0030, 0.0012, 0.0085), 0.0004)
+        kt(m, garis, (0, -0.0002, z), (P + 0.0030, 0.0010, 0.0085), 0.0003)
+        for s in (-1, 1):
+            kt(m, garis, (s * (P / 2 + 0.0012), y / 2, z), (0.0012, y, 0.0085), 0.0003)
+    label(m, judul, (0, y + 0.0002, -0.0680), 0.1560, 0.0320, 0.0150, "kertas", "tinta", DATAR, 0.0015, garis)
+    label(m, isi, (0, y + 0.0002, 0.0780), 0.1300, 0.0260, 0.0072, "kertas", "tinta", DATAR, 0.0015)
+    with m.halus():
+        ukir(m, "RAHASIA", (0, y + 0.0004, 0.1230), 0.0130, DATAR, "tinta:merah")
+        ukir(m, "NEREID  -  STASIUN NADIR", (0, y + 0.0004, -0.1180), 0.0072, DATAR, "tinta:putih")
+    with m.grup((0, y - 0.0010, 0.0060), DATAR):
+        segel(m, jenis)
+
+
+@benda(2200, 1024, "V3 kunci", 0.002, kaya=True, bobot="atas")
+def k3_dokumen_aman(m):
+    dokumen(m, "aman", "k3k:sarung2", "k3c:biru", "KEAMANAN", "LAPORAN PENJAGAAN\nHUNIAN DAN KARANTINA")
+
+
+@benda(2200, 1024, "V3 kunci", 0.002, kaya=True, bobot="atas")
+def k3_dokumen_ratih(m):
+    dokumen(m, "ratih", "k3c:hijau", "k3c:toska", "PENELITIAN", "CATATAN KOLONI KARANG\nDAN PERILAKU MAKHLUK")
+
+
+@benda(2200, 1024, "V3 kunci", 0.002, kaya=True, bobot="atas")
+def k3_dokumen_teknik(m):
+    dokumen(m, "teknik", "k3c:coklat", "k3c:oranye", "TEKNIK", "AKUMULATOR KAPAL SELAM\nDAN TURBIN DEK MESIN")

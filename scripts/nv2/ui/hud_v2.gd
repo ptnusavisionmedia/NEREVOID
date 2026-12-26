@@ -41,7 +41,7 @@ var k3: Node = null                   # antarmuka kampanye V3 (null pada rute si
 
 var opsi: Dictionary = {
 	"takarir": true, "kilat_kurang": false, "teks": 1.0, "volume": 1.0, "sens": 1.0,
-	"touch_skala": 1.0, "touch_sens": 1.0, "getar": true, "paksa_sentuh": false, "tanda": true,
+	"touch_skala": 1.0, "touch_sens": 1.0, "getar": true, "paksa_sentuh": false, "tanda": true, "jejak": true,
 }
 var slot_aktif: int = 0
 var bantuan_tingkat: int = 0
@@ -100,6 +100,7 @@ var _ikon_buku_sudah: bool = false
 var _gagal_hitung: Dictionary = {}
 var _lacak_t: float = 0.0
 var _jurnal_db: Dictionary = {}
+var _jurnal_k3: Dictionary = {}       # teks kampanye: fasilitas, jejak, makhluk
 var _jurnal_terakhir: String = ""
 var _buku_tab: String = "tujuan"
 var _buku_body: VBoxContainer
@@ -557,6 +558,7 @@ func _render_tujuan() -> void:
 	if kosong:
 		return
 	var kode: String = String(t.get("kode_ruang", t.get("ruang", "")))
+	kode = String(t.get("nama_ruang", kode))
 	_kode_lbl.text = kode
 	_kode_lbl.visible = kode != ""
 	_tujuan_lbl.text = String(t.get("tujuan", ""))
@@ -863,7 +865,7 @@ func _munculkan_ikon_buku() -> void:
 
 
 func penanda_dunia() -> Variant:
-	if bantuan_tingkat < 2:
+	if bantuan_tingkat < 2 and k3 == null:              # kampanye selalu menunjukkan arah
 		return null
 	var p: Variant = _tujuan_cur.get("penanda", null)
 	if p == null and session != null and session.has_method("penanda_tujuan"):
@@ -899,6 +901,8 @@ func _gambar_overlay() -> void:
 				var ky: float = (area.size.y * 0.5) / maxf(absf(arah.y), 0.001)
 				tampil = pusat + arah * minf(kx, ky)
 			var kode: String = String(_tujuan_cur.get("kode_ruang", _tujuan_cur.get("ruang", "")))
+			if k3 != null:
+				kode = "%d m" % maxi(1, roundi(cam.global_position.distance_to(p3)))
 			var warna := Color(1.0, 0.8, 0.3, 0.95)
 			if di_dalam:
 				var r: float = 11.0
@@ -1441,14 +1445,19 @@ func _awal_deck_peta() -> void:
 
 # =============================================================== catatan
 func _muat_jurnal_db() -> void:
-	_jurnal_db.clear()
-	var f := FileAccess.open("res://data/nv2/jurnal_nv2.json", FileAccess.READ)
+	_baca_jurnal("res://data/nv2/jurnal_nv2.json", _jurnal_db)
+	_baca_jurnal("res://data/nv3/jurnal_k3.json", _jurnal_k3)
+
+
+func _baca_jurnal(jalur: String, ke: Dictionary) -> void:
+	ke.clear()
+	var f := FileAccess.open(jalur, FileAccess.READ)
 	if f == null:
 		return
 	var d: Variant = JSON.parse_string(f.get_as_text())
 	if d is Dictionary:
 		for e in (d as Dictionary).get("entri", []):
-			_jurnal_db[String((e as Dictionary).get("id", ""))] = e
+			ke[String((e as Dictionary).get("id", ""))] = e
 
 
 func _gabung_entri(x: Variant) -> Dictionary:
@@ -1456,8 +1465,14 @@ func _gabung_entri(x: Variant) -> Dictionary:
 		var id: String = String((x as Dictionary).get("id", ""))
 		var dasar: Dictionary = (_jurnal_db.get(id, {}) as Dictionary).duplicate()
 		dasar.merge(x as Dictionary, true)
-		return dasar
-	return (_jurnal_db.get(String(x), {"id": String(x)}) as Dictionary).duplicate()
+		return _teks_kampanye(id, dasar)
+	return _teks_kampanye(String(x), (_jurnal_db.get(String(x), {"id": String(x)}) as Dictionary).duplicate())
+
+
+func _teks_kampanye(id: String, e: Dictionary) -> Dictionary:
+	if k3 != null and _jurnal_k3.has(id):
+		e.merge(_jurnal_k3[id] as Dictionary, true)
+	return e
 
 
 ## Hanya entri yang sudah terbuka menurut sesi. Judul yang belum ditemukan tidak pernah dibaca dari basis data.
@@ -1508,7 +1523,7 @@ func _isi_catatan(body: VBoxContainer) -> void:
 		_tombol(kiri, "Bacaan terakhir", func() -> void:
 			body.set_meta("detail", true)
 			_isi_buku())
-	var grup: Array = [["utama", "Bukti utama"], ["pribadi", "Lembar pribadi"], ["stasiun", "Arsip stasiun"], ["pita", "Pita awak"], ["epilog", "Akhir"]]
+	var grup: Array = [["utama", "Bukti utama"], ["pribadi", "Lembar pribadi"], ["fasilitas", "Fasilitas"], ["makhluk", "Makhluk"], ["jejak", "Jejak kegiatan"], ["pita", "Rekaman stasiun"], ["epilog", "Akhir"]]
 	for g in grup:
 		var ada: bool = false
 		for e in daftar:
@@ -1639,6 +1654,9 @@ func buka_pengaturan() -> void:
 		_terapkan_dan_simpan())
 	_centang(body, "Tanda pada benda yang bisa dipakai", bool(opsi.tanda), func(v: bool) -> void:
 		opsi.tanda = v
+		_terapkan_dan_simpan())
+	_centang(body, "Cahaya penunjuk jalan di lantai", bool(opsi.get("jejak", true)), func(v: bool) -> void:
+		opsi.jejak = v
 		_terapkan_dan_simpan())
 	_centang(body, "Kurangi kilatan dan guncangan", bool(opsi.kilat_kurang), func(v: bool) -> void:
 		opsi.kilat_kurang = v
@@ -1948,10 +1966,11 @@ func _bangun_akhir() -> void:
 		_lbl(body, "Laporan", 0.8, AMBER)
 		_rtl(body, String(en.get("teks", "")), 0.95, PUTIH)
 		if _akhir_id in ["E01", "E02"]:
-			_lbl(body, "Keenam awak: " + ENAM_NAMA, 0.95, ABU)
 			if k3 != null:
 				_rtl(body, k3.laporan(), 0.95, PUTIH)
-			if _p_lengkap():
+			else:
+				_lbl(body, "Keenam awak: " + ENAM_NAMA, 0.95, ABU)
+			if k3 == null and _p_lengkap():
 				_tombol(body, "Lanjutkan — Untuk Nisa", func() -> void:
 					_akhir_id = "E03"
 					_bangun_akhir())

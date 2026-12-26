@@ -237,7 +237,7 @@ static func _motor(n: Node3D) -> void:
 	Kit.box(n, "MotorEtiket", V(cx, by, cz + 0.93), V(0.4, 0.2, 0.01), Kit.mat("yellow"))
 	# rel plafon (menempel plafon) + dua braket utama yang bertemu badan motor
 	Kit.box(n, "RelPlafon", V(cx, Y + 4.29, cz), V(7.0, 0.22, 0.22), Kit.mat("metal"))
-	Kit.box(n, "RelTroli", V(cx, Y + 4.1, cz), V(0.6, 0.12, 0.5), Kit.mat("yellow"))
+	Kit.box(n, "RelTroli", V(cx, Y + 4.12, cz), V(0.6, 0.12, 0.5), Kit.mat("yellow"))
 	for sx in [-1.0, 1.0]:
 		Kit.box(n, "BrakUtama", V(cx + sx * 1.0, Y + 3.49, cz), V(0.16, 1.38, 0.3), Kit.mat("yellow"))
 		Kit.box(n, "BrakAtas", V(cx + sx * 1.0, Y + 4.17, cz), V(0.4, 0.04, 0.4), Kit.mat("metal_dark"))
@@ -295,23 +295,28 @@ static func _k2(n: Node3D) -> void:
 	_akhir(s2, false)
 	# kabel putih: sakelar -> rel utara -> pelat pemukul barat
 	var wm := Kit.mat("paper")
-	Kit.pipe(n, "KabelPutih", V(22.3, Y + 1.45, 9.5), V(22.3, Y + 3.3, 9.5), 0.02, wm)
-	Kit.pipe(n, "KabelPutih", V(22.3, Y + 3.3, 9.5), V(10.2, Y + 3.3, 9.5), 0.02, wm)
-	Kit.pipe(n, "KabelPutih", V(10.2, Y + 3.3, 9.5), V(10.2, Y + 2.15, 9.8), 0.02, wm)
-	for kx in [20.0, 17.0, 14.0, 11.5]:
-		Kit.box(n, "KabelPengikat", V(kx, Y + 3.34, 9.5), V(0.06, 0.1, 0.06), Kit.mat("metal_dark"))
+	# turun di punggung sakelar, lewat lantai, naik dan menyusuri muka dinding utara lalu dinding barat
+	var kb := [V(22.3, Y + 1.0, 9.32), V(22.3, Y + 0.02, 9.32), V(22.3, Y + 0.02, 8.025), V(22.3, Y + 3.2, 8.025), V(9.425, Y + 3.2, 8.025),
+		V(9.425, Y + 3.2, 9.12), V(9.425, Y + 2.26, 9.12), V(9.425, Y + 2.26, 10.0), V(9.62, Y + 2.16, 10.0), V(10.35, Y + 2.16, 10.0)]
+	for i in kb.size() - 1:
+		Kit.pipe(n, "KabelPutih", kb[i], kb[i + 1], 0.02, wm)
+	for kx in [20.0, 17.0, 14.0, 11.0]:
+		Kit.box(n, "KabelPengikat", V(kx, Y + 3.2, 8.022), V(0.05, 0.09, 0.05), Kit.mat("metal_dark"))
 	# pelat barat + braket + lengan pemukul (9.6, 10)
 	Kit.add_box_shape(n, V(9.5, Y + 1.5, 10.0), V(0.1, 1.2, 1.6))
 	Kit.item(n, "pelat_k2", "utuh", V(9.5, Y + 1.5, 10.0))
 	Kit.add_box_shape(n, V(10.35, Y + 1.5, 10.0), V(0.12, 0.3, 0.3))
 	Kit.item(n, "dudukan_pemukul", "utuh", V(10.35, Y + 1.5, 10.0))
+	# dua lengan memikul dudukan pada pelat dinding barat
+	Kit.box(n, "LenganPemukul", V(9.75, Y + 2.1, 10.0), V(0.35, 0.07, 0.09), Kit.mat("yellow"))
+	Kit.box(n, "LenganPemukul", V(9.97, Y + 0.9, 10.0), V(0.78, 0.08, 0.08), Kit.mat("yellow"))
 	var pm := _mech("B01", "PEMUKUL_K2_B01", "pemukul", ["diam", "ketuk"], "diam", V(10.35, Y + 1.5, 10.0), 0.0, "Pemukul K-2 dinding barat B01; kepala menyentuh pelat pada keadaan ketuk")
 	var a1 := _state(pm, "diam", false)
 	Kit.item(a1, "pemukul_b01", "diam")
 	_akhir(a1, false)
 	var a2 := _state(pm, "ketuk", false)
 	Kit.item(a2, "pemukul_b01", "ketuk")
-	Kit.box(a2, "Denyut", V(-0.2, 0.14, 0), V(0.05, 0.05, 0.05), Kit.mat("led_a"))
+	Kit.box(a2, "Denyut", V(-0.2, 0.108, 0), V(0.05, 0.05, 0.05), Kit.mat("led_a"))
 	_akhir(a2, false)
 	Kit.sign_plate(n, "K-2 ▸ BARAT", V(9.57, Y + 3.0, 10.0), 90, 1.2, 0.26, Color(1.0, 0.8, 0.4), "black", 0.003)
 
@@ -358,7 +363,7 @@ static func _b01() -> void:
 	Rm.put("B01", "barrel", V(10.1, Y, 19.4))
 	Rm.put("B01", "barrel", V(10.1, Y, 18.7))
 	Rm.put("B01", "cabinet_power", V(25.12, Y, 9.2), -90)
-	Rm.put("B01", "fire_ext", V(25.3, Y + 0.7, 14.8), -90)
+	Rm.put("B01", "fire_ext", V(25.4, Y + 0.7, 14.8), -90)
 	Rm.put("B01", "chair", V(14.2, Y, 9.5), 190)
 	_k2(n)
 	# lampu: kuning natrium; kerja di bangku
@@ -399,6 +404,11 @@ static func _b02() -> void:
 		Kit.cyl(n, "PemisahJeruji", V(4.48 + i * 0.22, Y + 1.4, 14.0), 0.014, 0.9, Kit.mat("metal"), false, Vector3.ZERO, 6)
 	Kit.box(n, "PemisahRelA", V(5.65, Y + 0.95, 14.0), V(2.6, 0.04, 0.12), Kit.mat("metal"))
 	Kit.box(n, "PemisahRelB", V(5.65, Y + 1.85, 14.0), V(2.6, 0.04, 0.12), Kit.mat("metal"))
+	# empat tiang sudut dari kotak bawah sampai plafon: kotak atas berat, tidak cukup ditahan jeruji tipis
+	for px: float in [4.42, 6.88]:
+		for pz: float in [13.66, 14.34]:
+			Kit.box(n, "PemisahTiang", V(px, Y + 2.165, pz), V(0.08, 2.47, 0.08), Kit.mat("metal_dark"))
+			Kit.box(n, "PemisahTapak", V(px, Y + 3.39, pz), V(0.2, 0.02, 0.2), Kit.mat("metal_dark"))
 	_sup("pemisah_b02", V(5.65, Y, 14.0))
 	# kabinet daya + soket modul (2.2, 11.2)
 	Rm.put("B02", "cabinet_power", V(2.2, Y, 11.28), 0)
@@ -411,6 +421,7 @@ static func _b02() -> void:
 	_akhir(s)
 	s = _state(so, "terpasang")
 	Kit.add_box_shape(s, V(0, 0, 0.1), V(0.46, 0.32, 0.16))
+	Kit.item(s, "soket_daya", "pin")                       # modul bertumpu pada pin soket
 	Kit.item(s, "modul_daya", "tancap")
 	_akhir(s)
 	# panel beban di atas soket: tiga petak
@@ -422,8 +433,8 @@ static func _b02() -> void:
 		for i in 3:
 			Kit.item(s, "panel_beban", "petak", V(-0.3 + i * 0.3, 0.02, 0.012), Vector3.ZERO, {"led_a": pk[kk]})
 		if kk == "teralir":
-			Kit.box(s, "GarisLab", V(-0.75, -0.2, 0.0), V(0.9, 0.025, 0.012), Kit.mat("lamp_cyan"))
-			Kit.box(s, "GarisLab", V(-1.2, -0.1, 0.1), V(0.03, 1.4, 0.012), Kit.mat("lamp_cyan"))
+			Kit.box(s, "GarisLab", V(-0.75, -0.2, -0.066), V(0.9, 0.025, 0.012), Kit.mat("lamp_cyan"))
+			Kit.box(s, "GarisLab", V(-1.2, -0.1, -0.064), V(0.03, 1.4, 0.016), Kit.mat("lamp_cyan"))
 		_akhir(s, false)
 	Kit.sign_plate(n, "PANEL BEBAN  •  PINTU LAB 2  K-2 1  LAMPU 1", V(2.2, Y + 2.95, 11.03), 0, 1.3, 0.22, Color(1.0, 0.8, 0.4), "black", 0.0028)
 	# kabel daya: kabinet -> pintu lab; cabang ke hanggar
@@ -433,8 +444,14 @@ static func _b02() -> void:
 		Kit.pipe(n, "KabelDaya", V(3.3, Y + 2.0, 11.5 + o), V(3.3, cy + o, 11.5 + o), 0.035, Kit.mat("black"))
 		Kit.pipe(n, "KabelDaya", V(3.3, cy + o, 11.5 + o), V(0.95, cy + o, 11.5 + o), 0.035, Kit.mat("black"))
 		Kit.pipe(n, "KabelDaya", V(0.95, cy + o, 11.5 + o), V(0.95, cy + o, 14.0 - 0.1 + o), 0.035, Kit.mat("black"))
-	Kit.pipe(n, "KabelCabang", V(3.3, cy + 0.3, 11.35), V(8.4, cy + 0.3, 11.35), 0.04, Kit.mat("black"))
-	Kit.pipe(n, "KabelCabang", V(8.4, cy + 0.3, 11.35), V(8.4, Y + 0.2, 11.35), 0.04, Kit.mat("black"))
+	for z in [12.3, 13.5]:
+		Kit.box(n, "KlemDaya", V(0.89, cy + 0.08, z), V(0.2, 0.26, 0.05), Kit.mat("metal"))
+	# cabang menempel dinding utara; turun di timur papan JALUR
+	Kit.pipe(n, "KabelCabang", V(3.5, Y + 1.98, 11.05), V(3.5, cy + 0.3, 11.045), 0.04, Kit.mat("black"))
+	Kit.pipe(n, "KabelCabang", V(3.5, cy + 0.3, 11.045), V(8.72, cy + 0.3, 11.045), 0.04, Kit.mat("black"))
+	Kit.pipe(n, "KabelCabang", V(8.72, cy + 0.3, 11.045), V(8.72, Y, 11.045), 0.04, Kit.mat("black"))
+	for p: Vector3 in [V(5.3, cy + 0.3, 11.04), V(8.0, cy + 0.3, 11.04), V(8.72, Y + 1.6, 11.04)]:
+		Kit.box(n, "KlemCabang", p, V(0.12, 0.12, 0.09) if p.x < 8.5 else V(0.12, 0.08, 0.09), Kit.mat("metal"))
 	Kit.sign_plate(n, "HANGGAR  C", V(5.8, cy + 0.55, 11.04), 0, 1.0, 0.22, Color(0.6, 1.0, 0.9), "black", 0.003)
 	Rm.lamp("B02", 2.4, 12.4, 0, "warm")
 	Rm.lamp("B02", 6.4, 12.4, 0, "warm")
@@ -497,6 +514,8 @@ static func _perekam_tangki(n: Node3D) -> void:
 	for sx in [-0.45, 0.45]:
 		Kit.box(n, "PelatSiku", V(-11.0 + sx, Y + 0.05, 9.82), V(0.12, 0.1, 0.3), Kit.mat("yellow"))
 	_sup("pelat_tangki", V(-11.0, Y, 9.80), 0.04)
+	Kit.cyl(n, "LeherLubang", V(-9.0, Y + 1.35, 19.339), 0.18, 0.13, Kit.mat("metal_dark"), false, V(90, 0, 0), 16)   # tutup lubang periksa pipa induk
+	Kit.box(n, "AlasPerekam", V(-11.0, Y + 0.72, 9.75), V(0.34, 0.26, 0.07), Kit.mat("metal_dark"))
 	var pr := _mech("B03", "PEREKAM_TANGKI", "perekam", ["tertutup", "terbuka", "tersalin"], "tertutup", V(-11.0, Y + 0.75, 9.86), 0.0, "Perekam J07 pada pangkal tangki; penutup terbuka tetap terbuka (T11)")
 	var s := _state(pr, "tertutup")
 	Kit.add_box_shape(s, V(0, 0, 0), V(0.5, 0.36, 0.2))
@@ -507,16 +526,24 @@ static func _perekam_tangki(n: Node3D) -> void:
 	s = _state(pr, "terbuka")
 	Kit.add_box_shape(s, V(0, 0, 0), V(0.5, 0.36, 0.2))
 	Kit.item(s, "perekam")
-	Kit.item(s, "perekam", "tutup", V(0.3, -0.2, 0.22), V(0, 70, 20))
+	# penutup terbuka pada dua engsel di sisi kanan kotak
+	Kit.item(s, "perekam", "tutup", V(0.327, 0.0, 0.316), V(0, 110, 0))
+	for sy in [-0.09, 0.09]:
+		Kit.box(s, "Engsel", V(0.25, sy, 0.1), V(0.05, 0.05, 0.04), Kit.mat("metal"))
 	Kit.item(s, "perekam", "layar", V(0, 0, 0.11))
 	Kit.box(s, "LED", V(0.21, 0.13, 0.11), V(0.03, 0.03, 0.01), Kit.mat("led_a"))
 	_akhir(s)
 	s = _state(pr, "tersalin")
 	Kit.add_box_shape(s, V(0, 0, 0), V(0.5, 0.36, 0.2))
 	Kit.item(s, "perekam")
-	Kit.item(s, "perekam", "tutup", V(0.3, -0.2, 0.22), V(0, 70, 20))
+	# penutup terbuka pada dua engsel di sisi kanan kotak
+	Kit.item(s, "perekam", "tutup", V(0.327, 0.0, 0.316), V(0, 110, 0))
+	for sy in [-0.09, 0.09]:
+		Kit.box(s, "Engsel", V(0.25, sy, 0.1), V(0.05, 0.05, 0.04), Kit.mat("metal"))
 	Kit.item(s, "perekam", "layar_ok", V(0, 0, 0.11))
 	Kit.box(s, "LED", V(0.21, 0.13, 0.11), V(0.03, 0.03, 0.01), Kit.mat("led_g"))
+	for sx in [-0.15, 0.15]:
+		Kit.box(s, "TiangTersalin", V(sx, 0.225, 0.08), V(0.02, 0.17, 0.02), Kit.mat("metal_dark"))
 	Kit.sign_plate(s, "TERSALIN", V(0, 0.3, 0.1), 0, 0.5, 0.14, Color(0.5, 1.0, 0.6), "black", 0.002)
 	_akhir(s)
 
@@ -524,6 +551,7 @@ static func _perekam_tangki(n: Node3D) -> void:
 static func _perekam_motor(n: Node3D) -> void:
 	# terminal pita motor di galeri (-2.5, 10.5), menghadap selatan; klip kartu di dekat pembaca
 	Rm.put("B03", "terminal_rec", V(-2.5, Y, 10.5), 0)
+	Kit.box(n, "TiangKlip", V(-2.28, Y + 1.022, 10.705), V(0.09, 0.204, 0.06), Kit.mat("metal_dark"))   # klip berdiri di meja terminal
 	var dk := _mech("B03", "DUDUKAN_KARTU", "dudukan", ["terisi", "kosong"], "terisi", V(-2.28, Y + 1.14, 10.72), 0.0, "Klip kartu Ratih pada pita motor (J06); kosong setelah disalin", null)
 	var s := _state(dk, "terisi", false)
 	Kit.item(s, "kartu", "klip")
@@ -535,16 +563,16 @@ static func _perekam_motor(n: Node3D) -> void:
 	_akhir(s, false)
 	var pm := _mech("B03", "PEREKAM_MOTOR", "perekam", ["belum", "tersalin"], "belum", V(-2.5, Y + 1.12, 10.76), 0.0, "Lampu status terminal pita motor (J06)")
 	s = _state(pm, "belum", false)
-	Kit.box(s, "LED", V(-0.1, 0, 0), V(0.04, 0.02, 0.01), Kit.mat("led_a"))
+	Kit.box(s, "LED", V(-0.1, 0, -0.195), V(0.04, 0.02, 0.01), Kit.mat("led_a"))
 	_akhir(s, false)
 	s = _state(pm, "tersalin", false)
-	Kit.box(s, "LED", V(-0.1, 0, 0), V(0.04, 0.02, 0.01), Kit.mat("led_g"))
+	Kit.box(s, "LED", V(-0.1, 0, -0.195), V(0.04, 0.02, 0.01), Kit.mat("led_g"))
 	_akhir(s, false)
 
 
 static func _perekam_kaca(n: Node3D) -> void:
 	# kotak J08 pada sisi pemain kaca barat; braket terhubung ke tiang bingkai (bukan melayang di kaca)
-	Kit.cyl(n, "KotakKaki", V(-21.6, Y + 0.6, 18.0), 0.05, 1.2, Kit.mat("metal_dark"), true, Vector3.ZERO, 8)
+	Kit.cyl(n, "KotakKaki", V(-21.6, Y + 0.6175, 18.0), 0.05, 1.235, Kit.mat("metal_dark"), true, Vector3.ZERO, 8)
 	Kit.box(n, "KotakTapak", V(-21.6, Y + 0.02, 18.0), V(0.4, 0.04, 0.4), Kit.mat("metal_dark"))
 	Kit.box(n, "KotakBraket", V(-21.72, Y + 1.15, 19.0), V(0.1, 0.06, 2.1), Kit.mat("metal_dark"))
 	Kit.box(n, "KotakBraketTiang", V(-21.72, Y + 1.15, 20.12), V(0.12, 0.12, 0.1), Kit.mat("yellow"))
@@ -566,10 +594,10 @@ static func _sekat(n: Node3D) -> void:
 	# pulau alat X -15.5..-13, Z 11.7..13.7; engsel di sudut tenggara (-13, 13.7); daun 2.6 m
 	Kit.box(n, "PulauInti", V(-14.25, Y + 0.55, 12.7), V(2.5, 1.1, 2.0), Kit.mat("wall_dark"), true)
 	Kit.box(n, "PulauTampo", V(-14.25, Y + 1.12, 12.7), V(2.6, 0.04, 2.1), Kit.mat("metal_light"))
-	Kit.box(n, "PulauAlat", V(-14.7, Y + 1.4, 12.5), V(0.7, 0.5, 0.5), Kit.mat("metal_dark"))
-	Kit.box(n, "PulauLayar", V(-14.7, Y + 1.5, 12.77), V(0.55, 0.3, 0.02), Kit.mat("screen_b"))
-	Kit.box(n, "PulauAlat", V(-13.7, Y + 1.3, 13.0), V(0.4, 0.3, 0.4), Kit.mat("yellow"))
-	Kit.box(n, "PulauCatok", V(-15.1, Y + 1.25, 13.2), V(0.18, 0.16, 0.14), Kit.mat("metal"))
+	Kit.box(n, "PulauAlat", V(-14.7, Y + 1.388, 12.5), V(0.7, 0.5, 0.5), Kit.mat("metal_dark"))
+	Kit.box(n, "PulauLayar", V(-14.7, Y + 1.488, 12.758), V(0.55, 0.3, 0.02), Kit.mat("screen_b"))
+	Kit.box(n, "PulauAlat", V(-13.7, Y + 1.288, 13.0), V(0.4, 0.3, 0.4), Kit.mat("yellow"))
+	Kit.box(n, "PulauCatok", V(-15.1, Y + 1.218, 13.2), V(0.18, 0.16, 0.14), Kit.mat("metal"))
 	Kit.box(n, "PulauPelindungBarat", V(-15.56, Y + 1.7, 12.7), V(0.08, 1.2, 2.0), Kit.mat("metal_light"), true)
 	Kit.box(n, "PulauPelindungBingkai", V(-15.56, Y + 2.32, 12.7), V(0.12, 0.06, 2.06), Kit.mat("yellow"))
 	_sup("pulau_alat", V(-14.25, Y, 12.7))
@@ -712,7 +740,7 @@ static func _b03() -> void:
 	Rm.floor_patch("B03", -16.0, 16.6, -9.6, 21.8, "floor_wet", 0.01)
 	Rm.put("B03", "debris_pile", V(-12.0, Y, 21.0), 70)
 	Rm.put("B03", "debris_pile", V(-3.0, Y, 7.2), 10)
-	Rm.put("B03", "med_box", V(-0.3, Y + 1.5, 11.4), -90)
+	Rm.put("B03", "med_box", V(0.2, Y + 1.5, 11.4), -90)
 	# P-03: patah di sisi tangki besar, terputus
 	Kit.decal(n, V(-7.2, Y + 4.0, 6.02), Vector3(0, 0, 1), Vector2(1.0, 2.4), "streak", 0.0, Color(0.15, 0.5, 0.4, 0.9))
 	Kit.decal(n, V(-12.2, Y + 0.008, 6.7), Vector3.UP, Vector2(1.2, 0.9), "stain", 20.0, Color(0.15, 0.5, 0.4, 0.9))
@@ -751,11 +779,13 @@ static func _b04() -> void:
 	Kit.box(n, "BrankasSekat", V(-17.15, Y + 1.1, zc), V(0.1, 2.0, 0.9), dm, true)
 	Kit.box(n, "BrankasFundo", V(-17.5, Y + 1.1, -2.55), V(3.7, 2.0, 0.1), Kit.mat("metal_light"), true)
 	Kit.box(n, "BrankasPlatPanel", V(-18.3, Y + 1.1, -1.74), V(2.1, 2.0, 0.06), Kit.mat("wall_dark"), true)
-	Kit.box(n, "BrankasLampu", V(-16.4, Y + 2.05, -2.2), V(1.3, 0.04, 0.12), Kit.mat("lamp_warm"))
+	Kit.box(n, "BrankasLampu", V(-16.4, Y + 2.081, -2.2), V(1.3, 0.04, 0.12), Kit.mat("lamp_warm"))
 	Kit.omni(n, V(-16.4, Y + 1.9, -1.9), Color(1.0, 0.85, 0.6), 0.9, 3.2)
 	_sup("brankas", V(-17.5, Y, zc))
 	# pembaca kartu (-18.9, -2.2) dan pemutar (-17.7, -2.2) pada panel tetap
 	Kit.item(n, "rangka_brankas", "utuh", V(-17.5, Y, -1.7))
+	Kit.box(n, "AlasPembaca", V(-18.9, Y + 1.4, -1.7), V(0.2, 0.28, 0.03), dm)
+	Kit.box(n, "AlasPemutar", V(-17.7, Y + 1.4, -1.7), V(0.7, 0.5, 0.03), dm)
 	Kit.item(n, "pembaca_kartu", "utuh", V(-18.9, Y + 1.4, -1.66))
 	Kit.item(n, "pemutar", "utuh", V(-17.7, Y + 1.4, -1.66))
 	Kit.sign_plate(n, "PEMUTAR ARSIP\nPITA LOKAL • STASIUN", V(-17.7, Y + 1.95, -1.66), 0, 0.74, 0.28, Color(0.95, 0.9, 0.75), "black", 0.0026)
@@ -766,7 +796,7 @@ static func _b04() -> void:
 	_akhir(s, false)
 	s = _state(pc, "dikenali", false)
 	Kit.item(s, "pembaca_kartu", "lampu", V(0, 0.095, -0.012), Vector3.ZERO, {"led_a": "led_g"})
-	Kit.sign_plate(s, "RATIH DIKENALI", V(0, -0.3, 0.0), 0, 0.5, 0.14, Color(0.5, 1.0, 0.6), "black", 0.0022)
+	Kit.sign_plate(s, "RATIH DIKENALI", V(0, -0.3, -0.08), 0, 0.5, 0.14, Color(0.5, 1.0, 0.6), "black", 0.0022)
 	_akhir(s, false)
 	var jm := _mech("B04", "JAM_B04", "pemutar", ["cetak", "stasiun"], "cetak", V(-17.7, Y + 1.46, -1.62), 0.0, "Pemutar jam: cetak (LOKAL) atau jam stasiun; cap asli tetap terlihat (T14)")
 	s = _state(jm, "cetak", false)
@@ -786,6 +816,8 @@ static func _b04() -> void:
 	s = _state(bk, "terbuka")
 	Kit.add_box_shape(s, V(-14.8, Y + 1.1, -1.5), V(1.5, 1.9, 0.12))
 	Kit.item(s, "pintu_brankas", "utuh", V(-14.8, Y + 1.1, -1.5))
+	for sx in [-0.5, 0.5]:                                 # gantungan ke rumah rel
+		Kit.box(s, "GantunganPintu", V(-14.8 + sx, Y + 2.07, -1.53), V(0.12, 0.11, 0.1), Kit.mat("yellow"))
 	Kit.item(s, "pintu_brankas", "lampu", V(-14.25, Y + 1.6, -1.436), Vector3.ZERO, {"led_r": "led_g"})
 	_akhir(s)
 	_sweep(bk, V(-15.4, Y + 1.1, -1.55), V(3.2, 1.9, 0.35))
@@ -821,7 +853,7 @@ static func _b04() -> void:
 		for sz in [-1, 1]:
 			Kit.box(n, "KakiMeja", V(-19.3 + sx * 0.8, Y + 0.38, 4.65 + sz * 0.34), V(0.06, 0.76, 0.06), Kit.mat("metal_dark"), true)
 	for i in 4:
-		Kit.box(n, "Dokumen", V(-19.9 + i * 0.35, Y + 0.8 + i * 0.012, 4.55 + (i % 2) * 0.12), V(0.3, 0.02, 0.22), Kit.mat("paper"), false, V(0, i * 17 - 20, 0))
+		Kit.box(n, "Dokumen", V(-19.9 + i * 0.35, Y + 0.798 + i * 0.002, 4.55 + (i % 2) * 0.12), V(0.3, 0.02 + i * 0.004, 0.22), Kit.mat("paper"), false, V(0, i * 17 - 20, 0))
 	Rm.put("B04", "chair", V(-19.3, Y, 3.7), 0)
 	_surf("B04", "rubber", -20.8, 1.2, -17.9, 3.4, "B04_KARET")
 	Kit.box(n, "Pelembap", V(-21.3, Y + 0.45, 5.0), V(0.5, 0.9, 0.4), Kit.mat("metal_light"), true)
@@ -880,7 +912,7 @@ static func _b05() -> void:
 	Rm.lamp("B05", -25.5, 1.0, 0, "warm")
 	Rm.cage("B05", V(-31.9, Y + 2.7, 3.4), 90)
 	Dress.pipes_ceiling(n, "B05", false)
-	Kit.sign_plate(n, "B05  GUDANG AKTUATOR", V(-28.4 if v3 else -27.4, Y + 3.0, -2.54), 0, 2.2, 0.36, Color(1.0, 0.8, 0.4), "black", 0.004)
+	Kit.sign_plate(n, "B05  GUDANG AKTUATOR", V(-28.4 if v3 else -27.4, Y + 3.0, -2.59 if v3 else -2.54), 0, 2.2, 0.36, Color(1.0, 0.8, 0.4), "black", 0.004)
 	Kit.sign_plate(n, "TANGGA BC  ▼  C", V(-28.0, Y + 3.0, 5.34), 180, 1.7, 0.3, Color(0.6, 1.0, 0.9), "black", 0.0035)
 	Rm.mark("Marker_Aktuator", V(-26.2, Y + 1.0, 3.7), 0)
 
@@ -909,7 +941,7 @@ static func _b06() -> void:
 	for i in 6:
 		Kit.decal(n, V(-32.38, Y + 1.7 + (i % 3) * 0.35, 15.4 + i * 0.25), Vector3.RIGHT, Vector2(0.15, 1.3), "streak", i * 8.0, Color(0.5, 0.45, 0.4, 0.9))
 	Kit.decal(n, V(-27.0, Y, 19.0), Vector3.UP, Vector2(5.0, 4.0), "stain", 0.0, Color(0.3, 0.12, 0.1, 0.8))
-	Kit.pipe(n, "Cabo", V(-31.8, Y + 4.2, 15.6), V(-30.5, Y + 2.2, 15.8), 0.04, Kit.mat("black"))
+	Kit.pipe(n, "Cabo", V(-31.8, Y + 4.42, 15.6), V(-30.5, Y + 2.2, 15.8), 0.04, Kit.mat("black"))
 	Rm.put("B06", "debris_pile", V(-26.0, Y, 17.5), 40)
 	Rm.put("B06", "nv2_shards", V(-24.0, Y, 19.0), 80)
 	Rm.lamp("B06", -27.2, 19.0, 0, "red")
@@ -951,7 +983,7 @@ static func _pintu_mech(id: String, L: Dictionary, ket: String) -> void:
 	Kit.box(m, "Trilho", V(0, h + bar + 0.27, 0), V(w + 1.2, 0.06, 0.12), Kit.mat("metal"))
 	Kit.box(m, "Motor", V(w / 2.0 + 0.45, h + bar + 0.12, 0), V(0.3, 0.26, 0.3), Kit.mat("yellow"))
 	for sg in [-1, 1]:
-		Kit.box(m, "StatusPlaca", V(w / 2.0 + 0.4, h - 0.05, sg * (gp / 2.0 + 0.045)), V(0.14, 0.26, 0.04), Kit.mat("black"))
+		Kit.box(m, "StatusPlaca", V(w / 2.0 + 0.4, h - 0.05, sg * (gp / 2.0 + 0.019)), V(0.14, 0.26, 0.04), Kit.mat("black"))
 	var plus: Dictionary
 	var minus: Dictionary
 	if L.plane == "z":
@@ -965,13 +997,13 @@ static func _pintu_mech(id: String, L: Dictionary, ket: String) -> void:
 	var s := _state(m, "tertutup")
 	Rm._leaf(s, w, h, "door", true, true)
 	for sg in [-1, 1]:
-		var z: float = sg * (gp / 2.0 + 0.045)
+		var z: float = sg * (gp / 2.0 + 0.019)
 		Kit.box(s, "StatusLED", V(w / 2.0 + 0.4, h + 0.02, z + sg * 0.025), V(0.07, 0.07, 0.015), Kit.mat("led_r"))
 		Kit.box(s, "StatusLED2", V(w / 2.0 + 0.4, h - 0.12, z + sg * 0.025), V(0.07, 0.07, 0.015), Kit.mat("led_a"))
 	_akhir(s)
 	s = _state(m, "terbuka", false)
 	for sg in [-1, 1]:
-		var z2: float = sg * (gp / 2.0 + 0.045)
+		var z2: float = sg * (gp / 2.0 + 0.019)
 		Kit.box(s, "StatusLED", V(w / 2.0 + 0.4, h + 0.02, z2 + sg * 0.025), V(0.07, 0.07, 0.015), Kit.mat("led_g"))
 	_akhir(s, false)
 	_sweep(m, V(0, h / 2.0, 0), V(w, h, 0.5))

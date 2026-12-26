@@ -15,13 +15,49 @@ func _run() -> void:
 	kotak = "kotak" in a
 	await mulai()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	# awal kampanye: kartu bab, penanda, jejak cahaya
+	await tik(50)
+	await foto("a_mulai")
 	tanpa_musuh()
-	k.s["kap"] = 12
-	for x: Array in [["sg4", 1], ["mesiu", 3], ["perban", 2], ["antiseptik", 1], ["peluru_sg4", 6], ["kunci_dapur", 1], ["segel_ratih", 1], ["kunci_senjata", 1]]:
+	for x: Array in [["sg4", 1], ["perban", 2], ["peluru_sg4", 6], ["kunci_dapur", 1], ["segel_ratih", 1], ["segel_aman", 1], ["segel_teknik", 1], ["kunci_senjata", 1]]:
 		k.terima(x[0], x[1])
 	m.pemain.taruh_di_kaki(d.penanda["T_H02"].global_position)
-	await tik(40)
-	await foto("hud_p9")
+	m.sesi._cek_tujuan() if m.sesi.has_method("_cek_tujuan") else null
+	await tik(60)
+	await foto("a_hud_H02")
+	d.jatuhkan(m.pemain.kaki() - m.pemain.global_transform.basis.z * 1.6, "peluru_p9", 8)
+	d.jatuhkan(m.pemain.kaki() - m.pemain.global_transform.basis.z * 1.8, "perban", 1)
+	await tik(75)
+	await foto("a_umpan")
+	for x: Array in [["P_R06_2", "a_dokumen"], ["K_SEGEL_B04", "a_soket"]]:
+		k.s["kunci"].erase("segel_aman")
+		ke(x[0])
+		hadap(d.penanda[x[0]].global_position)
+		await tik(30)
+		m.pemain._viewmodel.visible = false
+		await foto(x[1])
+		m.pemain._viewmodel.visible = true
+	k.terima("segel_aman", 1)
+	m.ui3.buka_tas()
+	await foto("a_tas")
+	m.hud.tutup_semua()
+	for n: String in ["N05", "N10"]:
+		k.s["catatan"].append(n)
+		m.ui3.baca(n)
+		await foto("a_catatan_" + n)
+		m.hud.tutup_semua()
+	m.hud.buka_buku("catatan")
+	await foto("a_buku")
+	m.hud.tutup_semua()
+	for r: Array in K3Denah.SAYAP["H"]:
+		m.hud.visited[r[0]] = true
+	m.hud._deck_peta = "H"
+	m.hud.buka_buku("peta")
+	await foto("a_peta")
+	m.hud.tutup_semua()
+	if "inti" in a:
+		quit()
+		return
 	k.terima("tb1", 1)
 	for id: String in ["pisau", "p9", "sg4", "tb1"]:
 		k.pegang(id)
@@ -49,25 +85,4 @@ func _run() -> void:
 		m.pemain._viewmodel.visible = false
 		await foto("b_" + n)
 		m.pemain._viewmodel.visible = true
-	m.ui3.buka_tas()
-	await foto("tas")
-	m.hud.tutup_semua()
-	for f: Array in [["buka_peti", "peti"], ["buka_beban", "beban"], ["buka_brankas", "brankas"], ["buka_takaran", "takaran"], ["buka_ketukan", "ketukan"], ["buka_tekanan", "tekanan"]]:
-		m.ui3.call(f[0])
-		await foto(f[1])
-		m.hud.tutup_semua()
-	m.sesi.autosimpan = false
-	m.sesi.S["daya_dialirkan"] = true
-	m.ui3.buka_lift("LFH")
-	await foto("lift")
-	m.hud.tutup_semua()
-	m.ui3.baca("N05")
-	await foto("catatan")
-	m.hud.tutup_semua()
-	for r: Array in K3Denah.SAYAP["H"]:
-		m.hud.visited[r[0]] = true
-	m.hud._deck_peta = "H"
-	m.hud.buka_buku("peta")
-	m.hud._deck_peta = "H"
-	await foto("peta")
 	quit()

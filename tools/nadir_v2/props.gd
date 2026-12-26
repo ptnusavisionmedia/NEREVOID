@@ -31,6 +31,27 @@ const KULIT := "res://assets/nadir_v2/models/perabot/"
 const ITEM_MODUL := {"valve_wheel": "roda_katup", "case_hard": "koper", "med_box": "kotak_p3k"}
 
 
+## penyambung kecil di dalam modul Blender: bagian yang bercelah terhadap badannya. [pusat, ukuran, bahan, rotasi x/y]
+const SAMBUNGAN := {
+	"locker_row": [[Vector3(-0.09, 0.212, 0.045), Vector3(0.036, 0.016, 0.115), "black", Vector3(21.8, 0, 0)],
+		[Vector3(0.09, 0.212, 0.045), Vector3(0.036, 0.016, 0.115), "black", Vector3(21.8, 0, 0)]],
+	"workbench": [[Vector3(0.745, 1.42, -0.137), Vector3(0.03, 0.07, 0.03), "metal", Vector3.ZERO]],
+	"ranjang_susun": [[Vector3(0, 0.349, 0), Vector3(1.92, 0.05, 0.805), "metal_dark", Vector3.ZERO],
+		[Vector3(0, 1.249, 0), Vector3(1.92, 0.05, 0.805), "metal_dark", Vector3.ZERO]],
+	"ranjang_klinik": [[Vector3(-0.99, 0.88, 0), Vector3(0.006, 0.03, 0.77), "metal", Vector3.ZERO], [Vector3(-0.99, 0.74, 0), Vector3(0.006, 0.03, 0.77), "metal", Vector3.ZERO],
+		[Vector3(0.99, 0.72, 0), Vector3(0.006, 0.03, 0.77), "metal", Vector3.ZERO], [Vector3(0.99, 0.58, 0), Vector3(0.006, 0.03, 0.77), "metal", Vector3.ZERO],
+		[Vector3(-0.845, 1.94, -0.44), Vector3(0.008, 0.03, 0.008), "metal", Vector3.ZERO]],
+	"meja_lab": [[Vector3(0, 0.85, -0.02), Vector3(1.9, 0.024, 0.6), "metal_dark", Vector3.ZERO],
+		[Vector3(-0.517, 1.03, -0.032), Vector3(0.03, 0.016, 0.05), "metal_dark", Vector3(0, 18, 0)]],
+	"meja_otopsi": [[Vector3(0.94, 0.89, -0.3), Vector3(0.036, 0.024, 0.036), "metal", Vector3.ZERO]],
+}
+
+
+static func sambung(r: Node3D) -> void:
+	for a: Array in SAMBUNGAN.get(String(r.name).to_lower(), []):
+		Kit.box(r, "Sambungan", a[0], a[1], Kit.mat(a[2]), false, a[3])
+
+
 static func _kulit(r: Node3D) -> void:
 	var it: String = ITEM_MODUL.get(String(r.name).to_lower(), "")
 	if it != "":
@@ -55,6 +76,7 @@ static func _kulit(r: Node3D) -> void:
 			r.add_child(n, true)
 			n.owner = r
 	src.free()
+	sambung(r)
 
 
 ## bahan hasil panggang dari Blender (albedo, ORM, normal) disimpan sekali sebagai .tres lalu dipakai bersama

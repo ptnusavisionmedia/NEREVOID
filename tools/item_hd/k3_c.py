@@ -272,7 +272,7 @@ def k3_turbin_panel(m):
         # laci: muka di asal, badan di belakang (masuk ke rumah); ditarik ke arah pemain 0,10
         kt(m, "k3C:abu", (0, 0, 0.010), (0.318, 0.118, 0.012), 0.003, lo=True)
         tb(m, "k3l:krom", [(-0.055, 0.034, 0.014), (-0.055, 0.034, 0.034), (0.055, 0.034, 0.034), (0.055, 0.034, 0.014)], 0.0055, 8, 20)
-        plat(m, "SEGEL TEKNIK", (0, -0.026, 0.016), 0.170, 0.034, 0.020, "k3l:tembaga", "tinta")
+        plat(m, "DOKUMEN TEKNIK", (0, -0.026, 0.016), 0.170, 0.034, 0.020, "k3l:tembaga", "tinta")
         kt(m, "k3l:gelap", (0, -0.050, -0.052), (0.296, 0.006, 0.112), 0.001)
         for s in (-1, 1):
             kt(m, "k3l:gelap", (s * 0.146, -0.022, -0.052), (0.005, 0.058, 0.112), 0.001)
@@ -314,7 +314,7 @@ def k3_lift_panel(m):
 def k3_segel_soket(m):
     # dudukan tiga segel 0,56 x 0,30 x 0,08; tiap ceruk berbentuk sama dengan lempengnya
     z = rumah(m, 0.56, 0.30, 0.070, "k3C:hijau", "k3C:gelap")
-    plat(m, "SEGEL ARSIP NEREID", (0, 0.112, z), 0.310, 0.036, 0.021, "k3c:hitam")
+    plat(m, "DOKUMEN NEREID", (0, 0.112, z), 0.310, 0.036, 0.021, "k3c:hitam")
     n = 28 if m.ringan else 72
     bentuk = (("I", -0.165, PERISAI), ("II", 0.0, lingkar(0.045, n)[::-1]), ("III", 0.165, roda_gigi(0.045, 0.0375, 12)[::-1]))
     for t, x, B in bentuk:
@@ -940,3 +940,40 @@ def _rak(m, q, fasa):
     bm.faces.new(R[0])
     bm.faces.new(R[-1])
     jadi(m, "k3karang:pucat", bm, Matrix(), 0, 70)
+
+
+@benda(3600, 1024, "V3 sarang", ulur=0.045, balik=False)
+def k3_sarang(m):
+    # sarang karang di lantai, garis tengah sekitar 1,3 tinggi 1,0: gundukan daging dengan mulut terbuka dan kantung telur menyala
+    rng = random.Random(7)
+    kap = []
+    for i in range(9):       # gundukan
+        a = math.tau * i / 9
+        r = rng.uniform(0.15, 0.21)
+        p = (0.27 * math.cos(a), 0.10, 0.27 * math.sin(a))
+        q = (0.19 * math.cos(a + 0.3), rng.uniform(0.40, 0.56), 0.19 * math.sin(a + 0.3))
+        kap.append((p, r, q, r * 0.55))
+        # bibir mulut menjulur ke luar
+        u = (0.33 * math.cos(a + 0.4), q[1] + rng.uniform(0.16, 0.34), 0.33 * math.sin(a + 0.4))
+        kap.append((q, r * 0.50, u, 0.028))
+    kap.append(((0, 0.05, 0), 0.26, (0, 0.24, 0), 0.20))
+    for i in range(13):      # sulur merambat di lantai
+        a = math.tau * i / 13 + rng.uniform(-0.2, 0.2)
+        p, r, d = Vector((0.30 * math.cos(a), 0.05, 0.30 * math.sin(a))), rng.uniform(0.055, 0.080), Vector((math.cos(a), 0, math.sin(a)))
+        for k in range(rng.randint(3, 5)):
+            d = (d + Vector((rng.uniform(-0.5, 0.5), 0, rng.uniform(-0.5, 0.5)))).normalized()
+            t = p + d * 0.10
+            t.y = max(0.012, 0.045 - 0.010 * k)
+            kap.append((tuple(p), r, tuple(t), r * 0.76))
+            p, r = t, r * 0.76
+    daging(m, "k3karang:daging", kap, 0.020 if m.ringan else 0.010, 2300, 0.020)
+    for g in range(6):       # karang pucat di lereng
+        a = math.tau * g / 6 + 0.25
+        with m.grup((0.36 * math.cos(a), 0.22 + 0.05 * (g % 3), 0.36 * math.sin(a)), (rng.uniform(-22, 22), -math.degrees(a), -28)):
+            r = rng.uniform(0.09, 0.14)
+            _rak(m, [(r * 0.20, -0.055), (r * 0.76, -0.018), (r, 0.006), (r * 0.90, 0.014), (r * 0.30, 0.002)], rng.uniform(0, 9))
+    with bg(m, "telur", (0, 0, 0)):      # kantung telur menyala di dalam mulut dan di lereng
+        titik_ = [(0.0, 0.50, 0.0, 0.110), (0.105, 0.44, 0.045, 0.075), (-0.095, 0.45, 0.065, 0.070), (0.01, 0.43, -0.115, 0.078)]
+        titik_ += [(0.40 * math.cos(a), 0.26, 0.40 * math.sin(a), 0.055) for a in (0.9, 2.6, 4.1, 5.5)]
+        for x, y, z, r in titik_:
+            bb(m, "led:a", (x, y, z), [(r * math.sin(math.pi * i / 6) + 0.0004, -r * 1.15 * math.cos(math.pi * i / 6)) for i in range(7)], 10, 20, sudut=80)

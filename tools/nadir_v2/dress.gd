@@ -15,9 +15,9 @@ static func pipes_ceiling(n: Node3D, id: String, cable := true) -> void:
 		return
 	var y: float = R.y + R.h - 0.3
 	if R.x1 - R.x0 >= R.z1 - R.z0:
-		Rm.cable_tray(n, Vector3(R.x0 + 0.1, y, R.z1 - 0.4), Vector3(R.x1 - 0.1, y, R.z1 - 0.4), 0.36)
+		Rm.cable_tray(n, Vector3(R.x0 + 0.1, y, R.z1 - 0.4), Vector3(R.x1 - 0.1, y, R.z1 - 0.4), 0.36, R.y + R.h)
 	else:
-		Rm.cable_tray(n, Vector3(R.x1 - 0.4, y, R.z0 + 0.1), Vector3(R.x1 - 0.4, y, R.z1 - 0.1), 0.36)
+		Rm.cable_tray(n, Vector3(R.x1 - 0.4, y, R.z0 + 0.1), Vector3(R.x1 - 0.4, y, R.z1 - 0.1), 0.36, R.y + R.h)
 
 
 static func puddle(n: Node3D, pos: Vector3, size: float) -> void:
@@ -94,20 +94,22 @@ static func corridor_story(id: String, long_x: bool, seed_v: int) -> void:
 	Kit.box(n, "PanelPlafonLepas", base + Vector3(0, -0.04, 0), Vector3(1.0, 0.06, 1.0), Kit.mat("ceil"), false, Vector3(rg.randf_range(-14, 14), rg.randf_range(0, 90), rg.randf_range(-14, 14)))
 	Kit.box(n, "LubangPlafon", base + Vector3(0, 0.016, 0), Vector3(1.0, 0.04, 1.0), bm)
 	var dek_v3 := id.substr(0, 1) in ["H", "R", "M"]
-	var api := base + Vector3(0.1, -1.3, 0.1)
+	var api := base
 	for i in 4:
 		var o := Vector3(rg.randf_range(-0.35, 0.35), 0, rg.randf_range(-0.35, 0.35))
 		var ujung := base + o + Vector3(rg.randf_range(-0.2, 0.2), -rg.randf_range(0.9, 1.6), rg.randf_range(-0.2, 0.2))
 		Kit.pipe(n, "KabelPutus", base + o, ujung, 0.025, bm)
-		if dek_v3:
-			api = ujung                                   # bunga api di ujung kabel, bukan di udara
+		api = ujung                                       # bunga api di ujung kabel, bukan di udara
 	Kit.box(n, "BungaApi", api, Vector3(0.05, 0.05, 0.05), Kit.mat("lamp_warm"))
 	puddle(n, Vector3(base.x, R.y, base.z), 1.4)
 	# panel dinding terkelupas pada dinding terpanjang
 	var at2: float = rg.randf_range(0.2, 0.8) * L
 	# nv2_: panel terkelupas/rongga tidak boleh menutupi jendela, pintu atau benda yang ditandai ruang (R["nv2_keep"] = [[u0, u1], ...])
 	var wall_side := "N" if long_x else "W"
-	for _try in 14:
+	var cadangan := at2
+	for _try in 56:
+		if _try == 14:
+			cadangan = at2
 		var cc: float = (R.x0 if long_x else R.z0) + at2
 		var blocked := false
 		for op in R.open[wall_side]:
@@ -116,9 +118,16 @@ static func corridor_story(id: String, long_x: bool, seed_v: int) -> void:
 		for kp in R.get("nv2_keep", []):
 			if cc > float(kp[0]) - 0.55 and cc < float(kp[1]) + 0.55:
 				blocked = true
+		# rusuk dinding tiap 4 m (rooms.gd): panel tidak boleh memotong rusuk
+		if L > 6.0 and absf(fposmod(cc - (R.x0 if long_x else R.z0), 4.0) - 2.0) < 0.78:
+			blocked = true
 		if not blocked:
 			break
-		at2 = rg.randf_range(0.2, 0.8) * L
+		if _try == 55:
+			at2 = cadangan                                # tidak ada tempat kosong sama sekali: undian terakhir
+			break
+		# 14 undian gagal: sapu dinding berurutan sampai ada tempat kosong
+		at2 = rg.randf_range(0.2, 0.8) * L if _try < 14 else lerpf(0.2, 0.8, (_try - 14) / 40.0) * L
 	if dek_v3:
 		at2 += 0.012                                      # sisi rongga tidak sebidang dengan sisi rusuk
 	if long_x:

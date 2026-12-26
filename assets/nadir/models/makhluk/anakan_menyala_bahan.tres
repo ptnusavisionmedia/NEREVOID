@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_bv20f"]
+offsets = PackedFloat32Array(0, 0.13, 0.17, 0.34, 0.46, 0.62, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.01, 0.01, 0.01, 1, 0.9, 0.495, 0.17999999, 0.9, 1, 0.55, 0.2, 1, 0.45, 0.2475, 0.089999996, 1, 0.1, 0.07, 0.05, 1, 0.03, 0.02, 0.02, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ecwt0"]
+gradient = SubResource("Gradient_bv20f")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[resource]
+albedo_texture = SubResource("GradientTexture2D_ecwt0")
+metallic_specular = 0.7
+roughness = 0.12
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.6
+emission_operator = 1
+emission_texture = SubResource("GradientTexture2D_ecwt0")
+texture_repeat = false

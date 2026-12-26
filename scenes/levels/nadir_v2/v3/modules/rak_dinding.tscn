@@ -42,19 +42,19 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_tm8rd")
 
-[node name="rak_dinding" type="Node3D" unique_id=1208991237]
+[node name="rak_dinding" type="Node3D" unique_id=153455041]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1112268011]
+[node name="Col" type="StaticBody3D" parent="." unique_id=655914008]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1445410185]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1360248751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, 0.15)
 shape = SubResource("BoxShape3D_2tjif")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=32369916]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=1884777309]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.408, 0.15)
 shape = SubResource("BoxShape3D_2tjif")
 
-[node name="rak_dinding__bake" type="MeshInstance3D" parent="." unique_id=1620694298]
+[node name="rak_dinding__bake" type="MeshInstance3D" parent="." unique_id=1861693257]
 material_override = ExtResource("1_8uqqt")
 mesh = SubResource("ArrayMesh_ic60y")
 metadata/gabung = true

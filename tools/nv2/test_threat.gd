@@ -583,7 +583,7 @@ func t_tanda() -> void:
 		cek("N2", "%s: setiap cedera didahului tanda ancang (ID serangan sama)" % u[0], ok_tanda, detail)
 		var punya_bunyi := false
 		for s in th.sfx_log:
-			if s.nama in ["gesek", "klik_pendengar", "cakar", "dentum", "geram"]:
+			if str(s.nama) in [str(u[0]) + "_lihat", str(u[0]) + "_serang"]:
 				punya_bunyi = true
 		cek("N3", "%s: tanda bunyi dan takarir dari peristiwa yang sama" % u[0], punya_bunyi and ses.takarirs.size() > 0,
 			"sfx=%d takarir=%d" % [th.sfx_log.size(), ses.takarirs.size()])

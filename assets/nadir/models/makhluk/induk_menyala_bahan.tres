@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/induk_a.jpg" id="1_jdt32"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/induk_e.jpg" id="2_w88p7"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/induk_o.jpg" id="3_4acyw"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/induk_n.jpg" id="4_21b62"]
+
+[resource]
+albedo_texture = ExtResource("1_jdt32")
+metallic = 1.0
+metallic_texture = ExtResource("3_4acyw")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_4acyw")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 2.2
+emission_texture = ExtResource("2_w88p7")
+normal_enabled = true
+normal_texture = ExtResource("4_21b62")

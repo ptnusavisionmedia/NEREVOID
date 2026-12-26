@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/penghantam_a.jpg" id="1_rvakq"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/penghantam_e.jpg" id="2_3jytj"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/penghantam_o.jpg" id="3_h76wl"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/penghantam_n.jpg" id="4_s13yw"]
+
+[resource]
+albedo_texture = ExtResource("1_rvakq")
+metallic = 1.0
+metallic_texture = ExtResource("3_h76wl")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_h76wl")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 1.4
+emission_texture = ExtResource("2_3jytj")
+normal_enabled = true
+normal_texture = ExtResource("4_s13yw")

@@ -450,7 +450,7 @@ static func _signals(g: Node3D, L: Dictionary, w: float, h: float) -> void:
 	var barrier: bool = L.opts.has("barrier")
 	var lm := Kit.mat("led_r") if barrier else Kit.mat("led_g")
 	for s in [-1, 1]:
-		var z: float = s * (GAP / 2.0 + 0.045)
+		var z: float = s * (GAP / 2.0 + 0.019)              # punggung pelat menempel muka dinding
 		Kit.box(g, "StatusPlaca", Vector3(w / 2.0 + 0.4, h - 0.05, z), Vector3(0.14, 0.26, 0.04), Kit.mat("black"))
 		Kit.box(g, "StatusLED", Vector3(w / 2.0 + 0.4, h + 0.02, z + s * 0.025), Vector3(0.07, 0.07, 0.015), lm)
 		Kit.box(g, "StatusLED2", Vector3(w / 2.0 + 0.4, h - 0.12, z + s * 0.025), Vector3(0.07, 0.07, 0.015), Kit.mat("led_a") if barrier else Kit.mat("black"))
@@ -597,12 +597,24 @@ static func hand_slope(parent: Node3D, a: Vector3, b: Vector3) -> void:
 	Kit.cyl(parent, "PosteM", m + Vector3(0, 0.5, 0), 0.025, 1.0, Kit.mat("yellow"), false, Vector3.ZERO, 8)
 
 
-static func cable_tray(parent: Node3D, a: Vector3, b: Vector3, w := 0.4) -> void:
+## plafon = tinggi plafon dunia: rak digantung palang + dua batang tiap ~2,4 m
+static func cable_tray(parent: Node3D, a: Vector3, b: Vector3, w := 0.4, plafon := NAN) -> void:
 	var d := b - a
 	var yaw := atan2(-d.z, d.x) * 180.0 / PI
 	var l := d.length()
 	Kit.box(parent, "Calha", (a + b) / 2.0, Vector3(l, 0.05, w), Kit.mat("metal_dark"), false, Vector3(0, yaw, 0))
 	Kit.box(parent, "CalhaB", (a + b) / 2.0 + Vector3(0, 0.075, 0), Vector3(l, 0.1, w), Kit.mat("black"), false, Vector3(0, yaw, 0))
+	if is_nan(plafon):
+		return
+	var n := maxi(2, ceili(l / 2.4) + 1)
+	var sisi := Vector3(-d.z, 0, d.x).normalized() * (w / 2.0 + 0.012)
+	for i in n:
+		var p := a + d.normalized() * lerpf(0.3, l - 0.3, float(i) / (n - 1))
+		Kit.box(parent, "CalhaPalang", p + Vector3(0, -0.04, 0), Vector3(0.04, 0.03, w + 0.07), Kit.mat("metal"), false, Vector3(0, yaw, 0))
+		for s in [-1.0, 1.0]:
+			var q: Vector3 = p + sisi * s
+			Kit.box(parent, "CalhaBatang", Vector3(q.x, (p.y - 0.05 + plafon + 0.01) / 2.0, q.z), Vector3(0.016, plafon + 0.06 - p.y, 0.016), Kit.mat("metal"), false, Vector3(0, yaw, 0))
+			Kit.box(parent, "CalhaTapak", Vector3(q.x, plafon - 0.008, q.z), Vector3(0.09, 0.02, 0.07), Kit.mat("metal_dark"), false, Vector3(0, yaw, 0))
 
 
 ## faixa de piso colorida (marcacao)

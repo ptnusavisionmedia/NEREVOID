@@ -6,6 +6,8 @@ extends Node
 ## Tidak memakai Game/Player V1 kecuali membaca sinyal Game.noise_made bila ada. Sesi dibaca lewat duck-typing.
 ## Antarmuka: siapkan(session, station_root, player). Dokumen: docs/nv2/threat.md.
 
+signal makhluk_tewas(m)                 # kampanye menjatuhkan hadiah
+
 const MonsterScript := preload("res://scripts/nv2/monster_v2.gd")
 const KalengScript := preload("res://scripts/nv2/kaleng_v2.gd")
 const DATA_PATH := "res://data/nv2/spawn_nv2.json"
@@ -965,6 +967,7 @@ func _pasang_node(sid: String, pos: Vector3) -> void:
 
 
 func _on_mati_makhluk(m) -> void:
+	makhluk_tewas.emit(m)
 	if _hak == m:
 		lepas_hak(m)
 	var sid: String = m.id
@@ -1988,8 +1991,8 @@ const TEKS_TANDA := {
 	"penghantam": {"menoleh": "Dentum berat mendekat", "ancang": "Serbuk jatuh • lengan menapak",
 		"ancang_melee": "Lengan terangkat", "benturan": "Benturan keras", "mengejar": "Langkah berat mendekat"},
 }
-const SFX_TANDA := {"perayap": "gesek", "pendengar": "klik_pendengar", "penyelam": "cakar", "penghantam": "dentum"}
-const SFX_ANCANG := {"perayap": "cakar", "pendengar": "klik_pendengar", "penyelam": "cakar", "penghantam": "dentum"}
+const SFX_TANDA := {"perayap": "perayap_lihat", "pendengar": "pendengar_lihat", "penyelam": "penyelam_lihat", "penghantam": "penghantam_lihat"}
+const SFX_ANCANG := {"perayap": "perayap_serang", "pendengar": "pendengar_serang", "penyelam": "penyelam_serang", "penghantam": "penghantam_serang"}
 
 
 func tanda(m, jenis: String, pos: Vector3, atk := "") -> void:
@@ -2002,7 +2005,7 @@ func tanda(m, jenis: String, pos: Vector3, atk := "") -> void:
 	if jenis == "ancang" or jenis == "ancang_melee":
 		sfxnama = str(SFX_ANCANG.get(m.kind, sfxnama))
 	elif jenis == "terjang":
-		sfxnama = "geram"
+		sfxnama = str(m.kind) + "_serang"
 	tanda_log.append({"t": waktu, "id": m.id, "jenis": jenis, "teks": teks, "atk": atk, "windup": 0.0})
 	if tanda_log.size() > 1500:
 		tanda_log = tanda_log.slice(700)

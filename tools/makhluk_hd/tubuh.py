@@ -308,3 +308,40 @@ def kepala_manusia(b, c, R, kulit, s=1.0, mulut=0.6, kurus=0.5, benih=1, telinga
     D = b.lapis("rambut")            # rongga mulut gelap
     D.el(T(0, ym, -0.055), V(0.026, 0.012 + buka, 0.02) * s, R)
     return F, T, L
+
+
+# ---------------------------------------------------------------- kaki telanjang
+def kaki_telanjang(F, ank, arah=0.0, s=1.0, jari=5, pjg=1.0, cakar=0.0, lebar=1.0, k=0.012):
+    """telapak kaki berjari; ank = mata kaki. kembali daftar ujung (titik, arah, jari-jari)"""
+    R = putar(y=arah)
+    f, x = R @ V(0, 0, -1), R @ V(1, 0, 0)
+    a = V(ank)
+    lt = V(a[0], 0, a[2])
+    sisi = np.sign(a[0]) or 1
+    F.el(lt - f * 0.035 * s + V(0, 0.032 * s, 0), (0.032 * s, 0.034 * s, 0.040 * s), k=0.03 * s)
+    F.rc(a, lt - f * 0.015 * s + V(0, 0.045 * s, 0), 0.034 * s, 0.036 * s, k=0.03 * s)
+    F.rc(lt + V(0, 0.055 * s, 0) + f * 0.01 * s, lt + f * 0.115 * s + V(0, 0.026 * s, 0), 0.036 * s, 0.026 * s, k=0.03 * s, pipih=(x, 1.25 * lebar))
+    for q in (-1, 1):
+        F.el(a + x * q * 0.024 * s + V(0, 0.002, 0.004), (0.014 * s,) * 3, k=0.014 * s)
+    uj = []
+    for i in range(jari):
+        u = i / max(jari - 1, 1) - 0.5                        # -0.5 = ibu jari (sisi dalam)
+        o = x * u * sisi * 0.078 * s * lebar
+        p = lt + f * (0.128 - 0.022 * (u + 0.5)) * s + o + V(0, 0.018 * s, 0)
+        d = satuan(f + x * u * sisi * 0.45 * lebar)
+        r = (0.0145 if i == 0 else 0.0105) * s
+        L = (0.040 - 0.006 * i * 0.6) * s * pjg
+        q = p + d * L * 0.55 + V(0, 0.010 * s, 0)
+        e = q + d * L * 0.55 + V(0, -0.013 * s, 0)
+        F.rc(lt + f * 0.09 * s + o * 0.7 + V(0, 0.026 * s, 0), p, r * 1.15, r * 1.1, k=k)
+        F.rc(p, q, r, r * 0.95, k=k * 0.6)
+        F.rc(q, e, r * 0.95, r * 0.8, k=k * 0.5)
+        uj.append((e, satuan(d + V(0, -0.35, 0)), r * 0.8))
+    F.potong(lambda P: 0.0 - P[1])
+    return uj
+
+
+def duri(F, p, arah, L, r, liuk=(0, 0, 0), k=0.01, n=4, pipih=None):
+    """duri melengkung"""
+    p, a, l = V(p), satuan(arah), V(liuk)
+    return F.rantai([p - a * r * 0.4, p + a * L * 0.5 + l * 0.4, p + a * L + l], (r, r * 0.65, r * 0.12), k=k, n=n, pipih=pipih)

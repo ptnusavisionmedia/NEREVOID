@@ -10,13 +10,14 @@ Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 [nadir] 26 ruangan, 43 bukaan
 [nadir] manifes A: 4 mekanisme, 38 titik -> res://data/nv2/
 [nadir] INT: 60 penanda tambahan, 48 tautan navigasi
-[nadir] lampu 133 | menempel 80 | dirapatkan 53 | tanpa permukaan 0
+[nadir] lampu 133 | menempel 79 | dirapatkan 54 | tanpa permukaan 0
    A00_TRANSFER/lamp_cage_red: melayang 0.03 m -> dirapatkan
    A00_TRANSFER/lamp_cage_red2: melayang 0.03 m -> dirapatkan
    A01_DOK/lamp_cage_red: melayang 0.05 m -> dirapatkan
    A01_DOK/lamp_cage_red2: melayang 0.05 m -> dirapatkan
    A03_SIMPANG/lamp_cage_red: melayang 0.05 m -> dirapatkan
    A03s_CERUK_SERVIS/lamp_cage: melayang 0.05 m -> dirapatkan
+   A03r_LORONG_DOK/lamp_cage_red: melayang 0.05 m -> dirapatkan
    A03r_LORONG_DOK/lamp_cage_red2: melayang 0.05 m -> dirapatkan
    A03n_LEHER_A03R/lamp_cage: melayang 0.05 m -> dirapatkan
    B01_BENGKEL/lamp_cage: melayang 0.05 m -> dirapatkan
@@ -27,11 +28,11 @@ Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
    B05_GUDANG_AKTUATOR/lamp_cage: melayang 0.42 m -> dirapatkan
    B06_SEL_SUBJEK_BERAT/lamp_cage_red: melayang 0.05 m -> dirapatkan
    B06_SEL_SUBJEK_BERAT/lamp_cage_red2: melayang 0.05 m -> dirapatkan
-   C01_RUANG_POMPA/lamp_cage: melayang 0.40 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage: melayang 0.32 m -> dirapatkan
    C01_RUANG_POMPA/lamp_cage3: melayang 0.10 m -> dirapatkan
    C01_RUANG_POMPA/lamp_cage4: melayang 0.10 m -> dirapatkan
-   C01_RUANG_POMPA/lamp_cage5: melayang 0.07 m -> dirapatkan
-   C01_RUANG_POMPA/lamp_cage6: melayang 0.07 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage5: melayang 0.09 m -> dirapatkan
+   C01_RUANG_POMPA/lamp_cage6: melayang 0.10 m -> dirapatkan
    C01_RUANG_POMPA/lamp_cage7: melayang 0.07 m -> dirapatkan
    C01_RUANG_POMPA/lamp_cage8: melayang 0.10 m -> dirapatkan
    C01_RUANG_POMPA/lamp_cage9: melayang 0.10 m -> dirapatkan
@@ -56,23 +57,24 @@ Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
    C04_RUANG_PELUNCURAN/lamp_cage3: melayang 0.10 m -> dirapatkan
    AB_TANGGA_AB/lamp_cage: melayang 0.05 m -> dirapatkan
    AB_TANGGA_AB/lamp_cage2: melayang 0.05 m -> dirapatkan
-   AB_TANGGA_AB/lamp_cage3: melayang 0.03 m -> dirapatkan
+   AB_TANGGA_AB/lamp_cage3: melayang 0.05 m -> dirapatkan
    AB_TANGGA_AB/lamp_cage4: melayang 0.05 m -> dirapatkan
    AB_TANGGA_AB/lamp_cage5: melayang 0.05 m -> dirapatkan
    BC_TANGGA_BC/lamp_cage: dipindah ke dinding terdekat -> (-28.0, -3.2, 6.01) yaw -0
-   BC_TANGGA_BC/lamp_cage2: melayang 0.23 m -> dirapatkan
+   BC_TANGGA_BC/lamp_cage2: melayang 0.05 m -> dirapatkan
    BC_TANGGA_BC/lamp_cage3: melayang 0.05 m -> dirapatkan
    BC_TANGGA_BC/lamp_cage4: melayang 0.05 m -> dirapatkan
    BC_TANGGA_BC/lamp_cage5: melayang 0.05 m -> dirapatkan
-[nadir] pelapukan: 1206 decal, 46 detail dinding, 83 kertas
-[nadir] optimasi a: instance diratakan 90 | mesh 2805 -> 747 chunk | lampu 38 | maks lampu/chunk 8 | chunk >8 lampu: 0 | muka tersembunyi dibuang 2829 dari 106384 | muka sebidang diangkat 2027
-[nadir] optimasi b: instance diratakan 87 | mesh 2404 -> 781 chunk | lampu 40 | maks lampu/chunk 8 | chunk >8 lampu: 0 | muka tersembunyi dibuang 2579 dari 79344 | muka sebidang diangkat 2074
-[nadir] optimasi c: instance diratakan 78 | mesh 2727 -> 1219 chunk | lampu 63 | maks lampu/chunk 8 | chunk >8 lampu: 0 | muka tersembunyi dibuang 3337 dari 131716 | muka sebidang diangkat 1836
-[nadir] optimasi poros: instance diratakan 13 | mesh 467 -> 119 chunk | lampu 13 | maks lampu/chunk 7 | chunk >8 lampu: 0 | muka tersembunyi dibuang 613 dari 26688 | muka sebidang diangkat 502
-[nadir] simpan res://scenes/levels/nadir_v2/dek_a.scn err=0 node=1579
-[nadir] simpan res://scenes/levels/nadir_v2/dek_b.scn err=0 node=1982
-[nadir] simpan res://scenes/levels/nadir_v2/dek_c.scn err=0 node=2406
-[nadir] simpan res://scenes/levels/nadir_v2/poros_tangga.scn err=0 node=226
+[nadir] pelapukan: 1207 decal, 44 detail dinding, 83 kertas
+[nadir] optimasi a: instance diratakan 89 | mesh 2565 -> 830 chunk | lampu 38 | maks lampu/chunk 8 | chunk >8 lampu: 0 | muka tersembunyi dibuang 2334 dari 342682 | muka sebidang diangkat 1788
+[nadir] optimasi b: instance diratakan 87 | mesh 2186 -> 853 chunk | lampu 40 | maks lampu/chunk 8 | chunk >8 lampu: 0 | muka tersembunyi dibuang 4295 dari 386552 | muka sebidang diangkat 1718
+[nadir] optimasi c: instance diratakan 78 | mesh 2646 -> 1300 chunk | lampu 63 | maks lampu/chunk 8 | chunk >8 lampu: 0 | muka tersembunyi dibuang 2852 dari 326190 | muka sebidang diangkat 1491
+[nadir] optimasi poros: instance diratakan 13 | mesh 401 -> 125 chunk | lampu 13 | maks lampu/chunk 7 | chunk >8 lampu: 0 | muka tersembunyi dibuang 461 dari 34824 | muka sebidang diangkat 495
+[nadir] simpan res://scenes/levels/nadir_v2/dek_a.scn err=0 node=1523
+[nadir] simpan res://scenes/levels/nadir_v2/dek_b.scn err=0 node=1886
+[nadir] simpan res://scenes/levels/nadir_v2/dek_c.scn err=0 node=2372
+[nadir] simpan res://scenes/levels/nadir_v2/poros_tangga.scn err=0 node=216
 [nadir] simpan stasiun_nadir.tscn err=0
-[nadir] selesai dalam 35028 ms
+[papan] 195 jenis cetakan, 167 papan
+[nadir] selesai dalam 61250 ms
 exit=0

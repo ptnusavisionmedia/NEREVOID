@@ -188,35 +188,35 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_12wwd")
 
-[node name="console_seg" type="Node3D" unique_id=825517999]
+[node name="console_seg" type="Node3D" unique_id=1239881153]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1954234222]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1536688242]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1522718457]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1035099415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("BoxShape3D_uxggc")
 
-[node name="console_seg__bake" type="MeshInstance3D" parent="." unique_id=897061066]
+[node name="console_seg__bake" type="MeshInstance3D" parent="." unique_id=451329218]
 material_override = ExtResource("1_2ivwy")
 mesh = SubResource("ArrayMesh_sfkts")
 metadata/gabung = true
 
-[node name="console_seg__glass" type="MeshInstance3D" parent="." unique_id=1452661415]
+[node name="console_seg__glass" type="MeshInstance3D" parent="." unique_id=1429987612]
 material_override = ExtResource("2_aaoa1")
 mesh = SubResource("ArrayMesh_1gnow")
 metadata/gabung = true
 
-[node name="console_seg__led_a" type="MeshInstance3D" parent="." unique_id=1335224222]
+[node name="console_seg__led_a" type="MeshInstance3D" parent="." unique_id=1891363007]
 material_override = ExtResource("3_jsrq5")
 mesh = SubResource("ArrayMesh_jxw62")
 metadata/gabung = true
 
-[node name="console_seg__led_g" type="MeshInstance3D" parent="." unique_id=25738080]
+[node name="console_seg__led_g" type="MeshInstance3D" parent="." unique_id=1206105153]
 material_override = ExtResource("4_rlhbo")
 mesh = SubResource("ArrayMesh_vsrnt")
 metadata/gabung = true
 
-[node name="console_seg__led_r" type="MeshInstance3D" parent="." unique_id=175102292]
+[node name="console_seg__led_r" type="MeshInstance3D" parent="." unique_id=1427270732]
 material_override = ExtResource("5_00agj")
 mesh = SubResource("ArrayMesh_ur7ju")
 metadata/gabung = true

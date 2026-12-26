@@ -9,12 +9,12 @@ signal pergi(m: K3Makhluk)
 enum S { DIAM, KELUYUR, SELIDIK, KEJAR, ANCANG, PULIH, LIMBUNG, MUNDUR, MATI }
 
 const CFG := {
-	"awak": {"hp": 90.0, "jalan": 0.8, "kejar": 2.1, "lihat": 11.0, "dengar": 1.0, "luka": 18.0, "ancang": 0.75, "pulih": 1.3, "jangkau": 1.55, "tinggi": 1.75, "r": 0.36, "limbung": 34.0, "kepala": 0.24},
-	"selam_berat": {"hp": 230.0, "jalan": 0.7, "kejar": 1.6, "lihat": 10.0, "dengar": 1.1, "luka": 32.0, "ancang": 1.05, "pulih": 1.8, "jangkau": 1.85, "tinggi": 2.0, "r": 0.45, "limbung": 90.0, "kepala": 0.0},
-	"anakan": {"hp": 28.0, "jalan": 1.6, "kejar": 4.1, "lihat": 9.0, "dengar": 0.8, "luka": 9.0, "ancang": 0.45, "pulih": 1.0, "jangkau": 1.25, "tinggi": 0.5, "r": 0.28, "limbung": 14.0, "kepala": 0.0},
-	"pemburu": {"hp": 420.0, "jalan": 1.8, "kejar": 3.5, "lihat": 20.0, "dengar": 1.6, "luka": 28.0, "ancang": 0.8, "pulih": 1.6, "jangkau": 2.1, "tinggi": 2.35, "r": 0.42, "limbung": 120.0, "kepala": 0.24},
+	"awak": {"hp": 70.0, "jalan": 0.8, "kejar": 2.1, "lihat": 11.0, "dengar": 1.0, "luka": 12.0, "ancang": 0.75, "pulih": 1.3, "jangkau": 1.55, "tinggi": 1.75, "r": 0.36, "limbung": 34.0, "kepala": 0.24},
+	"selam_berat": {"hp": 170.0, "jalan": 0.7, "kejar": 1.6, "lihat": 10.0, "dengar": 1.1, "luka": 22.0, "ancang": 1.05, "pulih": 1.8, "jangkau": 1.85, "tinggi": 2.0, "r": 0.45, "limbung": 90.0, "kepala": 0.0},
+	"anakan": {"hp": 22.0, "jalan": 1.6, "kejar": 4.1, "lihat": 9.0, "dengar": 0.8, "luka": 6.0, "ancang": 0.45, "pulih": 1.0, "jangkau": 1.25, "tinggi": 0.5, "r": 0.28, "limbung": 14.0, "kepala": 0.0},
+	"pemburu": {"hp": 340.0, "jalan": 1.8, "kejar": 3.5, "lihat": 20.0, "dengar": 1.6, "luka": 20.0, "ancang": 0.8, "pulih": 1.6, "jangkau": 2.1, "tinggi": 2.35, "r": 0.42, "limbung": 120.0, "kepala": 0.24},
 }
-const DIR := "res://assets/nadir/models/makhluk/"
+const Rupa := preload("res://scripts/nv3/rupa_makhluk.gd")
 
 var jenis := "awak"
 var id := ""
@@ -34,11 +34,11 @@ var _pukul := false
 var _cek := 0.0
 var _macet := 0.0
 var _pos_lalu := Vector3.ZERO
-var _anim := 0.0
 var _dorong := Vector3.ZERO
-var _bagian := {}
-var _awal := {}
 var _model: Node3D
+var _rupa: Node3D              # RupaMakhluk; null = kapsul uji
+var _rupa_st := -1
+var _rupa_hp := 0.0
 var _agen: NavigationAgent3D
 var _g: float = 9.8
 
@@ -77,7 +77,6 @@ func _ready() -> void:
 	rumah = global_position
 	pos_tahu = rumah
 	_bangun_model()
-	_anim = randf() * 10.0
 	_ganti(S.KELUYUR if randf() < 0.5 else S.DIAM)
 
 
@@ -87,16 +86,9 @@ func _bangun_model() -> void:
 		nama = ["awak_a", "awak_b", "awak_c"][absi(hash(id)) % 3]
 	_model = Node3D.new()
 	add_child(_model)
-	if ResourceLoader.exists(DIR + nama + ".glb"):
-		var g: Node3D = (load(DIR + nama + ".glb") as PackedScene).instantiate()
-		_model.add_child(g)
-		for n in g.find_children("*", "Node3D", true, false):
-			_bagian[String(n.name)] = n
-			_awal[String(n.name)] = (n as Node3D).rotation
-			if n is MeshInstance3D:
-				(n as MeshInstance3D).visibility_range_end = 45.0
-				if ResourceLoader.exists(DIR + nama + "_bahan.tres") and (n as MeshInstance3D).mesh.get_surface_count() == 1 and not String(n.name).begins_with("inti"):
-					(n as MeshInstance3D).material_override = load(DIR + nama + "_bahan.tres")
+	_rupa = Rupa.buat(nama)
+	if _rupa:
+		_model.add_child(_rupa)
 	else:                                            # model belum dipasang: kapsul uji
 		var mi := MeshInstance3D.new()
 		var cm := CapsuleMesh.new()
@@ -210,7 +202,7 @@ func _physics_process(dt: float) -> void:
 			if _lihat_t >= (0.3 if jarak() < 5.0 else 0.6):
 				pos_tahu = dunia.kaki_pemain()
 				_ganti(S.KEJAR)
-				dunia.sfx("geram", global_position)
+				dunia.sfx(jenis + "_lihat", global_position)
 		else:
 			_lihat_t = 0.0
 	match st:
@@ -272,7 +264,7 @@ func _kejar(dt: float) -> void:
 		if dunia.minta_hak(self):
 			_ganti(S.ANCANG)
 			_pukul = false
-			dunia.sfx("geram" if jenis != "anakan" else "gesek", global_position)
+			dunia.sfx(jenis + "_serang", global_position)
 		return
 	_jalan_ke(pos_tahu, float(c["kejar"]) * (1.0 if jenis != "awak" or _hilang > 0.0 or d > 2.5 else 1.25), dt)
 
@@ -291,7 +283,7 @@ func _ancang(dt: float) -> void:
 		arah.y = 0.0
 		if jarak() <= float(c["jangkau"]) and (jarak() < 0.7 or arah.normalized().dot(-global_transform.basis.z) > 0.45):
 			dunia.lukai(self, float(c["luka"]))
-		dunia.sfx("dentum" if jenis == "selam_berat" else "gesek", global_position)
+		dunia.sfx("dentum" if jenis == "selam_berat" else "cakar", global_position)
 	if _t >= lama + 0.25:
 		_ganti(S.PULIH)
 
@@ -331,7 +323,8 @@ func hit(p: Vector3, dmg: float, _by: Node) -> void:
 	hp -= dmg
 	_luka_limbung += dmg
 	dunia.percik(p, jenis)
-	dunia.sfx("sakit", p)
+	dunia.sfx("peluru_daging", p)
+	dunia.sfx(jenis + "_sakit", p)
 	pos_tahu = dunia.kaki_pemain()
 	if hp <= 0.0:
 		if jenis == "pemburu":
@@ -351,6 +344,7 @@ func _mundur() -> void:
 	collision_layer = 0
 	pos_tahu = dunia.titik_mundur(self)
 	_ganti(S.MUNDUR)
+	dunia.sfx(jenis + "_mati", global_position)
 	dunia.jatuhkan_hadiah(self)
 
 
@@ -359,19 +353,14 @@ func mati() -> void:
 	collision_layer = 0
 	velocity = Vector3.ZERO
 	tewas.emit(self)
+	dunia.sfx(jenis + "_mati", global_position)
 	var tw := create_tween()
-	if jenis == "anakan":
-		tw.tween_property(_model, "rotation:z", PI, 0.35)
-		tw.parallel().tween_property(_model, "position:y", 0.3, 0.35)
+	if _rupa:
+		_rupa.mati()
+		tw.tween_interval(_rupa.lama("mati") * 0.62)      # tubuh menyentuh lantai
 	else:
 		tw.tween_property(_model, "rotation:x", (PI / 2.0) * 0.96, 0.75).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 		tw.parallel().tween_property(_model, "position:y", 0.22, 0.75)
-		var lemas := {"lenganL": Vector3(0.15, 0, -0.45), "lenganR": Vector3(-0.1, 0, 0.7), "hastaL": Vector3(0.3, 0, 0), "hastaR": Vector3(0.12, 0, 0),
-			"pahaL": Vector3(0.1, 0, -0.1), "pahaR": Vector3(0.28, 0, 0.12), "betisL": Vector3(-0.12, 0, 0), "betisR": Vector3(-0.45, 0, 0),
-			"badan": Vector3.ZERO, "pinggul": Vector3.ZERO, "kepala": Vector3(0, 0.55, 0)}
-		for b: String in lemas:                      # tubuh terkulai, bukan membeku pada pose terakhir
-			if _bagian.has(b):
-				tw.parallel().tween_property(_bagian[b], "rotation", (_awal[b] as Vector3) + (lemas[b] as Vector3), 0.75)
 	tw.tween_callback(func() -> void: dunia.sfx("benda", global_position))
 	tw.tween_interval(25.0)
 	tw.tween_callback(func() -> void:
@@ -380,41 +369,31 @@ func mati() -> void:
 
 
 # ------------------------------------------------------------------ gerak tubuh
-func _putar(n: String, r: Vector3) -> void:
-	if _bagian.has(n):
-		(_bagian[n] as Node3D).rotation = (_awal[n] as Vector3) + r
-
-
-func _gerakkan(dt: float) -> void:
-	var laju: float = Vector2(velocity.x, velocity.z).length()
-	_anim += dt * (1.2 + laju * (2.6 if jenis != "anakan" else 5.0))
-	var a: float = clampf(laju / 1.6, 0.0, 1.0)
-	var w: float = sin(_anim)
-	if jenis == "anakan":
-		for i in range(1, 7):
-			var fase: float = PI * float(i % 2) + float(i) * 0.4
-			_putar("kaki%d" % i, Vector3(sin(_anim * 2.0 + fase) * 0.5 * a, 0, cos(_anim * 2.0 + fase) * 0.25 * a))
-		_model.position.y = absf(sin(_anim * 2.0)) * 0.03 * a + (sin(clampf(_t / 0.45, 0, 1) * PI) * 0.25 if st == S.ANCANG else 0.0)
+## Klip dipilih dari keadaan; pukulan mendarat tepat saat ancang habis.
+func _gerakkan(_dt: float) -> void:
+	if _rupa == null or st == S.MATI:
 		return
-	_putar("pahaL", Vector3(w * 0.5 * a, 0, 0))
-	_putar("pahaR", Vector3(-w * 0.5 * a, 0, 0))
-	_putar("betisL", Vector3(-maxf(0.0, -cos(_anim)) * 0.7 * a, 0, 0))
-	_putar("betisR", Vector3(-maxf(0.0, cos(_anim)) * 0.7 * a, 0, 0))
-	_putar("pinggul", Vector3(0, w * 0.06 * a, sin(_anim * 0.5) * 0.04))
-	var napas: float = sin(_jam * 1.4 + float(hash(id) % 7)) * 0.04
-	var angkat := 0.0
-	var ayun := 0.0
+	var baru: bool = int(st) != _rupa_st
+	var lalu := _rupa_st
+	_rupa_st = int(st)
+	if hp < _rupa_hp:
+		_rupa.kilat()
+	_rupa_hp = hp
+	if baru:
+		_rupa.mata_nyala = 1.75 if mengejar() else 1.0
+		match st:
+			S.ANCANG:
+				_rupa.serang_dalam(float(c["ancang"]) * (1.35 if int(dunia.sesi.mode) == 0 else 1.0) - _t, "serang" if randf() < 0.6 else "serang2")
+				return
+			S.LIMBUNG:
+				_rupa.mainkan("limbung", _rupa.lama("limbung") / (0.95 if jenis != "anakan" else 0.55), 0.05)
+				return
+			S.KEJAR:
+				if lalu in [S.DIAM, S.KELUYUR] and jarak() > 4.0:
+					_rupa.mainkan("teriak", 1.35, 0.12)
 	if st == S.ANCANG:
-		var lama: float = float(c["ancang"])
-		angkat = clampf(_t / (lama * 0.7), 0.0, 1.0)
-		ayun = clampf((_t - lama * 0.85) / 0.2, 0.0, 1.0)
-	elif st == S.KEJAR:
-		angkat = 0.45
-	var lengan: float = lerpf(-w * 0.35 * a, 1.9, angkat) - ayun * 1.7
-	_putar("lenganL", Vector3(lengan, 0, 0.08))
-	_putar("lenganR", Vector3(lerpf(w * 0.35 * a, 1.9, angkat) - ayun * 1.7, 0, -0.08))
-	_putar("hastaL", Vector3(0.25 + angkat * 0.4, 0, 0))
-	_putar("hastaR", Vector3(0.25 + angkat * 0.4, 0, 0))
-	var limbung: float = sin(clampf(_t / 0.9, 0, 1) * PI) * 0.6 if st == S.LIMBUNG else 0.0
-	_putar("badan", Vector3(napas + limbung - ayun * 0.35, w * 0.05 * a, 0))
-	_putar("kepala", Vector3(-napas + limbung * 0.5, sin(_jam * 0.7) * 0.15 * (1.0 - angkat), 0))
+		return
+	var laju: float = Vector2(velocity.x, velocity.z).length()
+	if _rupa.klip in ["serang", "serang2", "limbung", "teriak"] and not _rupa.selesai() and laju < 0.5:
+		return
+	_rupa.langkah(laju)

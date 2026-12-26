@@ -79,6 +79,7 @@ static func build_all() -> void:
 					r.add_child(n, true)
 					n.owner = r
 			src.free()
+			Props.sambung(r)
 		else:
 			push_error("props_v3: model belum ada " + glb)
 		Kit.save_scene(r, Props.path(nama))

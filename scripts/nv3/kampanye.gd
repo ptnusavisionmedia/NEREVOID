@@ -1,6 +1,6 @@
 class_name K3Kampanye
 extends RefCounted
-## Aturan kampanye penuh V3: tas, peti, senjata, racikan, pintu, teka-teki, gerbang cerita, tujuan.
+## Aturan kampanye penuh V3: tas, bekal, senjata, pintu, mesin sekali tekan, dokumen, tujuan.
 ## Logika murni tanpa dunia 3D. Seluruh status ada di sesi.S["k3"], jadi ikut transaksi simpanan sesi V2.
 
 signal berubah(apa: String)
@@ -8,8 +8,9 @@ signal pesan(teks: String, jenis: String)
 signal fakta_baru(nama: String)
 
 const D := preload("res://scripts/nv3/data_k3.gd")
-const KAP_AWAL := 8
-const KAP_MAKS := 12
+const KAP := 99                          # cukup untuk semua barang; pemain tidak pernah perlu membuang
+## Bekal minimum yang diberikan peti ruang aman: barang -> jumlah (peluru senjata yang belum dimiliki dilewati)
+const BEKAL := {"peluru_p9": 30, "peluru_sg4": 8, "tombak": 3, "perban": 2}
 
 var sesi: Node = null
 var s: Dictionary = {}
@@ -18,10 +19,10 @@ var s: Dictionary = {}
 static func baru_status(mode: int) -> Dictionary:
 	return {
 		"v": 1, "tas": [{"id": "p9", "n": 1}, {"id": "peluru_p9", "n": 14 if mode == 0 else (10 if mode == 1 else 6)}, {"id": "perban", "n": 1}],
-		"kap": KAP_AWAL, "peti": [], "kunci": {}, "pakai": "p9", "mag": {"p9": 10, "sg4": 0, "tb1": 0},
+		"kap": KAP, "peti": [], "kunci": {}, "pakai": "p9", "mag": {"p9": 10, "sg4": 0, "tb1": 0},
 		"diambil": [], "pintu": [], "fakta": [], "tingkat": [], "mati": [], "catatan": [], "dibaca": [], "pita": 0, "segel": [],
-		"katup": [], "gelas": [8, 0, 0], "sakelar": [false, false, false, false, false], "tekanan": D.TEKANAN_AWAL.duplicate(),
-		"uap": [], "aman": "", "aman_cp": "", "pemburu": [], "waktu": 0.0, "gugur": 0, "singgah": [],
+		"katup": [],
+		"uap": [], "aman": "", "aman_cp": "", "pemburu": [], "waktu": 0.0, "jatuh": 0, "gugur": 0, "singgah": [],
 	}
 
 
@@ -42,17 +43,36 @@ func hubungkan() -> void:
 	for daftar in [s["tas"], s["peti"]]:
 		for x: Dictionary in daftar:
 			x["n"] = int(x["n"])
-	for k in ["gelas", "tekanan"]:
-		s[k] = (s[k] as Array).map(func(v: Variant) -> int: return int(v))
 	for k in ["mag", "kunci"]:
 		for j in s[k]:
 			s[k][j] = int(s[k][j])
-	for k in ["v", "kap", "pita", "gugur"]:
+	for k in ["v", "kap", "pita", "gugur", "jatuh"]:
 		s[k] = int(s[k])
+	_rapikan_lama()
 	for d: String in (s["pintu"] as Array).duplicate():      # simpanan lama: jalan pintas yang terbuka terlalu dini
 		if D.PINTU.has(d) and not palang_bebas(d):
 			s["pintu"].erase(d)
 	_cermin()
+
+
+## Simpanan sebelum rancangan NV3 05: bahan racikan menjadi barang jadi dan isi peti kembali ke tas.
+func _rapikan_lama() -> void:
+	s["kap"] = KAP
+	for k in ["gelas", "sakelar", "tekanan"]:
+		s.erase(k)
+	var semua: Array = (s["tas"] as Array) + (s["peti"] as Array)
+	if (s["peti"] as Array).is_empty() and not semua.any(func(x: Dictionary) -> bool: return D.UBAH_BAHAN.has(x["id"])):
+		return
+	s["tas"] = []
+	s["peti"] = []
+	for x: Dictionary in semua:
+		var id: String = x["id"]
+		var n: int = int(x["n"])
+		if D.UBAH_BAHAN.has(id):
+			n *= int(D.UBAH_BAHAN[id][1])
+			id = D.UBAH_BAHAN[id][0]
+		if D.BARANG.has(id):
+			tambah(id, n)
 
 
 func _simpan(apa: String) -> void:
@@ -70,10 +90,7 @@ func _cermin() -> void:
 	if int(sesi.perban) > 0:
 		var n: int = int(sesi.perban)
 		sesi.perban = 0
-		var sisa: int = tambah("perban", n)
-		if sisa > 0:
-			_ke_peti("perban", sisa)
-			pesan.emit("Tas penuh. Perban dikirim ke peti.", "info")
+		tambah("perban", n)
 
 
 # ---------------------------------------------------------------- fakta
@@ -83,9 +100,22 @@ func fakta(nama: String) -> bool:
 		"insiden": return bool(sesi.S["insiden"])
 		"daya_lift": return bool(sesi.S["daya_dialirkan"])
 		"koper": return str(sesi.S["barang"]["koper"]) != "B04_dudukan"
+		"modul": return str(sesi.S["barang"]["modul"]) != "B01_rak"
+		"ditandai": return bool(sesi.S["ditandai"])
+		"kering": return str(sesi.S["tahap_pompa"]) == "kering"
 		"sekering", "segel_aman", "segel_ratih", "segel_teknik":
 			return nama in (s["fakta"] as Array) or punya(nama)
 	return nama in (s["fakta"] as Array)
+
+
+## Dokumen Nereid yang sudah ditemukan, 0 sampai 6.
+func dokumen() -> int:
+	var n := 0
+	for j in ["J06", "J07", "J08"]:
+		n += int(bool(sesi.S["bukti"][j]))
+	for d: String in ["segel_aman", "segel_ratih", "segel_teknik"]:
+		n += int(d in (s["fakta"] as Array))
+	return n
 
 
 func _set_fakta(nama: String) -> void:
@@ -152,72 +182,18 @@ func kurangi(id: String, n: int) -> bool:
 	return true
 
 
-func _ke_peti(id: String, n: int) -> void:
-	for x: Dictionary in s["peti"]:
-		if x["id"] == id:
-			x["n"] = int(x["n"]) + n
-			return
-	s["peti"].append({"id": id, "n": n})
-
-
-func simpan_ke_peti(i: int) -> bool:
-	if i < 0 or i >= (s["tas"] as Array).size():
-		return false
-	var x: Dictionary = s["tas"][i]
-	s["tas"].remove_at(i)
-	_ke_peti(x["id"], int(x["n"]))
-	if s["pakai"] == x["id"]:
-		s["pakai"] = "pisau"
-	_simpan("tas")
-	return true
-
-
-func ambil_dari_peti(i: int) -> bool:
-	if i < 0 or i >= (s["peti"] as Array).size():
-		return false
-	var x: Dictionary = s["peti"][i]
-	var n: int = mini(int(x["n"]), int(D.BARANG[x["id"]].get("tumpuk", 1)))
-	var sisa: int = tambah(x["id"], n)
-	if sisa == n:
-		pesan.emit("Tas penuh.", "peringatan")
-		return false
-	x["n"] = int(x["n"]) - (n - sisa)
-	if int(x["n"]) <= 0:
-		s["peti"].remove_at(i)
-	_simpan("tas")
-	return true
-
-
-## Buang satu slot. Senjata tidak bisa dibuang supaya pemain tidak kehilangan alat penting.
-func buang(i: int) -> bool:
-	if i < 0 or i >= (s["tas"] as Array).size() or D.BARANG[s["tas"][i]["id"]]["jenis"] == "senjata":
-		return false
-	s["tas"].remove_at(i)
-	_simpan("tas")
-	return true
-
-
-func hasil_racik(a: String, b: String) -> Array:
-	for r: Array in D.RACIK:
-		if (r[0] == a and r[1] == b) or (r[0] == b and r[1] == a):
-			return r
-	return []
-
-
-func racik(a: String, b: String) -> bool:
-	var r: Array = hasil_racik(a, b)
-	if r.is_empty() or jumlah(a) < (2 if a == b else 1) or jumlah(b) < 1:
-		return false
-	var lama: Array = (s["tas"] as Array).duplicate(true)
-	kurangi(a, 1)
-	kurangi(b, 1)
-	if tambah(r[2], int(r[3])) > 0:
-		s["tas"] = lama
-		pesan.emit("Tas penuh. Kosongkan satu slot dulu.", "peringatan")
-		return false
-	pesan.emit("%s ×%d" % [D.BARANG[r[2]]["nama"], int(r[3])], "info")
-	_simpan("tas")
-	return true
+## Peti ruang aman: sekali tekan, bekal diisi sampai jumlah minimum. Balikan daftar yang ditambahkan.
+func isi_bekal() -> Array:
+	var baru: Array = []
+	for id: String in BEKAL:
+		var senjata: String = {"peluru_sg4": "sg4", "tombak": "tb1"}.get(id, "")
+		var n: int = _banyak(id, int(BEKAL[id])) - jumlah(id)
+		if n > 0 and (senjata == "" or punya(senjata)):
+			tambah(id, n)
+			baru.append([id, n])
+	if not baru.is_empty():
+		_simpan("tas")
+	return baru
 
 
 func pakai_obat(id: String = "") -> bool:
@@ -322,25 +298,22 @@ func terima(id: String, n: int) -> int:
 		return 0
 	if id == "pita":
 		s["pita"] = int(s["pita"]) + 1
-		pesan.emit("Pita awak %d/%d · %s: \"%s\"" % ([s["pita"], D.PITA_TOTAL] + D.PITA[clampi(int(s["pita"]) - 1, 0, 11)]), "jurnal")
+		pesan.emit("Rekaman %d/%d · %s: %s" % ([s["pita"], D.PITA_TOTAL] + D.PITA[clampi(int(s["pita"]) - 1, 0, 11)]), "jurnal")
 		return 0
 	var b: Dictionary = D.BARANG[id]
 	match str(b["jenis"]):
 		"kunci":
 			s["kunci"][id] = int(s["kunci"].get(id, 0)) + n
 			_set_fakta(id)
-			pesan.emit("Didapat: %s" % b["nama"], "jurnal")
+			if b.get("dokumen", false):                    # barang lain cukup dengan kartu di HUD
+				pesan.emit("Dokumen %d dari %d tersimpan." % [dokumen(), D.DOKUMEN_TOTAL], "jurnal")
 			return 0
 		"tingkat":
-			if id == "kantong":
-				s["kap"] = mini(KAP_MAKS, int(s["kap"]) + 2)
-			else:
+			if not (id in s["tingkat"]):
 				s["tingkat"].append(id)
 			pesan.emit("%s. %s" % [b["nama"], b["ket"]], "jurnal")
 			return 0
 	var sisa: int = tambah(id, n)
-	if sisa < n:
-		pesan.emit("%s ×%d" % [b["nama"], n - sisa] if n > 1 else str(b["nama"]), "info")
 	if b["jenis"] == "senjata" and sisa == 0:
 		s["mag"][id] = mag_maks(id)
 		s["pakai"] = id
@@ -364,10 +337,7 @@ func ambil(penanda: String) -> Dictionary:
 
 func _beri_semua(isi_: Array) -> void:
 	for x: Array in isi_:
-		var sisa: int = terima(x[0], _banyak(x[0], int(x[1])))
-		if sisa > 0:
-			_ke_peti(x[0], sisa)
-			pesan.emit("Tas penuh. %s dikirim ke peti." % D.BARANG[x[0]]["nama"], "info")
+		terima(x[0], _banyak(x[0], int(x[1])))
 
 
 func buka_loker(l: String) -> Dictionary:
@@ -414,6 +384,11 @@ func palang_bebas(d: String) -> bool:
 
 
 ## Mencoba membuka dari ruang tempat pemain berdiri.
+## Palang biasa dibuka dari satu sisi; palang bermesin dari kedua sisi begitu mesinnya bebas.
+func sisi_palang(d: String, dari: String) -> bool:
+	return dari == D.PINTU[d]["sisi"] or D.PINTU[d].has("mesin")
+
+
 func coba_pintu(d: String, dari: String) -> Dictionary:
 	if pintu_terbuka(d):
 		return {"ok": true, "baru": false}
@@ -422,7 +397,7 @@ func coba_pintu(d: String, dari: String) -> Dictionary:
 		"fakta":
 			return {"ok": false, "alasan": p["pesan"]}
 		"palang":
-			if dari != p["sisi"]:
+			if not sisi_palang(d, dari):
 				return {"ok": false, "alasan": "Terpalang dari sisi lain."}
 			if not palang_bebas(d):
 				return {"ok": false, "alasan": p["pesan"]}
@@ -431,8 +406,7 @@ func coba_pintu(d: String, dari: String) -> Dictionary:
 			_simpan("pintu")
 			return {"ok": true, "baru": true}
 	if not punya(p["kunci"]):
-		var nm: String = D.BARANG[p["kunci"]]["nama"]
-		return {"ok": false, "alasan": ("Karang menutup pintu ini. Perlu %s." if p.get("karang", false) else "Terkunci. Perlu %s.") % nm}
+		return {"ok": false, "alasan": "%s Perlu %s: ada di %s." % ["Tertutup karang." if p.get("karang", false) else "Terkunci.", D.BARANG[p["kunci"]]["nama"], D.SUMBER_KUNCI.get(p["kunci"], "ruang lain")]}
 	s["pintu"].append(d)
 	s["kunci"].erase(p["kunci"])
 	_simpan("pintu")
@@ -463,138 +437,75 @@ func lantai_boleh(l: String) -> bool:
 	return fakta("daya_lift") and (l != "LFM" or "kunci_lift" in s["fakta"])
 
 
-# ---------------------------------------------------------------- teka-teki
-func beban_total() -> int:
-	var t := 0
-	for i in 5:
-		if s["sakelar"][i]:
-			t += int(D.BEBAN[i][1])
-	return t
-
-
-func tekan_sakelar(i: int) -> void:
-	if fakta("daya_klinik") or i < 0 or i > 4:
-		return
-	s["sakelar"][i] = not bool(s["sakelar"][i])
-	berubah.emit("teka")
-
-
-func kunci_beban() -> Dictionary:
-	if fakta("daya_klinik"):
+# ---------------------------------------------------------------- mesin: sekali tekan
+func _nyalakan(nama: String, isi_: Array = []) -> Dictionary:
+	if fakta(nama):
 		return {"ok": true, "ulang": true}
-	var t: int = beban_total()
-	if t != D.BEBAN_TEPAT:
-		return {"ok": false, "alasan": "Beban %d A. %s" % [t, "Pemutus jatuh." if t > D.BEBAN_TEPAT else "Pemutus tidak terkunci."]}
-	_set_fakta("daya_klinik")
+	_set_fakta(nama)
+	_beri_semua(isi_)
 	_simpan("teka")
-	return {"ok": true}
+	return {"ok": true, "baru": true, "isi": isi_}
 
 
-func buka_brankas(kode: String) -> Dictionary:
-	if fakta("brankas"):
-		return {"ok": true, "ulang": true}
-	if kode != D.KODE_BRANKAS:
-		return {"ok": false, "alasan": "Kode salah."}
-	_set_fakta("brankas")
-	_beri_semua(D.ISI_BRANKAS)
-	_simpan("teka")
-	return {"ok": true}
+func nyalakan_klinik() -> Dictionary:
+	return _nyalakan("daya_klinik")
 
 
-func tuang(dari: int, ke: int) -> bool:
-	if fakta("pelarut_jadi") or dari == ke or dari < 0 or ke < 0 or dari > 2 or ke > 2:
-		return false
-	var g: Array = s["gelas"]
-	var n: int = mini(int(g[dari]), int(D.GELAS[ke]) - int(g[ke]))
-	if n <= 0:
-		return false
-	g[dari] = int(g[dari]) - n
-	g[ke] = int(g[ke]) + n
-	berubah.emit("teka")
-	return true
+func buka_brankas() -> Dictionary:
+	if not fakta("brankas") and not sarang_beres("H"):
+		return _terlilit("H")
+	return _nyalakan("brankas", D.ISI_BRANKAS)
 
 
-func ulang_gelas() -> void:
-	if not fakta("pelarut_jadi"):
-		s["gelas"] = [8, 0, 0]
-		berubah.emit("teka")
+func racik_pelarut() -> Dictionary:
+	return _nyalakan("pelarut_jadi", [["pelarut", 1]])
 
 
-func ambil_pelarut() -> Dictionary:
-	if fakta("pelarut_jadi"):
-		return {"ok": true, "ulang": true}
-	if not (D.GELAS_TEPAT in (s["gelas"] as Array)):
-		return {"ok": false, "alasan": "Tidak ada gelas yang berisi tepat empat liter."}
-	_set_fakta("pelarut_jadi")
-	terima("pelarut", 1)
-	_simpan("teka")
-	return {"ok": true}
+func buka_kotak_peneliti() -> Dictionary:
+	return _nyalakan("ketukan", [["segel_ratih", 1], ["kunci_lift", 1]])
 
 
+func setimbangkan() -> Dictionary:
+	return _nyalakan("tekanan")
+
+
+## Tiga katup, urutan bebas.
 func putar_katup(k: String) -> Dictionary:
-	if fakta("kolam_surut"):
-		return {"ok": true, "ulang": true}
-	var warna: String = D.WARNA_KATUP[k]
 	var u: Array = s["katup"]
-	if warna != D.URUT_KATUP[u.size()]:
-		s["katup"] = [warna] if warna == D.URUT_KATUP[0] else []
-		_simpan("teka")
-		return {"ok": false, "alasan": "Tekanan kembali ke awal. Urutannya keliru."}
+	var warna: String = D.WARNA_KATUP[k]
+	if fakta("kolam_surut") or warna in u:
+		return {"ok": true, "ulang": true, "n": u.size()}
+	if not sarang_beres("R"):
+		return _terlilit("R")
 	u.append(warna)
-	if u.size() == 3:
+	if u.size() >= 3:
 		_set_fakta("kolam_surut")
-		pesan.emit("Kolam surut. Ada yang berkilat di dasarnya.", "jurnal")
-	_simpan("teka")
-	return {"ok": true, "n": u.size()}
-
-
-func ketuk(pola: String) -> Dictionary:
-	if fakta("ketukan"):
-		return {"ok": true, "ulang": true}
-	if pola != D.POLA_KETUKAN:
-		return {"ok": false, "alasan": "Tidak ada jawaban dari dinding."}
-	_set_fakta("ketukan")
-	_beri_semua([["segel_ratih", 1], ["kunci_lift", 1]])
-	_simpan("teka")
-	return {"ok": true}
-
-
-func tarik_regulator(i: int) -> void:
-	if fakta("tekanan") or i < 0 or i > 3:
-		return
-	var t: Array = s["tekanan"]
-	for j in [i, (i + 1) % 4]:
-		t[j] = (int(t[j]) + 1) % 6
-	if t.all(func(v: int) -> bool: return v == D.TEKANAN_HIJAU):
-		_set_fakta("tekanan")
-		pesan.emit("Semua jarum hijau. Lemari pelumas terbuka.", "jurnal")
-		_simpan("teka")
+		pesan.emit("Kolam surut. Ambil kunci di dasarnya.", "jurnal")
 	else:
-		berubah.emit("teka")
+		pesan.emit("Katup terbuka %d/3." % u.size(), "info")
+	_simpan("teka")
+	return {"ok": true, "baru": true, "n": u.size()}
 
 
-func ulang_regulator() -> void:
-	if not fakta("tekanan"):
-		s["tekanan"] = D.TEKANAN_AWAL.duplicate()
-		berubah.emit("teka")
+## Kosong bila turbin siap dinyalakan; selain itu penolakan yang menyebut apa yang kurang dan tempatnya.
+func turbin_siap() -> Dictionary:
+	for b: String in ["sabuk", "pelumas"]:
+		if not (b + "_pasang" in s["fakta"]) and not punya(b):
+			return {"ok": false, "alasan": "Turbin perlu %s: ada di %s." % [str(D.BARANG[b]["nama"]).to_lower(), "Gudang Kimia" if b == "sabuk" else "Kendali Tekanan"]}
+	return _terlilit("M")
 
 
 func turbin() -> Dictionary:
 	if fakta("turbin"):
 		return {"ok": true, "ulang": true}
+	var kurang: Dictionary = turbin_siap()
+	if not kurang.is_empty():
+		return kurang
 	for b: String in ["sabuk", "pelumas"]:
+		s["kunci"].erase(b)
 		if not (b + "_pasang" in s["fakta"]):
-			if not punya(b):
-				return {"ok": false, "alasan": "Turbin perlu %s." % str(D.BARANG[b]["nama"]).to_lower()}
-			s["kunci"].erase(b)
 			s["fakta"].append(b + "_pasang")
-			pesan.emit("%s terpasang." % D.BARANG[b]["nama"], "info")
-			_simpan("teka")
-			return {"ok": true, "sebagian": true}
-	_set_fakta("turbin")
-	_beri_semua([["segel_teknik", 1]])
-	_simpan("teka")
-	return {"ok": true}
+	return _nyalakan("turbin", [["segel_teknik", 1]])
 
 
 func pasang_sekering() -> Dictionary:
@@ -603,7 +514,7 @@ func pasang_sekering() -> Dictionary:
 	if not punya("sekering"):
 		_set_fakta("konsol_diperiksa")
 		_simpan("teka")
-		return {"ok": false, "alasan": "Soket sekering hangus. Cari sekering cadangan di Sayap Hunian, lewat pintu utara pos jaga A02."}
+		return {"ok": false, "alasan": "Konsol perlu sekering: ada di brankas Klinik, Sayap Hunian."}
 	s["kunci"].erase("sekering")
 	_set_fakta("sekering_pasang")
 	pesan.emit("Konsol hidup.", "jurnal")
@@ -622,7 +533,7 @@ func pasang_segel() -> Dictionary:
 			baru.append(D.BARANG[g]["nama"])
 	if baru.is_empty():
 		var kurang: Array = ["segel_aman", "segel_ratih", "segel_teknik"].filter(func(g: String) -> bool: return not (g in s["segel"]))
-		return {"ok": false, "alasan": "Soket kosong: %s." % ", ".join(kurang.map(func(g: String) -> String: return D.BARANG[g]["nama"]))}
+		return {"ok": false, "alasan": "Belum lengkap: %s." % ", ".join(kurang.map(func(g: String) -> String: return D.BARANG[g]["nama"]))}
 	pesan.emit("Terpasang: %s." % ", ".join(baru), "jurnal")
 	if (s["segel"] as Array).size() == 3:
 		_set_fakta("segel_lengkap")
@@ -683,7 +594,7 @@ func musuh_mati(p: String) -> void:
 
 
 func musuh_perlu(p: String) -> bool:
-	var m: Array = D.MUSUH[p]
+	var m: Array = D.MUSUH[p] if D.MUSUH.has(p) else D.MUSUH_LAMA[p]
 	return int(m[1]) <= int(sesi.mode) and not (p in s["mati"]) and fakta(m[2])
 
 
@@ -694,15 +605,15 @@ func cegah(titik: String, _aksi: String) -> Dictionary:
 			if not fakta("sekering_pasang"):
 				if bool(sesi.S["insiden"]):
 					_set_fakta("konsol_diperiksa")
-				return sesi._tolak("Konsol mati. Sekeringnya hangus. Cari cadangannya di Sayap Hunian, pintu utara pos jaga A02.")
+				return sesi._tolak("Konsol mati. Perlu sekering: ada di brankas Klinik, Sayap Hunian.")
 		"B04_KOPER":
 			if bool(sesi.S["ekspor"]) and not fakta("segel_lengkap"):
 				_set_fakta("koper_diperiksa")
-				return sesi._tolak("Koper terkunci tiga segel pejabat: Keamanan, Peneliti, dan Teknik.")
+				return sesi._tolak("Dokumen baru %d dari %d. Ikuti cahaya di lantai." % [dokumen(), D.DOKUMEN_TOTAL])
 		"C03_REL":
 			if str(sesi.S["barang"]["aktuator"]) == "C03_soket" and not fakta("akumulator"):
 				_set_fakta("rel_diperiksa")
-				return sesi._tolak("Rel tidak bertekanan. Akumulator di Dek Mesin mati.")
+				return sesi._tolak("Rel tidak bertekanan. Nyalakan akumulator di Sarang, Dek Mesin.")
 	return {}
 
 
@@ -710,13 +621,17 @@ func cegah(titik: String, _aksi: String) -> Dictionary:
 func tujuan(dasar: String) -> String:
 	match dasar:
 		"T03":
-			if fakta("sekering_pasang") or not (fakta("konsol_diperiksa") or fakta("sekering") or fakta("kunci_dapur")):
+			if fakta("sekering_pasang") or not (fakta("konsol_diperiksa") or fakta("sekering") or "kunci_dapur" in s["fakta"]):
 				return dasar
 			if punya("sekering"):
 				return "K04"
 			if fakta("daya_klinik"):
-				return "K03"
+				return "K03" if sarang_beres("H") else "K18"
 			return "K02" if "kunci_dapur" in s["fakta"] else "K01"
+		"T13", "T14", "T15":
+			return "T16"                                  # kartu, jam, sebab, dan ekspor selesai dalam satu tekan
+		"T29":
+			return dasar if str(sesi.S["kait"]) == "bebas" else "T31"
 		"T17":
 			if fakta("segel_lengkap"):
 				return dasar
@@ -733,29 +648,74 @@ func _tujuan_segel() -> String:
 	if not ("segel_aman" in f):
 		if not ("pelarut_jadi" in f):
 			return "K05"
-		return "K07" if "kunci_senjata" in f else ("K07" if "kolam_surut" in f else "K06")
+		if not ("kolam_surut" in f):
+			return "K06" if sarang_beres("R") else "K19"
+		return "K07" if "kunci_senjata" in f else "K16"
 	if not ("segel_ratih" in f):
 		return "K09" if "kunci_ratih" in f else "K08"
 	if not ("segel_teknik" in f):
 		if not ("sabuk" in f):
 			return "K11"
 		if not ("pelumas" in f):
-			return "K10"
-		return "K12"
+			return "K17" if "tekanan" in f else "K10"
+		return "K12" if sarang_beres("M") else "K20"
 	return "K13"
 
 
+## Sarang sayap ini yang belum pecah (kosong bila belum tumbuh).
+func sarang_sisa(w: String) -> Array:
+	return D.SARANG.keys().filter(func(n: String) -> bool: return n[2] == w and not (n in s["mati"]) and fakta(D.SARANG_SYARAT[w]))
+
+
+func sarang_beres(w: String) -> bool:
+	return fakta(D.SARANG_SYARAT[w]) and sarang_sisa(w).is_empty()
+
+
+func sarang_pecah(n: String) -> void:
+	musuh_mati(n)
+	var w: String = n[2]
+	var sisa: int = sarang_sisa(w).size()
+	pesan.emit("Sarang hancur. Sisa %d." % sisa if sisa > 0 else "Semua sarang di sini hancur.", "jurnal")
+	if sisa == 0:
+		_set_fakta("sarang_" + w)
+	_simpan("teka")
+
+
+## Membuat musuh di ruang-ruang ini muncul lagi.
+func bangkitkan(ruang_: Array) -> void:
+	s["mati"] = (s["mati"] as Array).filter(func(p: String) -> bool: return p.begins_with("N_") or not (p.split("_")[1] in ruang_))
+
+
+func _terlilit(w: String) -> Dictionary:
+	return {} if sarang_beres(w) else {"ok": false, "alasan": "Terlilit karang. Hancurkan %d sarang di sayap ini dulu." % sarang_sisa(w).size()}
+
+
 func proses(tid: String) -> String:
-	var c := func(v: bool) -> String: return "✓" if v else "○"
-	var f: Array = s["fakta"]
-	if tid in ["K01", "K02", "K03", "K04"]:
-		return "Kunci dapur %s · Daya klinik %s · Sekering %s" % [c.call("kunci_dapur" in f), c.call("daya_klinik" in f), c.call("sekering" in f)]
-	if tid in ["K14", "K15"]:
-		return "Kunci %s · Akumulator ○" % c.call("kunci_aki" in f)
-	return "Keamanan %s · Peneliti %s · Teknik %s" % [c.call("segel_aman" in f), c.call("segel_ratih" in f), c.call("segel_teknik" in f)]
+	if tid in ["K18", "K19", "K20"]:
+		var w: String = {"K18": "H", "K19": "R", "K20": "M"}[tid]
+		var semua: int = D.SARANG.keys().filter(func(n: String) -> bool: return n[2] == w).size()
+		return "Sarang %d/%d" % [semua - sarang_sisa(w).size(), semua]
+	if tid == "K06":
+		return "Katup %d/3" % (s["katup"] as Array).size()
+	return "Dokumen %d/%d" % [dokumen(), D.DOKUMEN_TOTAL]
 
 
 func bangun_tujuan(tid: String, tingkat: int) -> Dictionary:
 	var t: Array = D.TUJUAN[tid]
 	return {"id": tid, "bab": t[0], "ruang": t[1], "tujuan": t[2], "bantuan": (t[4] as Array).duplicate(), "kode_ruang": t[1],
-		"patokan": t[4][1], "proses": proses(tid), "hasil": "", "alasan": t[4][0], "aksi": t[2], "titik": t[3], "bantuan_tingkat": tingkat}
+		"patokan": t[4][1], "proses": proses(tid), "hasil": "", "alasan": t[4][0], "aksi": t[2], "titik": t[3], "bantuan_tingkat": tingkat, "nama_ruang": D.nama_ruang(t[1])}
+
+
+## Tujuan rute dasar dengan kalimat pendek kampanye. Mengubah kamus tujuan dari sesi.
+func tulis_ulang(d: Dictionary) -> Dictionary:
+	if D.DASAR.has(d["id"]):
+		var t: Array = D.DASAR[d["id"]]
+		d["bab"] = t[0]
+		d["tujuan"] = t[2]
+		d["aksi"] = t[2]
+		d["patokan"] = "%s, dek %s." % [D.nama_ruang(t[1]), str(t[1])[0]]
+		d["bantuan"] = [t[2], d["patokan"], "Ikuti cahaya di lantai."]
+		d["alasan"] = t[2]
+	d["proses"] = proses(d["id"])
+	d["nama_ruang"] = D.nama_ruang(d["ruang"])
+	return d

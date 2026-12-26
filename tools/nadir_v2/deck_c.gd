@@ -68,7 +68,7 @@ static func _c02() -> void:
 	var n := Rm.enter("C02")
 	# jalur P-03 menyusuri dinding utara di bawah plafon menuju hanggar; pipa lain dan rak kabel di sisi selatan
 	Pipa.ruang(Kit, n, "v2", "C02")
-	Nb.tray_run(n, Vector3(-2.9, -10.95, 11.9), Vector3(12.9, -10.95, 11.9), 0.3, 4.0)
+	Nb.tray_run(n, Vector3(-2.9, -10.95, 11.9), Vector3(12.9, -10.95, 11.9), 0.3, 4.0, Y + 3.2)
 	for x in [1.0, 5.0, 9.0]:
 		Rm.lamp("C02", x, 11.0, 0, "cyan")
 	Rm.cage("C02", Vector3(-2.95, Y + 2.2, 12.25), 90)
@@ -157,8 +157,8 @@ static func _mech_segel(n: Node3D) -> void:
 				Nb.label_fit(s, "▼ PELAMPUNG", Vector3(-3.583, Y + 0.34, zc + 0.55), -90, 0.36, Color(0.1, 0.1, 0.1), 32)
 				Kit.box(s, "LampuDaunB", Vector3(-3.57, Y + 1.9, zc + 0.8), Vector3(0.012, 0.09, 0.09), Kit.mat("led_g") if open else Kit.mat("led_r"))
 			else:
-				Kit.box(s, "LampuDaunT", Vector3(13.57, Y + 2.0, zc + 0.8), Vector3(0.012, 0.09, 0.09), Kit.mat("led_g") if open else Kit.mat("led_r"))
-				Nb.label_fit(s, "REKAMAN LAMA", Vector3(13.567, Y + 2.3, zc), -90, 1.0, Color(1.0, 0.8, 0.3), 36)
+				Kit.box(s, "LampuDaunT", Vector3(13.548, Y + 2.0, zc + 0.8), Vector3(0.012, 0.09, 0.09), Kit.mat("led_g") if open else Kit.mat("led_r"))
+				Nb.label_fit(s, "REKAMAN LAMA", Vector3(13.557, Y + 2.3, zc), 90, 1.0, Color(1.0, 0.8, 0.3), 36)
 		Nm.end_state()
 	Nm.sweep(m, "Sweep_barat", Vector3(-3.3, Y + 1.3, 11.0), Vector3(0.8, 2.6, 2.2), {"keterangan": "ambang C01-C02"})
 	Nm.sweep(m, "Sweep_timur", Vector3(13.3, Y + 1.3, 11.0), Vector3(0.8, 2.6, 2.2), {"keterangan": "ambang C02-C03"})
@@ -186,6 +186,9 @@ static func _c04() -> void:
 	for x in [17.0, 19.6, 22.2]:
 		Kit.box(n, "CradlePe", Vector3(x, Y + 0.25, 26.5), Vector3(0.3, 0.5, 0.3), md)
 		Kit.box(n, "CradlePe", Vector3(x, Y + 0.25, 28.7), Vector3(0.3, 0.5, 0.3), md)
+		# pelana: badan kapal bertumpu di sini, bukan di udara
+		for z in [26.65, 28.55]:
+			Kit.box(n, "CradlePelana", Vector3(x, Y + 0.775, z), Vector3(0.36, 0.38, 0.36), md)
 	Rm.put("C04", "sub_mini", SHIP + Vector3(0, 0.25, 0), 0)
 	# gerbang laut (dinding timur X 25,6, sumbu Z 27,6): tertutup, motor di sisi utara; kapal bergerak ke +X
 	Kit.begin_body(n, "ColGerbang")
@@ -197,9 +200,10 @@ static func _c04() -> void:
 	Kit.box(n, "GerbangHazard", Vector3(25.12, Y + 0.35, 27.6), Vector3(0.04, 0.5, 5.0), Kit.mat("hazard"))
 	for sz in [-1, 1]:
 		Kit.torus(n, "RodaGerbang", Vector3(25.08, Y + 2.2, 27.6 + sz * 1.6), 0.4, 0.035, Kit.mat("yellow"), Vector3(0, 0, 90))
-	Kit.box(n, "MotorGerbang", Vector3(25.0, Y + 1.0, 23.6), Vector3(0.9, 1.8, 1.0), Kit.mat("yellow"), true)
-	Kit.box(n, "PipaSinyal", Vector3(24.85, Y + 2.2, 23.3), Vector3(0.12, 0.12, 0.6), Kit.mat("black"))
-	Kit.sign_plate(n, "GERBANG LAUT  ▸  KAPAL BERGERAK KE TIMUR", Vector3(25.07, Y + 4.9, 27.6), -90, 3.4, 0.3, Color(0.6, 1.0, 0.9), "black", 0.0034)
+	Kit.box(n, "MotorGerbang", Vector3(25.0, Y + 0.95, 23.6), Vector3(0.9, 1.9, 1.0), Kit.mat("yellow"), true)
+	Kit.box(n, "PipaSinyal", Vector3(24.85, Y + 2.2, 23.09), Vector3(0.12, 0.12, 1.02), Kit.mat("black"))
+	Kit.box(n, "PipaSinyalTurun", Vector3(24.85, Y + 2.02, 23.5), Vector3(0.1, 0.3, 0.1), Kit.mat("black"))
+	Kit.sign_plate(n, "GERBANG LAUT  ▸  KAPAL BERGERAK KE TIMUR", Vector3(25.084, Y + 4.65, 27.6), -90, 3.4, 0.3, Color(0.6, 1.0, 0.9), "black", 0.0034)
 	# lampu kerja dan sorotan palka kapal
 	Dress.hang_lamp(n, "C04", 18.4, 25.4, Y + 5.0, "", 0)
 	Dress.hang_lamp(n, "C04", 21.6, 29.8, Y + 5.0, "", 0)

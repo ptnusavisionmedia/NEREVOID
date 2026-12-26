@@ -38,6 +38,7 @@ func _ambil() -> void:
 	super()
 	d3 = main.dunia3
 	k = sesi.kampanye
+	tekan_saja = true
 
 
 func _pada_dimuat(i: Dictionary) -> void:
@@ -47,10 +48,26 @@ func _pada_dimuat(i: Dictionary) -> void:
 
 # ------------------------------------------------------------------ tempur
 func _musuh() -> Array:
-	return d3.semua_musuh().filter(func(m: Node) -> bool: return m.hidup()) if d3 != null and is_instance_valid(d3) else []
+	var a: Array = d3.semua_musuh().filter(func(m: Node) -> bool: return m.hidup()) if d3 != null and is_instance_valid(d3) else []
+	if d3 != null and is_instance_valid(d3):
+		a += d3.sarang.values().filter(func(x: Variant) -> bool: return is_instance_valid(x) and x.hidup())
+	for m in super.monster_dekat(JARAK_LIHAT):
+		if not m.tak_terkalahkan:
+			a.append(m)
+	return a
+
+
+## Makhluk yang bisa ditembak tidak ditunggu lewat: hanya Penghantam yang dihindari. Mengelak tetap terhadap semua.
+var _elak_semua := false
+
+
+func monster_dekat(radius: float) -> Array:
+	return super(radius).filter(func(m: NV2Monster) -> bool: return _elak_semua or m.tak_terkalahkan)
 
 
 func _bidikan(m: Node3D) -> Vector3:
+	if m is NV2Monster:
+		return m.global_position + Vector3(0, float(m.cfg["height"]) * 0.6, 0)
 	return m.global_position + Vector3(0, float(m.c["tinggi"]) * (0.85 if float(m.c["tinggi"]) > 1.2 else 0.5), 0)
 
 
@@ -80,7 +97,9 @@ func _tembak_ke(p: Vector3, jarak: float) -> void:
 
 
 func arah_elak() -> Vector3:
+	_elak_semua = true
 	var e: Vector3 = super()
+	_elak_semua = false
 	if e != Vector3.ZERO or d3 == null or not is_instance_valid(d3) or tree_.paused or pemain.kunci_gerak or not pemain.alive:
 		return e
 	var p: Vector3 = kaki()
@@ -164,7 +183,7 @@ func rawat_diri(dt: float) -> void:
 		_diam_t = -60.0
 		var mm: Array = []
 		for x: Node3D in d3.semua_musuh():
-			mm.append("%s st%d hp%d %.1fm" % [str(x.get("id")), int(x.get("st")), int(x.get("hp")), x.global_position.distance_to(kaki())])
+			mm.append("%s st%d hp%d %.1fm" % [str(x.get("id")), int(x.get("st") if x.get("st") != null else x.get("state")), int(x.get("hp")), x.global_position.distance_to(kaki())])
 		catat("    diam 25 dtk di %s %s: target=%s musuh=%s mag=%s tas=%s hp=%d" % [d3.ruang, str(kaki()), str(_target.get("id")) if _target != null and is_instance_valid(_target) else "-", str(mm), str(k.s["mag"]),
 			str((k.s["tas"] as Array).map(func(y: Dictionary) -> String: return "%s:%d" % [y["id"], y["n"]])), int(sesi.hp)])
 	_perban_t -= dt
@@ -199,21 +218,45 @@ func pakai(n: String) -> bool:
 			return false
 		var r: Dictionary = await langkah("K3:" + n, "", {"batas": 240.0})
 		if r["ok"]:
+			await bertahan()
 			return true
+		if str(r.get("tahap", "")) == "selesai" and bool(r["hasil"].get("ok", false)):
+			continue                                        # tekanan tidak masuk: tekan lagi seperti pemain
 		if str(r.get("tahap", "")) == "selesai":
 			return false
 		var mm: Array = []
 		for x: Node3D in _musuh():
-			mm.append("%s st%d hp%d %.1fm" % [x.name if x.get("id") == null else str(x.get("id")), int(x.get("st")), int(x.get("hp")), x.global_position.distance_to(kaki())])
+			mm.append("%s st%d hp%d %.1fm" % [x.name if x.get("id") == null else str(x.get("id")), int(x.get("st") if x.get("st") != null else x.get("state")), int(x.get("hp")), x.global_position.distance_to(kaki())])
 		catat("    keadaan: %s di %s %s target=%s musuh=%s tas=%s mag=%s hp=%d pintu=%s" % [n, d3.ruang, str(kaki()), str(_target.get("id")) if _target != null and is_instance_valid(_target) else "-", str(mm),
 			str((k.s["tas"] as Array).map(func(y: Dictionary) -> String: return "%s:%d" % [y["id"], y["n"]])), str(k.s["mag"]), int(sesi.hp), str(d3.pintu.keys().filter(func(q: String) -> bool: return not k.pintu_terbuka(q)))])
 		await detik(0.6)
 	return false
 
 
+## Mesin sedang berjalan: tetap di dekatnya dan bertarung sampai selesai.
+func bertahan() -> void:
+	while d3 != null and is_instance_valid(d3) and not d3.tahan.is_empty() and not mati_flag:
+		var p: Vector3 = d3.penanda[d3.tahan["n"]].global_position
+		if kaki().distance_to(p) > 9.0:
+			await jalan_ke(NavigationServer3D.map_get_closest_point(peta_nav(), p), 2.5, {"batas": 6.0})
+		await detik(0.5)
+
+
+## Mendekati sarang tujuan sampai terlihat, lalu menembaknya.
+func hancurkan(tid: String) -> void:
+	await ke_sayap({"K18": "H", "K19": "R", "K20": "M"}[tid])
+	var p: Vector3 = d3.sasaran(tid)
+	if p == Vector3.INF or mati_flag:
+		return
+	for v: Vector3 in [Vector3.ZERO, Vector3(2, 0, 0), Vector3(-2, 0, 0), Vector3(0, 0, 2), Vector3(0, 0, -2)]:      # mencari sisi yang tidak terhalang perabot
+		await jalan_ke(NavigationServer3D.map_get_closest_point(peta_nav(), p + v), 1.9 if v == Vector3.ZERO else 0.6, {"batas": 60.0})
+		await detik(2.5)
+		if d3.sasaran(tid) != p or mati_flag:
+			return
+	catat("    sarang %s belum pecah: pemain %s sarang %s ada=%s" % [tid, str(kaki()), str(p), str(d3.sarang.keys())])
+
+
 func _ruang_dari(n: String) -> String:
-	if d3.lepas.has(n):
-		return K3Denah.ruang_di(ida.zona["K3:" + n]["stand"])
 	var b := n.split("_")
 	if n.begins_with("D_"):
 		for x: String in [b[1], b[2]]:
@@ -226,15 +269,22 @@ func ke_sayap(w: String) -> void:
 	var l: Vector3 = d3.lewat_lift(w)
 	if l == Vector3.INF:
 		return
+	if d3.jalur_bawah(w):
+		await langkah("K3:" + d3.BAWAH, "", {"batas": 240.0})
+		return
 	var asal := "LFH" if d3.sayap_pemain() in ["", "H"] else "LF" + str(d3.sayap_pemain())
 	var tuju := "LFH" if w in ["", "H"] else "LF" + w
 	if tuju == asal or not k.lantai_boleh(tuju) or not ida.zona.has("K3:K_LIFT_" + asal):
 		return
-	var r: Dictionary = await langkah("K3:K_LIFT_" + asal, "", {"batas": 240.0})
-	if r["ok"] and hud.panel_atas() == "k3_lift":
-		await tombol({"LFH": "Sayap Hunian", "LFR": "Sayap Karantina", "LFM": "Dek Mesin"}[tuju])
+	for i in 3:                                         # lift berputar bila pemain ingin ke lantai selain tujuan
+		var di: String = d3.ruang if d3.ruang.begins_with("LF") else asal
+		if di == tuju or mati_flag:
+			return
+		var r: Dictionary = await langkah("K3:K_LIFT_" + di, "", {"batas": 240.0})
+		if not r["ok"]:
+			return
 		await detik(3.2)
-		catat("  LIFT %s -> %s" % [asal, d3.ruang])
+		catat("  LIFT %s -> %s" % [di, d3.ruang])
 
 
 func tutup() -> void:
@@ -243,24 +293,12 @@ func tutup() -> void:
 		await tree_.process_frame
 
 
-## Rapikan tas di peti: sisakan senjata, peluru, obat.
+## Isi ulang di ruang aman sayap ini bila persediaan menipis.
 func ke_peti() -> void:
-	for a: String in ["antiseptik", "perban", "mesiu", "kain"]:          # racik dulu
-		for r: Array in D.RACIK:
-			while k.punya(r[0]) and k.punya(r[1]) and k.racik(r[0], r[1]):
-				pass
-	if (k.s["tas"] as Array).size() < int(k.s["kap"]) - 1:
+	if k.daya_tembak() > 260.0 and sesi.hp > 40.0:
 		return
-	var w := K3Denah.sayap(d3.ruang)
-	var n: String = {"R": "K_PETI_R05", "M": "K_PETI_M03"}.get(w, "K_PETI_H02")
-	if await pakai(n):
-		var jumlah := {}
-		for i in range((k.s["tas"] as Array).size() - 1, -1, -1):
-			var id: String = k.s["tas"][i]["id"]
-			jumlah[id] = int(jumlah.get(id, 0)) + 1
-			if jumlah[id] > 1 or D.BARANG[id]["jenis"] == "bahan" or (D.BARANG[id]["jenis"] == "peluru" and not D.SENJATA.keys().any(func(s: String) -> bool: return k.punya_senjata(s) and D.SENJATA[s].get("peluru", "") == id)):
-				k.simpan_ke_peti(i)
-		await tutup()
+	var n: String = {"H": "K_PETI_H02", "R": "K_PETI_R05", "M": "K_PETI_M03"}.get(K3Denah.sayap(d3.ruang), "")
+	if n != "" and k.terjangkau(d3.ruang).has(_ruang_dari(n)) and await pakai(n):
 		await pakai(n.replace("PETI", "LOG"))
 
 
@@ -277,16 +315,11 @@ func pekerjaan() -> Array:
 		if not z.begins_with("K3:"):
 			continue
 		var n: String = z.substr(3)
-		if d3.lepas.has(n):
-			if n in _gagal:
-				continue
-			a.append(n)
-			continue
 		if n.begins_with("D_"):
 			var p: Dictionary = D.PINTU[n]
 			if k.pintu_terbuka(n) or p["cara"] == "fakta" or (p["cara"] == "kunci" and not k.punya(p["kunci"])):
 				continue
-			var sisi: Array = [p["sisi"]] if p["cara"] == "palang" else [p["a"], p["b"]]
+			var sisi: Array = [p["a"], p["b"]].filter(func(x: String) -> bool: return p["cara"] != "palang" or k.sisi_palang(n, x))
 			if not k.palang_bebas(n):
 				continue
 			if n == "D_M01_M06" and sesi.tujuan_id != "K15":
@@ -305,12 +338,14 @@ var _gagal: Array = []
 
 
 func _siap(n: String) -> bool:
-	if n.begins_with("K_BEBAN") or n.begins_with("K_KATUP") or n.begins_with("K_TAKARAN") or n.begins_with("K_KETUKAN") or n.begins_with("K_TEKANAN"):
+	if n.begins_with("K_KATUP"):
+		return k.sarang_beres("R")
+	if n.begins_with("K_BEBAN") or n.begins_with("K_TAKARAN") or n.begins_with("K_KETUKAN") or n.begins_with("K_TEKANAN"):
 		return true
 	if n.begins_with("K_BRANKAS"):
-		return true
+		return k.sarang_beres("H")
 	if n.begins_with("K_TURBIN"):
-		return k.punya("sabuk") and k.punya("pelumas")
+		return k.sarang_beres("M") and k.punya("sabuk") and k.punya("pelumas")
 	return false
 
 
@@ -320,37 +355,11 @@ func kerjakan(n: String) -> bool:
 			if not k.fakta("kolam_surut") and not await pakai(x):
 				return false
 		return k.fakta("kolam_surut")
-	if n.begins_with("K_TURBIN"):
-		for i in 3:
-			await pakai(n)
-		return k.fakta("turbin")
 	var ada := await pakai(n)
-	if not ada:
-		return false
-	if n.begins_with("K_BEBAN"):
-		for i: int in [0, 1, 2, 4]:
-			if not k.s["sakelar"][i]:
-				k.tekan_sakelar(i)
-		await tombol("Kunci pemutus")
-	elif n.begins_with("K_BRANKAS"):
-		for t: String in ["1", "4", "0", "8", "Buka"]:
-			await tombol(t)
-	elif n.begins_with("K_TAKARAN"):
-		await tombol("Atur ulang")
-		for g: Array in [[0, 1], [1, 2], [2, 0], [1, 2], [0, 1], [1, 2]]:
-			k.tuang(g[0], g[1])
-		await tombol("Ambil takaran")
-	elif n.begins_with("K_KETUKAN"):
-		for t: String in ["Panjang", "Pendek", "Pendek", "Panjang", "Pendek"]:
-			await tombol(t)
-	elif n.begins_with("K_TEKANAN"):
-		await tombol("Atur ulang")
-		for t: String in ["1", "1", "2", "2", "2", "3", "3", "3", "3"]:
-			await tombol("Tuas " + t)
-	elif hud.is_modal():
+	if hud.is_modal():
 		await detik_nyata_baca()
 	await tutup()
-	return true
+	return ada
 
 
 func detik_nyata_baca() -> void:
@@ -377,8 +386,8 @@ func bos() -> bool:
 			if kaki().distance_to(depan) > 3.5 and b._serang.is_empty():
 				await jalan_ke(NavigationServer3D.map_get_closest_point(peta_nav(), depan), 1.5, {"batas": 4.0})
 			for m in d3.lepas.keys():
-				if ida.zona.has("K3:" + str(m)) and b._serang.is_empty():
-					await langkah("K3:" + str(m), "", {"batas": 8.0})
+				if b._serang.is_empty():
+					await jalan_ke(d3.lepas[m]["pos"], 1.0, {"batas": 8.0})
 					break
 			await detik(0.4)
 	return k.fakta("induk_mati")

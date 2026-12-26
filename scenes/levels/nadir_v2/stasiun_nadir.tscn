@@ -318,459 +318,459 @@ size = Vector3(9.599601, 21.330105, 9.600927)
 [sub_resource type="BoxMesh" id="BoxMesh_yeso3"]
 size = Vector3(6.7362056, 28.544056, 6.291635)
 
-[node name="StasiunNadir" type="Node3D" unique_id=216766719]
+[node name="StasiunNadir" type="Node3D" unique_id=2052144353]
 script = ExtResource("1_5xswa")
 metadata/_edit_lock_ = false
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=22665863]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=256957876]
 environment = SubResource("Environment_x0iiy")
 
-[node name="Eksterior" type="Node3D" parent="." unique_id=634191380]
+[node name="Eksterior" type="Node3D" parent="." unique_id=550309230]
 
-[node name="Laut" type="MeshInstance3D" parent="Eksterior" unique_id=927768450]
+[node name="Laut" type="MeshInstance3D" parent="Eksterior" unique_id=1612709979]
 material_override = ExtResource("2_xuvdb")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_ksrdn")
 
-[node name="DasarLaut" type="MeshInstance3D" parent="Eksterior" unique_id=671162005]
+[node name="DasarLaut" type="MeshInstance3D" parent="Eksterior" unique_id=746381935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -55, -20)
 material_override = ExtResource("3_2qf02")
 mesh = SubResource("BoxMesh_bwqas")
 
-[node name="LambungSayap_Barat" type="Node3D" parent="Eksterior" unique_id=768157818]
+[node name="LambungSayap_Barat" type="Node3D" parent="Eksterior" unique_id=785572128]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0, 0)
 
-[node name="Lambung" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1228698125]
+[node name="Lambung" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=74512434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, -11.5)
 material_override = ExtResource("4_snq38")
 mesh = SubResource("BoxMesh_2sj5j")
 
-[node name="Rusuk" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1869680646]
+[node name="Rusuk" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=420435916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -6, -22.5)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1121150561]
+[node name="Rusuk2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=2045172873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -6, -19.7)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1456237667]
+[node name="Rusuk3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1502467363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -6, -16.9)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=942083199]
+[node name="Rusuk4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=833709046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -6, -14.1)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk5" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=344231379]
+[node name="Rusuk5" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1428776144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -6, -11.3)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk6" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=698378147]
+[node name="Rusuk6" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=402431201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -6, -8.5)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk7" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1730290631]
+[node name="Rusuk7" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=833061334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -6, -5.7)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk8" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=226372501]
+[node name="Rusuk8" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=238038743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -6, -2.9)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk9" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1274679215]
+[node name="Rusuk9" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1716382544]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -6, -0.1)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Gelang" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1545596417]
+[node name="Gelang" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=160608356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 3, -11.5)
 material_override = ExtResource("6_t2jhb")
 mesh = SubResource("BoxMesh_ty0vs")
 
-[node name="Gelang2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=923692176]
+[node name="Gelang2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=2072185893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -3, -11.5)
 material_override = ExtResource("6_t2jhb")
 mesh = SubResource("BoxMesh_ty0vs")
 
-[node name="Gelang3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=886538074]
+[node name="Gelang3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1477191807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -9, -11.5)
 material_override = ExtResource("6_t2jhb")
 mesh = SubResource("BoxMesh_ty0vs")
 
-[node name="Gelang4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1449898309]
+[node name="Gelang4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1333289316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, -15, -11.5)
 material_override = ExtResource("6_t2jhb")
 mesh = SubResource("BoxMesh_ty0vs")
 
-[node name="Intip" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=2040301182]
+[node name="Intip" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=142574875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -12.221275, -8.547728)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=721123146]
+[node name="Intip2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1664369858]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -2.459303, -16.70391)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=2107377431]
+[node name="Intip3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=886909112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -14.807154, -18.580471)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=233059402]
+[node name="Intip4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1832552608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 1.3909893, -15.255041)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip5" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1687187864]
+[node name="Intip5" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1580354054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -14.2793665, -12.6792145)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip6" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1037024353]
+[node name="Intip6" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=899448072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -12.447046, -0.50743866)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip7" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=253281288]
+[node name="Intip7" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=638820811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -2.6637735, -18.289087)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip8" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=133333456]
+[node name="Intip8" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1647423625]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -7.0366297, -2.178196)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip9" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=79660009]
+[node name="Intip9" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=56718239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -7.529275, -9.009149)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip10" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1906150453]
+[node name="Intip10" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=73128002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -14.751841, -17.643412)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip11" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=203258923]
+[node name="Intip11" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1778618963]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -11.82301, -11.703306)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip12" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1174767926]
+[node name="Intip12" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1574633642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -11.620789, -16.037682)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip13" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=799827720]
+[node name="Intip13" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=849274602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -6.6908484, -1.0652962)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip14" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1153432200]
+[node name="Intip14" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1546649508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -9.15151, 0.41944313)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip15" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=755860501]
+[node name="Intip15" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=673045386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -14.514583, -13.811226)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip16" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=159503472]
+[node name="Intip16" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=453857549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -6.630083, -21.033148)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip17" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=88266678]
+[node name="Intip17" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1535999460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -6.013727, -22.287573)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip18" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1880715532]
+[node name="Intip18" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1322057153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -3.5825014, -6.711195)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Noda" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1225060755]
+[node name="Noda" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1802343112]
 transform = Transform3D(0, 0, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, 0, 0.43400002, -4, -8)
 material_override = SubResource("StandardMaterial3D_qy0oi")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_flwt2")
 
-[node name="Noda2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=1584357210]
+[node name="Noda2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Barat" unique_id=301875736]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.439, -10, -16)
 material_override = SubResource("StandardMaterial3D_r7bt0")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_8ljlq")
 
-[node name="LambungSayap_Timur" type="Node3D" parent="Eksterior" unique_id=698349624]
+[node name="LambungSayap_Timur" type="Node3D" parent="Eksterior" unique_id=757509551]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, 0)
 
-[node name="Lambung" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=503842184]
+[node name="Lambung" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1260107852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, -11.5)
 material_override = ExtResource("4_snq38")
 mesh = SubResource("BoxMesh_2sj5j")
 
-[node name="Rusuk" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=518173763]
+[node name="Rusuk" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1325784611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -6, -22.5)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=679315443]
+[node name="Rusuk2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=57510771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -6, -19.7)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=156063026]
+[node name="Rusuk3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=2074291797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -6, -16.9)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=820757654]
+[node name="Rusuk4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=141137783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -6, -14.1)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk5" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1712461431]
+[node name="Rusuk5" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=403631495]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -6, -11.3)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk6" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=796662197]
+[node name="Rusuk6" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=771924440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -6, -8.5)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk7" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1571182945]
+[node name="Rusuk7" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=2057343472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -6, -5.7)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk8" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=759393195]
+[node name="Rusuk8" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=650183000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -6, -2.9)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Rusuk9" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=658451887]
+[node name="Rusuk9" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=715095607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -6, -0.1)
 material_override = ExtResource("5_h57if")
 mesh = SubResource("BoxMesh_8s6ef")
 
-[node name="Gelang" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=787574839]
+[node name="Gelang" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=29080251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, 3, -11.5)
 material_override = ExtResource("6_t2jhb")
 mesh = SubResource("BoxMesh_ty0vs")
 
-[node name="Gelang2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1530571326]
+[node name="Gelang2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=578741773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -3, -11.5)
 material_override = ExtResource("6_t2jhb")
 mesh = SubResource("BoxMesh_ty0vs")
 
-[node name="Gelang3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1564537398]
+[node name="Gelang3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=60781247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -9, -11.5)
 material_override = ExtResource("6_t2jhb")
 mesh = SubResource("BoxMesh_ty0vs")
 
-[node name="Gelang4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=792434257]
+[node name="Gelang4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=985225577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, -15, -11.5)
 material_override = ExtResource("6_t2jhb")
 mesh = SubResource("BoxMesh_ty0vs")
 
-[node name="Intip" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1484195127]
+[node name="Intip" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=699191753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -6.316819, -9.969926)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1366933750]
+[node name="Intip2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1594955031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -4.7740765, 0.62081337)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1860919816]
+[node name="Intip3" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=249493081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -6.685725, -7.105977)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=844734448]
+[node name="Intip4" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=761105025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 1.9336586, -21.742535)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip5" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=55128824]
+[node name="Intip5" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1323452823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -13.548014, -8.752589)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip6" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1832439357]
+[node name="Intip6" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=381143671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -9.121881, -0.53972626)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip7" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=2037226386]
+[node name="Intip7" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=246918726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -7.1021233, -21.513388)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip8" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1732314332]
+[node name="Intip8" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1340920745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -1.6098709, -20.847181)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip9" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=727018485]
+[node name="Intip9" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=2043289976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -6.728957, -3.2786808)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip10" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=900490738]
+[node name="Intip10" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1699575045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -7.6873837, -13.582687)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip11" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=715548136]
+[node name="Intip11" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1501366461]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -15.084282, -20.390015)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip12" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1726410220]
+[node name="Intip12" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=843170059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -7.416525, -5.450365)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip13" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=973779793]
+[node name="Intip13" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1682864907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -6.576397, -5.7974815)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip14" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1523341230]
+[node name="Intip14" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=820055593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 2.365919, -4.1113205)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip15" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1467107036]
+[node name="Intip15" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=115466090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -8.368925, -12.230407)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip16" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1286013053]
+[node name="Intip16" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1595148082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -10.6199665, -14.908013)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip17" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=686836684]
+[node name="Intip17" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1594885739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -14.95408, -22.142735)
 material_override = ExtResource("8_xfqmc")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Intip18" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1571833194]
+[node name="Intip18" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1169005446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0.108846664, -7.4146757)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_2k21w")
 
-[node name="Noda" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1193262270]
+[node name="Noda" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=465935655]
 transform = Transform3D(0, 0, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, 0, -0.43400002, -4, -8)
 material_override = SubResource("StandardMaterial3D_qy0oi")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_wdpqn")
 
-[node name="Noda2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=947318887]
+[node name="Noda2" type="MeshInstance3D" parent="Eksterior/LambungSayap_Timur" unique_id=1200792611]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.439, -10, -16)
 material_override = SubResource("StandardMaterial3D_r7bt0")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_4p3sp")
 
-[node name="KabelTambat" type="MeshInstance3D" parent="Eksterior" unique_id=1279063433]
+[node name="KabelTambat" type="MeshInstance3D" parent="Eksterior" unique_id=181114296]
 transform = Transform3D(-0.045382597, 0.9944935, 0.09446229, -0.9944935, -0.05391834, 0.089863874, 0.09446229, -0.089863874, 0.99146426, 0, 3.15, -4.75)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_xldfy")
 
-[node name="KabelTambat2" type="MeshInstance3D" parent="Eksterior" unique_id=1552082572]
+[node name="KabelTambat2" type="MeshInstance3D" parent="Eksterior" unique_id=621197820]
 transform = Transform3D(-0.058359068, 0.9942972, 0.089259215, -0.9942972, -0.06588696, 0.083856404, 0.08925921, -0.08385641, 0.9924721, 0, 2.55, -4.3)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_xes5s")
 
-[node name="KabelTambat3" type="MeshInstance3D" parent="Eksterior" unique_id=2028644598]
+[node name="KabelTambat3" type="MeshInstance3D" parent="Eksterior" unique_id=676845761]
 transform = Transform3D(-0.045382597, 0.9944935, 0.09446229, -0.9944935, -0.05391834, 0.089863874, 0.09446229, -0.089863874, 0.99146426, 0, -3.25, -9.25)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_xldfy")
 
-[node name="KabelTambat4" type="MeshInstance3D" parent="Eksterior" unique_id=3056605]
+[node name="KabelTambat4" type="MeshInstance3D" parent="Eksterior" unique_id=1475178116]
 transform = Transform3D(-0.05835907, 0.9942972, 0.089259185, -0.9942972, -0.06588696, 0.083856374, 0.08925917, -0.08385638, 0.9924721, 0, -3.85, -8.8)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_xes5s")
 
-[node name="KabelTambat5" type="MeshInstance3D" parent="Eksterior" unique_id=914388603]
+[node name="KabelTambat5" type="MeshInstance3D" parent="Eksterior" unique_id=1538418581]
 transform = Transform3D(-0.045382597, 0.9944935, 0.09446229, -0.9944935, -0.05391834, 0.089863874, 0.09446229, -0.089863874, 0.99146426, 0, -11.25, -13.75)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_xldfy")
 
-[node name="KabelTambat6" type="MeshInstance3D" parent="Eksterior" unique_id=552886721]
+[node name="KabelTambat6" type="MeshInstance3D" parent="Eksterior" unique_id=392026445]
 transform = Transform3D(-0.05835907, 0.9942972, 0.089259185, -0.9942972, -0.06588696, 0.083856374, 0.08925917, -0.08385638, 0.9924721, 0, -11.85, -13.3)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_xes5s")
 
-[node name="KabelTambat7" type="MeshInstance3D" parent="Eksterior" unique_id=1479395695]
+[node name="KabelTambat7" type="MeshInstance3D" parent="Eksterior" unique_id=1938236758]
 transform = Transform3D(-0.045382597, 0.9944935, 0.09446229, -0.9944935, -0.05391834, 0.089863874, 0.09446229, -0.089863874, 0.99146426, 0, -16.650002, -18.25)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_xldfy")
 
-[node name="KabelTambat8" type="MeshInstance3D" parent="Eksterior" unique_id=429892135]
+[node name="KabelTambat8" type="MeshInstance3D" parent="Eksterior" unique_id=868204735]
 transform = Transform3D(-0.05835907, 0.9942972, 0.089259185, -0.9942972, -0.06588696, 0.083856374, 0.08925917, -0.08385638, 0.9924721, 0, -17.25, -17.8)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_xes5s")
 
-[node name="KabelTurun" type="MeshInstance3D" parent="Eksterior" unique_id=311737181]
+[node name="KabelTurun" type="MeshInstance3D" parent="Eksterior" unique_id=1447259327]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -1.4195174, -17, -10)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_pqgwj")
 
-[node name="KabelTurun2" type="MeshInstance3D" parent="Eksterior" unique_id=1511343567]
+[node name="KabelTurun2" type="MeshInstance3D" parent="Eksterior" unique_id=1375215477]
 transform = Transform3D(-0.99984163, 0.017796682, 0, -0.017796682, -0.99984163, 0, 0, 0, 1, 0.095681846, -17, -12.6)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_o0hpw")
 
-[node name="KabelTurun3" type="MeshInstance3D" parent="Eksterior" unique_id=840685778]
+[node name="KabelTurun3" type="MeshInstance3D" parent="Eksterior" unique_id=1386886926]
 transform = Transform3D(-0.9997937, 0.020312255, 0, -0.020312255, -0.9997937, 0, 0, 0, 1, 1.7180089, -17, -15.2)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_v8ewc")
 
-[node name="KabelTurun4" type="MeshInstance3D" parent="Eksterior" unique_id=776639434]
+[node name="KabelTurun4" type="MeshInstance3D" parent="Eksterior" unique_id=1722470822]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -5.273885, -17, -17.8)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_pqgwj")
 
-[node name="KabelTurun5" type="MeshInstance3D" parent="Eksterior" unique_id=989730618]
+[node name="KabelTurun5" type="MeshInstance3D" parent="Eksterior" unique_id=344669807]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 2.6906161, -17, -20.4)
 material_override = ExtResource("11_sgyxh")
 mesh = SubResource("CylinderMesh_p3ysp")
 
-[node name="LampuInspeksi" type="Node3D" parent="Eksterior" unique_id=39867799]
+[node name="LampuInspeksi" type="Node3D" parent="Eksterior" unique_id=1294247588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 2.3, -9)
 
-[node name="Lengan" type="MeshInstance3D" parent="Eksterior/LampuInspeksi" unique_id=920086985]
+[node name="Lengan" type="MeshInstance3D" parent="Eksterior/LampuInspeksi" unique_id=2120036617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
 material_override = ExtResource("12_gxqvt")
 mesh = SubResource("BoxMesh_ukf7x")
 
-[node name="Kepala" type="MeshInstance3D" parent="Eksterior/LampuInspeksi" unique_id=197146351]
+[node name="Kepala" type="MeshInstance3D" parent="Eksterior/LampuInspeksi" unique_id=1128671886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, -0.05, 0)
 material_override = ExtResource("12_gxqvt")
 mesh = SubResource("BoxMesh_8igvy")
 
-[node name="Lensa" type="MeshInstance3D" parent="Eksterior/LampuInspeksi" unique_id=1824898011]
+[node name="Lensa" type="MeshInstance3D" parent="Eksterior/LampuInspeksi" unique_id=1794784816]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.32, -0.05, 0)
 material_override = ExtResource("13_hoai5")
 mesh = SubResource("BoxMesh_px1bb")
 
-[node name="Sorot" type="SpotLight3D" parent="Eksterior/LampuInspeksi" unique_id=1691846900]
+[node name="Sorot" type="SpotLight3D" parent="Eksterior/LampuInspeksi" unique_id=1613892377]
 transform = Transform3D(0.18540786, -0.17480512, 0.9669887, 0, 0.98405045, 0.17788944, -0.9826616, -0.0329821, 0.1824507, -1.4, -0.05, 0)
 light_color = Color(0.8, 0.95, 1, 1)
 light_energy = 6.0
@@ -782,7 +782,7 @@ spot_range = 24.0
 spot_attenuation = 1.2
 spot_angle = 40.0
 
-[node name="Luz" type="OmniLight3D" parent="Eksterior/LampuInspeksi" unique_id=1028703368]
+[node name="Luz" type="OmniLight3D" parent="Eksterior/LampuInspeksi" unique_id=368837104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -0.05, 0)
 light_color = Color(0.7, 0.9, 1, 1)
 light_specular = 0.6
@@ -792,25 +792,25 @@ distance_fade_shadow = 14.0
 distance_fade_length = 8.0
 omni_attenuation = 1.3
 
-[node name="LampuInspeksi2" type="Node3D" parent="Eksterior" unique_id=1929007414]
+[node name="LampuInspeksi2" type="Node3D" parent="Eksterior" unique_id=1788265835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, -4, -9)
 
-[node name="Lengan" type="MeshInstance3D" parent="Eksterior/LampuInspeksi2" unique_id=2107976043]
+[node name="Lengan" type="MeshInstance3D" parent="Eksterior/LampuInspeksi2" unique_id=249582726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
 material_override = ExtResource("12_gxqvt")
 mesh = SubResource("BoxMesh_ukf7x")
 
-[node name="Kepala" type="MeshInstance3D" parent="Eksterior/LampuInspeksi2" unique_id=1436925664]
+[node name="Kepala" type="MeshInstance3D" parent="Eksterior/LampuInspeksi2" unique_id=1969254645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, -0.05, 0)
 material_override = ExtResource("12_gxqvt")
 mesh = SubResource("BoxMesh_8igvy")
 
-[node name="Lensa" type="MeshInstance3D" parent="Eksterior/LampuInspeksi2" unique_id=2004495720]
+[node name="Lensa" type="MeshInstance3D" parent="Eksterior/LampuInspeksi2" unique_id=231646839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.32, -0.05, 0)
 material_override = ExtResource("13_hoai5")
 mesh = SubResource("BoxMesh_px1bb")
 
-[node name="Sorot" type="SpotLight3D" parent="Eksterior/LampuInspeksi2" unique_id=2093820838]
+[node name="Sorot" type="SpotLight3D" parent="Eksterior/LampuInspeksi2" unique_id=1077716468]
 transform = Transform3D(0.18540786, 0.17480512, -0.9669887, 0, 0.98405045, 0.17788944, 0.9826616, -0.0329821, 0.1824507, 1.4, -0.05, 0)
 light_color = Color(0.8, 0.95, 1, 1)
 light_energy = 6.0
@@ -822,7 +822,7 @@ spot_range = 24.0
 spot_attenuation = 1.2
 spot_angle = 40.0
 
-[node name="Luz" type="OmniLight3D" parent="Eksterior/LampuInspeksi2" unique_id=1039172680]
+[node name="Luz" type="OmniLight3D" parent="Eksterior/LampuInspeksi2" unique_id=1421890072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -0.05, 0)
 light_color = Color(0.7, 0.9, 1, 1)
 light_specular = 0.6
@@ -832,25 +832,25 @@ distance_fade_shadow = 14.0
 distance_fade_length = 8.0
 omni_attenuation = 1.3
 
-[node name="LampuInspeksi3" type="Node3D" parent="Eksterior" unique_id=2016142528]
+[node name="LampuInspeksi3" type="Node3D" parent="Eksterior" unique_id=1617053510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, -11.5, -9)
 
-[node name="Lengan" type="MeshInstance3D" parent="Eksterior/LampuInspeksi3" unique_id=1315352346]
+[node name="Lengan" type="MeshInstance3D" parent="Eksterior/LampuInspeksi3" unique_id=1822398741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
 material_override = ExtResource("12_gxqvt")
 mesh = SubResource("BoxMesh_ukf7x")
 
-[node name="Kepala" type="MeshInstance3D" parent="Eksterior/LampuInspeksi3" unique_id=535086745]
+[node name="Kepala" type="MeshInstance3D" parent="Eksterior/LampuInspeksi3" unique_id=771292167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, -0.05, 0)
 material_override = ExtResource("12_gxqvt")
 mesh = SubResource("BoxMesh_8igvy")
 
-[node name="Lensa" type="MeshInstance3D" parent="Eksterior/LampuInspeksi3" unique_id=1843343765]
+[node name="Lensa" type="MeshInstance3D" parent="Eksterior/LampuInspeksi3" unique_id=143267736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.32, -0.05, 0)
 material_override = ExtResource("13_hoai5")
 mesh = SubResource("BoxMesh_px1bb")
 
-[node name="Sorot" type="SpotLight3D" parent="Eksterior/LampuInspeksi3" unique_id=1801855636]
+[node name="Sorot" type="SpotLight3D" parent="Eksterior/LampuInspeksi3" unique_id=1152574678]
 transform = Transform3D(0.18540786, -0.17480512, 0.9669887, 0, 0.98405045, 0.17788944, -0.9826616, -0.0329821, 0.1824507, -1.4, -0.05, 0)
 light_color = Color(0.8, 0.95, 1, 1)
 light_energy = 6.0
@@ -862,7 +862,7 @@ spot_range = 24.0
 spot_attenuation = 1.2
 spot_angle = 40.0
 
-[node name="Luz" type="OmniLight3D" parent="Eksterior/LampuInspeksi3" unique_id=1980949574]
+[node name="Luz" type="OmniLight3D" parent="Eksterior/LampuInspeksi3" unique_id=1275827522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -0.05, 0)
 light_color = Color(0.7, 0.9, 1, 1)
 light_specular = 0.6
@@ -872,579 +872,579 @@ distance_fade_shadow = 14.0
 distance_fade_length = 8.0
 omni_attenuation = 1.3
 
-[node name="Partikel" type="MeshInstance3D" parent="Eksterior" unique_id=1601138275]
+[node name="Partikel" type="MeshInstance3D" parent="Eksterior" unique_id=431667276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5751181, 1.8044205, -9.730982)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_54vak")
 
-[node name="Partikel2" type="MeshInstance3D" parent="Eksterior" unique_id=1996382334]
+[node name="Partikel2" type="MeshInstance3D" parent="Eksterior" unique_id=1946569709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0520296, -7.859703, -22.667519)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_4c8ko")
 
-[node name="Partikel3" type="MeshInstance3D" parent="Eksterior" unique_id=539276210]
+[node name="Partikel3" type="MeshInstance3D" parent="Eksterior" unique_id=1012728556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6250644, -9.697311, -20.963951)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_p0yss")
 
-[node name="Partikel4" type="MeshInstance3D" parent="Eksterior" unique_id=1129887646]
+[node name="Partikel4" type="MeshInstance3D" parent="Eksterior" unique_id=736753684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6295543, 4.2235756, -12.717861)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_fxdne")
 
-[node name="Partikel5" type="MeshInstance3D" parent="Eksterior" unique_id=133671073]
+[node name="Partikel5" type="MeshInstance3D" parent="Eksterior" unique_id=2012962369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.977141, -8.557388, -8.710606)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_soq3c")
 
-[node name="Partikel6" type="MeshInstance3D" parent="Eksterior" unique_id=1752257792]
+[node name="Partikel6" type="MeshInstance3D" parent="Eksterior" unique_id=1811098626]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.873004, -0.7249031, -21.962036)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_0vqr3")
 
-[node name="Partikel7" type="MeshInstance3D" parent="Eksterior" unique_id=620535370]
+[node name="Partikel7" type="MeshInstance3D" parent="Eksterior" unique_id=443686234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47691154, -15.389338, 1.5319252)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_4c8ko")
 
-[node name="Partikel8" type="MeshInstance3D" parent="Eksterior" unique_id=95394143]
+[node name="Partikel8" type="MeshInstance3D" parent="Eksterior" unique_id=1910894758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9373636, -0.4066391, -2.3236122)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_a3b0s")
 
-[node name="Partikel9" type="MeshInstance3D" parent="Eksterior" unique_id=1349109204]
+[node name="Partikel9" type="MeshInstance3D" parent="Eksterior" unique_id=877209290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9122057, 1.3254528, -20.38192)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_rfuu3")
 
-[node name="Partikel10" type="MeshInstance3D" parent="Eksterior" unique_id=616291877]
+[node name="Partikel10" type="MeshInstance3D" parent="Eksterior" unique_id=680707642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.116634, -1.3797722, -1.1043434)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_oicoe")
 
-[node name="Partikel11" type="MeshInstance3D" parent="Eksterior" unique_id=831544021]
+[node name="Partikel11" type="MeshInstance3D" parent="Eksterior" unique_id=1484425101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61587334, -4.325697, 1.8285446)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_rfuu3")
 
-[node name="Partikel12" type="MeshInstance3D" parent="Eksterior" unique_id=536843192]
+[node name="Partikel12" type="MeshInstance3D" parent="Eksterior" unique_id=149851873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6148777, -17.156874, -23.920706)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_p0yss")
 
-[node name="Partikel13" type="MeshInstance3D" parent="Eksterior" unique_id=659045052]
+[node name="Partikel13" type="MeshInstance3D" parent="Eksterior" unique_id=314451222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.764191, -1.8020611, -20.410614)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_0vqr3")
 
-[node name="Partikel14" type="MeshInstance3D" parent="Eksterior" unique_id=608442747]
+[node name="Partikel14" type="MeshInstance3D" parent="Eksterior" unique_id=885811663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3281116, 4.6566963, -13.052026)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_dp3mf")
 
-[node name="Partikel15" type="MeshInstance3D" parent="Eksterior" unique_id=1543622032]
+[node name="Partikel15" type="MeshInstance3D" parent="Eksterior" unique_id=1767524547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.867186, -3.8041706, -20.610483)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_fxdne")
 
-[node name="Partikel16" type="MeshInstance3D" parent="Eksterior" unique_id=719065303]
+[node name="Partikel16" type="MeshInstance3D" parent="Eksterior" unique_id=397036706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5184255, -6.3410006, -19.41472)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_liagg")
 
-[node name="Partikel17" type="MeshInstance3D" parent="Eksterior" unique_id=167405796]
+[node name="Partikel17" type="MeshInstance3D" parent="Eksterior" unique_id=1584667416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8906116, -13.8417845, -22.806713)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_qarnl")
 
-[node name="Partikel18" type="MeshInstance3D" parent="Eksterior" unique_id=1415310659]
+[node name="Partikel18" type="MeshInstance3D" parent="Eksterior" unique_id=713632688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.897479, -17.809752, -11.368584)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_x7p2m")
 
-[node name="Partikel19" type="MeshInstance3D" parent="Eksterior" unique_id=1898501856]
+[node name="Partikel19" type="MeshInstance3D" parent="Eksterior" unique_id=1568337898]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1792946, -12.568275, -17.514074)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_jrh6o")
 
-[node name="Partikel20" type="MeshInstance3D" parent="Eksterior" unique_id=255842060]
+[node name="Partikel20" type="MeshInstance3D" parent="Eksterior" unique_id=932355942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8253157, 5.536236, -20.72134)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_dp3mf")
 
-[node name="Partikel21" type="MeshInstance3D" parent="Eksterior" unique_id=1919476217]
+[node name="Partikel21" type="MeshInstance3D" parent="Eksterior" unique_id=394372205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9735184, 2.519205, -18.666292)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_sbujk")
 
-[node name="Partikel22" type="MeshInstance3D" parent="Eksterior" unique_id=1499196418]
+[node name="Partikel22" type="MeshInstance3D" parent="Eksterior" unique_id=1728770182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.19572, -10.754726, 0.2708168)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_xf5gu")
 
-[node name="Partikel23" type="MeshInstance3D" parent="Eksterior" unique_id=1330876414]
+[node name="Partikel23" type="MeshInstance3D" parent="Eksterior" unique_id=225792777]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8960497, 5.504341, -14.062532)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_c75i2")
 
-[node name="Partikel24" type="MeshInstance3D" parent="Eksterior" unique_id=422933462]
+[node name="Partikel24" type="MeshInstance3D" parent="Eksterior" unique_id=698414533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1244202, -16.051208, -13.587575)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_4c8ko")
 
-[node name="Partikel25" type="MeshInstance3D" parent="Eksterior" unique_id=44592744]
+[node name="Partikel25" type="MeshInstance3D" parent="Eksterior" unique_id=1026459161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8445234, -0.92339706, -13.751502)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_eridi")
 
-[node name="Partikel26" type="MeshInstance3D" parent="Eksterior" unique_id=1167637923]
+[node name="Partikel26" type="MeshInstance3D" parent="Eksterior" unique_id=632720295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3350754, -15.685374, -16.934656)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_rfuu3")
 
-[node name="Partikel27" type="MeshInstance3D" parent="Eksterior" unique_id=1274973944]
+[node name="Partikel27" type="MeshInstance3D" parent="Eksterior" unique_id=1813189627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3194356, -13.503378, -23.31417)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_c75i2")
 
-[node name="Partikel28" type="MeshInstance3D" parent="Eksterior" unique_id=924630024]
+[node name="Partikel28" type="MeshInstance3D" parent="Eksterior" unique_id=1091738211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.664385, -11.336487, -1.8303738)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_jrh6o")
 
-[node name="Partikel29" type="MeshInstance3D" parent="Eksterior" unique_id=874562174]
+[node name="Partikel29" type="MeshInstance3D" parent="Eksterior" unique_id=93966865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1232376, -4.0826397, -15.962426)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_xfbnh")
 
-[node name="Partikel30" type="MeshInstance3D" parent="Eksterior" unique_id=1913892150]
+[node name="Partikel30" type="MeshInstance3D" parent="Eksterior" unique_id=1998198502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4807129, -8.892885, -3.957672)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_dp3mf")
 
-[node name="Partikel31" type="MeshInstance3D" parent="Eksterior" unique_id=1125516744]
+[node name="Partikel31" type="MeshInstance3D" parent="Eksterior" unique_id=1077875117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9122472, -2.2038774, -2.889677)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_dp3mf")
 
-[node name="Partikel32" type="MeshInstance3D" parent="Eksterior" unique_id=740021271]
+[node name="Partikel32" type="MeshInstance3D" parent="Eksterior" unique_id=1973220512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.211688, -7.7151833, 1.7263088)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_rfuu3")
 
-[node name="Partikel33" type="MeshInstance3D" parent="Eksterior" unique_id=2003452037]
+[node name="Partikel33" type="MeshInstance3D" parent="Eksterior" unique_id=2091979821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7324696, 2.3457031, -15.206889)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_1xyfo")
 
-[node name="Partikel34" type="MeshInstance3D" parent="Eksterior" unique_id=412244016]
+[node name="Partikel34" type="MeshInstance3D" parent="Eksterior" unique_id=1391679948]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6582212, -8.725517, 0.18896675)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_0vqr3")
 
-[node name="Partikel35" type="MeshInstance3D" parent="Eksterior" unique_id=1226783906]
+[node name="Partikel35" type="MeshInstance3D" parent="Eksterior" unique_id=175202574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9664097, -10.40968, -4.666977)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_oicoe")
 
-[node name="Partikel36" type="MeshInstance3D" parent="Eksterior" unique_id=1977296564]
+[node name="Partikel36" type="MeshInstance3D" parent="Eksterior" unique_id=1947582212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9630632, -13.1886635, -7.904814)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_p0yss")
 
-[node name="Partikel37" type="MeshInstance3D" parent="Eksterior" unique_id=1310252767]
+[node name="Partikel37" type="MeshInstance3D" parent="Eksterior" unique_id=1147452304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.298336, 4.8348637, -14.19922)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_oicoe")
 
-[node name="Partikel38" type="MeshInstance3D" parent="Eksterior" unique_id=1207126991]
+[node name="Partikel38" type="MeshInstance3D" parent="Eksterior" unique_id=843027036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7155414, 2.0765514, -19.76582)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_6lols")
 
-[node name="Partikel39" type="MeshInstance3D" parent="Eksterior" unique_id=2131228445]
+[node name="Partikel39" type="MeshInstance3D" parent="Eksterior" unique_id=208319081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.811958, 0.7584419, -15.492032)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_dp3mf")
 
-[node name="Partikel40" type="MeshInstance3D" parent="Eksterior" unique_id=1903670710]
+[node name="Partikel40" type="MeshInstance3D" parent="Eksterior" unique_id=1226448153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.03092, -14.817791, -16.008797)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_c75i2")
 
-[node name="Partikel41" type="MeshInstance3D" parent="Eksterior" unique_id=1641313083]
+[node name="Partikel41" type="MeshInstance3D" parent="Eksterior" unique_id=1278691557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38582563, -14.933582, -3.6041145)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_70gm7")
 
-[node name="Partikel42" type="MeshInstance3D" parent="Eksterior" unique_id=456851635]
+[node name="Partikel42" type="MeshInstance3D" parent="Eksterior" unique_id=1886840259]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6454391, 3.6196136, -10.440503)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_p0yss")
 
-[node name="Partikel43" type="MeshInstance3D" parent="Eksterior" unique_id=1542261347]
+[node name="Partikel43" type="MeshInstance3D" parent="Eksterior" unique_id=1397937421]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6629026, 2.188694, -6.0361576)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_eridi")
 
-[node name="Partikel44" type="MeshInstance3D" parent="Eksterior" unique_id=461566771]
+[node name="Partikel44" type="MeshInstance3D" parent="Eksterior" unique_id=1868291974]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4801826, -7.5923862, -20.403915)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_0vqr3")
 
-[node name="Partikel45" type="MeshInstance3D" parent="Eksterior" unique_id=2094371081]
+[node name="Partikel45" type="MeshInstance3D" parent="Eksterior" unique_id=176138573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9036183, -15.677064, 0.54195213)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_5kflk")
 
-[node name="Partikel46" type="MeshInstance3D" parent="Eksterior" unique_id=242246184]
+[node name="Partikel46" type="MeshInstance3D" parent="Eksterior" unique_id=1683048686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8719826, 5.9742184, -19.628098)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_osayf")
 
-[node name="Partikel47" type="MeshInstance3D" parent="Eksterior" unique_id=1359900844]
+[node name="Partikel47" type="MeshInstance3D" parent="Eksterior" unique_id=1193873298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0392985, 1.0439663, -18.648777)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_liagg")
 
-[node name="Partikel48" type="MeshInstance3D" parent="Eksterior" unique_id=2003429488]
+[node name="Partikel48" type="MeshInstance3D" parent="Eksterior" unique_id=121768354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6638603, -9.851118, -5.783928)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_x7p2m")
 
-[node name="Partikel49" type="MeshInstance3D" parent="Eksterior" unique_id=1291264107]
+[node name="Partikel49" type="MeshInstance3D" parent="Eksterior" unique_id=1720960891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.070893, -6.4584293, -8.366005)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_deav6")
 
-[node name="Partikel50" type="MeshInstance3D" parent="Eksterior" unique_id=1847091107]
+[node name="Partikel50" type="MeshInstance3D" parent="Eksterior" unique_id=716740787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6152005, -12.969036, -8.225534)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_liagg")
 
-[node name="Partikel51" type="MeshInstance3D" parent="Eksterior" unique_id=135158207]
+[node name="Partikel51" type="MeshInstance3D" parent="Eksterior" unique_id=1323670331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3809023, -11.711378, -15.855577)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_p0yss")
 
-[node name="Partikel52" type="MeshInstance3D" parent="Eksterior" unique_id=1244120760]
+[node name="Partikel52" type="MeshInstance3D" parent="Eksterior" unique_id=1806769030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7215242, 4.0777016, -0.856802)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_rfuu3")
 
-[node name="Partikel53" type="MeshInstance3D" parent="Eksterior" unique_id=348467887]
+[node name="Partikel53" type="MeshInstance3D" parent="Eksterior" unique_id=486072077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.616892, -16.339853, -3.963499)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_ngv57")
 
-[node name="Partikel54" type="MeshInstance3D" parent="Eksterior" unique_id=1314851737]
+[node name="Partikel54" type="MeshInstance3D" parent="Eksterior" unique_id=1048713620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6728735, -3.4634094, -4.7432957)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_fxdne")
 
-[node name="Partikel55" type="MeshInstance3D" parent="Eksterior" unique_id=1879750336]
+[node name="Partikel55" type="MeshInstance3D" parent="Eksterior" unique_id=1951440346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6996336, -3.9911585, -5.4231014)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_5kflk")
 
-[node name="Partikel56" type="MeshInstance3D" parent="Eksterior" unique_id=940191204]
+[node name="Partikel56" type="MeshInstance3D" parent="Eksterior" unique_id=893992458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9957485, 5.0164013, -17.540401)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_70gm7")
 
-[node name="Partikel57" type="MeshInstance3D" parent="Eksterior" unique_id=28339683]
+[node name="Partikel57" type="MeshInstance3D" parent="Eksterior" unique_id=66462246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.449397, -6.6418486, -18.057907)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_soq3c")
 
-[node name="Partikel58" type="MeshInstance3D" parent="Eksterior" unique_id=1253844538]
+[node name="Partikel58" type="MeshInstance3D" parent="Eksterior" unique_id=1806485155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.453595, 4.791813, -8.842587)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_sbujk")
 
-[node name="Partikel59" type="MeshInstance3D" parent="Eksterior" unique_id=924672892]
+[node name="Partikel59" type="MeshInstance3D" parent="Eksterior" unique_id=880894993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40162134, -8.509439, -23.898924)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_osayf")
 
-[node name="Partikel60" type="MeshInstance3D" parent="Eksterior" unique_id=2108782782]
+[node name="Partikel60" type="MeshInstance3D" parent="Eksterior" unique_id=2034489237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.337282, 5.0990143, 0.17115593)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_0vqr3")
 
-[node name="Partikel61" type="MeshInstance3D" parent="Eksterior" unique_id=1201578934]
+[node name="Partikel61" type="MeshInstance3D" parent="Eksterior" unique_id=34722324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8884897, -3.1812944, -22.187656)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_qnnck")
 
-[node name="Partikel62" type="MeshInstance3D" parent="Eksterior" unique_id=246151720]
+[node name="Partikel62" type="MeshInstance3D" parent="Eksterior" unique_id=580142276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.497713, -14.941005, -10.480068)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_70gm7")
 
-[node name="Partikel63" type="MeshInstance3D" parent="Eksterior" unique_id=991221342]
+[node name="Partikel63" type="MeshInstance3D" parent="Eksterior" unique_id=47364172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.719906, -7.653719, -1.4022732)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_6lols")
 
-[node name="Partikel64" type="MeshInstance3D" parent="Eksterior" unique_id=2142352415]
+[node name="Partikel64" type="MeshInstance3D" parent="Eksterior" unique_id=1777403788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0031679, -0.98750114, -2.1614208)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_jrh6o")
 
-[node name="Partikel65" type="MeshInstance3D" parent="Eksterior" unique_id=531133243]
+[node name="Partikel65" type="MeshInstance3D" parent="Eksterior" unique_id=1617607186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.594182, -9.2925, -13.354189)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_ngv57")
 
-[node name="Partikel66" type="MeshInstance3D" parent="Eksterior" unique_id=1773679979]
+[node name="Partikel66" type="MeshInstance3D" parent="Eksterior" unique_id=1021450227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.579528, -17.979301, -0.31191826)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_5kflk")
 
-[node name="Partikel67" type="MeshInstance3D" parent="Eksterior" unique_id=577782173]
+[node name="Partikel67" type="MeshInstance3D" parent="Eksterior" unique_id=553619138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3101187, -0.26311874, -7.6596146)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_dp3mf")
 
-[node name="Partikel68" type="MeshInstance3D" parent="Eksterior" unique_id=535343028]
+[node name="Partikel68" type="MeshInstance3D" parent="Eksterior" unique_id=802935372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5081177, -14.702808, -23.541279)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_5kflk")
 
-[node name="Partikel69" type="MeshInstance3D" parent="Eksterior" unique_id=658923749]
+[node name="Partikel69" type="MeshInstance3D" parent="Eksterior" unique_id=682125794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.18347, -8.72029, -1.5980072)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_rfuu3")
 
-[node name="Partikel70" type="MeshInstance3D" parent="Eksterior" unique_id=1801104080]
+[node name="Partikel70" type="MeshInstance3D" parent="Eksterior" unique_id=1860842159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2158833, -17.686716, -16.839832)
 material_override = ExtResource("14_vs7hm")
 mesh = SubResource("SphereMesh_soq3c")
 
-[node name="SiluetJauh" type="MeshInstance3D" parent="Eksterior" unique_id=883113090]
+[node name="SiluetJauh" type="MeshInstance3D" parent="Eksterior" unique_id=370345246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.85894, -11.505802, -101.37892)
 material_override = ExtResource("4_snq38")
 mesh = SubResource("BoxMesh_k4jw4")
 
-[node name="LampuJauh" type="MeshInstance3D" parent="Eksterior" unique_id=1118085960]
+[node name="LampuJauh" type="MeshInstance3D" parent="Eksterior" unique_id=936036310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.85894, -5.0116043, -95.37892)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_xytxp")
 
-[node name="SiluetJauh2" type="MeshInstance3D" parent="Eksterior" unique_id=280812112]
+[node name="SiluetJauh2" type="MeshInstance3D" parent="Eksterior" unique_id=2137596733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.094498, -12.512178, -107.18688)
 material_override = ExtResource("4_snq38")
 mesh = SubResource("BoxMesh_qsf0i")
 
-[node name="LampuJauh2" type="MeshInstance3D" parent="Eksterior" unique_id=1964866757]
+[node name="LampuJauh2" type="MeshInstance3D" parent="Eksterior" unique_id=164172712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.094498, -7.024358, -101.18688)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_xytxp")
 
-[node name="SiluetJauh3" type="MeshInstance3D" parent="Eksterior" unique_id=1469235020]
+[node name="SiluetJauh3" type="MeshInstance3D" parent="Eksterior" unique_id=70939757]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.373604, -12.644232, -114.0099)
 material_override = ExtResource("4_snq38")
 mesh = SubResource("BoxMesh_bbxhx")
 
-[node name="LampuJauh3" type="MeshInstance3D" parent="Eksterior" unique_id=13392297]
+[node name="LampuJauh3" type="MeshInstance3D" parent="Eksterior" unique_id=473299799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.373604, -7.2884626, -108.0099)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_xytxp")
 
-[node name="SiluetJauh4" type="MeshInstance3D" parent="Eksterior" unique_id=1917175857]
+[node name="SiluetJauh4" type="MeshInstance3D" parent="Eksterior" unique_id=887239692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.369411, -6.009163, -94.45875)
 material_override = ExtResource("4_snq38")
 mesh = SubResource("BoxMesh_gtger")
 
-[node name="LampuJauh4" type="MeshInstance3D" parent="Eksterior" unique_id=1529929961]
+[node name="LampuJauh4" type="MeshInstance3D" parent="Eksterior" unique_id=1899718859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.369411, 5.981674, -88.45875)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_xytxp")
 
-[node name="SiluetJauh5" type="MeshInstance3D" parent="Eksterior" unique_id=21832759]
+[node name="SiluetJauh5" type="MeshInstance3D" parent="Eksterior" unique_id=2120077372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.805725, -9.334948, -111.95259)
 material_override = ExtResource("4_snq38")
 mesh = SubResource("BoxMesh_fibf5")
 
-[node name="LampuJauh5" type="MeshInstance3D" parent="Eksterior" unique_id=1665219695]
+[node name="LampuJauh5" type="MeshInstance3D" parent="Eksterior" unique_id=1232734283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.805725, -0.6698952, -105.95259)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_xytxp")
 
-[node name="SiluetJauh6" type="MeshInstance3D" parent="Eksterior" unique_id=1021288708]
+[node name="SiluetJauh6" type="MeshInstance3D" parent="Eksterior" unique_id=824996901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.655422, -5.727972, -108.60319)
 material_override = ExtResource("4_snq38")
 mesh = SubResource("BoxMesh_yeso3")
 
-[node name="LampuJauh6" type="MeshInstance3D" parent="Eksterior" unique_id=2010861069]
+[node name="LampuJauh6" type="MeshInstance3D" parent="Eksterior" unique_id=1621554710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.655422, 6.544056, -102.60319)
 material_override = ExtResource("7_8ghpq")
 mesh = SubResource("BoxMesh_xytxp")
 
-[node name="DekA" type="Node3D" parent="." unique_id=1038432247 instance=ExtResource("15_rsaw1")]
+[node name="DekA" type="Node3D" parent="." unique_id=2061675289 instance=ExtResource("15_rsaw1")]
 
-[node name="DekB" type="Node3D" parent="." unique_id=745466086 instance=ExtResource("16_lxg5x")]
+[node name="DekB" type="Node3D" parent="." unique_id=32260771 instance=ExtResource("16_lxg5x")]
 
-[node name="DekC" type="Node3D" parent="." unique_id=518301687 instance=ExtResource("17_v4yqw")]
+[node name="DekC" type="Node3D" parent="." unique_id=1511599355 instance=ExtResource("17_v4yqw")]
 
-[node name="PorosTangga" type="Node3D" parent="." unique_id=296934360 instance=ExtResource("18_lerhw")]
+[node name="PorosTangga" type="Node3D" parent="." unique_id=1114349438 instance=ExtResource("18_lerhw")]
 
-[node name="KameraMuat_C02" type="Camera3D" parent="." unique_id=860023362 groups=["nv2_kamera_muat"]]
+[node name="KameraMuat_C02" type="Camera3D" parent="." unique_id=1874607183 groups=["nv2_kamera_muat"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, -12.5, 9.55)
 fov = 70.0
 metadata/room = "C02"
 metadata/ket = "kamera pemuat J15 pada kaca C02 (grup nv2_kamera_muat; ikut dihitung 'terlihat' oleh ancaman)"
 
-[node name="Marcadores" type="Node3D" parent="." unique_id=515486500]
+[node name="Marcadores" type="Node3D" parent="." unique_id=1354498047]
 
-[node name="Marker_SimpangSerangan" type="Marker3D" parent="Marcadores" unique_id=1531718537]
+[node name="Marker_SimpangSerangan" type="Marker3D" parent="Marcadores" unique_id=812733928]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.2, 0, 15)
 
-[node name="Marker_Monster_Biasa" type="Marker3D" parent="Marcadores" unique_id=236947740]
+[node name="Marker_Monster_Biasa" type="Marker3D" parent="Marcadores" unique_id=705541547]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.7, 0, 17.5)
 
-[node name="Marker_PanelKontrol" type="Marker3D" parent="Marcadores" unique_id=1564123660]
+[node name="Marker_PanelKontrol" type="Marker3D" parent="Marcadores" unique_id=456911678]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.3, 0, 7.4)
 
-[node name="Marker_TitikMulai" type="Marker3D" parent="Marcadores" unique_id=277546093]
+[node name="Marker_TitikMulai" type="Marker3D" parent="Marcadores" unique_id=59811042]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -27, 0, 12)
 
-[node name="Marker_ModulDaya" type="Marker3D" parent="Marcadores" unique_id=1107717811]
+[node name="Marker_ModulDaya" type="Marker3D" parent="Marcadores" unique_id=1557712607]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 20.5, -5.02, 18.85)
 
-[node name="Marker_RodaKatup" type="Marker3D" parent="Marcadores" unique_id=1221411439]
+[node name="Marker_RodaKatup" type="Marker3D" parent="Marcadores" unique_id=1184404992]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.4, -4.75, 18.85)
 
-[node name="Marker_Monster_Pendengar" type="Marker3D" parent="Marcadores" unique_id=1123252936]
+[node name="Marker_Monster_Pendengar" type="Marker3D" parent="Marcadores" unique_id=973598863]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.4, -6, 14)
 
-[node name="Marker_PanelDaya" type="Marker3D" parent="Marcadores" unique_id=372320170]
+[node name="Marker_PanelDaya" type="Marker3D" parent="Marcadores" unique_id=1169301588]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.2, -6, 12.5)
 
-[node name="Marker_TerminalRekaman" type="Marker3D" parent="Marcadores" unique_id=597427356]
+[node name="Marker_TerminalRekaman" type="Marker3D" parent="Marcadores" unique_id=1624352785]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.5, -6, 11.8)
 
-[node name="Marker_Kartu" type="Marker3D" parent="Marcadores" unique_id=1394795408]
+[node name="Marker_Kartu" type="Marker3D" parent="Marcadores" unique_id=1992358061]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.28, -4.86, 10.72)
 
-[node name="Marker_Monster_Cepat" type="Marker3D" parent="Marcadores" unique_id=942323238]
+[node name="Marker_Monster_Cepat" type="Marker3D" parent="Marcadores" unique_id=1905887590]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.4, -6, 14.8)
 
-[node name="Marker_Brankas" type="Marker3D" parent="Marcadores" unique_id=476063098]
+[node name="Marker_Brankas" type="Marker3D" parent="Marcadores" unique_id=248201566]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.5, -4.9, -0.9)
 
-[node name="Marker_PembacaKartu" type="Marker3D" parent="Marcadores" unique_id=1730544506]
+[node name="Marker_PembacaKartu" type="Marker3D" parent="Marcadores" unique_id=580641591]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.9, -4.6, -0.9)
 
-[node name="Marker_Koper" type="Marker3D" parent="Marcadores" unique_id=651985219]
+[node name="Marker_Koper" type="Marker3D" parent="Marcadores" unique_id=2036692322]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16.5, -4.88, -2.2)
 
-[node name="Marker_Aktuator" type="Marker3D" parent="Marcadores" unique_id=184929488]
+[node name="Marker_Aktuator" type="Marker3D" parent="Marcadores" unique_id=169691213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.2, -5, 3.7)
 
-[node name="Marker_CP2" type="Marker3D" parent="Marcadores" unique_id=463821648]
+[node name="Marker_CP2" type="Marker3D" parent="Marcadores" unique_id=287697485]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 27.8, -6, 11)
 
-[node name="NV2" type="Node3D" parent="Marcadores" unique_id=489951673]
+[node name="NV2" type="Node3D" parent="Marcadores" unique_id=1207840481]
 
-[node name="CP0" type="Marker3D" parent="Marcadores/NV2" unique_id=1070304727]
+[node name="CP0" type="Marker3D" parent="Marcadores/NV2" unique_id=577702989]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -27, 0, 12)
 metadata/room = "A01"
 metadata/yaw = -90.0
 metadata/tipe = "cp"
 
-[node name="CP1" type="Marker3D" parent="Marcadores/NV2" unique_id=876347638]
+[node name="CP1" type="Marker3D" parent="Marcadores/NV2" unique_id=302551650]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, 5.5)
 metadata/room = "A04"
 metadata/yaw = -90.0
 metadata/tipe = "cp"
 
-[node name="I_A02_POS" type="Marker3D" parent="Marcadores/NV2" unique_id=1403703218]
+[node name="I_A02_POS" type="Marker3D" parent="Marcadores/NV2" unique_id=1754979976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.7, 1.3, 12)
 metadata/room = "A02"
 metadata/stand = Vector3(-25.2, 0, 12)
 metadata/look = Vector3(-23, 1.4, 12)
 metadata/radius = 2.0
 
-[node name="I_A03_PILAR" type="Marker3D" parent="Marcadores/NV2" unique_id=1729941133]
+[node name="I_A03_PILAR" type="Marker3D" parent="Marcadores/NV2" unique_id=2103664347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.2, 17.5)
 metadata/room = "A03"
 metadata/stand = Vector3(-6.2, 0, 15)
 metadata/look = Vector3(-4.2, 0.3, 15.9)
 metadata/radius = 2.5
 
-[node name="I_A04_KONTROL" type="Marker3D" parent="Marcadores/NV2" unique_id=2088415328]
+[node name="I_A04_KONTROL" type="Marker3D" parent="Marcadores/NV2" unique_id=1765158396]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.1, 6.7)
 metadata/room = "A04"
 metadata/stand = Vector3(-2.2, 0, 7.9)
 metadata/look = Vector3(-2.2, 1.15, 6.7)
 metadata/radius = 1.6
 
-[node name="I_A04_KONTROL_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1422693308]
+[node name="I_A04_KONTROL_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=2100025788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.15, 7.4)
 metadata/room = "A04"
 metadata/stand = Vector3(2.3, 0, 7.4)
 metadata/look = Vector3(3.6, 1.15, 7.4)
 metadata/radius = 1.6
 
-[node name="ST_A01_VISOR_KEMBALI" type="Marker3D" parent="Marcadores/NV2" unique_id=764878654]
+[node name="ST_A01_VISOR_KEMBALI" type="Marker3D" parent="Marcadores/NV2" unique_id=1638357607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.5, 0, 12)
 metadata/room = "A01"
 metadata/stand = Vector3(-32.5, 0, 12)
 metadata/look = Vector3(-34.3, 1.45, 12)
 metadata/radius = 1.0
 
-[node name="I_A02_BALAS" type="Marker3D" parent="Marcadores/NV2" unique_id=1348417812]
+[node name="I_A02_BALAS" type="Marker3D" parent="Marcadores/NV2" unique_id=701666661]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 1.2, 11.5)
 metadata/room = "A02"
 metadata/stand = Vector3(-18.8, 0, 11.5)
 metadata/look = Vector3(-17.6, 1.2, 11.5)
 metadata/radius = 1.3
 
-[node name="I_A02_SURAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1242382854]
+[node name="I_A02_SURAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1239428848]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.99, 9.55)
 metadata/room = "A02"
 metadata/stand = Vector3(-20, 0, 11)
 metadata/look = Vector3(-20, 0.99, 9.55)
 metadata/radius = 1.5
 
-[node name="I_A03_SEKAT_JAUH" type="Marker3D" parent="Marcadores/NV2" unique_id=272670244]
+[node name="I_A03_SEKAT_JAUH" type="Marker3D" parent="Marcadores/NV2" unique_id=243323680]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 1.15, 13.1)
 metadata/room = "A02"
 metadata/stand = Vector3(-18.8, 0, 13.1)
 metadata/look = Vector3(-17.6, 1.15, 13.1)
 metadata/radius = 1.3
 
-[node name="I_A03_SEKAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1827771181]
+[node name="I_A03_SEKAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1727032535]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1, 1.15, 13.65)
 metadata/room = "A03a"
 metadata/stand = Vector3(-10.1, 0, 14.9)
 metadata/look = Vector3(-10.1, 1.15, 13.56)
 metadata/radius = 1.3
 
-[node name="I_A03_SEKAT_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=316751636]
+[node name="I_A03_SEKAT_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1478893484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.35, 1.15, 13.85)
 metadata/room = "A03"
 metadata/stand = Vector3(-7.35, 0, 15.1)
 metadata/look = Vector3(-7.35, 1.15, 13.85)
 metadata/radius = 1.3
 
-[node name="I_A04_SEKAT" type="Marker3D" parent="Marcadores/NV2" unique_id=272222917]
+[node name="I_A04_SEKAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1629775996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.85, 1.15, 11.35)
 metadata/room = "A04"
 metadata/stand = Vector3(-6.85, 0, 10.2)
 metadata/look = Vector3(-6.85, 1.15, 11.35)
 metadata/radius = 1.3
 
-[node name="I_A04_SEKAT_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=628608565]
+[node name="I_A04_SEKAT_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=989229678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.15, 12.06)
 metadata/room = "A03"
 metadata/stand = Vector3(-6, 0, 13.3)
 metadata/look = Vector3(-6, 1.15, 12.06)
 metadata/radius = 1.3
 
-[node name="I_A03_KEMBALI" type="Marker3D" parent="Marcadores/NV2" unique_id=46635584]
+[node name="I_A03_KEMBALI" type="Marker3D" parent="Marcadores/NV2" unique_id=1053524944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0, 15)
 metadata/room = "A03a"
 metadata/stand = Vector3(-9.8, 0, 15)
@@ -1452,7 +1452,7 @@ metadata/look = Vector3(-6.2, 1.2, 15)
 metadata/radius = 1.6
 metadata/nilai = "zona SIMPANG_DITINGGALKAN sisi A03a"
 
-[node name="I_A03_KEMBALI_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1298209954]
+[node name="I_A03_KEMBALI_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1187874442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0, 20.1)
 metadata/room = "A03r"
 metadata/stand = Vector3(-9.8, 0, 20.1)
@@ -1460,7 +1460,7 @@ metadata/look = Vector3(-6.2, 1.2, 20.1)
 metadata/radius = 1.6
 metadata/nilai = "zona SIMPANG_DITINGGALKAN sisi A03r"
 
-[node name="I_A05A_AMBANG" type="Marker3D" parent="Marcadores/NV2" unique_id=1155276346]
+[node name="I_A05A_AMBANG" type="Marker3D" parent="Marcadores/NV2" unique_id=2042927369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 5.5)
 metadata/room = "A05a"
 metadata/stand = Vector3(16.2, 0, 5.5)
@@ -1468,7 +1468,7 @@ metadata/look = Vector3(14, 1.4, 7.3)
 metadata/radius = 1.5
 metadata/nilai = "ujung timur akses ceruk A05 (CERUK_DILEWATI)"
 
-[node name="ST_A05A_MASUK" type="Marker3D" parent="Marcadores/NV2" unique_id=1737156951]
+[node name="ST_A05A_MASUK" type="Marker3D" parent="Marcadores/NV2" unique_id=124193299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5.5)
 metadata/room = "A05a"
 metadata/stand = Vector3(5, 0, 5.5)
@@ -1476,28 +1476,28 @@ metadata/look = Vector3(20, 1.4, 5.5)
 metadata/radius = 1.5
 metadata/nilai = "sisi timur ambang A04 (LORONG_DIMASUKI)"
 
-[node name="ST_A03_TRIGGER_SIMPANG" type="Marker3D" parent="Marcadores/NV2" unique_id=852522116]
+[node name="ST_A03_TRIGGER_SIMPANG" type="Marker3D" parent="Marcadores/NV2" unique_id=1074673922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 15)
 metadata/room = "A03"
 metadata/stand = Vector3(-6.2, 0, 15)
 metadata/look = Vector3(-4.2, 0.3, 15.9)
 metadata/radius = 2.0
 
-[node name="ST_A03_TRIGGER_A03R" type="Marker3D" parent="Marcadores/NV2" unique_id=993288734]
+[node name="ST_A03_TRIGGER_A03R" type="Marker3D" parent="Marcadores/NV2" unique_id=1017965417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 20.1)
 metadata/room = "A03"
 metadata/stand = Vector3(-7, 0, 20.1)
 metadata/look = Vector3(-4.2, 0.5, 18.3)
 metadata/radius = 1.8
 
-[node name="ST_A03_TRIGGER_KONTROL" type="Marker3D" parent="Marcadores/NV2" unique_id=989591445]
+[node name="ST_A03_TRIGGER_KONTROL" type="Marker3D" parent="Marcadores/NV2" unique_id=590070808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 12.8)
 metadata/room = "A03"
 metadata/stand = Vector3(-4.5, 0, 12.8)
 metadata/look = Vector3(-4.5, 1.2, 11)
 metadata/radius = 1.8
 
-[node name="ST_K2_A03R" type="Marker3D" parent="Marcadores/NV2" unique_id=508672445]
+[node name="ST_K2_A03R" type="Marker3D" parent="Marcadores/NV2" unique_id=752188640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 1.4, 20.1)
 metadata/room = "A03r"
 metadata/stand = Vector3(-18.1, 0, 20.1)
@@ -1506,42 +1506,42 @@ metadata/radius = 1.5
 metadata/tombol = Vector3(-18.1, 1.15, 18.63)
 metadata/investigasi = Vector3(-26.6, 0, 20.1)
 
-[node name="I_A03_UJI" type="Marker3D" parent="Marcadores/NV2" unique_id=1935254974]
+[node name="I_A03_UJI" type="Marker3D" parent="Marcadores/NV2" unique_id=1656818002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.1, 1.15, 18.63)
 metadata/room = "A03r"
 metadata/stand = Vector3(-18.1, 0, 20.1)
 metadata/look = Vector3(-18.1, 1.15, 18.63)
 metadata/radius = 1.4
 
-[node name="ST_A03R_INVESTIGASI" type="Marker3D" parent="Marcadores/NV2" unique_id=166512814]
+[node name="ST_A03R_INVESTIGASI" type="Marker3D" parent="Marcadores/NV2" unique_id=818929032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.6, 0, 20.1)
 metadata/room = "A03r"
 metadata/stand = Vector3(-26.6, 0, 20.1)
 metadata/look = Vector3(-27.75, 1.4, 20.1)
 metadata/radius = 1.2
 
-[node name="I_A04_PERBAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1351240192]
+[node name="I_A04_PERBAN" type="Marker3D" parent="Marcadores/NV2" unique_id=236211218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.4, 11.3)
 metadata/room = "A04"
 metadata/stand = Vector3(2, 0, 10.2)
 metadata/look = Vector3(2, 1.4, 11.3)
 metadata/radius = 1.3
 
-[node name="ST_A05_CERUK" type="Marker3D" parent="Marcadores/NV2" unique_id=1463257864]
+[node name="ST_A05_CERUK" type="Marker3D" parent="Marcadores/NV2" unique_id=1942310032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 9.4)
 metadata/room = "A05"
 metadata/stand = Vector3(14, 0, 9.4)
 metadata/look = Vector3(14, 1.4, 7.6)
 metadata/radius = 1.5
 
-[node name="ST_AB_PINTU_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=911417568]
+[node name="ST_AB_PINTU_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1764959316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.7, 0, 11)
 metadata/room = "A05b"
 metadata/stand = Vector3(24.4, 0, 11)
 metadata/look = Vector3(26, 1.4, 11)
 metadata/radius = 1.5
 
-[node name="SP_A03-01" type="Marker3D" parent="Marcadores/NV2" unique_id=898471756]
+[node name="SP_A03-01" type="Marker3D" parent="Marcadores/NV2" unique_id=1129428027]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.7, 0, 17.5)
 metadata/room = "A03s"
 metadata/patrol = [Vector3(1.7, 0, 17.5), Vector3(-1.8, 0, 17.5), Vector3(-4.2, 0, 15.3), Vector3(-7.2, 0, 20.1), Vector3(-15, 0, 20.1)]
@@ -1549,7 +1549,7 @@ metadata/escape = Vector3(2.2, 0, 17.5)
 metadata/jenis = "Perayap"
 metadata/yaw = 90.0
 
-[node name="SP_A03-02" type="Marker3D" parent="Marcadores/NV2" unique_id=264235977]
+[node name="SP_A03-02" type="Marker3D" parent="Marcadores/NV2" unique_id=859485731]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -28.4, 0, 19.2)
 metadata/room = "A03r"
 metadata/patrol = [Vector3(-28.4, 0, 19.2), Vector3(-26.8, 0, 19.9), Vector3(-22, 0, 20.1), Vector3(-10.5, 0, 20.1)]
@@ -1557,7 +1557,7 @@ metadata/escape = Vector3(-28.4, 0, 19.05)
 metadata/jenis = "Perayap"
 metadata/yaw = -90.0
 
-[node name="SP_A03-03" type="Marker3D" parent="Marcadores/NV2" unique_id=2096012744]
+[node name="SP_A03-03" type="Marker3D" parent="Marcadores/NV2" unique_id=1076575809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 19.3)
 metadata/room = "A03"
 metadata/patrol = [Vector3(-4.2, 0, 19.3), Vector3(-3, 0, 20.8), Vector3(-2.6, 0, 19.2)]
@@ -1565,7 +1565,7 @@ metadata/escape = Vector3(1.7, 0, 17.5)
 metadata/jenis = "Perayap"
 metadata/yaw = 0.0
 
-[node name="SP_A05a-01" type="Marker3D" parent="Marcadores/NV2" unique_id=853939883]
+[node name="SP_A05a-01" type="Marker3D" parent="Marcadores/NV2" unique_id=1536404347]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.9, 0, 4.7)
 metadata/room = "A05a"
 metadata/patrol = [Vector3(23.9, 0, 4.7), Vector3(15, 0, 5.6), Vector3(23.4, 0, 6.9), Vector3(23.9, 0, 9.5)]
@@ -1573,7 +1573,7 @@ metadata/escape = Vector3(23.9, 0, 4.5)
 metadata/jenis = "Perayap"
 metadata/yaw = 90.0
 
-[node name="SP_A05a-02" type="Marker3D" parent="Marcadores/NV2" unique_id=1336416044]
+[node name="SP_A05a-02" type="Marker3D" parent="Marcadores/NV2" unique_id=1596952539]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.9, 0, 6.6)
 metadata/room = "A05a"
 metadata/patrol = [Vector3(7.9, 0, 6.6), Vector3(8, 0, 5.4), Vector3(14, 0, 5.4)]
@@ -1581,7 +1581,7 @@ metadata/escape = Vector3(11, 0, 6.5)
 metadata/jenis = "Perayap"
 metadata/yaw = 90.0
 
-[node name="SP_A05a-03" type="Marker3D" parent="Marcadores/NV2" unique_id=1946114527]
+[node name="SP_A05a-03" type="Marker3D" parent="Marcadores/NV2" unique_id=2059099102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.9, 0, 15.3)
 metadata/room = "A05b"
 metadata/patrol = [Vector3(23.9, 0, 15.3), Vector3(23.9, 0, 13.2), Vector3(23.9, 0, 9)]
@@ -1589,7 +1589,7 @@ metadata/escape = Vector3(23.9, 0, 16.1)
 metadata/jenis = "Pendengar"
 metadata/yaw = 0.0
 
-[node name="SP_A05a-04" type="Marker3D" parent="Marcadores/NV2" unique_id=1849819730]
+[node name="SP_A05a-04" type="Marker3D" parent="Marcadores/NV2" unique_id=1449257381]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.7, 0, 6.5)
 metadata/room = "A05a"
 metadata/patrol = [Vector3(12.7, 0, 6.5), Vector3(12.5, 0, 5.5), Vector3(8, 0, 5.5), Vector3(6, 0, 5.5)]
@@ -1597,501 +1597,501 @@ metadata/escape = Vector3(12.7, 0, 6.55)
 metadata/jenis = "Perayap"
 metadata/yaw = -90.0
 
-[node name="I_B01_MODUL" type="Marker3D" parent="Marcadores/NV2" unique_id=355102237]
+[node name="I_B01_MODUL" type="Marker3D" parent="Marcadores/NV2" unique_id=575690063]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, -4.9, 18.85)
 metadata/stand = Vector3(20.5, -6, 17.2)
 metadata/look = Vector3(20.5, -4.9, 18.5)
 metadata/room = "B01"
 metadata/radius = 1.6
 
-[node name="I_B01_RODA" type="Marker3D" parent="Marcadores/NV2" unique_id=1478720031]
+[node name="I_B01_RODA" type="Marker3D" parent="Marcadores/NV2" unique_id=1678003215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, -4.75, 18.85)
 metadata/stand = Vector3(18.4, -6, 17.2)
 metadata/look = Vector3(18.4, -4.75, 18.5)
 metadata/room = "B01"
 metadata/radius = 1.6
 
-[node name="I_B02_SOKET" type="Marker3D" parent="Marcadores/NV2" unique_id=812912949]
+[node name="I_B02_SOKET" type="Marker3D" parent="Marcadores/NV2" unique_id=1748404642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -4.85, 11.62)
 metadata/stand = Vector3(2.2, -6, 12.5)
 metadata/look = Vector3(2.2, -4.85, 11.6)
 metadata/room = "B02"
 metadata/radius = 1.6
 
-[node name="I_B02_PANEL" type="Marker3D" parent="Marcadores/NV2" unique_id=1757686012]
+[node name="I_B02_PANEL" type="Marker3D" parent="Marcadores/NV2" unique_id=1773640052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -3.55, 11.07)
 metadata/stand = Vector3(2.2, -6, 12.5)
 metadata/look = Vector3(2.2, -3.55, 11.07)
 metadata/room = "B02"
 metadata/radius = 1.6
 
-[node name="I_B03_GALERI" type="Marker3D" parent="Marcadores/NV2" unique_id=342022345]
+[node name="I_B03_GALERI" type="Marker3D" parent="Marcadores/NV2" unique_id=670864031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -5, 14)
 metadata/stand = Vector3(-1.8, -6, 14)
 metadata/look = Vector3(-4, -4.5, 14)
 metadata/room = "B03"
 metadata/radius = 2.5
 
-[node name="I_B03_MOTOR" type="Marker3D" parent="Marcadores/NV2" unique_id=1323505539]
+[node name="I_B03_MOTOR" type="Marker3D" parent="Marcadores/NV2" unique_id=1047565901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -4.8, 10.5)
 metadata/stand = Vector3(-2.5, -6, 11.8)
 metadata/look = Vector3(-2.5, -4.8, 10.6)
 metadata/room = "B03"
 metadata/radius = 1.6
 
-[node name="I_B03_TANGKI" type="Marker3D" parent="Marcadores/NV2" unique_id=1543321194]
+[node name="I_B03_TANGKI" type="Marker3D" parent="Marcadores/NV2" unique_id=943248069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, -5.25, 9.86)
 metadata/stand = Vector3(-11, -6, 10.8)
 metadata/look = Vector3(-11, -5.25, 9.86)
 metadata/room = "B03"
 metadata/radius = 1.6
 
-[node name="I_B03_KACA" type="Marker3D" parent="Marcadores/NV2" unique_id=2134232519]
+[node name="I_B03_KACA" type="Marker3D" parent="Marcadores/NV2" unique_id=1857410488]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.6, -4.62, 18)
 metadata/stand = Vector3(-20.3, -6, 18)
 metadata/look = Vector3(-21.6, -4.62, 18)
 metadata/room = "B03"
 metadata/radius = 1.6
 
-[node name="I_B04_KARTU" type="Marker3D" parent="Marcadores/NV2" unique_id=1262059398]
+[node name="I_B04_KARTU" type="Marker3D" parent="Marcadores/NV2" unique_id=1847852682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.9, -4.6, -1.66)
 metadata/stand = Vector3(-18.9, -6, -0.9)
 metadata/look = Vector3(-18.9, -4.6, -1.66)
 metadata/room = "B04"
 metadata/radius = 1.6
 
-[node name="I_B04_JAM" type="Marker3D" parent="Marcadores/NV2" unique_id=2139552768]
+[node name="I_B04_JAM" type="Marker3D" parent="Marcadores/NV2" unique_id=1095720722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.7, -4.6, -1.66)
 metadata/stand = Vector3(-17.7, -6, -0.9)
 metadata/look = Vector3(-17.7, -4.6, -1.66)
 metadata/room = "B04"
 metadata/radius = 1.6
 
-[node name="I_B04_SEBAB" type="Marker3D" parent="Marcadores/NV2" unique_id=2022996276]
+[node name="I_B04_SEBAB" type="Marker3D" parent="Marcadores/NV2" unique_id=1172418761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.7, -4.45, -1.66)
 metadata/stand = Vector3(-17.7, -6, -0.9)
 metadata/look = Vector3(-17.7, -4.5, -1.66)
 metadata/room = "B04"
 metadata/radius = 1.6
 
-[node name="I_B04_EKSPOR" type="Marker3D" parent="Marcadores/NV2" unique_id=381971220]
+[node name="I_B04_EKSPOR" type="Marker3D" parent="Marcadores/NV2" unique_id=982627059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.7, -4.75, -1.66)
 metadata/stand = Vector3(-17.7, -6, -0.9)
 metadata/look = Vector3(-17.7, -4.75, -1.66)
 metadata/room = "B04"
 metadata/radius = 1.6
 
-[node name="I_B04_KOPER" type="Marker3D" parent="Marcadores/NV2" unique_id=1046675973]
+[node name="I_B04_KOPER" type="Marker3D" parent="Marcadores/NV2" unique_id=1982173786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, -4.84, -2.2)
 metadata/stand = Vector3(-16.5, -6, -0.9)
 metadata/look = Vector3(-16.5, -4.84, -2.2)
 metadata/room = "B04"
 metadata/radius = 1.6
 
-[node name="I_B05_AKTUATOR" type="Marker3D" parent="Marcadores/NV2" unique_id=718472526]
+[node name="I_B05_AKTUATOR" type="Marker3D" parent="Marcadores/NV2" unique_id=1032807995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.2, -4.8, 3.7)
 metadata/stand = Vector3(-26.2, -6, 2.4)
 metadata/look = Vector3(-26.2, -4.8, 3.7)
 metadata/room = "B05"
 metadata/radius = 1.3
 
-[node name="I_B05_AKTUATOR_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=302886109]
+[node name="I_B05_AKTUATOR_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=696195439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.2, -4.8, 3.7)
 metadata/stand = Vector3(-27.6, -6, 3.7)
 metadata/look = Vector3(-26.2, -4.8, 3.7)
 metadata/room = "B05"
 metadata/radius = 1.3
 
-[node name="I_B01_LABEL" type="Marker3D" parent="Marcadores/NV2" unique_id=859016743]
+[node name="I_B01_LABEL" type="Marker3D" parent="Marcadores/NV2" unique_id=1677724421]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.45, -4.5, 18.47)
 metadata/stand = Vector3(19.45, -6, 17.2)
 metadata/look = Vector3(19.45, -4.5, 18.47)
 metadata/room = "B01"
 metadata/radius = 1.6
 
-[node name="I_B01_SAKELAR" type="Marker3D" parent="Marcadores/NV2" unique_id=93375699]
+[node name="I_B01_SAKELAR" type="Marker3D" parent="Marcadores/NV2" unique_id=745807967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.3, -4.75, 9.7)
 metadata/stand = Vector3(22.3, -6, 10.9)
 metadata/look = Vector3(22.3, -4.75, 9.7)
 metadata/room = "B01"
 metadata/radius = 1.6
 
-[node name="I_B03_PULAU" type="Marker3D" parent="Marcadores/NV2" unique_id=1366678354]
+[node name="I_B03_PULAU" type="Marker3D" parent="Marcadores/NV2" unique_id=1672455227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, -4.9, 12.7)
 metadata/stand = Vector3(-11, -6, 10.8)
 metadata/look = Vector3(-14.25, -4.9, 12.7)
 metadata/room = "B03"
 metadata/radius = 3.0
 
-[node name="I_B03_SEKAT" type="Marker3D" parent="Marcadores/NV2" unique_id=2057285310]
+[node name="I_B03_SEKAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1571182163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, -4.9, 11.6)
 metadata/stand = Vector3(-14.6, -6, 10.85)
 metadata/look = Vector3(-14.6, -4.9, 11.6)
 metadata/room = "B03"
 metadata/radius = 1.6
 
-[node name="I_B03_SEKAT_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1865679466]
+[node name="I_B03_SEKAT_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=2038696733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, -4.9, 13.8)
 metadata/stand = Vector3(-14.6, -6, 14.5)
 metadata/look = Vector3(-14.6, -4.9, 13.8)
 metadata/room = "B03"
 metadata/radius = 1.6
 
-[node name="I_B03_TRANSDUSER" type="Marker3D" parent="Marcadores/NV2" unique_id=681249685]
+[node name="I_B03_TRANSDUSER" type="Marker3D" parent="Marcadores/NV2" unique_id=1883080420]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, -4.7, 16.4)
 metadata/stand = Vector3(-8.8, -6, 17.45)
 metadata/look = Vector3(-8.8, -4.7, 16.4)
 metadata/room = "B03"
 metadata/radius = 1.6
 
-[node name="I_B04_AMBANG" type="Marker3D" parent="Marcadores/NV2" unique_id=39728437]
+[node name="I_B04_AMBANG" type="Marker3D" parent="Marcadores/NV2" unique_id=59474377]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.8, -5, 5)
 metadata/stand = Vector3(-17.8, -6, 4.6)
 metadata/look = Vector3(-17.8, -4.8, 3)
 metadata/room = "B04"
 metadata/radius = 2.0
 
-[node name="I_B05_AMBANG" type="Marker3D" parent="Marcadores/NV2" unique_id=851549207]
+[node name="I_B05_AMBANG" type="Marker3D" parent="Marcadores/NV2" unique_id=571192964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.1, -5, 2.8)
 metadata/stand = Vector3(-23, -6, 2.8)
 metadata/look = Vector3(-26, -4.8, 3)
 metadata/room = "B05"
 metadata/radius = 2.0
 
-[node name="I_B05_SURAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1290409512]
+[node name="I_B05_SURAT" type="Marker3D" parent="Marcadores/NV2" unique_id=805169450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.82, -5.1, 4.5)
 metadata/stand = Vector3(-25.5, -6, 4.7)
 metadata/look = Vector3(-24.82, -5.1, 4.5)
 metadata/room = "B05"
 metadata/radius = 1.6
 
-[node name="I_B05_PERBAN" type="Marker3D" parent="Marcadores/NV2" unique_id=594295443]
+[node name="I_B05_PERBAN" type="Marker3D" parent="Marcadores/NV2" unique_id=673611790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.4, -4.7, 0.2)
 metadata/stand = Vector3(-23.4, -6, 0.2)
 metadata/look = Vector3(-22.4, -4.7, 0.2)
 metadata/room = "B05"
 metadata/radius = 1.6
 
-[node name="CP3" type="Marker3D" parent="Marcadores/NV2" unique_id=1097290021]
+[node name="CP3" type="Marker3D" parent="Marcadores/NV2" unique_id=1102251706]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5, -6, 14)
 metadata/room = "B03"
 metadata/yaw = 90.0
 
-[node name="CP4" type="Marker3D" parent="Marcadores/NV2" unique_id=2114105902]
+[node name="CP4" type="Marker3D" parent="Marcadores/NV2" unique_id=960801032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.8, -6, 2.8)
 metadata/room = "B04"
 metadata/yaw = 0.0
 
-[node name="CP5" type="Marker3D" parent="Marcadores/NV2" unique_id=1808173428]
+[node name="CP5" type="Marker3D" parent="Marcadores/NV2" unique_id=575225663]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -28, -6, 7.2)
 metadata/room = "BC"
 metadata/yaw = 180.0
 
-[node name="ST_K2_B01" type="Marker3D" parent="Marcadores/NV2" unique_id=1457154809]
+[node name="ST_K2_B01" type="Marker3D" parent="Marcadores/NV2" unique_id=911853081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, -4.5, 10)
 metadata/room = "B01"
 metadata/stand = Vector3(10.6, -6, 10)
 metadata/ket = "sumber ketukan dinding barat B01"
 
-[node name="ST_B01_SAKELAR_K2" type="Marker3D" parent="Marcadores/NV2" unique_id=1988744364]
+[node name="ST_B01_SAKELAR_K2" type="Marker3D" parent="Marcadores/NV2" unique_id=1688411207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.3, -4.75, 9.7)
 metadata/room = "B01"
 metadata/stand = Vector3(22.3, -6, 10.9)
 metadata/look = Vector3(22.3, -4.75, 9.7)
 metadata/ket = "J04 sakelar uji K-2"
 
-[node name="ST_B01_TINJAU" type="Marker3D" parent="Marcadores/NV2" unique_id=300986595]
+[node name="ST_B01_TINJAU" type="Marker3D" parent="Marcadores/NV2" unique_id=1667775140]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -6, 11.4)
 metadata/room = "B01"
 metadata/stand = Vector3(24, -6, 11.4)
 metadata/look = Vector3(15, -4.8, 18.5)
 metadata/ket = "tempat meninjau dudukan modul dan roda"
 
-[node name="ST_B01_P02" type="Marker3D" parent="Marcadores/NV2" unique_id=1087524751]
+[node name="ST_B01_P02" type="Marker3D" parent="Marcadores/NV2" unique_id=1464189772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.4, -4.6, 18.5)
 metadata/room = "B01"
 metadata/stand = Vector3(21.4, -6, 17.2)
 metadata/ket = "lembar P02 pada rak"
 
-[node name="ST_B01_J05" type="Marker3D" parent="Marcadores/NV2" unique_id=370594079]
+[node name="ST_B01_J05" type="Marker3D" parent="Marcadores/NV2" unique_id=290519211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.45, -4.5, 18.47)
 metadata/room = "B01"
 metadata/stand = Vector3(19.45, -6, 17.2)
 metadata/ket = "label rak J05"
 
-[node name="ST_B01_JEJAK_MENUNGGU" type="Marker3D" parent="Marcadores/NV2" unique_id=1978216010]
+[node name="ST_B01_JEJAK_MENUNGGU" type="Marker3D" parent="Marcadores/NV2" unique_id=5594719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, -6, 11)
 metadata/room = "B01"
 metadata/ket = "ceruk aman lambat dekat bordes AB"
 
-[node name="ST_B02_AREA_GABUNG" type="Marker3D" parent="Marcadores/NV2" unique_id=1216617672]
+[node name="ST_B02_AREA_GABUNG" type="Marker3D" parent="Marcadores/NV2" unique_id=626841432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -6, 12.5)
 metadata/room = "B02"
 metadata/ket = "area gabung X 0.8..3.6 (bukan tempat jaga makhluk)"
 
-[node name="ST_B03_CERUK_AMAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1752124599]
+[node name="ST_B03_CERUK_AMAN" type="Marker3D" parent="Marcadores/NV2" unique_id=243536490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -6, 14)
 metadata/room = "B03"
 metadata/ket = "ceruk galeri terlindung deflektor"
 
-[node name="ST_B03_TRANSDUSER" type="Marker3D" parent="Marcadores/NV2" unique_id=1166135775]
+[node name="ST_B03_TRANSDUSER" type="Marker3D" parent="Marcadores/NV2" unique_id=1339124918]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, -4.7, 16.4)
 metadata/room = "B03"
 metadata/stand = Vector3(-8.8, -6, 16.4)
 metadata/ket = "transduser pengalih K-2 sisi lab, di luar ceruk aman"
 
-[node name="ST_B03_SASARAN_PENAHAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1768241575]
+[node name="ST_B03_SASARAN_PENAHAN" type="Marker3D" parent="Marcadores/NV2" unique_id=265076925]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, -6, 14.8)
 metadata/room = "B03"
 metadata/ket = "sasaran navigasi di muka penahan"
 
-[node name="ST_B03_PENAHAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1133381981]
+[node name="ST_B03_PENAHAN" type="Marker3D" parent="Marcadores/NV2" unique_id=2045237999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, -6, 14.8)
 metadata/room = "B03"
 metadata/ket = "pelat penahan benturan Penyelam"
 
-[node name="ST_B03_LINTASAN_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=244635168]
+[node name="ST_B03_LINTASAN_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=473778290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, -6, 14.8)
 metadata/room = "B03"
 metadata/ket = "ujung barat garis demonstrasi (>= 14 m sampai muka penahan)"
 
-[node name="ST_B03_LINTASAN_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=172151817]
+[node name="ST_B03_LINTASAN_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=756091784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -6, 14.8)
 metadata/room = "B03"
 metadata/ket = "ujung timur garis demonstrasi"
 
-[node name="ST_B03_TUAS_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=724070277]
+[node name="ST_B03_TUAS_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=70006929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, -4.9, 11.6)
 metadata/room = "B03"
 metadata/stand = Vector3(-14.6, -6, 10.85)
 metadata/look = Vector3(-14.6, -4.9, 11.6)
 
-[node name="ST_B03_TUAS_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1542365015]
+[node name="ST_B03_TUAS_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=778049447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, -4.9, 13.8)
 metadata/room = "B03"
 metadata/stand = Vector3(-14.6, -6, 14.5)
 metadata/look = Vector3(-14.6, -4.9, 13.8)
 
-[node name="ST_B03_ENGSEL_SEKAT" type="Marker3D" parent="Marcadores/NV2" unique_id=786542898]
+[node name="ST_B03_ENGSEL_SEKAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1787101284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, -6, 13.7)
 metadata/room = "B03"
 metadata/ket = "engsel sekat putar"
 
-[node name="ST_B03_INVESTIGASI_KACA" type="Marker3D" parent="Marcadores/NV2" unique_id=1572306172]
+[node name="ST_B03_INVESTIGASI_KACA" type="Marker3D" parent="Marcadores/NV2" unique_id=1475406784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.3, -6, 18)
 metadata/room = "B03"
 metadata/stand = Vector3(-20.3, -6, 18)
 metadata/look = Vector3(-22.1, -4.2, 18)
 metadata/ket = "titik investigasi kaca B06"
 
-[node name="ST_B03_INVESTIGASI_TANGKI" type="Marker3D" parent="Marcadores/NV2" unique_id=263517458]
+[node name="ST_B03_INVESTIGASI_TANGKI" type="Marker3D" parent="Marcadores/NV2" unique_id=112751702]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, -6, 10.8)
 metadata/room = "B03"
 metadata/ket = "titik investigasi tangki"
 
-[node name="ST_B04_CERUK_AMAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1314875725]
+[node name="ST_B04_CERUK_AMAN" type="Marker3D" parent="Marcadores/NV2" unique_id=349861392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.8, -6, 2.8)
 metadata/room = "B04"
 metadata/ket = "ruang kering CP4"
 
-[node name="ST_B05_PERBAN" type="Marker3D" parent="Marcadores/NV2" unique_id=977451083]
+[node name="ST_B05_PERBAN" type="Marker3D" parent="Marcadores/NV2" unique_id=2104355465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.9, -6, 0.2)
 metadata/room = "B05"
 metadata/ket = "perban di dinding timur utara pintu"
 
-[node name="ST_B05_P03" type="Marker3D" parent="Marcadores/NV2" unique_id=297450049]
+[node name="ST_B05_P03" type="Marker3D" parent="Marcadores/NV2" unique_id=953849236]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.82, -5.1, 4.5)
 metadata/room = "B05"
 metadata/stand = Vector3(-25.5, -6, 4.7)
 metadata/ket = "lembar P03 di sisi barat peti"
 
-[node name="ST_B06_TEROWONGAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1972060592]
+[node name="ST_B06_TEROWONGAN" type="Marker3D" parent="Marcadores/NV2" unique_id=661481399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, -6, 19)
 metadata/room = "B06T"
 metadata/ket = "awal terowongan alat; tunggul buntu, jalur ke C05 tidak dimodelkan"
 
-[node name="ST_B06_PANDANGAN" type="Marker3D" parent="Marcadores/NV2" unique_id=307666374]
+[node name="ST_B06_PANDANGAN" type="Marker3D" parent="Marcadores/NV2" unique_id=948236737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.3, -4.4, 18)
 metadata/room = "B03"
 metadata/look = Vector3(-28, -4.5, 19)
 metadata/ket = "arah pandang ke subjek di balik kaca"
 
-[node name="SP_B01-01" type="Marker3D" parent="Marcadores/NV2" unique_id=342157942]
+[node name="SP_B01-01" type="Marker3D" parent="Marcadores/NV2" unique_id=464812189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, -6, 14)
 metadata/room = "B01"
 metadata/patrol = [Vector3(12.4, -6, 14), Vector3(12.2, -6, 11), Vector3(10.6, -6, 10.4)]
 metadata/escape = Vector3(9.9, -6, 12.3)
 metadata/ket = "sisi barat motor"
 
-[node name="SP_B01-02" type="Marker3D" parent="Marcadores/NV2" unique_id=732169179]
+[node name="SP_B01-02" type="Marker3D" parent="Marcadores/NV2" unique_id=1355171640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, -6, 19.2)
 metadata/room = "B01"
 metadata/patrol = [Vector3(13.8, -6, 19.2), Vector3(13.4, -6, 17.6), Vector3(12.5, -6, 16.9)]
 metadata/escape = Vector3(10.2, -6, 15.7)
 metadata/ket = "sela rak barat"
 
-[node name="SP_B01-03" type="Marker3D" parent="Marcadores/NV2" unique_id=1857827092]
+[node name="SP_B01-03" type="Marker3D" parent="Marcadores/NV2" unique_id=1839229350]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, -6, 9)
 metadata/room = "B01"
 metadata/patrol = [Vector3(11.3, -6, 9), Vector3(12, -6, 10.6), Vector3(13.2, -6, 12)]
 metadata/escape = Vector3(9.9, -6, 12.3)
 metadata/ket = "relung perkakas utara"
 
-[node name="SP_B01-04" type="Marker3D" parent="Marcadores/NV2" unique_id=1943560403]
+[node name="SP_B01-04" type="Marker3D" parent="Marcadores/NV2" unique_id=1186803733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -6, 11.9)
 metadata/room = "B02"
 metadata/patrol = [Vector3(6.2, -6, 11.9), Vector3(8, -6, 12.3), Vector3(9.6, -6, 12.6)]
 metadata/escape = Vector3(2.2, -6, 12.5)
 metadata/ket = "balik kisi distribusi"
 
-[node name="SP_B01-05" type="Marker3D" parent="Marcadores/NV2" unique_id=54900994]
+[node name="SP_B01-05" type="Marker3D" parent="Marcadores/NV2" unique_id=1966657964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.4, -6, 8.95)
 metadata/room = "B01"
 metadata/patrol = [Vector3(17.4, -6, 8.95), Vector3(19.2, -6, 9.6)]
 metadata/escape = Vector3(17.4, -6, 10.8)
 metadata/ket = "relung rel angkat"
 
-[node name="SP_B01-06" type="Marker3D" parent="Marcadores/NV2" unique_id=958668250]
+[node name="SP_B01-06" type="Marker3D" parent="Marcadores/NV2" unique_id=1447373679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, -6, 16.4)
 metadata/room = "B02"
 metadata/patrol = [Vector3(7.9, -6, 16.4), Vector3(8.6, -6, 13), Vector3(10.4, -6, 11)]
 metadata/escape = Vector3(9.9, -6, 15.7)
 metadata/ket = "kisi luar rak"
 
-[node name="SP_B03-01" type="Marker3D" parent="Marcadores/NV2" unique_id=254758513]
+[node name="SP_B03-01" type="Marker3D" parent="Marcadores/NV2" unique_id=1909397072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.4, -6, 14.8)
 metadata/room = "B03"
 metadata/patrol = [Vector3(-20.4, -6, 14.8), Vector3(-7.6, -6, 14.8)]
 metadata/escape = Vector3(-19.8, -6, 17.2)
 metadata/ket = "lintasan tangki (Penyelam)"
 
-[node name="SP_B03-02" type="Marker3D" parent="Marcadores/NV2" unique_id=3356424]
+[node name="SP_B03-02" type="Marker3D" parent="Marcadores/NV2" unique_id=889568154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, -6, 20.9)
 metadata/room = "B03"
 metadata/patrol = [Vector3(-15.2, -6, 20.9), Vector3(-12.5, -6, 18), Vector3(-10, -6, 16.6)]
 metadata/escape = Vector3(-12, -6, 21)
 metadata/ket = "belakang tangki utuh"
 
-[node name="SP_B03-03" type="Marker3D" parent="Marcadores/NV2" unique_id=807281163]
+[node name="SP_B03-03" type="Marker3D" parent="Marcadores/NV2" unique_id=1923709759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.6, -6, 7.4)
 metadata/room = "B03"
 metadata/patrol = [Vector3(-20.6, -6, 7.4), Vector3(-20.6, -6, 9.6)]
 metadata/escape = Vector3(-21.2, -6, 8.5)
 metadata/ket = "balik rak sampel"
 
-[node name="SP_B03-04" type="Marker3D" parent="Marcadores/NV2" unique_id=1405617925]
+[node name="SP_B03-04" type="Marker3D" parent="Marcadores/NV2" unique_id=2146282851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.2, -6, 13)
 metadata/room = "B03"
 metadata/patrol = [Vector3(-21.2, -6, 13), Vector3(-18.8, -6, 16.8)]
 metadata/escape = Vector3(-21.2, -6, 10.5)
 metadata/ket = "saluran tepi barat"
 
-[node name="SP_B03-05" type="Marker3D" parent="Marcadores/NV2" unique_id=410623207]
+[node name="SP_B03-05" type="Marker3D" parent="Marcadores/NV2" unique_id=728495240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, -6, 12.6)
 metadata/room = "B03"
 metadata/patrol = [Vector3(-8.4, -6, 12.6), Vector3(-10.5, -6, 12.6), Vector3(-13.5, -6, 10.8)]
 metadata/escape = Vector3(-7.2, -6, 12.2)
 metadata/ket = "ceruk alat timur (balik pipa)"
 
-[node name="SP_B03-06" type="Marker3D" parent="Marcadores/NV2" unique_id=1781902903]
+[node name="SP_B03-06" type="Marker3D" parent="Marcadores/NV2" unique_id=919258225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -6, 20.5)
 metadata/room = "B03"
 metadata/patrol = [Vector3(-10, -6, 20.5), Vector3(-11.5, -6, 17.2), Vector3(-13, -6, 16)]
 metadata/escape = Vector3(-8.2, -6, 21)
 metadata/ket = "balik kabinet luar"
 
-[node name="SP_B03-07" type="Marker3D" parent="Marcadores/NV2" unique_id=813131907]
+[node name="SP_B03-07" type="Marker3D" parent="Marcadores/NV2" unique_id=525282645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, -6, 17.6)
 metadata/room = "B03"
 metadata/patrol = [Vector3(-8.2, -6, 17.6), Vector3(-8.2, -6, 14.8)]
 metadata/escape = Vector3(-9.5, -6, 18.8)
 metadata/ket = "penahan cadangan"
 
-[node name="SP_B05-01" type="Marker3D" parent="Marcadores/NV2" unique_id=979362677]
+[node name="SP_B05-01" type="Marker3D" parent="Marcadores/NV2" unique_id=1884155194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.8, -6, -1.2)
 metadata/room = "B05"
 metadata/patrol = [Vector3(-27.8, -6, -1.2), Vector3(-30.6, -6, 0.9), Vector3(-31, -6, 2.6)]
 metadata/escape = Vector3(-23, -6, -1)
 metadata/ket = "balik rak utara"
 
-[node name="SP_B05-02" type="Marker3D" parent="Marcadores/NV2" unique_id=586046193]
+[node name="SP_B05-02" type="Marker3D" parent="Marcadores/NV2" unique_id=44298980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, -6, -1.4)
 metadata/room = "B05"
 metadata/patrol = [Vector3(-30.5, -6, -1.4), Vector3(-28, -6, -1.2)]
 metadata/escape = Vector3(-23, -6, -1)
 metadata/ket = "ceruk motor servis"
 
-[node name="SP_B05-03" type="Marker3D" parent="Marcadores/NV2" unique_id=1287777693]
+[node name="SP_B05-03" type="Marker3D" parent="Marcadores/NV2" unique_id=51493788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.8, -6, 4.7)
 metadata/room = "B05"
 metadata/patrol = [Vector3(-22.8, -6, 4.7), Vector3(-24.6, -6, 2.3)]
 metadata/escape = Vector3(-23, -6, 3.2)
 metadata/ket = "balik peti suku cadang"
 
-[node name="I_C01_CATWALK" type="Marker3D" parent="Marcadores/NV2" unique_id=155821801]
+[node name="I_C01_CATWALK" type="Marker3D" parent="Marcadores/NV2" unique_id=1721907739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.5, -8.85, 5.4)
 metadata/stand = Vector3(-24.5, -10, 5.6)
 metadata/look = Vector3(-25.58, -8.85, 5.4)
 metadata/room = "C01"
 metadata/radius = 2.2
 
-[node name="I_C01_CATWALK_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1753366019]
+[node name="I_C01_CATWALK_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1770147972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, -9.5, 18.3)
 metadata/stand = Vector3(-9.3, -10, 18.5)
 metadata/look = Vector3(-9.3, -11, 16)
 metadata/room = "C01"
 metadata/radius = 2.2
 
-[node name="I_C01_POROS" type="Marker3D" parent="Marcadores/NV2" unique_id=1992365178]
+[node name="I_C01_POROS" type="Marker3D" parent="Marcadores/NV2" unique_id=1225864384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.4, -12.95, 14.8)
 metadata/stand = Vector3(-20.4, -14, 13.4)
 metadata/look = Vector3(-20.4, -12.83, 14.8)
 metadata/room = "C01"
 metadata/radius = 1.6
 
-[node name="I_C01_ALIRAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1287881449]
+[node name="I_C01_ALIRAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1560641816]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.4, -13.23, 14.531)
 metadata/stand = Vector3(-20.4, -14, 13.4)
 metadata/look = Vector3(-20.4, -13.23, 14.531)
 metadata/room = "C01"
 metadata/radius = 1.6
 
-[node name="I_C01_ALIRAN_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=187911205]
+[node name="I_C01_ALIRAN_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=717284850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.705, -9.48, 5.5)
 metadata/stand = Vector3(-24.6, -10, 5.5)
 metadata/look = Vector3(-23.705, -9.48, 5.5)
 metadata/room = "C01"
 metadata/radius = 1.6
 
-[node name="I_C01_MOTOR" type="Marker3D" parent="Marcadores/NV2" unique_id=115256999]
+[node name="I_C01_MOTOR" type="Marker3D" parent="Marcadores/NV2" unique_id=701166479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.111654, -13.22, 14.227909)
 metadata/stand = Vector3(-21.7, -14, 13.2)
 metadata/look = Vector3(-22.111654, -13.22, 14.227909)
 metadata/room = "C01"
 metadata/radius = 1.6
 
-[node name="I_C01_MOTOR_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=794941754]
+[node name="I_C01_MOTOR_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1189023037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.705, -9.7, 5.25)
 metadata/stand = Vector3(-24.6, -10, 5.1)
 metadata/look = Vector3(-23.705, -9.7, 5.25)
 metadata/room = "C01"
 metadata/radius = 1.6
 
-[node name="I_C01_GARIS" type="Marker3D" parent="Marcadores/NV2" unique_id=1840633256]
+[node name="I_C01_GARIS" type="Marker3D" parent="Marcadores/NV2" unique_id=838454963]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, -12.75, 11)
 metadata/stand = Vector3(-5.4, -14, 11)
 metadata/look = Vector3(-3.6, -12.75, 11)
 metadata/room = "C01"
 metadata/radius = 2.4
 
-[node name="I_C01_GARIS_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=142132845]
+[node name="I_C01_GARIS_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=2131093723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.705, -9.05, 5.5)
 metadata/stand = Vector3(-24.6, -10, 5.5)
 metadata/look = Vector3(-23.705, -9.05, 5.5)
 metadata/room = "C01"
 metadata/radius = 1.6
 
-[node name="I_C01_LEPAS" type="Marker3D" parent="Marcadores/NV2" unique_id=771724431]
+[node name="I_C01_LEPAS" type="Marker3D" parent="Marcadores/NV2" unique_id=1020069544]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.705, -9.48, 5.84)
 metadata/stand = Vector3(-24.6, -10, 5.9)
 metadata/look = Vector3(-23.705, -9.48, 5.84)
@@ -2099,7 +2099,7 @@ metadata/room = "C01"
 metadata/radius = 1.6
 metadata/cara = "atas"
 
-[node name="I_C01_LEPAS_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1499118777]
+[node name="I_C01_LEPAS_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=427068945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.735, -13.05, 7.5)
 metadata/stand = Vector3(-10.6, -14, 7.5)
 metadata/look = Vector3(-9.78, -12.95, 7.5)
@@ -2108,79 +2108,79 @@ metadata/radius = 1.4
 metadata/cara = "bawah"
 metadata/kisi_uap = [Vector3(-17.5, -14, 7.5), Vector3(-12.7, -14, 7.5)]
 
-[node name="I_C02_SEGEL" type="Marker3D" parent="Marcadores/NV2" unique_id=433587930]
+[node name="I_C02_SEGEL" type="Marker3D" parent="Marcadores/NV2" unique_id=148425501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.64, -10.95, 11)
 metadata/stand = Vector3(-5.4, -14, 11)
 metadata/look = Vector3(-3.64, -10.95, 11)
 metadata/room = "C01"
 metadata/radius = 2.4
 
-[node name="I_C02_SEGEL_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1366569526]
+[node name="I_C02_SEGEL_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=797219601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.95276, -13.02, 14.2953825)
 metadata/stand = Vector3(-21.7, -14, 13.2)
 metadata/look = Vector3(-21.95276, -13.02, 14.2953825)
 metadata/room = "C01"
 metadata/radius = 1.8
 
-[node name="CP5B" type="Marker3D" parent="Marcadores/NV2" unique_id=1278754360]
+[node name="CP5B" type="Marker3D" parent="Marcadores/NV2" unique_id=1344413102]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20.4, -14, 13.4)
 metadata/room = "C01"
 metadata/yaw = 180.0
 metadata/keterangan = "poros kering, menghadap roda; di luar celah uap dan daun pengaman"
 
-[node name="ST_C01_CERUK_UAP_1" type="Marker3D" parent="Marcadores/NV2" unique_id=1269850965]
+[node name="ST_C01_CERUK_UAP_1" type="Marker3D" parent="Marcadores/NV2" unique_id=1378384226]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18.7, -14, 7.5)
 metadata/room = "C01"
 metadata/yaw = -90.0
 metadata/keterangan = "area aman jalur uap"
 
-[node name="ST_C01_CERUK_UAP_2" type="Marker3D" parent="Marcadores/NV2" unique_id=2005425296]
+[node name="ST_C01_CERUK_UAP_2" type="Marker3D" parent="Marcadores/NV2" unique_id=556034858]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.1, -14, 7.5)
 metadata/room = "C01"
 metadata/yaw = -90.0
 metadata/keterangan = "area aman jalur uap"
 
-[node name="ST_C01_CERUK_UAP_3" type="Marker3D" parent="Marcadores/NV2" unique_id=170489014]
+[node name="ST_C01_CERUK_UAP_3" type="Marker3D" parent="Marcadores/NV2" unique_id=1294947153]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.6, -14, 7.5)
 metadata/room = "C01"
 metadata/yaw = -90.0
 metadata/keterangan = "area aman jalur uap"
 
-[node name="ST_C01_KAKI_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=474493322]
+[node name="ST_C01_KAKI_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1680790615]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20.4, -14, 10.9)
 metadata/room = "C01"
 metadata/yaw = 180.0
 
-[node name="ST_C01_KAKI_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=1704297012]
+[node name="ST_C01_KAKI_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=1412837367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, -14, 11.1)
 metadata/room = "C01"
 metadata/yaw = 0.0
 
-[node name="ST_C01_JALUR_BALIK" type="Marker3D" parent="Marcadores/NV2" unique_id=338095117]
+[node name="ST_C01_JALUR_BALIK" type="Marker3D" parent="Marcadores/NV2" unique_id=1381411144]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12, -14, 5.3)
 metadata/room = "C01"
 metadata/yaw = 90.0
 metadata/keterangan = "jalur balik kering Z 4,3..6,3"
 
-[node name="ST_C01_PELAMPUNG" type="Marker3D" parent="Marcadores/NV2" unique_id=1784556645]
+[node name="ST_C01_PELAMPUNG" type="Marker3D" parent="Marcadores/NV2" unique_id=1541489878]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.6, -13.65, 11)
 metadata/room = "C01"
 metadata/yaw = -90.0
 
-[node name="CP6" type="Marker3D" parent="Marcadores/NV2" unique_id=2047919510]
+[node name="CP6" type="Marker3D" parent="Marcadores/NV2" unique_id=1252767454]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.5, -14, 11)
 metadata/room = "C02"
 metadata/yaw = -90.0
 metadata/keterangan = "ambang kering sisi C02, setelah kunci lepas"
 
-[node name="I_C02_KAMERA" type="Marker3D" parent="Marcadores/NV2" unique_id=114126600]
+[node name="I_C02_KAMERA" type="Marker3D" parent="Marcadores/NV2" unique_id=1054800843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, -12.5, 9.55)
 metadata/stand = Vector3(11.4, -14, 11)
 metadata/look = Vector3(11.2, -12.5, 9.55)
 metadata/room = "C02"
 metadata/radius = 2.4
 
-[node name="I_C02_KAMERA_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1564508138]
+[node name="I_C02_KAMERA_ALT" type="Marker3D" parent="Marcadores/NV2" unique_id=1671932227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.18, -12.4, 11)
 metadata/stand = Vector3(14.8, -14, 11)
 metadata/look = Vector3(17.18, -12.4, 11)
@@ -2188,75 +2188,75 @@ metadata/room = "C03"
 metadata/radius = 2.0
 metadata/keterangan = "ambang masuk C03 memanggil data J15 yang sama"
 
-[node name="ST_C02_KACA_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=166892516]
+[node name="ST_C02_KACA_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=680209243]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.6, -14, 11)
 metadata/room = "C02"
 metadata/yaw = -90.0
 metadata/keterangan = "zona kamera J15 (11,6/11)"
 
-[node name="ST_K2_ULANG_PETI2_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1754848985]
+[node name="ST_K2_ULANG_PETI2_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=870839339]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 22.099998, -14, 19.5)
 metadata/room = "C03"
 metadata/yaw = -90.0
 metadata/panel = Vector3(22.8, -12.8, 19.5)
 metadata/keterangan = "kendali ulang K-2, kedua pilihan tersedia"
 
-[node name="ST_K2_ULANG_PETI2_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=1993755896]
+[node name="ST_K2_ULANG_PETI2_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=1238152310]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.900002, -14, 19.5)
 metadata/room = "C03"
 metadata/yaw = 90.0
 metadata/panel = Vector3(25.2, -12.8, 19.5)
 metadata/keterangan = "kendali ulang K-2, kedua pilihan tersedia"
 
-[node name="ST_K2_ULANG_TENGAH_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=1603142988]
+[node name="ST_K2_ULANG_TENGAH_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=984196421]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 26.6, -14.3, 7.25)
 metadata/room = "C03"
 metadata/yaw = 180.0
 metadata/panel = Vector3(26.6, -13.1, 7.95)
 metadata/keterangan = "kendali ulang K-2, kedua pilihan tersedia"
 
-[node name="ST_K2_ULANG_TENGAH_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1757895153]
+[node name="ST_K2_ULANG_TENGAH_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1040155797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.6, -14.3, 16.75)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/panel = Vector3(26.6, -13.1, 16.05)
 metadata/keterangan = "kendali ulang K-2, kedua pilihan tersedia"
 
-[node name="I_C03_AKTUATOR" type="Marker3D" parent="Marcadores/NV2" unique_id=653718472]
+[node name="I_C03_AKTUATOR" type="Marker3D" parent="Marcadores/NV2" unique_id=998570551]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.2, -12.9, 10.4)
 metadata/stand = Vector3(38, -14, 10.4)
 metadata/look = Vector3(39.3, -12.9, 10.4)
 metadata/room = "C03"
 metadata/radius = 1.8
 
-[node name="I_C03_REL" type="Marker3D" parent="Marcadores/NV2" unique_id=823808266]
+[node name="I_C03_REL" type="Marker3D" parent="Marcadores/NV2" unique_id=355141197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, -12.9, 11.8)
 metadata/stand = Vector3(38, -14, 11.8)
 metadata/look = Vector3(38.9, -12.8, 11.8)
 metadata/room = "C03"
 metadata/radius = 1.8
 
-[node name="I_C03_PALKA" type="Marker3D" parent="Marcadores/NV2" unique_id=1436833895]
+[node name="I_C03_PALKA" type="Marker3D" parent="Marcadores/NV2" unique_id=1140133815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, -12.8, 22)
 metadata/stand = Vector3(18.6, -14, 20.8)
 metadata/look = Vector3(18.6, -12.8, 22.1)
 metadata/room = "C03"
 metadata/radius = 2.0
 
-[node name="I_C03_KAIT" type="Marker3D" parent="Marcadores/NV2" unique_id=258418492]
+[node name="I_C03_KAIT" type="Marker3D" parent="Marcadores/NV2" unique_id=763139441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -12.8, 20.22)
 metadata/stand = Vector3(24, -14, 21)
 metadata/look = Vector3(24, -12.8, 20.24)
 metadata/room = "C03"
 metadata/radius = 1.6
 
-[node name="CP7" type="Marker3D" parent="Marcadores/NV2" unique_id=1517348793]
+[node name="CP7" type="Marker3D" parent="Marcadores/NV2" unique_id=210138152]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 38, -14, 11)
 metadata/room = "C03"
 metadata/yaw = 90.0
 metadata/keterangan = "ceruk timur dengan penahan solid, menghadap barat"
 
-[node name="ST_K2_C03_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=765465172]
+[node name="ST_K2_C03_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=753504262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.6, -14, 4.4)
 metadata/room = "C03"
 metadata/yaw = 0.0
@@ -2265,7 +2265,7 @@ metadata/lambang = "dua garis"
 metadata/kaki_awal = Vector3(26.6, -14, 4.4)
 metadata/arah_tubuh = 180.0
 
-[node name="ST_K2_C03_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=76750816]
+[node name="ST_K2_C03_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1091074462]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 32, -14, 19.6)
 metadata/room = "C03"
 metadata/yaw = 180.0
@@ -2275,153 +2275,153 @@ metadata/kaki_awal = Vector3(32, -14, 19.6)
 metadata/arah_tubuh = 0.0
 metadata/terpisah_dari_peti2 = true
 
-[node name="ST_K2_C03_TOMBOL_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=273259558]
+[node name="ST_K2_C03_TOMBOL_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=852263944]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.4, -14, 11)
 metadata/room = "C03"
 metadata/yaw = -90.0
 metadata/tombol = Vector3(17.18, -13.05, 10.6)
 metadata/keterangan = "tombol umpan utara di ceruk barat"
 
-[node name="ST_K2_C03_TOMBOL_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=314513939]
+[node name="ST_K2_C03_TOMBOL_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1023054034]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.4, -14, 11)
 metadata/room = "C03"
 metadata/yaw = -90.0
 metadata/tombol = Vector3(17.18, -13.05, 11.4)
 metadata/keterangan = "tombol umpan selatan di ceruk barat"
 
-[node name="ST_C03_CERUK_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=383502384]
+[node name="ST_C03_CERUK_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=864365372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, -14, 11)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_CERUK_UTARA_BAK" type="Marker3D" parent="Marcadores/NV2" unique_id=1006491391]
+[node name="ST_C03_CERUK_UTARA_BAK" type="Marker3D" parent="Marcadores/NV2" unique_id=868241069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1, -14, 3)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_CERUK_UTARA_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=266801143]
+[node name="ST_C03_CERUK_UTARA_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1624630597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.9, -14, 3)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_CERUK_UTARA_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=1189365459]
+[node name="ST_C03_CERUK_UTARA_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=2136106512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.7, -14, 3)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_CERUK_TIMUR_DINDING" type="Marker3D" parent="Marcadores/NV2" unique_id=888782778]
+[node name="ST_C03_CERUK_TIMUR_DINDING" type="Marker3D" parent="Marcadores/NV2" unique_id=1155801019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.6, -14, 3)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_CERUK_PALKA" type="Marker3D" parent="Marcadores/NV2" unique_id=559992486]
+[node name="ST_C03_CERUK_PALKA" type="Marker3D" parent="Marcadores/NV2" unique_id=2143132713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, -14, 20.9)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_CERUK_PETI2" type="Marker3D" parent="Marcadores/NV2" unique_id=1054487046]
+[node name="ST_C03_CERUK_PETI2" type="Marker3D" parent="Marcadores/NV2" unique_id=1952441269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -14, 21)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_CERUK_SELATAN_SETELAH_PETI" type="Marker3D" parent="Marcadores/NV2" unique_id=1005801078]
+[node name="ST_C03_CERUK_SELATAN_SETELAH_PETI" type="Marker3D" parent="Marcadores/NV2" unique_id=731634372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.9, -14, 21)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_CERUK_SELATAN_DALAM_K2" type="Marker3D" parent="Marcadores/NV2" unique_id=899136831]
+[node name="ST_C03_CERUK_SELATAN_DALAM_K2" type="Marker3D" parent="Marcadores/NV2" unique_id=273629604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.1, -14, 21)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_CERUK_PILAR_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=649360622]
+[node name="ST_C03_CERUK_PILAR_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=274141032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.4, -14, 12.6)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_CERUK_PELINDUNG_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=782447045]
+[node name="ST_C03_CERUK_PELINDUNG_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=1860072541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8, -14, 12.6)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_CERUK_TIMUR_CP7" type="Marker3D" parent="Marcadores/NV2" unique_id=1382461712]
+[node name="ST_C03_CERUK_TIMUR_CP7" type="Marker3D" parent="Marcadores/NV2" unique_id=1744360579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -14, 11)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 
-[node name="ST_C03_PINTU_BERAT" type="Marker3D" parent="Marcadores/NV2" unique_id=420669919]
+[node name="ST_C03_PINTU_BERAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1227635893]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 35, -14, 1.85)
 metadata/room = "C03"
 metadata/yaw = 180.0
 metadata/keterangan = "bukaan C05; Penghantam masuk ke arah selatan"
 
-[node name="ST_C03_LARANG_CP7" type="Marker3D" parent="Marcadores/NV2" unique_id=1613501400]
+[node name="ST_C03_LARANG_CP7" type="Marker3D" parent="Marcadores/NV2" unique_id=640308379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -14, 11)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/kotak = Vector3(3.4, 2.6, 3.6)
 metadata/alasan = "CP7 dan panel"
 
-[node name="ST_C03_LARANG_CERUK_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1171750773]
+[node name="ST_C03_LARANG_CERUK_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1196208695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, -14, 11)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/kotak = Vector3(3.6, 2.6, 3.8)
 metadata/alasan = "ceruk barat dan ambang C02"
 
-[node name="ST_C03_LARANG_KANTONG_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=24717564]
+[node name="ST_C03_LARANG_KANTONG_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=78903262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, -14, 7.2)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/kotak = Vector3(2, 2.6, 2.8)
 metadata/alasan = "kantong servis utara"
 
-[node name="ST_C03_LARANG_KANTONG_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1054491860]
+[node name="ST_C03_LARANG_KANTONG_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=954875642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, -14, 16.6)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/kotak = Vector3(2, 2.6, 2.8)
 metadata/alasan = "kantong servis selatan"
 
-[node name="ST_C03_LINGKAR_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=519364451]
+[node name="ST_C03_LINGKAR_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1389033492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -14, 12)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/radius = 3.0
 
-[node name="ST_C03_LINGKAR_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=1516446769]
+[node name="ST_C03_LINGKAR_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=758226728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, -14, 12)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/radius = 3.0
 
-[node name="ST_C03_PITA_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=653781440]
+[node name="ST_C03_PITA_UTARA" type="Marker3D" parent="Marcadores/NV2" unique_id=572756071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, -14, 5.95)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/z0 = 4.2
 metadata/z1 = 7.7
 
-[node name="ST_C03_PITA_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1447409792]
+[node name="ST_C03_PITA_SELATAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1800782663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, -14, 17.15)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/z0 = 15.6
 metadata/z1 = 18.7
 
-[node name="SP_C03-01" type="Marker3D" parent="Marcadores/NV2" unique_id=60800485]
+[node name="SP_C03-01" type="Marker3D" parent="Marcadores/NV2" unique_id=799383519]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.6, -14, 7.2)
 metadata/room = "C03"
 metadata/yaw = -90.0
@@ -2430,7 +2430,7 @@ metadata/escape = Vector3(14.6, -14, 7.2)
 metadata/slot = "C03-01"
 metadata/asal = "kantong awal utara"
 
-[node name="SP_C03-02" type="Marker3D" parent="Marcadores/NV2" unique_id=2034756026]
+[node name="SP_C03-02" type="Marker3D" parent="Marcadores/NV2" unique_id=2050316139]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.6, -14, 16.6)
 metadata/room = "C03"
 metadata/yaw = -90.0
@@ -2439,7 +2439,7 @@ metadata/escape = Vector3(14.6, -14, 16.6)
 metadata/slot = "C03-02"
 metadata/asal = "kantong awal selatan"
 
-[node name="SP_C03-03" type="Marker3D" parent="Marcadores/NV2" unique_id=1993802903]
+[node name="SP_C03-03" type="Marker3D" parent="Marcadores/NV2" unique_id=1645549525]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 35, -14, -3.2)
 metadata/room = "C05"
 metadata/yaw = 180.0
@@ -2448,7 +2448,7 @@ metadata/escape = Vector3(35, -14, -3.2)
 metadata/slot = "C03-03"
 metadata/asal = "B06 -> terowongan -> C05 -> C03"
 
-[node name="I_C04_AMBANG" type="Marker3D" parent="Marcadores/NV2" unique_id=380167734]
+[node name="I_C04_AMBANG" type="Marker3D" parent="Marcadores/NV2" unique_id=1886064871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, -12.05, 26.04)
 metadata/stand = Vector3(18, -13.05, 25.2)
 metadata/look = Vector3(18, -12.05, 26.3)
@@ -2456,7 +2456,7 @@ metadata/room = "C04"
 metadata/radius = 1.8
 metadata/keterangan = "titik masuk kabin; keluar lewat tabung yang sama"
 
-[node name="CP8" type="Marker3D" parent="Marcadores/NV2" unique_id=2078480528]
+[node name="CP8" type="Marker3D" parent="Marcadores/NV2" unique_id=548978683]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 19.4, -40, 28)
 metadata/room = "C04"
 metadata/yaw = 180.0
@@ -2464,7 +2464,7 @@ metadata/lokal = Vector3(-0.2, 0, 0.4)
 metadata/asal_kabin = Vector3(19.6, -40, 27.6)
 metadata/keterangan = "di depan kursi dan rak koper, menghadap rak (selatan), di luar volume pintu dan perpindahan kursi"
 
-[node name="I_C04_RAK" type="Marker3D" parent="Marcadores/NV2" unique_id=208275640]
+[node name="I_C04_RAK" type="Marker3D" parent="Marcadores/NV2" unique_id=1272857131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.300001, -39.1, 28.800001)
 metadata/stand = Vector3(19.4, -40, 28)
 metadata/look = Vector3(19.300001, -39.1, 28.800001)
@@ -2472,7 +2472,7 @@ metadata/room = "C04"
 metadata/radius = 1.8
 metadata/kabin_lokal = true
 
-[node name="I_C04_KUNCI" type="Marker3D" parent="Marcadores/NV2" unique_id=2090045942]
+[node name="I_C04_KUNCI" type="Marker3D" parent="Marcadores/NV2" unique_id=1945201481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.300001, -39, 28.800001)
 metadata/stand = Vector3(19.4, -40, 28)
 metadata/look = Vector3(19.300001, -39, 28.800001)
@@ -2480,7 +2480,7 @@ metadata/room = "C04"
 metadata/radius = 1.8
 metadata/kabin_lokal = true
 
-[node name="I_C04_LUNCUR" type="Marker3D" parent="Marcadores/NV2" unique_id=451578664]
+[node name="I_C04_LUNCUR" type="Marker3D" parent="Marcadores/NV2" unique_id=1633581739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.98, -38.82, 27.95)
 metadata/stand = Vector3(20.1, -40, 27.95)
 metadata/look = Vector3(20.98, -38.82, 27.95)
@@ -2488,7 +2488,7 @@ metadata/room = "C04"
 metadata/radius = 1.6
 metadata/kabin_lokal = true
 
-[node name="I_C04_DARURAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1679911708]
+[node name="I_C04_DARURAT" type="Marker3D" parent="Marcadores/NV2" unique_id=71851226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.98, -38.82, 27.25)
 metadata/stand = Vector3(20.1, -40, 27.25)
 metadata/look = Vector3(20.98, -38.82, 27.25)
@@ -2497,289 +2497,289 @@ metadata/radius = 1.6
 metadata/kabin_lokal = true
 metadata/keterangan = "dialog J17; fokus awal Batal"
 
-[node name="ST_C04_KABIN_MASUK" type="Marker3D" parent="Marcadores/NV2" unique_id=633030676]
+[node name="ST_C04_KABIN_MASUK" type="Marker3D" parent="Marcadores/NV2" unique_id=325979683]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.6, -40, 27.6)
 metadata/room = "C04"
 metadata/yaw = -90.0
 metadata/keterangan = "posisi pendek setelah ambang, menghadap haluan"
 
-[node name="ST_C04_KAPAL" type="Marker3D" parent="Marcadores/NV2" unique_id=989541725]
+[node name="ST_C04_KAPAL" type="Marker3D" parent="Marcadores/NV2" unique_id=960942917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6, -14, 27.6)
 metadata/room = "C04"
 metadata/yaw = 0.0
 metadata/keterangan = "tengah awal NADIR-2, haluan ke timur (+X)"
 metadata/panjang = 7.0
 
-[node name="ST_C04_GERBANG_LAUT" type="Marker3D" parent="Marcadores/NV2" unique_id=1821341660]
+[node name="ST_C04_GERBANG_LAUT" type="Marker3D" parent="Marcadores/NV2" unique_id=971492448]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 25.1, -14, 27.6)
 metadata/room = "C04"
 metadata/yaw = -90.0
 metadata/keterangan = "gerbang laut X 25,6; kapal bergerak ke +X"
 
-[node name="ST_C04_AMBANG_MASUK" type="Marker3D" parent="Marcadores/NV2" unique_id=1422489875]
+[node name="ST_C04_AMBANG_MASUK" type="Marker3D" parent="Marcadores/NV2" unique_id=1916155790]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18, -14, 24)
 metadata/room = "C04"
 metadata/yaw = 180.0
 metadata/keterangan = "kaki platform ambang kabin"
 
-[node name="ST_C04_PALKA_DALAM" type="Marker3D" parent="Marcadores/NV2" unique_id=1672179973]
+[node name="ST_C04_PALKA_DALAM" type="Marker3D" parent="Marcadores/NV2" unique_id=1864463854]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.6, -14, 23.4)
 metadata/room = "C04"
 metadata/yaw = 180.0
 metadata/keterangan = "sisi C04 dari palka C03"
 
-[node name="ST_C05_TEROWONGAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1446301363]
+[node name="ST_C05_TEROWONGAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1177035628]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 35, -14, -4.6)
 metadata/room = "C05"
 metadata/yaw = 180.0
 metadata/keterangan = "mulut terowongan dari B06; hanya makhluk"
 
-[node name="ST_C05_DALAM" type="Marker3D" parent="Marcadores/NV2" unique_id=26539672]
+[node name="ST_C05_DALAM" type="Marker3D" parent="Marcadores/NV2" unique_id=1163547987]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 35, -14, -2)
 metadata/room = "C05"
 metadata/yaw = 180.0
 metadata/keterangan = "ruang tunggu Penghantam sebelum pintu melengkung"
 
-[node name="CP2" type="Marker3D" parent="Marcadores/NV2" unique_id=888235497]
+[node name="CP2" type="Marker3D" parent="Marcadores/NV2" unique_id=262694264]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 27.8, -6, 11)
 metadata/room = "AB"
 metadata/yaw = 90.0
 metadata/tipe = "cp"
 
-[node name="I_AB_BAWAH" type="Marker3D" parent="Marcadores/NV2" unique_id=1807742101]
+[node name="I_AB_BAWAH" type="Marker3D" parent="Marcadores/NV2" unique_id=1270078560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, -5, 11)
 metadata/room = "AB"
 metadata/stand = Vector3(27.8, -6, 11)
 metadata/look = Vector3(25.9, -4.7, 11)
 metadata/radius = 2.0
 
-[node name="ST_AB_BORDES_ATAS" type="Marker3D" parent="Marcadores/NV2" unique_id=2070613202]
+[node name="ST_AB_BORDES_ATAS" type="Marker3D" parent="Marcadores/NV2" unique_id=1251315660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.75, 0, 11)
 metadata/room = "AB"
 metadata/stand = Vector3(26.75, 0, 11.6)
 metadata/look = Vector3(26.75, -0.75, 13.2)
 metadata/radius = 1.5
 
-[node name="ST_AB_PAPAN_BENGKEL" type="Marker3D" parent="Marcadores/NV2" unique_id=247222039]
+[node name="ST_AB_PAPAN_BENGKEL" type="Marker3D" parent="Marcadores/NV2" unique_id=1751971946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.85, -4, 10.06)
 metadata/room = "AB"
 metadata/stand = Vector3(28.85, -6, 11.2)
 metadata/look = Vector3(28.85, -4, 10.06)
 metadata/radius = 2.0
 
-[node name="ST_RUANG_A00" type="Marker3D" parent="Marcadores/NV2" unique_id=631552693]
+[node name="ST_RUANG_A00" type="Marker3D" parent="Marcadores/NV2" unique_id=1064796969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.6, 0, 12)
 metadata/min = Vector3(-40.6, 0, 8)
 metadata/max = Vector3(-34.6, 3.4, 16)
 metadata/room = "A00"
 
-[node name="ST_RUANG_A01" type="Marker3D" parent="Marcadores/NV2" unique_id=1084058149]
+[node name="ST_RUANG_A01" type="Marker3D" parent="Marcadores/NV2" unique_id=1262863697]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, 12)
 metadata/min = Vector3(-34, 0, 6)
 metadata/max = Vector3(-24, 3.4, 18)
 metadata/room = "A01"
 
-[node name="ST_RUANG_A02" type="Marker3D" parent="Marcadores/NV2" unique_id=1697801434]
+[node name="ST_RUANG_A02" type="Marker3D" parent="Marcadores/NV2" unique_id=1990257728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.4, 0, 12)
 metadata/min = Vector3(-23.4, 0, 8)
 metadata/max = Vector3(-17.4, 3.4, 16)
 metadata/room = "A02"
 
-[node name="ST_RUANG_A03a" type="Marker3D" parent="Marcadores/NV2" unique_id=990692421]
+[node name="ST_RUANG_A03a" type="Marker3D" parent="Marcadores/NV2" unique_id=1750218134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 0, 15)
 metadata/min = Vector3(-16.8, 0, 13.5)
 metadata/max = Vector3(-9, 3.2, 16.5)
 metadata/room = "A03a"
 
-[node name="ST_RUANG_A03" type="Marker3D" parent="Marcadores/NV2" unique_id=1857624987]
+[node name="ST_RUANG_A03" type="Marker3D" parent="Marcadores/NV2" unique_id=1454088269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, 17)
 metadata/min = Vector3(-8.4, 0, 12)
 metadata/max = Vector3(-0.4, 4.2, 22)
 metadata/room = "A03"
 
-[node name="ST_RUANG_A03s" type="Marker3D" parent="Marcadores/NV2" unique_id=1888847281]
+[node name="ST_RUANG_A03s" type="Marker3D" parent="Marcadores/NV2" unique_id=2058422545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, 17.5)
 metadata/min = Vector3(0.2, 0, 16)
 metadata/max = Vector3(3.2, 3.2, 19)
 metadata/room = "A03s"
 
-[node name="ST_RUANG_A03r" type="Marker3D" parent="Marcadores/NV2" unique_id=2062487447]
+[node name="ST_RUANG_A03r" type="Marker3D" parent="Marcadores/NV2" unique_id=741246513]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 20.1)
 metadata/min = Vector3(-29, 0, 18.6)
 metadata/max = Vector3(-9, 3.2, 21.6)
 metadata/room = "A03r"
 
-[node name="ST_RUANG_A03n" type="Marker3D" parent="Marcadores/NV2" unique_id=455591571]
+[node name="ST_RUANG_A03n" type="Marker3D" parent="Marcadores/NV2" unique_id=175662763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.6, 0, 17.3)
 metadata/min = Vector3(-21.6, 0, 16.6)
 metadata/max = Vector3(-19.6, 3.2, 18)
 metadata/room = "A03n"
 
-[node name="ST_RUANG_A04" type="Marker3D" parent="Marcadores/NV2" unique_id=1949458043]
+[node name="ST_RUANG_A04" type="Marker3D" parent="Marcadores/NV2" unique_id=1838587576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 6.4)
 metadata/min = Vector3(-8.2, 0, 1.4)
 metadata/max = Vector3(3.8, 4, 11.4)
 metadata/room = "A04"
 
-[node name="ST_RUANG_A05a" type="Marker3D" parent="Marcadores/NV2" unique_id=1560790544]
+[node name="ST_RUANG_A05a" type="Marker3D" parent="Marcadores/NV2" unique_id=896699878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0, 5.5)
 metadata/min = Vector3(4.4, 0, 4)
 metadata/max = Vector3(24.4, 3.2, 7)
 metadata/room = "A05a"
 
-[node name="ST_RUANG_A05" type="Marker3D" parent="Marcadores/NV2" unique_id=1458984022]
+[node name="ST_RUANG_A05" type="Marker3D" parent="Marcadores/NV2" unique_id=185459268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 9.1)
 metadata/min = Vector3(12, 0, 7.6)
 metadata/max = Vector3(16, 3.2, 10.6)
 metadata/room = "A05"
 
-[node name="ST_RUANG_A05b" type="Marker3D" parent="Marcadores/NV2" unique_id=276202473]
+[node name="ST_RUANG_A05b" type="Marker3D" parent="Marcadores/NV2" unique_id=830221091]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.9, 0, 12.1)
 metadata/min = Vector3(22.4, 0, 7.6)
 metadata/max = Vector3(25.4, 3.2, 16.6)
 metadata/room = "A05b"
 
-[node name="ST_RUANG_B01" type="Marker3D" parent="Marcadores/NV2" unique_id=210883428]
+[node name="ST_RUANG_B01" type="Marker3D" parent="Marcadores/NV2" unique_id=519743189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.4, -6, 14)
 metadata/min = Vector3(9.4, -6, 8)
 metadata/max = Vector3(25.4, -1.6, 20)
 metadata/room = "B01"
 
-[node name="ST_RUANG_B02" type="Marker3D" parent="Marcadores/NV2" unique_id=2102363363]
+[node name="ST_RUANG_B02" type="Marker3D" parent="Marcadores/NV2" unique_id=1748236300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, -6, 14)
 metadata/min = Vector3(0.8, -6, 11)
 metadata/max = Vector3(8.8, -2.6, 17)
 metadata/room = "B02"
 
-[node name="ST_RUANG_B03" type="Marker3D" parent="Marcadores/NV2" unique_id=932421401]
+[node name="ST_RUANG_B03" type="Marker3D" parent="Marcadores/NV2" unique_id=2123441177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, -6, 14)
 metadata/min = Vector3(-21.8, -6, 6)
 metadata/max = Vector3(0.2, -1, 22)
 metadata/room = "B03"
 
-[node name="ST_RUANG_B04" type="Marker3D" parent="Marcadores/NV2" unique_id=626254433]
+[node name="ST_RUANG_B04" type="Marker3D" parent="Marcadores/NV2" unique_id=1399606279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.8, -6, 1.4)
 metadata/min = Vector3(-21.8, -6, -2.6)
 metadata/max = Vector3(-13.8, -2.6, 5.4)
 metadata/room = "B04"
 
-[node name="ST_RUANG_B05" type="Marker3D" parent="Marcadores/NV2" unique_id=1427454434]
+[node name="ST_RUANG_B05" type="Marker3D" parent="Marcadores/NV2" unique_id=510256536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.4, -6, 1.4)
 metadata/min = Vector3(-32.4, -6, -2.6)
 metadata/max = Vector3(-22.4, -2.2, 5.4)
 metadata/room = "B05"
 
-[node name="ST_RUANG_B06" type="Marker3D" parent="Marcadores/NV2" unique_id=1202742189]
+[node name="ST_RUANG_B06" type="Marker3D" parent="Marcadores/NV2" unique_id=85947139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.4, -6, 19)
 metadata/min = Vector3(-32.4, -6, 15)
 metadata/max = Vector3(-22.4, -1.6, 23)
 metadata/room = "B06"
 
-[node name="ST_RUANG_B06T" type="Marker3D" parent="Marcadores/NV2" unique_id=1507349286]
+[node name="ST_RUANG_B06T" type="Marker3D" parent="Marcadores/NV2" unique_id=59254441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, -6, 19)
 metadata/min = Vector3(-37, -6, 17)
 metadata/max = Vector3(-33, -3, 21)
 metadata/room = "B06T"
 
-[node name="ST_RUANG_C01" type="Marker3D" parent="Marcadores/NV2" unique_id=370857075]
+[node name="ST_RUANG_C01" type="Marker3D" parent="Marcadores/NV2" unique_id=1131369068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, -14, 11)
 metadata/min = Vector3(-25.6, -14, 2)
 metadata/max = Vector3(-3.6, -6.8, 20)
 metadata/room = "C01"
 
-[node name="ST_RUANG_C02" type="Marker3D" parent="Marcadores/NV2" unique_id=1152736577]
+[node name="ST_RUANG_C02" type="Marker3D" parent="Marcadores/NV2" unique_id=1280921970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -14, 11)
 metadata/min = Vector3(-3, -14, 9.5)
 metadata/max = Vector3(13, -10.8, 12.5)
 metadata/room = "C02"
 
-[node name="ST_RUANG_C03" type="Marker3D" parent="Marcadores/NV2" unique_id=863577833]
+[node name="ST_RUANG_C03" type="Marker3D" parent="Marcadores/NV2" unique_id=1332374667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.6, -14, 12)
 metadata/min = Vector3(13.6, -14, 2)
 metadata/max = Vector3(39.6, -7, 22)
 metadata/room = "C03"
 
-[node name="ST_RUANG_C04" type="Marker3D" parent="Marcadores/NV2" unique_id=751661547]
+[node name="ST_RUANG_C04" type="Marker3D" parent="Marcadores/NV2" unique_id=2025971298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6, -14, 27.6)
 metadata/min = Vector3(13.6, -42, 22.6)
 metadata/max = Vector3(25.6, -7, 32.6)
 metadata/room = "C04"
 
-[node name="ST_RUANG_C05" type="Marker3D" parent="Marcadores/NV2" unique_id=1997557880]
+[node name="ST_RUANG_C05" type="Marker3D" parent="Marcadores/NV2" unique_id=841727001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, -14, -1.9)
 metadata/min = Vector3(32, -14, -5.2)
 metadata/max = Vector3(38, -9.4, 1.4)
 metadata/room = "C05"
 
-[node name="ST_RUANG_AB" type="Marker3D" parent="Marcadores/NV2" unique_id=73962558]
+[node name="ST_RUANG_AB" type="Marker3D" parent="Marcadores/NV2" unique_id=614622458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, -6, 14.2)
 metadata/min = Vector3(26, -6, 10)
 metadata/max = Vector3(29.6, 3.4, 18.4)
 metadata/room = "AB"
 
-[node name="ST_RUANG_BC" type="Marker3D" parent="Marcadores/NV2" unique_id=542671819]
+[node name="ST_RUANG_BC" type="Marker3D" parent="Marcadores/NV2" unique_id=219179118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, -10, 10.2)
 metadata/min = Vector3(-29.8, -10, 6)
 metadata/max = Vector3(-26.2, -2.6, 14.4)
 metadata/room = "BC"
 
-[node name="ST_TRIG_POS_DILEWATI" type="Marker3D" parent="Marcadores/NV2" unique_id=2028501883]
+[node name="ST_TRIG_POS_DILEWATI" type="Marker3D" parent="Marcadores/NV2" unique_id=1913510071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.2, 0, 12)
 metadata/radius = 3.0
 metadata/room = "A02"
 
-[node name="ST_TRIG_SIMPANG_DITINGGALKAN" type="Marker3D" parent="Marcadores/NV2" unique_id=815432241]
+[node name="ST_TRIG_SIMPANG_DITINGGALKAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1061285657]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 10.4)
 metadata/radius = 2.0
 metadata/room = "A04"
 
-[node name="ST_TRIG_LORONG_DIMASUKI" type="Marker3D" parent="Marcadores/NV2" unique_id=1549817155]
+[node name="ST_TRIG_LORONG_DIMASUKI" type="Marker3D" parent="Marcadores/NV2" unique_id=1756614310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5.5)
 metadata/radius = 2.0
 metadata/room = "A05a"
 
-[node name="ST_TRIG_CERUK_DILEWATI" type="Marker3D" parent="Marcadores/NV2" unique_id=382925411]
+[node name="ST_TRIG_CERUK_DILEWATI" type="Marker3D" parent="Marcadores/NV2" unique_id=2023306730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 6.2)
 metadata/radius = 2.2
 metadata/room = "A05a"
 
-[node name="ST_TRIG_BENGKEL_TERLIHAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1942308174]
+[node name="ST_TRIG_BENGKEL_TERLIHAT" type="Marker3D" parent="Marcadores/NV2" unique_id=789787618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -6, 11.4)
 metadata/radius = 3.0
 metadata/room = "B01"
 
-[node name="ST_TRIG_GALERI_AMAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1389629894]
+[node name="ST_TRIG_GALERI_AMAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1926544780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -6, 14)
 metadata/radius = 3.0
 metadata/room = "B03"
 
-[node name="ST_TRIG_LAB_DILALUI" type="Marker3D" parent="Marcadores/NV2" unique_id=1462037618]
+[node name="ST_TRIG_LAB_DILALUI" type="Marker3D" parent="Marcadores/NV2" unique_id=1384939752]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -6, 14)
 metadata/radius = 3.5
 metadata/room = "B03"
 
-[node name="ST_TRIG_GUDANG_DIMASUKI" type="Marker3D" parent="Marcadores/NV2" unique_id=1182075144]
+[node name="ST_TRIG_GUDANG_DIMASUKI" type="Marker3D" parent="Marcadores/NV2" unique_id=1475862982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, -6, 2.8)
 metadata/radius = 2.5
 metadata/room = "B05"
 
-[node name="ST_TRIG_PINTU_BERAT" type="Marker3D" parent="Marcadores/NV2" unique_id=665659837]
+[node name="ST_TRIG_PINTU_BERAT" type="Marker3D" parent="Marcadores/NV2" unique_id=662778536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, -14, 1.85)
 metadata/radius = 3.0
 metadata/room = "C03"
 
-[node name="ST_PINTU_LAB" type="Marker3D" parent="Marcadores/NV2" unique_id=1815322565]
+[node name="ST_PINTU_LAB" type="Marker3D" parent="Marcadores/NV2" unique_id=85368465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -6, 14)
 metadata/radius = 1.2
 metadata/room = "B02"
 
-[node name="ST_K2_B03_TRANSDUSER" type="Marker3D" parent="Marcadores/NV2" unique_id=1945467375]
+[node name="ST_K2_B03_TRANSDUSER" type="Marker3D" parent="Marcadores/NV2" unique_id=1407632122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, -6, 16.4)
 metadata/room = "B03"
 metadata/stand = Vector3(-8.8, -6, 16.4)
 metadata/ket = "titik pengalih K-2 di sisi dalam lab (tingkat lantai); jalur Penyelam ke sini tidak boleh melewati ST_PINTU_LAB"
 
-[node name="ST_CERUK_A05_CERUK" type="Marker3D" parent="Marcadores/NV2" unique_id=1980824685]
+[node name="ST_CERUK_A05_CERUK" type="Marker3D" parent="Marcadores/NV2" unique_id=424491370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 9.4)
 metadata/room = "A05"
 metadata/stand = Vector3(14, 0, 9.4)
@@ -2787,145 +2787,145 @@ metadata/look = Vector3(14, 1.4, 7.6)
 metadata/radius = 1.5
 metadata/alias_dari = "ST_A05_CERUK"
 
-[node name="ST_CERUK_B03_CERUK_AMAN" type="Marker3D" parent="Marcadores/NV2" unique_id=1490462562]
+[node name="ST_CERUK_B03_CERUK_AMAN" type="Marker3D" parent="Marcadores/NV2" unique_id=2091483045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -6, 14)
 metadata/room = "B03"
 metadata/ket = "ceruk galeri terlindung deflektor"
 metadata/alias_dari = "ST_B03_CERUK_AMAN"
 
-[node name="ST_CERUK_B04_CERUK_AMAN" type="Marker3D" parent="Marcadores/NV2" unique_id=2132811208]
+[node name="ST_CERUK_B04_CERUK_AMAN" type="Marker3D" parent="Marcadores/NV2" unique_id=602511414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.8, -6, 2.8)
 metadata/room = "B04"
 metadata/ket = "ruang kering CP4"
 metadata/alias_dari = "ST_B04_CERUK_AMAN"
 
-[node name="ST_CERUK_C01_CERUK_UAP_1" type="Marker3D" parent="Marcadores/NV2" unique_id=1119818971]
+[node name="ST_CERUK_C01_CERUK_UAP_1" type="Marker3D" parent="Marcadores/NV2" unique_id=1177148302]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18.7, -14, 7.5)
 metadata/room = "C01"
 metadata/yaw = -90.0
 metadata/keterangan = "area aman jalur uap"
 metadata/alias_dari = "ST_C01_CERUK_UAP_1"
 
-[node name="ST_CERUK_C01_CERUK_UAP_2" type="Marker3D" parent="Marcadores/NV2" unique_id=1718053597]
+[node name="ST_CERUK_C01_CERUK_UAP_2" type="Marker3D" parent="Marcadores/NV2" unique_id=1227358618]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.1, -14, 7.5)
 metadata/room = "C01"
 metadata/yaw = -90.0
 metadata/keterangan = "area aman jalur uap"
 metadata/alias_dari = "ST_C01_CERUK_UAP_2"
 
-[node name="ST_CERUK_C01_CERUK_UAP_3" type="Marker3D" parent="Marcadores/NV2" unique_id=558648584]
+[node name="ST_CERUK_C01_CERUK_UAP_3" type="Marker3D" parent="Marcadores/NV2" unique_id=450703742]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.6, -14, 7.5)
 metadata/room = "C01"
 metadata/yaw = -90.0
 metadata/keterangan = "area aman jalur uap"
 metadata/alias_dari = "ST_C01_CERUK_UAP_3"
 
-[node name="ST_CERUK_C03_CERUK_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=2123676104]
+[node name="ST_CERUK_C03_CERUK_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=751225524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, -14, 11)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_BARAT"
 
-[node name="ST_CERUK_C03_CERUK_UTARA_BAK" type="Marker3D" parent="Marcadores/NV2" unique_id=361871258]
+[node name="ST_CERUK_C03_CERUK_UTARA_BAK" type="Marker3D" parent="Marcadores/NV2" unique_id=377154004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1, -14, 3)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_UTARA_BAK"
 
-[node name="ST_CERUK_C03_CERUK_UTARA_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=765084191]
+[node name="ST_CERUK_C03_CERUK_UTARA_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=433995210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.9, -14, 3)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_UTARA_BARAT"
 
-[node name="ST_CERUK_C03_CERUK_UTARA_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=406937282]
+[node name="ST_CERUK_C03_CERUK_UTARA_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=2062090740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.7, -14, 3)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_UTARA_TIMUR"
 
-[node name="ST_CERUK_C03_CERUK_TIMUR_DINDING" type="Marker3D" parent="Marcadores/NV2" unique_id=1880750426]
+[node name="ST_CERUK_C03_CERUK_TIMUR_DINDING" type="Marker3D" parent="Marcadores/NV2" unique_id=212973908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.6, -14, 3)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_TIMUR_DINDING"
 
-[node name="ST_CERUK_C03_CERUK_PALKA" type="Marker3D" parent="Marcadores/NV2" unique_id=500109834]
+[node name="ST_CERUK_C03_CERUK_PALKA" type="Marker3D" parent="Marcadores/NV2" unique_id=1287424315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, -14, 20.9)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_PALKA"
 
-[node name="ST_CERUK_C03_CERUK_PETI2" type="Marker3D" parent="Marcadores/NV2" unique_id=1341046742]
+[node name="ST_CERUK_C03_CERUK_PETI2" type="Marker3D" parent="Marcadores/NV2" unique_id=438224401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -14, 21)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_PETI2"
 
-[node name="ST_CERUK_C03_CERUK_SELATAN_SETELAH_PETI" type="Marker3D" parent="Marcadores/NV2" unique_id=1248995254]
+[node name="ST_CERUK_C03_CERUK_SELATAN_SETELAH_PETI" type="Marker3D" parent="Marcadores/NV2" unique_id=621680311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.9, -14, 21)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_SELATAN_SETELAH_PETI"
 
-[node name="ST_CERUK_C03_CERUK_SELATAN_DALAM_K2" type="Marker3D" parent="Marcadores/NV2" unique_id=2086533643]
+[node name="ST_CERUK_C03_CERUK_SELATAN_DALAM_K2" type="Marker3D" parent="Marcadores/NV2" unique_id=819814146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.1, -14, 21)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_SELATAN_DALAM_K2"
 
-[node name="ST_CERUK_C03_CERUK_PILAR_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=1518896877]
+[node name="ST_CERUK_C03_CERUK_PILAR_BARAT" type="Marker3D" parent="Marcadores/NV2" unique_id=948550978]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.4, -14, 12.6)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_PILAR_BARAT"
 
-[node name="ST_CERUK_C03_CERUK_PELINDUNG_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=500613431]
+[node name="ST_CERUK_C03_CERUK_PELINDUNG_TIMUR" type="Marker3D" parent="Marcadores/NV2" unique_id=1584783108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8, -14, 12.6)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_PELINDUNG_TIMUR"
 
-[node name="ST_CERUK_C03_CERUK_TIMUR_CP7" type="Marker3D" parent="Marcadores/NV2" unique_id=1880015327]
+[node name="ST_CERUK_C03_CERUK_TIMUR_CP7" type="Marker3D" parent="Marcadores/NV2" unique_id=1563764788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -14, 11)
 metadata/room = "C03"
 metadata/yaw = 0.0
 metadata/keterangan = "ceruk bersih >= 1,8 x 2 m"
 metadata/alias_dari = "ST_C03_CERUK_TIMUR_CP7"
 
-[node name="ST_CERUK_TRIG_CERUK_DILEWATI" type="Marker3D" parent="Marcadores/NV2" unique_id=99507632]
+[node name="ST_CERUK_TRIG_CERUK_DILEWATI" type="Marker3D" parent="Marcadores/NV2" unique_id=1181913592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 6.2)
 metadata/radius = 2.2
 metadata/room = "A05a"
 metadata/alias_dari = "ST_TRIG_CERUK_DILEWATI"
 
-[node name="ST_LINDUNG_A03_KONTROL" type="Marker3D" parent="Marcadores/NV2" unique_id=1467070257]
+[node name="ST_LINDUNG_A03_KONTROL" type="Marker3D" parent="Marcadores/NV2" unique_id=628526821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 12.8)
 metadata/room = "A03"
 metadata/ket = "terdekat ke sekat kontrol A04 (ruang aman)"
 
-[node name="ST_LINDUNG_B01_BORDES" type="Marker3D" parent="Marcadores/NV2" unique_id=1290217665]
+[node name="ST_LINDUNG_B01_BORDES" type="Marker3D" parent="Marcadores/NV2" unique_id=519203378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, -6, 11)
 metadata/room = "B01"
 metadata/ket = "dekat bordes AB (jalan keluar)"
 
-[node name="ST_LINDUNG_B05_AMBANG" type="Marker3D" parent="Marcadores/NV2" unique_id=579528979]
+[node name="ST_LINDUNG_B05_AMBANG" type="Marker3D" parent="Marcadores/NV2" unique_id=525427755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, -6, 2.8)
 metadata/room = "B05"
 metadata/ket = "ambang ke B04 (ruang kering)"
 
-[node name="ST_LINDUNG_A05_PANTAU" type="Marker3D" parent="Marcadores/NV2" unique_id=257727086]
+[node name="ST_LINDUNG_A05_PANTAU" type="Marker3D" parent="Marcadores/NV2" unique_id=2076497238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 9.4)
 metadata/room = "A05"
 metadata/ket = "ceruk pantau A05"

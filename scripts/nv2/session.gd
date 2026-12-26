@@ -842,12 +842,13 @@ func _bangun_tujuan(tid: String) -> Dictionary:
 	var lok: String = str(it.get("lokasi", ""))
 	var patokan: String = lok.get_slice(" · ", 1) if lok.contains(" · ") else lok
 	var tujuan_teks: String = str(t.get("tujuan", ""))
-	return {
+	var hasil_t := {
 		"id": tid, "bab": int(t.get("bab", 0)), "ruang": str(t.get("ruang", "")), "tujuan": tujuan_teks, "bantuan": bant,
 		"kode_ruang": str(t.get("ruang", "")), "patokan": patokan, "proses": _proses_teks(tid),
 		"hasil": str(it.get("umpan_balik", "")), "alasan": str(bant[0]) if bant.size() > 0 else "",
 		"aksi": str(it.get("aksi", "")), "titik": str(it.get("titik", "")), "bantuan_tingkat": _bantuan_tingkat,
 	}
+	return kampanye.tulis_ulang(hasil_t) if kampanye != null else hasil_t
 
 
 ## Hitung ulang tujuan; terbitkan tujuan_berubah bila id atau isi (proses/bantuan) berubah.
@@ -1423,10 +1424,14 @@ func _h_salin(id: String, a: String) -> Dictionary:
 	_tambah_jurnal(id)
 	if id == "J06":
 		_ambil_barang("kartu", "dibawa")
-		return _ok("J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan stiker +7 tersimpan.")
+		return _ok("J06 dan kartu Ratih masuk bersamaan. Cap 02.18 LOKAL dan stiker +7 tersimpan." if kampanye == null else _dok())
 	if id == "J08":
-		return _ok("J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat.")
-	return _ok("J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat.")
+		return _ok("J08 masuk. Jalur umpan dan cap 02.16 STASIUN terlihat." if kampanye == null else _dok())
+	return _ok("J07 masuk. Arah pecahan dan cap 02.12 STASIUN terlihat." if kampanye == null else _dok())
+
+
+func _dok() -> String:
+	return "Dokumen %d/%d tersimpan." % [kampanye.dokumen(), K3Data.DOKUMEN_TOTAL]
 
 
 func _h_tangki(a: String) -> Dictionary:
@@ -2046,7 +2051,13 @@ func _h_luncur(a: String, ctx: Dictionary) -> Dictionary:
 		return k
 	match a:
 		"luncurkan":
-			return _buka_dialog("luncur")
+			if not bool(ctx.get("langsung", false)):
+				return _buka_dialog("luncur")
+			if str(S["rel"]) != "maju":
+				return _tolak("Rel belum lepas. " + _arahan("T28"))
+			if str(S["rak"]) != "terkunci":
+				return _tolak("Koper belum terkunci. " + _arahan("T32"))
+			return _selesaikan_akhir("E01")
 		"batal":
 			return _tutup_dialog()
 		"konfirmasi":

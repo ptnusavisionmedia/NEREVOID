@@ -3,7 +3,7 @@ extends SceneTree
 ##   NV2_SAVE_DIR=<folder> godot --headless --path . --script res://tools/nv3/test_dunia3.gd -- [kotak] [bagian=benda,musuh,bos,...]
 const D := preload("res://scripts/nv3/data_k3.gd")
 const PetaUji := preload("res://tools/nv3/peta_uji.gd")
-const SEMUA := ["benda", "pintu", "panel", "musuh", "pemburu", "lift", "bos", "gugur", "jaring", "ambang", "bekal"]
+const SEMUA := ["benda", "pintu", "panel", "musuh", "pemburu", "lift", "bos", "gugur", "jaring", "ambang", "bekal", "serbu"]
 var lulus := 0
 var gagal := 0
 var m: Node
@@ -98,8 +98,15 @@ func pakai(n: String) -> Dictionary:
 
 
 func tanpa_musuh() -> void:
-	for n: String in D.MUSUH:
+	for n: String in D.MUSUH.keys() + D.SARANG.keys():
 		k.musuh_mati(n)
+
+
+## Mempercepat hitungan bertahan sampai mesinnya menyala.
+func tuntaskan() -> void:
+	if not d.tahan.is_empty():
+		d.tahan["t"] = d.tahan["lama"]
+	await tik(3)
 
 
 func u_benda() -> void:
@@ -127,15 +134,11 @@ func u_benda() -> void:
 	m.hud.buka_buku("catatan")
 	cek(m.hud._daftar_jurnal().size() > 20, "catatan masuk buku")
 	m.hud.tutup_semua()
-	# barang jatuhan saat tas hampir penuh: sisanya tetap di lantai, saat penuh ditolak
-	k.s["tas"] = [{"id": "peluru_p9", "n": 38}]
-	k.s["kap"] = 1
-	d.jatuhkan(m.pemain.kaki(), "peluru_p9", 6)
-	var j: String = d.lepas.keys()[-1]
-	cek(d.aktifkan("K3:" + j)["ok"] and k.jumlah("peluru_p9") == 40 and int(d.lepas[j]["n"]) == 4, "sisa jatuhan tertinggal")
-	cek(not d.aktifkan("K3:" + j)["ok"] and d.lepas.has(j), "tas penuh ditolak")
-	k.s["kap"] = 2
-	cek(d.aktifkan("K3:" + j)["ok"] and not d.lepas.has(j) and k.jumlah("peluru_p9") == 44, "sisa jatuhan terambil")
+	# jatuhan terbang sendiri ke pemain
+	var n0: int = k.jumlah("peluru_p9")
+	d.jatuhkan(m.pemain.kaki() + Vector3(0.8, 0, 0), "peluru_p9", 6)
+	await tik(150)
+	cek(d.lepas.is_empty() and k.jumlah("peluru_p9") == n0 + 6, "jatuhan ditarik ke pemain")
 
 
 func u_pintu() -> void:
@@ -214,46 +217,24 @@ func tombol(teks: String) -> bool:
 
 func u_panel() -> void:
 	tanpa_musuh()
-	k.s["kap"] = 12
-	k.terima("mesiu", 2)
 	m.ui3.buka_tas()
 	await process_frame
 	cek(paused and m.hud.panel_atas() == "k3_tas", "tas menjeda permainan")
-	m.ui3._tekan_sel(3)
-	await tombol("Gabung")
-	m.ui3._tekan_sel(3)
-	cek(k.jumlah("mesiu") == 0 and k.jumlah("peluru_p9") == 20, "gabung di panel")
 	m.hud.tutup_atas()
 	cek(not paused, "tas ditutup")
-	cek((await pakai("K_PETI_H02"))["ok"] and m.hud.panel_atas() == "k3_peti", "peti terbuka")
-	m.hud.tutup_semua()
-	for u: Array in [["K_BEBAN_H04", ["mati"], "daya_klinik"], ["K_BRANKAS_H06", ["1", "4", "0", "8", "Buka"], "brankas"],
-			["K_TAKARAN_R03", [], "pelarut_jadi"], ["K_KETUKAN_H07", ["Panjang", "Pendek", "Pendek", "Panjang", "Pendek"], "ketukan"],
-			["K_TEKANAN_M05", ["Tuas 1", "Tuas 1", "Tuas 2", "Tuas 2", "Tuas 2", "Tuas 3", "Tuas 3", "Tuas 3", "Tuas 3"], "tekanan"]]:
+	k.s["tas"] = [{"id": "p9", "n": 1}]
+	cek((await pakai("K_PETI_H02"))["ok"] and k.jumlah("peluru_p9") == 30 and not m.hud.is_modal(), "peti mengisi bekal tanpa panel")
+	for u: Array in [["K_BEBAN_H04", "daya_klinik"], ["K_BRANKAS_H06", "brankas"], ["K_TAKARAN_R03", "pelarut_jadi"], ["K_KETUKAN_H07", "ketukan"], ["K_TEKANAN_M05", "tekanan"]]:
 		var r: Dictionary = await pakai(u[0])
-		cek(r["ok"] and m.hud.panel_atas() == "k3_teka", "panel %s: %s" % [u[0], str(r)])
-		if u[0] == "K_BEBAN_H04":
-			for i in [0, 1, 2, 4]:
-				k.tekan_sakelar(i)
-			m.ui3._isi_beban()
-			await tombol("Kunci pemutus")
-		elif u[0] == "K_TAKARAN_R03":
-			for g in [[0, 1], [1, 2], [2, 0], [1, 2], [0, 1], [1, 2]]:
-				k.tuang(g[0], g[1])
-			await tombol("Ambil takaran")
-		else:
-			for t: String in u[1]:
-				await tombol(t)
-		cek(k.fakta(u[2]) and not m.hud.is_modal(), "selesai " + u[0])
-		m.hud.tutup_semua()
+		await tuntaskan()
+		cek(r["ok"] and k.fakta(u[1]) and not m.hud.is_modal(), "sekali tekan %s: %s" % [u[0], str(r)])
 	for n: String in ["K_KATUP3_R04", "K_KATUP1_R04", "K_KATUP2_R04"]:
 		cek((await pakai(n))["ok"], "katup " + n)
 	cek(k.fakta("kolam_surut"), "kolam surut lewat dunia")
 	k.terima("sabuk", 1)
 	k.terima("pelumas", 1)
-	for i in 3:
-		await pakai("K_TURBIN_M02")
-		await tik(20)
+	await pakai("K_TURBIN_M02")
+	await tuntaskan()
 	cek(k.fakta("turbin") and k.punya("segel_teknik"), "turbin lewat dunia")
 	cek((await pakai("K_LOG_M03"))["ok"] and k.s["aman"] == "M03", "log menyimpan")
 	for w in ["H", "R", "M"]:
@@ -353,8 +334,11 @@ func u_lift() -> void:
 	cek(not d._naik, "lift tanpa daya ditolak")
 	m.sesi.autosimpan = false
 	m.sesi.S["daya_dialirkan"] = true
-	cek((await pakai("K_LIFT_LFH"))["ok"] and m.hud.panel_atas() == "k3_lift", "panel lift")
-	m.hud.tutup_semua()
+	cek((await pakai("K_LIFT_LFH"))["ok"] and d._naik and not m.hud.is_modal(), "lift sekali tekan")
+	await tik(200)
+	cek(K3Denah.ruang_di(m.pemain.kaki()) == "LFR", "lift menuju satu-satunya lantai lain")
+	d.naik_lift("LFH")
+	await tik(200)
 	d.naik_lift("LFM")
 	cek(not d._naik, "Dek Mesin perlu kunci")
 	k._set_fakta("kunci_lift")
@@ -557,6 +541,77 @@ func u_ambang() -> void:
 	cek(keluar, "makhluk yang masuk ruang aman berjalan keluar (akhir %s)" % str(mk.global_position))
 
 
+## Mesin memancing serangan yang datang dari luar pandangan, dan panah lantai selalu menuju tujuan.
+func u_serbu() -> void:
+	tanpa_musuh()
+	d.muat_ulang()
+	cek((await pakai("K_BEBAN_H04"))["ok"], "listrik klinik")
+	cek(not (await pakai("K_BEBAN_H04"))["ok"], "bertahan tidak bisa ditekan dua kali")
+	cek(not k.fakta("daya_klinik"), "mesin belum menyala sebelum waktunya")
+	var lihat := 0
+	for i in 60 * 40:
+		await physics_frame
+		m.sesi.hp = 100.0
+		lihat = maxi(lihat, d.semua_musuh().size())
+		if d.tahan.is_empty():
+			break
+	cek(k.fakta("daya_klinik") and lihat >= 2, "bertahan selesai sendiri, musuh datang (%d)" % lihat)
+	# sarang: tumbuh, menahan brankas, melahirkan Anakan, dan pecah ditembak
+	for n: String in D.SARANG:
+		k.s["mati"].erase(n)
+	for x: Node in d.semua_musuh():
+		x.queue_free()
+	await tik(3)
+	k._set_fakta("konsol_diperiksa")
+	cek(not k.buka_brankas()["ok"] and m.sesi.kampanye.tujuan("T03") == "K18", "brankas terlilit, tujuan sarang")
+	for n: String in ["N_H01_1", "N_H03_1", "N_H05_1"]:
+		for g: Vector3 in [Vector3(2.2, 0, 0), Vector3(-2.2, 0, 0), Vector3(0, 0, 2.2), Vector3(0, 0, -2.2)]:
+			if K3Denah.ruang_di(d.penanda[D.SARANG[n]].global_position + g) == n.split("_")[1]:
+				m.pemain.taruh_di_kaki(d.penanda[D.SARANG[n]].global_position + g)
+				break
+		await tik(200)
+		m.sesi.hp = 100.0
+		cek(d.sarang.has(n), "sarang tumbuh " + n)
+		if not d.sarang.has(n):
+			continue
+		var sr: K3Sarang = d.sarang[n]
+		if sr.anak.is_empty():
+			print("  lacak sarang: lahir=%.1f jam=%.1f d=%.1f hidup=%s sejajar=%s ruang=%s musuh=%d jeda=%s" % [sr._lahir, sr._jam, sr.global_position.distance_to(d.kaki_pemain()), m.pemain.alive, d.sejajar(sr.global_position), d.ruang, d.semua_musuh().size(), paused])
+		cek(sr.anak.size() >= 1 and sr._model.scale.x > 0.85, "sarang melahirkan %s (%d)" % [n, sr.anak.size()])
+		cek((d.sasaran("K18") as Vector3).distance_to(sr.global_position) < 0.5, "petunjuk ke sarang terdekat " + n)
+		sr.hit(sr.global_position + Vector3.UP * 0.5, 999.0, m.pemain)
+		await tik(3)
+		cek(n in k.s["mati"], "sarang pecah " + n)
+	cek(k.fakta("sarang_H") and k.buka_brankas()["ok"], "brankas terbuka sesudah sarang habis")
+	# koper di dek lama: serangan datang dari ruang tetangga
+	for f: String in ["segel_aman", "segel_ratih", "segel_teknik"]:
+		k.terima(f, 1)
+	for x: Node in d.semua_musuh():
+		x.queue_free()
+	m.pemain.taruh_di_kaki(d.penanda["K_SEGEL_B04"].global_position + Vector3(0, 0, 1.0))
+	await tik(20)
+	d.bertahan("K_SEGEL_B04")
+	lihat = 0
+	for i in 60 * 14:
+		await physics_frame
+		m.sesi.hp = 100.0
+		lihat = maxi(lihat, d.semua_musuh().size())
+	cek(lihat >= 1, "serangan di Ruang Arsip datang (%d)" % lihat)
+	await tuntaskan()
+	cek(k.fakta("segel_lengkap"), "koper terisi sesudah bertahan")
+	var jejak: K3Jejak = d.find_child("K3Jejak", true, false)
+	for f: Array in [["T_H02", "K01"], ["T_H02", "K02"]]:
+		m.sesi.tujuan_id = f[1]
+		cek(d.penanda.has(f[0]), "penanda awal " + f[0])
+		if d.penanda.has(f[0]):
+			m.pemain.taruh_di_kaki(d.penanda[f[0]].global_position)
+		await tik(10)
+		jejak._susun()
+		if jejak.multimesh.visible_instance_count <= 2:
+			print("  lacak ", f, " tuju=", m.hub.sasaran_mentah(m.sesi.tujuan_id), " kaki=", d.kaki_pemain(), " ruang=", d.ruang, " tid=", m.sesi.tujuan_id, " modal=", m.hud.is_modal(), " hidup=", m.pemain.alive)
+		cek(jejak.multimesh.visible_instance_count > 2, "jejak cahaya tampil untuk " + f[1])
+
+
 ## Mati dengan simpanan tanpa peluru: harus ada bekal yang bisa diambil di dekat tempat bangkit, dan tidak menumpuk saat persediaan cukup.
 func u_bekal() -> void:
 	tanpa_musuh()
@@ -575,15 +630,10 @@ func u_bekal() -> void:
 		m.sesi.matikan("uji")
 		await tik(200)
 		cek(not m.sesi.sedang_mati(), "bangkit mode %d" % mode)
-		var isi := {}
-		for n: String in d.lepas:
-			isi[d.lepas[n]["id"]] = int(d.lepas[n]["n"])
-			var st: Vector3 = m.ida.zona["K3:" + n]["stand"]
-			cek(st.distance_to(d.kaki_pemain()) < 3.0, "bekal dekat: %s %.1f m" % [n, st.distance_to(d.kaki_pemain())])
-		cek(isi.has("peluru_p9") and isi.get("perban", 0) == 1, "bekal lengkap mode %d: %s" % [mode, isi])
-		for n: String in d.lepas.keys():
-			d.aktifkan("K3:" + n)
-		cek(k.daya_tembak() >= 360.0 and k.punya("perban"), "bekal terambil, daya %.0f" % k.daya_tembak())
+		# bekal ditaruh di dekat pemain lalu terbang sendiri ke tas
+		await tik(150)
+		cek(d.lepas.is_empty(), "bekal tertarik ke pemain mode %d" % mode)
+		cek(k.daya_tembak() >= 360.0 and k.jumlah("perban") == 1, "bekal lengkap mode %d: daya %.0f perban %d" % [mode, k.daya_tembak(), k.jumlah("perban")])
 		k.terima("peluru_p9", 10)
 		k.simpan_di("M03")
 		m.sesi.matikan("uji")

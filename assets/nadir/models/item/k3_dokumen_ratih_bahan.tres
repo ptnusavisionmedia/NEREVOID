@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_dokumen_ratih_a.jpg" id="1_2xvjf"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_dokumen_ratih_o.jpg" id="2_ngonc"]
+[ext_resource type="Texture2D" path="res://assets/nadir/textures/item/k3_dokumen_ratih_n.jpg" id="3_acfxb"]
+
+[resource]
+resource_name = "i_k3_dokumen_ratih"
+albedo_texture = ExtResource("1_2xvjf")
+metallic = 1.0
+metallic_texture = ExtResource("2_ngonc")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ngonc")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_acfxb")
+texture_filter = 5

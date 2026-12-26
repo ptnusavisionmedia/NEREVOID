@@ -1,6 +1,6 @@
 class_name K3Ui
 extends CanvasLayer
-## Antarmuka kampanye V3: HUD senjata dan bos, tas dengan pratinjau 3D, peti, racikan, panel teka-teki, lift, pembaca catatan.
+## Antarmuka kampanye V3: HUD senjata dan bos, tas dengan pratinjau 3D, pembaca catatan.
 ## Panel memakai kerangka, gaya, dan tumpukan NV2Hud supaya jeda, tombol tutup, dan ukuran teks tetap satu aturan.
 
 const D := preload("res://scripts/nv3/data_k3.gd")
@@ -16,17 +16,17 @@ var k: K3Kampanye
 var _gambar: Control
 var _gelap: ColorRect
 var _kena := 0.0
+var _kena_warna := Color(1.0, 0.85, 0.5)
+var _bab := -1
+var _bab_t := 99.0
+var _kartu: Array = []                  # umpan barang masuk: [id, jumlah, umur]
 var _luka := 0.0
 var _isi: VBoxContainer                 # isi panel yang sedang terbuka
 var _pesan: Label
 var _pilih := -1
-var _gabung := -1
 var _pilih_kunci := ""
 var _putar: Node3D
 var _ikon := {}
-var _kode := ""
-var _pola := ""
-var _sumber := -1
 
 
 static func daftarkan_aksi() -> void:
@@ -70,8 +70,21 @@ func gelapkan(masuk: float, tahan: float) -> void:
 	tw.tween_property(_gelap, "color:a", 0.0, 0.6)
 
 
-func tanda_kena() -> void:
-	_kena = 0.16
+## jenis: 0 kena, 1 kena kepala atau titik lemah, 2 jatuh
+func tanda_kena(jenis := 0) -> void:
+	_kena = [0.16, 0.22, 0.34][jenis]
+	_kena_warna = [Color(1.0, 0.85, 0.5), Color(1.0, 0.55, 0.15), Color(1.0, 0.22, 0.15)][jenis]
+
+
+func umpan(id: String, n: int) -> void:
+	for x: Array in _kartu:
+		if x[0] == id and float(x[2]) < 1.2:               # jatuhan beruntun digabung
+			x[1] = int(x[1]) + n
+			x[2] = 0.15
+			return
+	_kartu.append([id, n, 0.0])
+	if _kartu.size() > 4:
+		_kartu.pop_front()
 
 
 func kilat_luka() -> void:
@@ -82,6 +95,18 @@ func _process(dt: float) -> void:
 	if dunia != null and dunia.sesi.kampanye != null:
 		k = dunia.sesi.kampanye
 	_kena = maxf(0.0, _kena - dt)
+	if not hud.is_modal():
+		_bab_t += dt
+	var bab: int = int(hud._tujuan_cur.get("bab", 0))
+	if bab > 0 and bab != _bab and hud._akhir_id == "":
+		_bab = bab
+		_bab_t = 0.0
+		if has_node("/root/Sfx"):
+			get_node("/root/Sfx").play_ui("bab_baru", -8.0)
+	for x: Array in _kartu.duplicate():
+		x[2] = float(x[2]) + dt
+		if float(x[2]) > 2.6:
+			_kartu.erase(x)
 	_luka = maxf(0.0, _luka - dt * 1.4)
 	_gambar.visible = not hud.is_modal()
 	_gambar.queue_redraw()
@@ -116,17 +141,60 @@ func _lukis() -> void:
 	_gambar.draw_circle(c, 1.4, Color(0.95, 0.97, 0.95, 0.7))
 	if _kena > 0.0:
 		for a: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
-			_gambar.draw_line(c + a * 7.0, c + a * 13.0, Color(1.0, 0.85, 0.5, _kena * 6.0), 2.0)
+			_gambar.draw_line(c + a * 7.0, c + a * (13.0 + _kena * 20.0), Color(_kena_warna, minf(1.0, _kena * 6.0)), 2.5)
 	if pemain.reloading > 0.0:
 		var f: float = 1.0 - clampf(pemain.reloading / maxf(0.01, k.jeda_isi()), 0.0, 1.0)
 		_gambar.draw_arc(c, 20.0, -PI / 2.0, -PI / 2.0 + TAU * f, 32, WARNA_KUNCI, 3.0, true)
 	_lukis_senjata(v, id)
+	_lukis_kartu(v)
+	_lukis_bab(v)
+	_lukis_tahan(v)
 	if dunia.bos != null and is_instance_valid(dunia.bos) and not dunia.bos.mati and dunia.ruang == "M06":
 		var l: float = minf(520.0, v.x * 0.5)
 		var p := Vector2(c.x - l / 2.0, v.y - 74.0 if not hud._sentuh_aktif() else 178.0)
 		Gaya.tulis(_gambar, p - Vector2(0, 8), "INDUK", 16, Gaya.GADING, 800)
 		_gambar.draw_rect(Rect2(p, Vector2(l, 9)), Color(0.03, 0.05, 0.06, 0.85))
 		_gambar.draw_rect(Rect2(p + Vector2(1.5, 1.5), Vector2((l - 3.0) * clampf(dunia.bos.hp / dunia.bos.hp_maks, 0.0, 1.0), 6)), Color(0.80, 0.22, 0.14) if dunia.bos.terbuka > 0.0 else Color(0.52, 0.55, 0.54))
+
+
+## Hitungan bertahan: nama mesin, detik tersisa, dan bilah kemajuan di atas tengah layar.
+func _lukis_tahan(v: Vector2) -> void:
+	var t: Dictionary = dunia.tahan
+	if t.is_empty():
+		return
+	var f: float = clampf(float(t["t"]) / float(t["lama"]), 0.0, 1.0)
+	var teks := "BERTAHAN  ·  %s  ·  %d dtk" % [str(t["teks"]), ceili(float(t["lama"]) - float(t["t"]))]
+	var l := 340.0
+	var p := Vector2((v.x - l) * 0.5, 158.0)
+	_gambar.draw_rect(Rect2(p - Vector2(12, 24), Vector2(l + 24, 48)), Color(0.03, 0.05, 0.06, 0.78))
+	var x: float = Gaya.fon(700).get_string_size(teks, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+	Gaya.tulis(_gambar, Vector2((v.x - x) * 0.5, p.y - 3.0), teks, 17, Gaya.GADING, 700)
+	_gambar.draw_rect(Rect2(p + Vector2(0, 8), Vector2(l, 8)), Color(1, 1, 1, 0.14))
+	_gambar.draw_rect(Rect2(p + Vector2(0, 8), Vector2(l * f, 8)), Color(1.0, 0.55, 0.15))
+
+
+func _lukis_bab(v: Vector2) -> void:
+	if _bab < 1 or _bab_t > 4.0:
+		return
+	var a: float = clampf(_bab_t / 0.6, 0.0, 1.0) * clampf((4.0 - _bab_t) / 0.9, 0.0, 1.0)
+	for x: Array in [["BAGIAN %d DARI %d" % [_bab, D.BAB.size() - 1], 16, 700, 0.0, WARNA_KUNCI], [str(D.BAB[_bab]).to_upper(), 38, 800, 42.0, Gaya.GADING]]:
+		var l: float = Gaya.fon(x[2]).get_string_size(x[0], HORIZONTAL_ALIGNMENT_LEFT, -1, x[1]).x
+		Gaya.tulis(_gambar, Vector2((v.x - l) * 0.5, v.y * 0.27 + x[3]), x[0], x[1], Color(x[4], a), x[2])
+
+
+## Barang yang baru masuk: gambar, jumlah, dan nama, meluncur dari kanan di tengah layar.
+func _lukis_kartu(v: Vector2) -> void:
+	for i in _kartu.size():
+		var x: Array = _kartu[i]
+		var t: float = float(x[2])
+		var a: float = clampf(t / 0.15, 0.0, 1.0) * clampf((2.6 - t) / 0.4, 0.0, 1.0)
+		var teks := "+%d  %s" % [int(x[1]), D.BARANG[x[0]]["nama"]]
+		var l: float = Gaya.fon(700).get_string_size(teks, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 66.0
+		var p := Vector2(v.x - 24.0 - l + (1.0 - a) * 40.0, v.y * 0.44 + (_kartu.size() - 1 - i) * -52.0)
+		_gambar.draw_rect(Rect2(p, Vector2(l, 46)), Color(0.03, 0.06, 0.07, 0.72 * a))
+		_gambar.draw_rect(Rect2(p, Vector2(3, 46)), Color(WARNA_KUNCI, a))
+		_gambar.draw_texture_rect(ikon(x[0]), Rect2(p + Vector2(8, 3), Vector2(40, 40)), false, Color(1, 1, 1, a))
+		Gaya.tulis(_gambar, p + Vector2(54, 30), teks, 18, Color(Gaya.GADING, a), 700)
 
 
 func _lukis_senjata(v: Vector2, id: String) -> void:
@@ -189,15 +257,6 @@ func _baris(induk: Node, jarak := 8) -> HBoxContainer:
 	h.add_theme_constant_override("separation", jarak)
 	induk.add_child(h)
 	return h
-
-
-## Hasil teka-teki: tutup panel bila berhasil, atau tampilkan alasannya.
-func _hasil(h: Dictionary) -> void:
-	if h["ok"]:
-		dunia.sfx("klik", dunia.kaki_pemain())
-		hud.tutup_atas()
-	else:
-		_status(str(h["alasan"]), true)
 
 
 # ------------------------------------------------------------------ gambar benda
@@ -304,7 +363,6 @@ func _sel(induk: Node, x: Dictionary, terpilih: bool, tekan: Callable) -> Button
 # ================================================================== tas
 func buka_tas() -> void:
 	_pilih = 0
-	_gabung = -1
 	_pilih_kunci = ""
 	_panel("k3_tas", "Tas", 980.0, _isi_tas)
 
@@ -318,16 +376,16 @@ func _isi_tas(pesan := "", salah := false) -> void:
 	var kiri := VBoxContainer.new()
 	kiri.add_theme_constant_override("separation", 8)
 	h.add_child(kiri)
-	hud._lbl(kiri, "Slot %d dari %d" % [tas.size(), int(k.s["kap"])], 0.8, NV2Hud.AMBER)
+	hud._lbl(kiri, "Dokumen %d dari %d" % [k.dokumen(), D.DOKUMEN_TOTAL], 0.8, NV2Hud.AMBER)
 	var kisi := GridContainer.new()
 	kisi.columns = 4
 	kisi.add_theme_constant_override("h_separation", 8)
 	kisi.add_theme_constant_override("v_separation", 8)
 	kiri.add_child(kisi)
 	var fokus: Button = null
-	for i in int(k.s["kap"]):
+	for i in maxi(8, tas.size()):
 		var x: Dictionary = tas[i] if i < tas.size() else {}
-		var b := _sel(kisi, x, i == _pilih and _pilih_kunci == "" or i == _gabung, _tekan_sel.bind(i))
+		var b := _sel(kisi, x, i == _pilih and _pilih_kunci == "", _tekan_sel.bind(i))
 		if i == _pilih:
 			fokus = b
 	var kunci: Array = k.s["kunci"].keys()
@@ -342,7 +400,6 @@ func _isi_tas(pesan := "", salah := false) -> void:
 			if int(k.s["kunci"][id]) > 0:
 				_sel(kk, {"id": id, "n": int(k.s["kunci"][id])}, id == _pilih_kunci, func() -> void:
 					_pilih_kunci = id
-					_gabung = -1
 					_isi_tas())
 	var kanan := VBoxContainer.new()
 	kanan.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -356,17 +413,6 @@ func _isi_tas(pesan := "", salah := false) -> void:
 
 func _tekan_sel(i: int) -> void:
 	_pilih_kunci = ""
-	if _gabung >= 0 and _gabung < (k.s["tas"] as Array).size():
-		var a: String = k.s["tas"][_gabung]["id"]
-		var b: String = k.s["tas"][i]["id"]
-		_gabung = -1
-		_pilih = i
-		if k.racik(a, b):
-			var r: Array = k.hasil_racik(a, b)
-			_isi_tas("Jadi: %s ×%d" % [D.BARANG[r[2]]["nama"], int(r[3])])
-		else:
-			_isi_tas("Kedua benda itu tidak bisa digabung, atau tas penuh." if a != b or not k.hasil_racik(a, b).is_empty() else "Pilih benda lain untuk digabung.", true)
-		return
 	_pilih = i
 	_isi_tas()
 
@@ -385,12 +431,6 @@ func _rinci(induk: VBoxContainer) -> void:
 	hud._lbl(induk, b["ket"], 0.95, NV2Hud.ABU)
 	if _pilih_kunci != "":
 		return
-	if _gabung >= 0:
-		hud._lbl(induk, "Pilih benda kedua untuk digabung.", 0.95, NV2Hud.AMBER)
-		hud._tombol(induk, "Batal gabung", func() -> void:
-			_gabung = -1
-			_isi_tas())
-		return
 	var aksi := _baris(induk)
 	match str(b["jenis"]):
 		"senjata":
@@ -404,45 +444,6 @@ func _rinci(induk: VBoxContainer) -> void:
 					_isi_tas("Luka dirawat. HP %d." % roundi(dunia.sesi.hp))
 				else:
 					_isi_tas("Kau tidak terluka.", true))
-	if D.RACIK.any(func(r: Array) -> bool: return r[0] == id or r[1] == id):
-		hud._tombol(aksi, "Gabung", func() -> void:
-			_gabung = _pilih
-			_isi_tas())
-	if b["jenis"] != "senjata":
-		hud._tombol(aksi, "Buang", func() -> void:
-			hud._konfirmasi("Buang %s?" % b["nama"], "Benda yang dibuang tidak bisa diambil lagi.", "Buang", func() -> void:
-				k.buang(_pilih)
-				if is_instance_valid(_isi):
-					_isi_tas("Dibuang.")))
-
-
-# ================================================================== peti
-func buka_peti() -> void:
-	_pilih = -1
-	_panel("k3_peti", "Peti barang", 1080.0, _isi_peti)
-
-
-func _isi_peti(pesan := "", salah := false) -> void:
-	_kosongkan()
-	hud._lbl(_isi, "Isi peti sama di semua ruang aman. Tekan benda untuk memindahkannya.", 0.9, NV2Hud.ABU)
-	var h := _baris(_isi, 28)
-	for sisi in 2:
-		var v := VBoxContainer.new()
-		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(v)
-		var daftar: Array = k.s["tas"] if sisi == 0 else k.s["peti"]
-		hud._lbl(v, "Tas (%d dari %d)" % [daftar.size(), int(k.s["kap"])] if sisi == 0 else "Peti", 1.05, NV2Hud.AMBER)
-		var g := GridContainer.new()
-		g.columns = 4
-		g.add_theme_constant_override("h_separation", 8)
-		g.add_theme_constant_override("v_separation", 8)
-		v.add_child(g)
-		for i in maxi(int(k.s["kap"]), daftar.size()):
-			_sel(g, daftar[i] if i < daftar.size() else {}, false, func() -> void:
-				var nama: String = D.BARANG[daftar[i]["id"]]["nama"]
-				var ok: bool = k.simpan_ke_peti(i) if sisi == 0 else k.ambil_dari_peti(i)
-				_isi_peti(("%s masuk peti." if sisi == 0 else "%s masuk tas.") % nama if ok else "Tas penuh.", not ok))
-	_status(pesan, salah)
 
 
 # ================================================================== catatan
@@ -451,189 +452,13 @@ func baca(c: String) -> void:
 	_panel("k3_catatan", D.CATATAN[c][0], 720.0, func() -> void: hud._rtl(_isi, D.CATATAN[c][1], 1.05), "jepit")
 
 
-# ================================================================== teka-teki
-func buka_beban() -> void:
-	_panel("k3_teka", "Panel beban dapur", 640.0, _isi_beban)
-
-
-func _isi_beban() -> void:
-	_kosongkan()
-	hud._lbl(_isi, "Pemutus menutup hanya pada %d ampere." % D.BEBAN_TEPAT, 0.95, NV2Hud.ABU)
-	for i in 5:
-		var h := _baris(_isi)
-		var l: Label = hud._lbl(h, "%s  ·  %d A" % [D.BEBAN[i][0], int(D.BEBAN[i][1])], 1.05)
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hud._tombol(h, "Hidup" if k.s["sakelar"][i] else "Mati", func() -> void:
-			k.tekan_sakelar(i)
-			dunia.sfx("klik", dunia.kaki_pemain())
-			_isi_beban(), 130.0)
-	hud._lbl(_isi, "Beban sekarang: %d A" % k.beban_total(), 1.2, NV2Hud.AMBER)
-	hud._tombol(_isi, "Kunci pemutus", func() -> void: _hasil(k.kunci_beban()))
-	_status()
-
-
-func buka_brankas() -> void:
-	_kode = ""
-	_panel("k3_teka", "Brankas klinik", 420.0, _isi_brankas)
-
-
-func _isi_brankas(pesan := "") -> void:
-	_kosongkan()
-	var l: Label = hud._lbl(_isi, "  ".join((_kode + "____").substr(0, 4).split("")), 2.0, NV2Hud.AMBER)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var g := GridContainer.new()
-	g.columns = 3
-	g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_isi.add_child(g)
-	for t: String in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "Hapus", "0", "Buka"]:
-		hud._tombol(g, t, func() -> void:
-			dunia.sfx("klik", dunia.kaki_pemain())
-			if t == "Hapus":
-				_kode = ""
-			elif t == "Buka":
-				var h: Dictionary = k.buka_brankas(_kode)
-				if h["ok"]:
-					_hasil(h)
-				else:
-					_kode = ""
-					_isi_brankas(str(h["alasan"]))
-				return
-			elif _kode.length() < 4:
-				_kode += t
-			_isi_brankas(), 104.0)
-	_status(pesan, true)
-
-
-func buka_takaran() -> void:
-	_sumber = -1
-	_panel("k3_teka", "Takaran pelarut", 640.0, _isi_takaran)
-
-
-func _isi_takaran(pesan := "") -> void:
-	_kosongkan()
-	hud._lbl(_isi, "Perlu tepat empat liter dalam satu gelas. " + ("Pilih gelas yang dituang." if _sumber < 0 else "Pilih gelas tujuan."), 0.95, NV2Hud.ABU)
-	var h := _baris(_isi, 24)
-	h.alignment = BoxContainer.ALIGNMENT_CENTER
-	for i in 3:
-		var v := VBoxContainer.new()
-		v.alignment = BoxContainer.ALIGNMENT_END
-		h.add_child(v)
-		var gb := Control.new()
-		gb.custom_minimum_size = Vector2(110, 210)
-		gb.draw.connect(func() -> void:
-			var t: float = 24.0 * float(D.GELAS[i])
-			var r := Rect2(15, 205.0 - t, 80, t)
-			var n: int = int(k.s["gelas"][i])
-			gb.draw_rect(Rect2(r.position.x, r.end.y - 24.0 * n, r.size.x, 24.0 * n), Color(0.36, 0.72, 0.50, 0.75))
-			gb.draw_polyline(PackedVector2Array([r.position, Vector2(r.position.x, r.end.y), r.end, Vector2(r.end.x, r.position.y)]), WARNA_KUNCI if _sumber == i else Color(0.85, 0.92, 0.93), 3.0))
-		v.add_child(gb)
-		hud._tombol(v, "%d dari %d L" % [int(k.s["gelas"][i]), int(D.GELAS[i])], func() -> void:
-			if _sumber < 0:
-				_sumber = i
-				_isi_takaran()
-				return
-			var ok: bool = k.tuang(_sumber, i)
-			var sama := _sumber == i
-			_sumber = -1
-			_isi_takaran("" if ok or sama else "Tidak ada yang bisa dituang."), 130.0)
-	var b := _baris(_isi)
-	hud._tombol(b, "Atur ulang", func() -> void:
-		k.ulang_gelas()
-		_sumber = -1
-		_isi_takaran())
-	hud._tombol(b, "Ambil takaran", func() -> void: _hasil(k.ambil_pelarut()))
-	_status(pesan, true)
-
-
-func buka_ketukan() -> void:
-	_pola = ""
-	_panel("k3_teka", "Kunci ketukan", 560.0, _isi_ketukan)
-
-
-func _isi_ketukan(pesan := "") -> void:
-	_kosongkan()
-	hud._lbl(_isi, "Palu kecil di atas pelat. Lima ketukan.", 0.95, NV2Hud.ABU)
-	var l: Label = hud._lbl(_isi, "   ".join(Array(_pola.split("")).filter(func(x: String) -> bool: return x != "").map(func(x: String) -> String: return "PANJANG" if x == "P" else "pendek")) if _pola != "" else "…", 1.2, NV2Hud.AMBER)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var h := _baris(_isi)
-	h.alignment = BoxContainer.ALIGNMENT_CENTER
-	for x: Array in [["Panjang", "P"], ["Pendek", "p"]]:
-		hud._tombol(h, x[0], func() -> void:
-			_pola += x[1]
-			dunia.sfx("dentum" if x[1] == "P" else "benda", dunia.kaki_pemain())
-			if _pola.length() < 5:
-				_isi_ketukan()
-				return
-			var r: Dictionary = k.ketuk(_pola)
-			_pola = ""
-			if r["ok"]:
-				_hasil(r)
-			else:
-				_isi_ketukan(str(r["alasan"])), 150.0)
-	hud._tombol(h, "Ulang", func() -> void:
-		_pola = ""
-		_isi_ketukan())
-	_status(pesan, true)
-
-
-func buka_tekanan() -> void:
-	_panel("k3_teka", "Regulator tekanan", 760.0, _isi_tekanan)
-
-
-func _isi_tekanan() -> void:
-	_kosongkan()
-	hud._lbl(_isi, "Tiap tuas menaikkan jarumnya dan jarum di sebelah kanannya; tuas 4 kembali ke jarum 1. Lewat garis lima, jarum jatuh ke nol. Semua harus di garis tiga.", 0.95, NV2Hud.ABU)
-	var h := _baris(_isi, 18)
-	h.alignment = BoxContainer.ALIGNMENT_CENTER
-	for i in 4:
-		var v := VBoxContainer.new()
-		h.add_child(v)
-		var g := Control.new()
-		g.custom_minimum_size = Vector2(140, 130)
-		g.draw.connect(func() -> void:
-			var c := Vector2(70, 72)
-			var n: int = int(k.s["tekanan"][i])
-			g.draw_circle(c, 58, Color(0.90, 0.88, 0.80))
-			g.draw_arc(c, 58, 0, TAU, 48, Color(0.12, 0.14, 0.15), 5.0, true)
-			for j in 6:
-				var a: float = deg_to_rad(150.0 + 48.0 * j)
-				var u := Vector2.from_angle(a)
-				g.draw_line(c + u * 42.0, c + u * 53.0, Color(0.10, 0.45, 0.22) if j == D.TEKANAN_HIJAU else Color(0.15, 0.15, 0.15), 6.0 if j == D.TEKANAN_HIJAU else 2.5)
-			g.draw_line(c, c + Vector2.from_angle(deg_to_rad(150.0 + 48.0 * n)) * 46.0, Color(0.70, 0.12, 0.08), 4.0, true)
-			g.draw_circle(c, 6, Color(0.12, 0.14, 0.15))
-			g.draw_string(Gaya.fon(800), c + Vector2(-6, 38), str(n), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(0.12, 0.14, 0.15)))
-		v.add_child(g)
-		hud._tombol(v, "Tuas %d" % (i + 1), func() -> void:
-			k.tarik_regulator(i)
-			dunia.sfx("derit", dunia.kaki_pemain())
-			if k.fakta("tekanan"):
-				hud.tutup_atas()
-			else:
-				_isi_tekanan(), 140.0)
-	hud._tombol(_isi, "Atur ulang", func() -> void:
-		k.ulang_regulator()
-		_isi_tekanan())
-
-
-func buka_lift(dari: String) -> void:
-	_panel("k3_lift", "Lift barang", 480.0, func() -> void:
-		for l: Array in [["LFH", "Sayap Hunian"], ["LFR", "Sayap Karantina"], ["LFM", "Dek Mesin"]]:
-			var boleh: bool = k.lantai_boleh(l[0])
-			var b: Button = hud._tombol(_isi, str(l[1]) + ("  ·  di sini" if l[0] == dari else ("" if boleh else "  ·  terkunci")), func() -> void:
-				hud.tutup_atas()
-				dunia.naik_lift(l[0]))
-			b.disabled = l[0] == dari or not boleh
-		if not k.lantai_boleh("LFM"):
-			hud._lbl(_isi, "Dek Mesin perlu kunci kepala peneliti.", 0.9, NV2Hud.ABU))
-
-
 # ================================================================== ringkasan untuk buku dan laporan akhir
 func entri_buku() -> Array:
 	var a: Array = []
 	for c: String in k.s["catatan"]:
-		a.append({"id": c, "judul": D.CATATAN[c][0], "teks": D.CATATAN[c][1], "jenis": "stasiun", "sumber": "Arsip stasiun", "lokasi": lokasi_catatan(c), "ringkas": "", "dibaca": true})
+		a.append({"id": c, "judul": D.CATATAN[c][0], "teks": D.CATATAN[c][1], "jenis": D.CATATAN[c][2], "sumber": "Berkas stasiun", "lokasi": lokasi_catatan(c), "ringkas": "", "dibaca": true})
 	for i in mini(int(k.s["pita"]), D.PITA_TOTAL):
-		a.append({"id": "PITA%02d" % (i + 1), "judul": D.PITA[i][0], "teks": "\"%s\"" % D.PITA[i][1], "jenis": "pita", "sumber": "Rekaman awak", "lokasi": "Stasiun Nadir", "ringkas": "", "dibaca": true})
+		a.append({"id": "PITA%02d" % (i + 1), "judul": D.PITA[i][0], "teks": D.PITA[i][1], "jenis": "pita", "sumber": "Rekaman stasiun", "lokasi": "Stasiun Nadir", "ringkas": "", "dibaca": true})
 	return a
 
 
@@ -646,7 +471,5 @@ static func lokasi_catatan(c: String) -> String:
 
 func laporan() -> String:
 	var t: int = int(k.s["waktu"])
-	var a := "Waktu di stasiun: %d jam %02d menit\nMakhluk dijatuhkan: %d\nCatatan: %d dari %d\nPita awak: %d dari %d" % [t / 3600, (t / 60) % 60, (k.s["mati"] as Array).size(), (k.s["catatan"] as Array).size(), D.CATATAN.size(), int(k.s["pita"]), D.PITA_TOTAL]
-	if int(k.s["pita"]) >= D.PITA_TOTAL:
-		a += "\n\nDUA BELAS SUARA\n\nKau memutar kedua belas pita secara berurutan di kabin NADIR-2. Tidak ada satu pun yang meminta diselamatkan. Mereka hanya menyebut nama orang yang menunggu di atas.\n\nSaat pita terakhir habis, lambung kapal diketuk lima kali. Panjang, pendek, pendek, panjang, pendek.\n\nKau tidak membalas. Kau mencatat jamnya, lalu mematikan lampu."
+	var a := "Waktu di stasiun: %d jam %02d menit\nMakhluk dijatuhkan: %d\nCatatan: %d dari %d\nRekaman: %d dari %d" % [t / 3600, (t / 60) % 60, int(k.s["jatuh"]), (k.s["catatan"] as Array).size(), D.CATATAN.size(), int(k.s["pita"]), D.PITA_TOTAL]
 	return a

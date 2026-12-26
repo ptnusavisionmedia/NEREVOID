@@ -128,6 +128,8 @@ static func _pump(n: Node3D) -> void:
 	Pipa.kolisi(Kit, n, pc + Vector3(0, 1.6, 3.0), 0.5, 2.4, Vector3(90, 0, 0))
 	Pipa.kolisi(Kit, n, pc + Vector3(0, 0.8, 4.2), 0.5, 1.6)
 	# manometer di badan (menghadap selatan); jarum tengah merah
+	for sx in [-1.0, 1.0]:                                 # leher manometer tepi: badan pompa melengkung menjauh
+		Kit.cyl(n, "LeherManometro", pc + Vector3(sx, 3.3, 1.6), 0.05, 0.32, ml, false, Vector3(90, 0, 0), 10)
 	for i in 3:
 		Kit.cyl(n, "Manometro", pc + Vector3(-1.0 + i * 1.0, 3.3, 1.77), 0.17, 0.06, ml, false, Vector3(90, 0, 0), 16)
 		Kit.cyl(n, "MostradorM", pc + Vector3(-1.0 + i * 1.0, 3.3, 1.81), 0.145, 0.01, Kit.mat("screen_a") if i != 1 else Kit.mat("screen_r"), false, Vector3(90, 0, 0), 16)
@@ -174,6 +176,8 @@ static func _poros(n: Node3D) -> void:
 	var pp := Kit.node3d(n, "PanelPoros", PP_POS, Vector3(0, PP_YAW, 0))
 	Kit.add_box_shape(pp, Vector3(0, 0.6, 0), Vector3(0.7, 1.2, 0.42))
 	Kit.item(pp, "panel_poros")
+	for sx in [-0.17, 0.17]:                               # tiang pelat status di tepi layar miring
+		Kit.box(pp, "TiangStatus", Vector3(sx, 1.08, -0.238), Vector3(0.02, 0.2, 0.022), md)
 	Nb.label_fit(pp, "MOTOR", Vector3(-0.17, 0.666, -0.221), 180, 0.26, Color(1, 0.85, 0.3), 40)
 	Nb.label_fit(pp, "UJI ALIRAN", Vector3(0.17, 0.666, -0.221), 180, 0.3, Color(0.5, 1, 0.9), 40)
 	Kit.sign_plate(pp, "PANEL POROS", Vector3(0, 1.42, -0.215), 180, 0.7, 0.2, Color(1.0, 0.82, 0.1), "black", 0.0028)
@@ -241,11 +245,11 @@ static func _panel_atas(n: Node3D) -> void:
 	for i in 3:
 		var z := -0.34 + i * 0.34
 		Nb.label_fit(g, tabs[i], Vector3(fx - 0.042, 0.52, z), -90, 0.27, Color(0.1, 0.1, 0.12), 40)
-	Nb.label_fit(g, "NYALAKAN P-03", Vector3(fx - 0.042, 0.19, -0.25), -90, 0.4, Color(1.0, 0.85, 0.3), 40)
-	Nb.label_fit(g, "UJI ALIRAN", Vector3(fx - 0.042, 0.19, 0.25), -90, 0.34, Color(0.5, 1.0, 0.9), 40)
+	Nb.label_fit(g, "NYALAKAN P-03", Vector3(fx - 0.03, 0.19, -0.25), -90, 0.4, Color(1.0, 0.85, 0.3), 40)
+	Nb.label_fit(g, "UJI ALIRAN", Vector3(fx - 0.03, 0.19, 0.25), -90, 0.34, Color(0.5, 1.0, 0.9), 40)
 	Kit.sign_plate(n, "PANEL ATAS  ▸  P-03", p + Vector3(0.0, 1.55, 0.0), -90, 1.3, 0.26, Color(0.6, 1.0, 0.9), "black", 0.0032)
 	# tiang penggantung papan (menyatu ke pedestal)
-	Kit.cyl(n, "TiangPapan", p + Vector3(0.1, 1.3, 0), 0.03, 0.5, Kit.mat("yellow"), false, Vector3.ZERO, 8)
+	Kit.cyl(n, "TiangPapan", p + Vector3(0.045, 1.3, 0), 0.03, 0.5, Kit.mat("yellow"), false, Vector3.ZERO, 8)
 	# pembaca gelang di dinding barat (J12/J13), sebelah kiri pintu BC
 	var rd := Vector3(-25.58, CY + 1.15, 5.4)
 	Kit.item(n, "pembaca_gelang", "utuh", rd)
@@ -258,11 +262,11 @@ static func _segel_side(n: Node3D) -> void:
 	# papan nama dan lampu status di dinding timur sekitar sekat
 	Kit.sign_plate(n, "◂ C02  GERBANG DRAINASE", Vector3(-3.64, Y + 3.75, 11.0), -90, 1.9, 0.3, Color(0.6, 1.0, 0.9), "black", 0.0035)
 	# kaca ukur bak jarak jauh (tabung kaca di dinding timur, Z 13,6)
-	Kit.box(n, "PelatUkur", Vector3(-3.64, Y + 1.5, 13.6), Vector3(0.04, 1.9, 0.5), md)
-	Kit.box(n, "TabungUkurDalam", Vector3(-3.6, Y + 1.5, 13.6), Vector3(0.02, 1.6, 0.16), Kit.mat("black"))
-	Kit.box(n, "KacaUkur", Vector3(-3.585, Y + 1.5, 13.6), Vector3(0.012, 1.6, 0.16), Kit.mat("glass"))
+	Kit.box(n, "PelatUkur", Vector3(-3.62, Y + 1.5, 13.6), Vector3(0.04, 1.9, 0.5), md)
+	Kit.box(n, "TabungUkurDalam", Vector3(-3.645, Y + 1.5, 13.6), Vector3(0.02, 1.6, 0.16), Kit.mat("black"))
+	Kit.box(n, "KacaUkur", Vector3(-3.672, Y + 1.5, 13.6), Vector3(0.012, 1.6, 0.16), Kit.mat("glass"))
 	for i in 5:
-		Kit.box(n, "SkalaUkur", Vector3(-3.58, Y + 0.8 + i * 0.35, 13.78), Vector3(0.02, 0.012, 0.12), Kit.mat("nv2_putih"))
+		Kit.box(n, "SkalaUkur", Vector3(-3.645, Y + 0.8 + i * 0.35, 13.76), Vector3(0.02, 0.012, 0.12), Kit.mat("nv2_putih"))
 	Kit.sign_plate(n, "BAK PENAMPUNGAN\n(UKUR JARAK JAUH)", Vector3(-3.62, Y + 2.65, 13.6), -90, 1.1, 0.3, Color(0.6, 1.0, 0.9), "black", 0.0028)
 
 
@@ -274,7 +278,7 @@ static func _dressing(n: Node3D) -> void:
 	Rm.put("C01", "cabinet_power", Vector3(-3.88, Y, 7.4), -90)
 	Rm.put("C01", "rack_equip", Vector3(-3.95, Y, 15.8), -90)
 	Rm.put("C01", "debris_pile", Vector3(-22.4, Y, 6.2), 20)
-	Rm.put("C01", "fire_ext", Vector3(-3.7, Y + 0.7, 18.8), -90)
+	Rm.put("C01", "fire_ext", Vector3(-3.6, Y + 0.7, 18.8), -90)
 	Rm.put("C01", "cart", Vector3(-22.6, Y, 10.0), 30)
 	for p in [Vector3(-9.0, Y, 14.6), Vector3(-6.4, Y, 12.6), Vector3(-12.0, Y, 16.6), Vector3(-17.0, Y, 12.4), Vector3(-5.2, Y, 16.2)]:
 		Dress.puddle(n, p, 2.0)
@@ -330,7 +334,9 @@ static func _mech_roda(n: Node3D) -> void:
 	# keadaan kosong: dudukan bertanda cincin tipis bercahaya (siluet roda, tanpa kolisi)
 	var s0 := Nm.state(m, "kosong")
 	Kit.torus(s0, "SiluetRoda", p + Vector3(0, 0.12, 0), 0.3, 0.012, Kit.mat("led_a"), Vector3(0, 0, 0))
-	Kit.cyl(s0, "SiluetPoros", p + Vector3(0, 0.0, 0), 0.04, 0.1, Kit.mat("led_a"), false, Vector3.ZERO, 8)
+	Kit.cyl(s0, "SiluetPoros", p + Vector3(0, 0.04, 0), 0.04, 0.18, Kit.mat("led_a"), false, Vector3.ZERO, 8)
+	for sd in [0.0, 90.0]:                                  # jari-jari: siluet roda berdiri di poros, bukan cincin lepas
+		Kit.box(s0, "SiluetJari", p + Vector3(0, 0.12, 0), Vector3(0.6, 0.012, 0.02), Kit.mat("led_a"), false, Vector3(0, sd, 0))
 	Nm.end_state()
 	for st in ["lorong", "bak"]:
 		var s := Nm.state(m, st)
@@ -434,7 +440,7 @@ static func _mech_pelepas_bawah(n: Node3D) -> void:
 				Kit.end_body()
 				var gb := Kit.node3d(s, "Gerbang_%d" % (i + 2), Vector3(x, Y + 1.2, 6.4))
 				Kit.item(gb, "gerbang_uap")
-				Kit.item(gb, "gerbang_uap", "lampu", Vector3(0.52, 0.75, 0.056))
+				Kit.item(gb, "gerbang_uap", "lampu", Vector3(0.64, 0.75, 0.056))
 			else:
 				# daun terbuka, merapat ke sekat di kiri bukaan (tanpa kolisi)
 				var gbk := Kit.node3d(s, "GerbangBuka_%d" % (i + 2), Vector3(x - 0.9, Y + 1.2, 6.36))
@@ -459,8 +465,8 @@ static func _mech_indikator(n: Node3D) -> void:
 		var t: String = texts[st]
 		var c: Color = cols[st]
 		# jendela segel (di atas pintu, menghadap barat)
-		Nb.label_fit(s, t, Vector3(-3.625, Y + 3.05, 11.0), -90, 1.5, c, 48)
-		Kit.box(s, "LampuSegel", Vector3(-3.62, Y + 3.3, 11.9), Vector3(0.02, 0.1, 0.1), Kit.mat(lamp[st]))
+		Nb.label_fit(s, t, Vector3(-3.612, Y + 3.05, 11.0), -90, 1.5, c, 48)
+		Kit.box(s, "LampuSegel", Vector3(-3.608, Y + 3.3, 11.9), Vector3(0.02, 0.1, 0.1), Kit.mat(lamp[st]))
 		# panel poros (layar kecil)
 		Nb.label_fit(s, t.replace("\n", " "), pp_world(Vector3(0.0, 1.17, -0.26)), PP_YAW + 180.0, 0.46, c, 32)
 		# panel atas

@@ -8,6 +8,8 @@ extends CharacterBody3D
 
 signal mati_sig(m: NV2Monster)
 
+const Rupa := preload("res://scripts/nv3/rupa_makhluk.gd")
+
 enum S { DORMANT, KEDATANGAN, IDLE, PATROL, SELIDIK, MENGAMATI, CHASE, ANCANG, TERJANG, PULIH_SERANG,
 	SEARCH, STAGGER, MUNDUR, K2_MENUJU, K2_TERPIKAT, K2_PULIH, DEAD }
 
@@ -64,6 +66,7 @@ var _noise_umur := 0.0
 var _cd := 0.0
 var _anim := 0.0
 var _flash_t := 0.0
+var _miring := 0.0
 var _attack_id := ""
 var _attack_n := 0
 var _attack_epoch := 0
@@ -86,6 +89,8 @@ var _arr_t := 0.0
 var _req_t := 0.0
 var _marka: MeshInstance3D
 var _debu: CPUParticles3D
+var _rupa: Node3D               # RupaMakhluk; null = bentuk sementara
+var _rupa_st := -1
 var _toast_pantul := -100.0
 var _gesek_ok := true
 var _ignore_until := 0.0
@@ -196,6 +201,12 @@ func _build_visual() -> void:
 	root.name = "Model"
 	add_child(root)
 	_parts["root"] = root
+	_rupa = Rupa.buat(kind)
+	if _rupa:
+		root.add_child(_rupa)
+		if kind == "penghantam":
+			_buat_debu()
+		return
 	match kind:
 		"perayap":
 			var skin := _mat(Color(0.34, 0.38, 0.31), 0.9)
@@ -271,21 +282,25 @@ func _build_visual() -> void:
 				var leg := _pivot(root, Vector3(0.3 * s, 0.9, 0))
 				_part(leg, _capsule(0.2, 0.9), Vector3(0, -0.4, 0), skin)
 				_parts["leg" + ("L" if s < 0 else "R")] = leg
-			# serbuk dan serpihan pertanda terjangan
-			_debu = CPUParticles3D.new()
-			_debu.emitting = false
-			_debu.amount = 24
-			_debu.lifetime = 0.9
-			_debu.direction = Vector3(0, 1, 0)
-			_debu.spread = 60.0
-			_debu.initial_velocity_min = 0.8
-			_debu.initial_velocity_max = 2.2
-			_debu.gravity = Vector3(0, -3.0, 0)
-			var bm := BoxMesh.new()
-			bm.size = Vector3(0.06, 0.06, 0.06)
-			_debu.mesh = bm
-			_debu.position = Vector3(0, 0.1, 0.6)
-			add_child(_debu)
+			_buat_debu()
+
+
+func _buat_debu() -> void:
+	## serbuk dan serpihan pertanda terjangan
+	_debu = CPUParticles3D.new()
+	_debu.emitting = false
+	_debu.amount = 24
+	_debu.lifetime = 0.9
+	_debu.direction = Vector3(0, 1, 0)
+	_debu.spread = 60.0
+	_debu.initial_velocity_min = 0.8
+	_debu.initial_velocity_max = 2.2
+	_debu.gravity = Vector3(0, -3.0, 0)
+	var bm := BoxMesh.new()
+	bm.size = Vector3(0.06, 0.06, 0.06)
+	_debu.mesh = bm
+	_debu.position = Vector3(0, 0.1, 0.6)
+	add_child(_debu)
 
 
 func _buat_marka() -> void:
@@ -316,7 +331,56 @@ func _tampil_marka(panjang: float) -> void:
 	_marka.visible = true
 
 
+## Rupa berangka: pilih klip dari keadaan. Pukulan mendarat tepat saat ancang habis.
+func _animasi_rupa(delta: float) -> void:
+	var baru := int(state) != _rupa_st
+	var lalu := _rupa_st
+	_rupa_st = int(state)
+	if _flash_t > 0.0:
+		if _flash_t >= 0.12:
+			_rupa.kilat()
+		_flash_t -= delta
+	if _debu:
+		_debu.emitting = state == S.ANCANG or state == S.TERJANG
+	_miring = move_toward(_miring, 0.5 if state == S.SELIDIK and _miring_t > 0.0 else 0.0, delta * 2.5)
+	_rupa.putar_tulang("kepala", Vector3.BACK, _miring)
+	if baru:
+		_rupa.mata_nyala = 1.75 if state in [S.CHASE, S.ANCANG, S.TERJANG] else 1.0
+		match state:
+			S.KEDATANGAN:
+				_rupa.mainkan("teriak", _rupa.lama("teriak") / 1.5)
+				return
+			S.ANCANG:
+				var need: float = (float(cfg.melee_windup) if _melee else float(cfg.windup)) * mode_ancang
+				if _melee or not _rupa.punya("ancang"):
+					_rupa.serang_dalam(need - _t, "serang" if _attack_n % 3 != 2 else "serang2")
+				else:
+					_rupa.mainkan("ancang", _rupa.lama("ancang") / need, 0.12)
+				return
+			S.TERJANG:
+				_rupa.mainkan("terjang", 1.0, 0.07)
+				return
+			S.STAGGER:
+				_rupa.mainkan("limbung", _rupa.lama("limbung") / (0.6 if kind != "penghantam" else 1.1), 0.05)
+				return
+			S.PULIH_SERANG:
+				if lalu == S.TERJANG:
+					_rupa.mainkan("limbung", 0.85, 0.1)
+				return
+	if state in [S.ANCANG, S.TERJANG]:
+		return
+	# sisa ayunan serangan, limbung, teriak: tunggu habis selama ia tidak sedang berjalan
+	var spd := Vector2(velocity.x, velocity.z).length()
+	if _rupa.klip in ["serang", "serang2", "limbung", "teriak", "ancang"] and not _rupa.selesai() and spd < 0.6:
+		return
+	_rupa.langkah(spd)
+
+
 func _animate(delta: float) -> void:
+	if _rupa:
+		if state != S.DEAD:
+			_animasi_rupa(delta)
+		return
 	var spd := Vector2(velocity.x, velocity.z).length()
 	_anim += delta * (2.0 + spd * 2.2)
 	var sw := sin(_anim) * clampf(spd / 3.0, 0.0, 1.0) * 0.7
@@ -1150,6 +1214,10 @@ func _pantau_buntu(delta: float) -> void:
 
 
 # ------------------------------------------------------------------ kerusakan terhadap makhluk
+func hidup() -> bool:
+	return state != S.DEAD
+
+
 func hit(pos: Vector3, dmg: float, _by: Node) -> void:
 	if state == S.DEAD or state == S.DORMANT:
 		return
@@ -1166,7 +1234,8 @@ func hit(pos: Vector3, dmg: float, _by: Node) -> void:
 	var head := pos.y > global_position.y + float(cfg.height) - 0.35
 	var d := dmg * (2.0 if head else 1.0)
 	hp -= d
-	mgr.sfx("sakit", pos, -2.0, 25.0)
+	mgr.sfx("peluru_daging", pos, -2.0, 25.0)
+	mgr.sfx(kind + "_sakit", pos, -3.0, 25.0)
 	if hp <= 0.0:
 		die()
 		return
@@ -1185,9 +1254,11 @@ func die() -> void:
 		_marka.visible = false
 	if _debu:
 		_debu.emitting = false
-	mgr.sfx("geram", global_position, -2.0, 30.0)
+	mgr.sfx(kind + "_mati", global_position, -2.0, 30.0)
 	var root: Node3D = _parts["root"]
-	if is_inside_tree():
+	if _rupa:
+		_rupa.mati()
+	elif is_inside_tree():
 		var tw := create_tween()
 		tw.tween_property(root, "rotation:x", -1.45, 0.5)
 		tw.parallel().tween_property(root, "position:y", 0.12, 0.5)

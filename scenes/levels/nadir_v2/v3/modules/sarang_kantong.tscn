@@ -39,9 +39,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_h5bj3")
 
-[node name="sarang_kantong" type="Node3D" unique_id=1263789285]
+[node name="sarang_kantong" type="Node3D" unique_id=1463172813]
 
-[node name="sarang_kantong__bake" type="MeshInstance3D" parent="." unique_id=994549758]
+[node name="sarang_kantong__bake" type="MeshInstance3D" parent="." unique_id=812790027]
 material_override = ExtResource("1_33xhw")
 mesh = SubResource("ArrayMesh_dxwps")
 metadata/gabung = true

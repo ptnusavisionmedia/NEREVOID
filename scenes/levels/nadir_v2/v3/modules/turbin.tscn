@@ -265,104 +265,104 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_c1is6")
 
-[node name="turbin" type="Node3D" unique_id=644363743]
+[node name="turbin" type="Node3D" unique_id=1078450470]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1197511733]
+[node name="Col" type="StaticBody3D" parent="." unique_id=250278470]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1103928994]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1593186680]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
 shape = SubResource("BoxShape3D_k28po")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=380776407]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=446651699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.1, 0)
 shape = SubResource("BoxShape3D_vbm3y")
 
-[node name="turbin__bake" type="MeshInstance3D" parent="." unique_id=766939561]
+[node name="turbin__bake" type="MeshInstance3D" parent="." unique_id=307529934]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_u1673")
 metadata/gabung = true
 
-[node name="turbin__bake2" type="MeshInstance3D" parent="." unique_id=305271379]
+[node name="turbin__bake2" type="MeshInstance3D" parent="." unique_id=235341075]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_8udvm")
 metadata/gabung = true
 
-[node name="turbin__bake3" type="MeshInstance3D" parent="." unique_id=985488251]
+[node name="turbin__bake3" type="MeshInstance3D" parent="." unique_id=1725007110]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_u6px5")
 metadata/gabung = true
 
-[node name="turbin__bake4" type="MeshInstance3D" parent="." unique_id=910494331]
+[node name="turbin__bake4" type="MeshInstance3D" parent="." unique_id=1086094795]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_fh837")
 metadata/gabung = true
 
-[node name="turbin__bake5" type="MeshInstance3D" parent="." unique_id=1879769031]
+[node name="turbin__bake5" type="MeshInstance3D" parent="." unique_id=524162345]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_6o5vi")
 metadata/gabung = true
 
-[node name="turbin__bake6" type="MeshInstance3D" parent="." unique_id=2127606364]
+[node name="turbin__bake6" type="MeshInstance3D" parent="." unique_id=679043406]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_qx5oq")
 metadata/gabung = true
 
-[node name="turbin__bake7" type="MeshInstance3D" parent="." unique_id=297953574]
+[node name="turbin__bake7" type="MeshInstance3D" parent="." unique_id=1913355391]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_xi4fd")
 metadata/gabung = true
 
-[node name="turbin__bake8" type="MeshInstance3D" parent="." unique_id=1119422637]
+[node name="turbin__bake8" type="MeshInstance3D" parent="." unique_id=1063117282]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_tojcj")
 metadata/gabung = true
 
-[node name="turbin__bake9" type="MeshInstance3D" parent="." unique_id=1455345374]
+[node name="turbin__bake9" type="MeshInstance3D" parent="." unique_id=1379175806]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_h4tvo")
 metadata/gabung = true
 
-[node name="turbin__bake10" type="MeshInstance3D" parent="." unique_id=893895813]
+[node name="turbin__bake10" type="MeshInstance3D" parent="." unique_id=1398640975]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_yak33")
 metadata/gabung = true
 
-[node name="turbin__bake11" type="MeshInstance3D" parent="." unique_id=1565105215]
+[node name="turbin__bake11" type="MeshInstance3D" parent="." unique_id=1702825162]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_dxa4o")
 metadata/gabung = true
 
-[node name="turbin__bake12" type="MeshInstance3D" parent="." unique_id=386799024]
+[node name="turbin__bake12" type="MeshInstance3D" parent="." unique_id=722430604]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_bh1ku")
 metadata/gabung = true
 
-[node name="turbin__bake13" type="MeshInstance3D" parent="." unique_id=394883382]
+[node name="turbin__bake13" type="MeshInstance3D" parent="." unique_id=1944677786]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_75mk6")
 metadata/gabung = true
 
-[node name="turbin__bake14" type="MeshInstance3D" parent="." unique_id=1922137378]
+[node name="turbin__bake14" type="MeshInstance3D" parent="." unique_id=1053865788]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_2s8ul")
 metadata/gabung = true
 
-[node name="turbin__bake15" type="MeshInstance3D" parent="." unique_id=117330936]
+[node name="turbin__bake15" type="MeshInstance3D" parent="." unique_id=1786992750]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_uehmm")
 metadata/gabung = true
 
-[node name="turbin__bake16" type="MeshInstance3D" parent="." unique_id=541889249]
+[node name="turbin__bake16" type="MeshInstance3D" parent="." unique_id=1117610448]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_gmv0t")
 metadata/gabung = true
 
-[node name="turbin__bake17" type="MeshInstance3D" parent="." unique_id=1613543195]
+[node name="turbin__bake17" type="MeshInstance3D" parent="." unique_id=932123887]
 material_override = ExtResource("1_ctwys")
 mesh = SubResource("ArrayMesh_vfy7t")
 metadata/gabung = true
 
-[node name="turbin__glass" type="MeshInstance3D" parent="." unique_id=322339378]
+[node name="turbin__glass" type="MeshInstance3D" parent="." unique_id=1572288414]
 material_override = ExtResource("2_86pl2")
 mesh = SubResource("ArrayMesh_atfsx")
 metadata/gabung = true

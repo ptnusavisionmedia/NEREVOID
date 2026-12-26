@@ -116,6 +116,8 @@ func toggle_flashlight() -> void:
 	_flash_on = not _flash_on
 	_flash_light.visible = _flash_on
 	if has_node("/root/Sfx"):
+		get_node("/root/Sfx").play_ui("senter", -8.0)
+	if has_node("/root/Sfx"):
 		get_node("/root/Sfx").play_ui("klik", -8.0)
 
 
@@ -194,6 +196,13 @@ func _update_crouch_v2(delta: float) -> void:
 	head.position.y = lerpf(head.position.y, eye, minf(1.0, delta * 12.0))
 
 
+func _nama_langkah() -> String:
+	var p: String = str(ancaman._permukaan_di_bawah(kaki())) if ancaman != null else "pelat"
+	if p == "pelat":
+		return "langkah_lantai" if K3Denah.sayap(K3Denah.ruang_di(kaki())) in ["H", "R"] else "langkah_besi"
+	return "langkah_air" if p.contains("air") else ("langkah_kisi" if p.contains("kisi") else ("langkah_karet" if p.contains("karet") else "langkah_besi"))
+
+
 func _bunyi_langkah(delta: float, moving: bool) -> void:
 	## bunyi langkah ke makhluk dihitung NV2Threat dari kecepatan dan permukaan; di sini hanya suara pemain
 	if moving and is_on_floor():
@@ -202,7 +211,7 @@ func _bunyi_langkah(delta: float, moving: bool) -> void:
 		if _step_acc >= stride:
 			_step_acc = 0.0
 			if has_node("/root/Sfx"):
-				get_node("/root/Sfx").play_at("langkah", global_position + Vector3(0, -0.9, 0), -6.0 if crouching else -3.0, 20.0)
+				get_node("/root/Sfx").play_at(_nama_langkah(), global_position + Vector3(0, -0.9, 0), -12.0 if crouching else (-3.0 if sprinting else -6.0), 20.0)
 	else:
 		_step_acc = 0.0
 

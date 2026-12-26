@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/pemburu_n.jpg" id="4_ro5en"]
 
 [resource]
-resource_name = "pemburu_bahan"
 albedo_texture = ExtResource("1_612pw")
 metallic = 1.0
 metallic_texture = ExtResource("3_1mccs")
@@ -18,4 +17,3 @@ emission_energy_multiplier = 1.4
 emission_texture = ExtResource("2_yu7df")
 normal_enabled = true
 normal_texture = ExtResource("4_ro5en")
-texture_filter = 5

@@ -74,7 +74,7 @@ static func _h01() -> void:
 	B.papan(id, "W", 4.75, 2.05, "SAYAP HUNIAN", 1.1, 0.26, Color(0.95, 0.85, 0.68), "stensil")
 	B.papan(id, "W", -5.0, 2.1, "▲ KLINIK   ▼ KANTIN", 1.5, 0.26)
 	B.papan(id, "E", -15.6, 2.1, "▲ LIFT BARANG", 1.2, 0.26, Color(1.0, 0.78, 0.3))
-	B.cerita(id, [[-13.0, 0.2], [1.0, 4.4]])
+	B.cerita(id, [[-13.0, -7.9], [-6.2, 0.2], [1.0, 4.4]])
 	Dress.puddle(n, Vector3(-21.7, Y, -14.6), 1.5)
 	B.S(id, -21.9, -15.0, 180.0)
 	B.S(id, -21.7, -8.9, 180.0)

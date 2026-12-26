@@ -51,8 +51,6 @@ const LABEL_AKSI := {
 }
 ## aksi bawaan titik otomatis (bila bukan yang pertama)
 const AKSI_OTOMATIS := {"C01_GARIS": "amati"}
-## titik yang harus ditahan (detik)
-const TAHAN := {"C03_REL": 0.7, "C03_KAIT": 0.7, "C01_LEPAS": 0.0, "B03_SEKAT": 0.5}
 ## C01_LEPAS punya dua alat di tempat berbeda: aksi yang sah mengikuti meta `cara` penanda. "uap_kena" hanya laporan fisik dari runtime.
 const AKSI_CARA := {
 	"C01_LEPAS:atas": ["bypass", "siku1", "siku2", "contoh"],
@@ -60,9 +58,9 @@ const AKSI_CARA := {
 }
 const PROMPT_CARA := {"C01_LEPAS:atas": "Sambung kedua siku lalu buka bypass.", "C01_LEPAS:bawah": "Tarik tuas pelepas tekanan."}
 const AKSI_INTERNAL := ["C01_LEPAS:uap_kena"]
-## titik dengan banyak aksi yang dipilih lewat menu (bukan otomatis); selain itu E menjalankan aksi pertama
+## titik yang tidak dipakai di kampanye: pekerjaannya sudah masuk ke satu tekan pada titik lain
+const SEMBUNYI_K3 := ["B04_KARTU", "B04_JAM", "B04_SEBAB", "C04_RAK", "C04_DARURAT"]
 const JEDA_MIN := 0.3
-const MAKS_MENU := 9
 const PROMPT_PENDUKUNG := {
 	"A02_BALAS": "Balas ketukan atau lewat.", "A02_SURAT": "Baca surat.", "A03_UJI": "Uji dinding dok.",
 	"A03_SEKAT": "Atur sekat jalur servis.", "A03_SEKAT_JAUH": "Atur sekat jalur servis.", "A03_KEMBALI": "Kembali ke simpang.", "A04_SEKAT": "Atur sekat ruang kontrol.",
@@ -87,22 +85,15 @@ var jumlah_permintaan: int = 0           # permintaan yang benar-benar dikirim k
 var jumlah_ditolak_lokal: int = 0
 var tombol_uji: bool = false             # uji: pengganti tombol interaksi
 var pakai_input_nyata: bool = true
-var menu_terbuka: bool = false
 
 var _seq: int = 0
 var _tombol_lalu: bool = false
 var _tunggu_lepas: bool = false
-var _tahan: float = 0.0
-var _tahan_sesi_id: int = -1
 var _frame_terakhir: int = -1
 var _jeda_sampai: float = 0.0
 var _jam: float = 0.0
 var _auto_selesai: Dictionary = {}
 var _auto_keluar: Dictionary = {}
-var _menu_layer: CanvasLayer = null
-var _menu_titik: String = ""
-var _menu_aksi: Array = []
-var _menu_sesi_id: int = -1
 var tanda: Node3D = null         # tanda di atas benda yang bisa dipakai
 
 
@@ -157,7 +148,7 @@ func _buat_tanda() -> void:
 	tanda.name = "Tanda"
 	tanda.sumber = _sumber_tanda
 	tanda.aktif = func() -> bool:
-		return bool(_opsi_hud("tanda", true)) and pemain != null and is_instance_valid(pemain) and bool(pemain.get("alive")) and not bool(pemain.get("kunci_gerak")) and not menu_terbuka
+		return bool(_opsi_hud("tanda", true)) and pemain != null and is_instance_valid(pemain) and bool(pemain.get("alive")) and not bool(pemain.get("kunci_gerak"))
 	tanda.tenang = func() -> bool: return bool(_opsi_hud("kilat_kurang", false))
 	tanda.teks_tombol = func() -> String:
 		if hud == null or not is_instance_valid(hud) or not hud.has_method("_nama_tombol"):
@@ -178,7 +169,7 @@ func _sumber_tanda() -> Array:
 	for k in zona:
 		var z: Dictionary = zona[k]
 		var titik: String = str(z["titik"])
-		if titik in OTOMATIS or titik_selesai(titik):
+		if titik in OTOMATIS or tersembunyi(titik) or titik_selesai(titik):
 			continue
 		var look: Vector3 = z["look"]
 		if _tanda_kembar(str(k), z):
@@ -302,8 +293,47 @@ func label_aksi(titik: String, aksi: String) -> String:
 	return str(LABEL_AKSI.get("%s:%s" % [titik, aksi], aksi.replace("_", " ").capitalize()))
 
 
-func perlu_menu(titik: String) -> bool:
-	return not (titik in OTOMATIS) and float(TAHAN.get(titik, 0.0)) <= 0.0 and aksi_zona(_zona_aktif(titik), titik).size() > 1
+func tersembunyi(titik: String) -> bool:
+	return k3 != null and titik in SEMBUNYI_K3
+
+
+## Satu tekan menjalankan urutan ini dari awal sampai selesai atau sampai ada yang ditolak: [[titik, aksi], ...]
+func rangkai(z: Dictionary, titik: String) -> Array:
+	var s: Dictionary = sesi.get("S") if sesi.get("S") is Dictionary else {}
+	if s.is_empty():
+		return [[titik, aksi_bawaan(titik)]]
+	match titik:
+		"A03_SEKAT", "A03_SEKAT_JAUH": return [[titik, "buka" if str(s["sekat_a03a"]) == "tertutup" else "tutup"]]
+		"A04_SEKAT": return [[titik, "buka" if str(s["sekat_kontrol"]) == "tertutup" else "tutup"]]
+		"A04_KONTROL": return [[titik, "tandai_bengkel"]]
+		"B01_LABEL": return [[titik, "periksa"], [titik, "baca_balik"]]
+		"B02_PANEL":
+			var a: Array = []
+			if not bool(s["daya"]["pintu"]):
+				a.append([titik, "pintu"])
+			if not bool(s["daya"]["k2"]) and not bool(s["daya"]["lampu"]):
+				a.append([titik, "k2"])
+			return a + [[titik, "alirkan"]]
+		"B04_EKSPOR":
+			var a: Array = []
+			if not bool(s["kartu_verif"]):
+				a.append(["B04_KARTU", "pindai"])
+			if str(s["jam"]) != "stasiun":
+				a.append(["B04_JAM", "pakai_stasiun"])
+			if not bool(s["rekon"]):
+				a.append(["B04_SEBAB", "pompa"])
+			return a + [[titik, "salin"]]
+		"C01_POROS": return [[titik, "pasang_roda"], ["C01_ALIRAN", "ke_bak"]]
+		"C01_LEPAS":
+			if str(z.get("cara", "")) != "atas":
+				return [[titik, "tuas"]]
+			var a: Array = []
+			for i in 2:
+				if int(s["siku"][i]) != 1:
+					a.append([titik, "siku%d" % (i + 1)])
+			return a + [[titik, "bypass"]]
+		"C04_DARURAT": return [["C04_KUNCI", "tinjau_darurat"]]
+	return [[titik, aksi_bawaan(titik)]]
 
 
 ## Zona yang sedang difokus bila titiknya sama (membedakan penanda utama dan _ALT), selain itu zona pertama titik.
@@ -393,7 +423,7 @@ func hitung_fokus() -> Dictionary:
 		var z: Dictionary = zona[k]
 		if not dalam_zona(z):
 			continue
-		if str(z["titik"]) in OTOMATIS:
+		if str(z["titik"]) in OTOMATIS or tersembunyi(str(z["titik"])):
 			continue          # zona otomatis tidak bersaing memperebutkan fokus tombol
 		if not _pandang_ok(z):
 			continue
@@ -416,10 +446,7 @@ func _set_fokus(z: Dictionary) -> void:
 	var lama: String = str(fokus.get("kunci", ""))
 	var baru_k: String = str(z.get("kunci", ""))
 	if lama != baru_k:
-		_tahan = 0.0
 		_tunggu_lepas = _tunggu_lepas and tombol_ditekan()
-		if menu_terbuka:
-			tutup_menu()
 	fokus = z
 	var teks: String = ""
 	if not z.is_empty():
@@ -428,8 +455,6 @@ func _set_fokus(z: Dictionary) -> void:
 			teks = ""
 		else:
 			teks = _prompt_zona(z, titik)
-			if perlu_menu(titik):
-				teks += " (pilih)"
 	if pemain != null and pemain.get("interact_prompt") != null:
 		pemain.set("interact_prompt", teks)
 	if lama != baru_k:
@@ -437,12 +462,8 @@ func _set_fokus(z: Dictionary) -> void:
 
 
 func reset() -> void:
-	_tahan = 0.0
 	_tunggu_lepas = tombol_ditekan()
 	_set_fokus({})
-	if pemain != null and pemain.get("hold_progress") != null:
-		pemain.set("hold_progress", 0.0)
-	tutup_menu()
 
 
 # ================================================================== masukan
@@ -456,13 +477,13 @@ func _physics_process(dt: float) -> void:
 	_jam += dt
 	var terkunci: bool = get_tree().paused or not bool(pemain.get("alive")) or bool(pemain.get("kunci_gerak"))
 	if terkunci:
-		if not fokus.is_empty() or _tahan > 0.0:
+		if not fokus.is_empty():
 			reset()
 		_tombol_lalu = tombol_ditekan()
 		return
 	_set_fokus(hitung_fokus())
 	_proses_otomatis(dt)
-	_proses_tombol(dt)
+	_proses_tombol()
 
 
 func _proses_otomatis(dt: float) -> void:
@@ -483,144 +504,21 @@ func _proses_otomatis(dt: float) -> void:
 				_auto_selesai[k] = false
 
 
-func _proses_tombol(dt: float) -> void:
+func _proses_tombol() -> void:
 	var tekan: bool = tombol_ditekan()
 	var baru_tekan: bool = tekan and not _tombol_lalu
 	_tombol_lalu = tekan
 	if not tekan:
 		_tunggu_lepas = false
-		_tahan = 0.0
-		_set_progres(0.0)
-		return
-	if fokus.is_empty():
-		_tahan = 0.0
-		_set_progres(0.0)
-		return
-	if menu_terbuka or _tunggu_lepas:
-		return
-	var titik: String = str(fokus["titik"])
-	var ht: float = float(TAHAN.get(titik, 0.0))
-	if ht <= 0.0:
-		if baru_tekan:
-			_tekan_aksi(fokus)
-	else:
-		if _tahan == 0.0:
-			_tahan_sesi_id = int(sesi.sesi_id)
-		_tahan += dt / ht
-		_set_progres(_tahan)
-		if _tahan >= 1.0:
-			_tahan = 0.0
-			_set_progres(0.0)
-			_tunggu_lepas = true
-			_tekan_aksi(fokus, true)
-
-
-func _set_progres(v: float) -> void:
-	if pemain != null and pemain.get("hold_progress") != null:
-		pemain.set("hold_progress", clampf(v, 0.0, 1.0))
-
-
-func _tekan_aksi(z: Dictionary, dari_tahan: bool = false) -> void:
-	var titik: String = str(z["titik"])
-	if perlu_menu(titik):
-		buka_menu(titik)
-		return
-	var sid: int = _tahan_sesi_id if dari_tahan else int(sesi.sesi_id)
-	aktifkan(z, "", sid)
+	elif baru_tekan and not _tunggu_lepas and not fokus.is_empty():
+		aktifkan(fokus, "", int(sesi.sesi_id))
 
 
 ## Masukan sintetis (uji/sentuh) setara menekan tombol interaksi satu kali pada fokus saat ini.
 func tekan_sekali() -> Dictionary:
 	if fokus.is_empty():
 		return {"ok": false, "alasan": "tak ada fokus"}
-	var titik: String = str(fokus["titik"])
-	if perlu_menu(titik):
-		buka_menu(titik)
-		return {"ok": true, "menu": true}
 	return aktifkan(fokus, "")
-
-
-# ================================================================== menu pilihan aksi
-func buka_menu(titik: String) -> void:
-	_menu_titik = titik
-	_menu_aksi = []
-	var tersedia: Array = aksi_zona(_zona_aktif(titik), titik)
-	for a in tersedia:
-		if _menu_aksi.size() < MAKS_MENU:
-			_menu_aksi.append(str(a))
-	_menu_sesi_id = int(sesi.sesi_id)
-	menu_terbuka = true
-	if _menu_layer == null:
-		_menu_layer = CanvasLayer.new()
-		_menu_layer.layer = 30
-		add_child(_menu_layer)
-	for c in _menu_layer.get_children():
-		c.queue_free()
-	var panel := PanelContainer.new()
-	panel.theme = Gaya.tema_baru()
-	panel.add_theme_stylebox_override("panel", Gaya.panel(get_viewport().get_visible_rect().size.y < 500.0))
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-	_menu_layer.add_child(panel)
-	var luar := VBoxContainer.new()
-	luar.add_theme_constant_override("separation", 8)
-	panel.add_child(luar)
-	var judul := Label.new()
-	judul.text = _prompt_zona(_zona_aktif(titik), titik)
-	judul.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	judul.custom_minimum_size = Vector2(360, 0)
-	judul.add_theme_font_override("font", Gaya.fon(700))
-	judul.add_theme_font_size_override("font_size", 20)
-	judul.add_theme_color_override("font_color", Gaya.KUNING)
-	luar.add_child(judul)
-	# banyak aksi (mis. panel beban B02: 9): dua kolom dan dapat digulir agar semua tombol selalu terjangkau jari di layar kecil
-	var layar_t: float = get_viewport().get_visible_rect().size.y
-	var gulir := ScrollContainer.new()
-	gulir.name = "Gulir"
-	gulir.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	gulir.custom_minimum_size = Vector2(0, minf(layar_t * 0.62, 56.0 * float(ceili(float(_menu_aksi.size()) / (2.0 if _menu_aksi.size() > 4 else 1.0)))))
-	luar.add_child(gulir)
-	var kisi := GridContainer.new()
-	kisi.columns = 2 if _menu_aksi.size() > 4 else 1
-	kisi.add_theme_constant_override("h_separation", 8)
-	kisi.add_theme_constant_override("v_separation", 8)
-	kisi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	gulir.add_child(kisi)
-	for i in _menu_aksi.size():
-		var a: String = _menu_aksi[i]
-		var b := Button.new()
-		b.text = "%d  %s" % [i + 1, label_aksi(titik, a)]
-		b.custom_minimum_size = Vector2(190, 48)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(pilih_menu.bind(i))
-		kisi.add_child(b)
-	var tutup := Button.new()
-	tutup.text = "0  Batal"
-	tutup.custom_minimum_size = Vector2(0, 48)
-	tutup.pressed.connect(tutup_menu)
-	luar.add_child(tutup)
-
-
-func tutup_menu() -> void:
-	menu_terbuka = false
-	_tunggu_lepas = tombol_ditekan()
-	if _menu_layer != null:
-		for c in _menu_layer.get_children():
-			c.queue_free()
-
-
-func pilih_menu(i: int) -> Dictionary:
-	if not menu_terbuka or i < 0 or i >= _menu_aksi.size():
-		return {"ok": false, "alasan": "menu tertutup"}
-	var titik: String = _menu_titik
-	var aksi: String = _menu_aksi[i]
-	var sid: int = _menu_sesi_id
-	tutup_menu()
-	var z: Dictionary = fokus if str(fokus.get("titik", "")) == titik else _zona_titik(titik)
-	if z.is_empty() or not dalam_zona(z):
-		return _tolak_lokal("Terlalu jauh. Dekati titik itu lagi.")
-	return aktifkan(z, aksi, sid)
 
 
 func _zona_titik(titik: String) -> Dictionary:
@@ -628,19 +526,6 @@ func _zona_titik(titik: String) -> Dictionary:
 		if str(zona[k]["titik"]) == titik:
 			return zona[k]
 	return {}
-
-
-func _input(event: InputEvent) -> void:
-	if not menu_terbuka:
-		return
-	if event is InputEventKey and event.pressed and not event.echo:
-		var kc: int = event.keycode
-		if kc >= KEY_1 and kc <= KEY_9:
-			pilih_menu(kc - KEY_1)
-			get_viewport().set_input_as_handled()
-		elif kc == KEY_0 or kc == KEY_ESCAPE or kc == KEY_E:
-			tutup_menu()
-			get_viewport().set_input_as_handled()
 
 
 # ================================================================== permintaan ke sesi
@@ -672,12 +557,58 @@ func aktifkan(z: Dictionary, aksi: String = "", sesi_id: int = -1) -> Dictionary
 		return hasil_terakhir
 	if AKSI_CARA.has("%s:%s" % [titik, str(z.get("cara", ""))]):
 		var boleh: Array = aksi_zona(z, titik)
-		if aksi == "":
-			aksi = str(boleh[0])          # bawaan sesi mengikuti panel atas, bukan alat di zona ini
-		elif not (aksi in boleh):
+		if aksi != "" and not (aksi in boleh):
 			return _tolak_lokal("Alat itu tidak ada di sini.")
-	var a_eff: String = aksi if aksi != "" else aksi_bawaan(titik)
-	var halang: bool = runtime != null and runtime.has_method("terhalang_untuk") and runtime.terhalang_untuk(titik, a_eff)
+	if aksi != "":
+		return _kirim(z, titik, aksi, sesi_id)
+	var h: Dictionary = {}
+	for l: Array in rangkai(z, titik):
+		h = _kirim(z, l[0], l[1], sesi_id, false)
+		if not bool(h.get("ok", false)):
+			break
+	_umpan_hasil(h, titik)
+	if bool(h.get("ok", false)) and bool(h.get("diterapkan", false)):
+		_bunyi_titik(titik)
+	return h
+
+
+## Bunyi benda di dek lama saat dipakai; pintu dan mesin bergerak dibunyikan NV2Suara dari sinyal sesi.
+const BUNYI := {"A02_POS": "bip", "A04_KONTROL": "sakelar", "B01_MODUL": "ambil_kunci", "B01_RODA": "ambil_kunci", "B02_SOKET": "segel", "B02_PANEL": "listrik_nyala",
+	"B03_MOTOR": "ambil_dokumen", "B03_TANGKI": "ambil_dokumen", "B03_KACA": "ambil_dokumen", "B04_EKSPOR": "bip", "B04_KOPER": "ambil_kunci", "B05_AKTUATOR": "ambil_kunci",
+	"C01_POROS": "katup", "C01_MOTOR": "pompa", "C01_LEPAS": "tuas", "C02_SEGEL": "sakelar", "C03_AKTUATOR": "segel", "C03_REL": "tuas", "C04_KUNCI": "segel", "C04_LUNCUR": "luncur",
+	"A04_PERBAN": "ambil_obat", "B05_PERBAN": "ambil_obat", "A02_SURAT": "ambil_dokumen", "B05_SURAT": "ambil_dokumen", "C02_SURAT": "ambil_dokumen"}
+
+
+func _bunyi_titik(titik: String) -> void:
+	var s := get_node_or_null("/root/Sfx")
+	if s != null and BUNYI.has(titik):
+		s.play_ui(BUNYI[titik], -4.0)
+
+
+## Kalimat hasil di kampanye: satu kalimat, tanpa kode lembar. "" = tidak ada pemberitahuan.
+const UMPAN_K3 := {"A02_POS": "Pos jaga dilewati.", "A04_KONTROL": "Pintu timur terbuka.", "AB_BAWAH": "", "B01_MODUL": "Modul daya diambil.", "B01_RODA": "Roda katup diambil.",
+	"B02_SOKET": "Modul terpasang.", "B02_PANEL": "Daya mengalir. Pintu Laboratorium dan lift hidup.", "B03_GALERI": "", "B04_AMBANG": "", "B04_EKSPOR": "Tiga rekaman tersimpan.",
+	"B04_KOPER": "Koper diambil. Pintu Gudang terbuka.", "B05_AMBANG": "", "B05_AKTUATOR": "Aktuator diambil. Jalan ke Ruang Pompa terbuka.", "BC_BORDES": "", "C01_CATWALK": "",
+	"C01_POROS": "Roda terpasang dan aliran mengarah ke bak.", "C01_MOTOR": "Pompa hidup. Bertahan sampai air surut.", "C01_LEPAS": "Tekanan lepas. Air turun lagi.", "C02_SEGEL": "Lorong Bawah terbuka.",
+	"C02_KAMERA": "Hanggar terlihat di denah.", "C03_AMBANG": "", "C03_AKTUATOR": "Aktuator terpasang. Rel siap.", "C03_REL": "Rel bergerak. Jauhi garis belang.", "C03_KAIT": "Kait kapal lepas.",
+	"C03_PALKA": "Kamu masuk ke NADIR-2.", "C04_KUNCI": "Koper terkunci di rak.", "C04_LUNCUR": ""}
+
+
+func _umpan_hasil(h: Dictionary, titik := "") -> void:
+	var ok: bool = bool(h.get("ok", false))
+	if k3 != null and ok and UMPAN_K3.has(titik):
+		_umpan("" if bool(h.get("ulang", false)) or not bool(h.get("diterapkan", false)) else UMPAN_K3[titik], ok)
+		return
+	if k3 != null and not ok and "Lokasi:" in str(h.get("alasan", "")):      # penolakan rute dasar menyebut kode ruang: ganti dengan tujuan sekarang
+		var tid: String = sesi.tujuan_id
+		_umpan("Belum bisa. " + str(K3Data.TUJUAN[tid][2] if K3Data.TUJUAN.has(tid) else K3Data.DASAR.get(tid, ["", "", "Ikuti cahaya di lantai."])[2]), false)
+		return
+	if not bool(h.get("lokal", false)):
+		_umpan("" if bool(h.get("ulang", false)) else str(h.get("umpan" if ok else "alasan", "")), ok)
+
+
+func _kirim(z: Dictionary, titik: String, aksi: String, sesi_id: int, umpan := true) -> Dictionary:
+	var halang: bool = runtime != null and runtime.has_method("terhalang_untuk") and runtime.terhalang_untuk(titik, aksi)
 	if halang and (titik == "A03_SEKAT" or titik == "A04_SEKAT" or titik == "A03_SEKAT_JAUH"):
 		# sesi tidak memeriksa penghalang untuk sekat dok: dunia menolak sendiri, tak ada perubahan status
 		if hud != null and is_instance_valid(hud) and hud.has_method("ambang_terhalang"):
@@ -687,21 +618,17 @@ func aktifkan(z: Dictionary, aksi: String = "", sesi_id: int = -1) -> Dictionary
 		return _tolak_lokal("Ambang terhalang. Posisi sekat tidak berubah. Tunggu ambang kosong lalu coba lagi.")
 	_seq += 1
 	var ctx: Dictionary = {"pesan_id": "w%d" % _seq, "sesi_id": sesi_id if sesi_id >= 0 else int(sesi.sesi_id),
-		"jangkauan": dalam_zona(z), "penghalang": halang}
+		"jangkauan": dalam_zona(z), "penghalang": halang, "langsung": true}
 	jumlah_permintaan += 1
 	var h: Dictionary = sesi.minta_interaksi(titik, aksi, ctx)
 	hasil_terakhir = h
 	var ok: bool = bool(h.get("ok", false))
-	var teks: String = str(h.get("umpan", "")) if ok else str(h.get("alasan", ""))
-	if bool(h.get("ulang", false)):
-		teks = ""
-	elif ok and not bool(h.get("diterapkan", false)) and teks == "":
-		teks = ""
-	_umpan(teks, ok)
-	if not ok and teks.begins_with("Ambang terhalang") and hud != null and is_instance_valid(hud) and hud.has_method("ambang_terhalang"):
+	if umpan:
+		_umpan_hasil(h, titik)
+	if not ok and str(h.get("alasan", "")).begins_with("Ambang terhalang") and hud != null and is_instance_valid(hud) and hud.has_method("ambang_terhalang"):
 		hud.ambang_terhalang()
 	if titik == "C03_REL" and ok and not bool(h.get("diterapkan", false)) and not bool(h.get("ulang", false)) and runtime != null:
 		runtime.mulai_rel()
-	interaksi_selesai.emit(titik, a_eff, h)
+	interaksi_selesai.emit(titik, aksi, h)
 	return h
 

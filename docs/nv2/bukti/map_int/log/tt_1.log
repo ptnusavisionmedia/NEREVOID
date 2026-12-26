@@ -6,5 +6,5 @@ ERROR: Failed to open log file for writing: user://logs/godot.log
    at: rotate_file (core/io/logger.cpp:164)
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
-tanda tangan: 6657 baris, sha256=77fa9747f9d42f1985d93d9954f592be137d8d35d8ed6659cb006eaebccb6a9d
+tanda tangan: 6461 baris, sha256=f4e03e46de0b2192a62a7eae5bd1ef83afe3becf87763e3037c2916c859e5f1f
 exit=0

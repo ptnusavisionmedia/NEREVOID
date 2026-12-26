@@ -39,9 +39,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_0e068")
 
-[node name="chair" type="Node3D" unique_id=1081709038]
+[node name="chair" type="Node3D" unique_id=807248686]
 
-[node name="chair__bake" type="MeshInstance3D" parent="." unique_id=1448934744]
+[node name="chair__bake" type="MeshInstance3D" parent="." unique_id=1652458249]
 material_override = ExtResource("1_km5kr")
 mesh = SubResource("ArrayMesh_co4qi")
 metadata/gabung = true

@@ -140,6 +140,7 @@ static func _niche_w(n: Node3D) -> void:
 		Kit.cyl(pm, "BollardMiring", Vector3(0.45, 0.45, sz * 1.5), 0.09, 0.9, Kit.mat("yellow"), true, Vector3.ZERO, 10)
 	# denah dan dua tombol umpan di muka barat penahan (menghadap barat ke pintu masuk)
 	var g := Kit.node3d(pm, "PapanUmpan", Vector3(-0.12, 0, 0), Vector3(0, 0, 0))
+	Kit.box(g, "AlasTombol", Vector3(0.004, 0.83, 0), Vector3(0.044, 0.56, 1.46), Kit.mat("metal_dark"))   # tombol dan label menempel di sini
 	Kit.item(g, "denah_umpan", "utuh", Vector3(0, 1.55, 0), Vector3(0, -90, 0))
 	Kit.Papan.gambar(Kit, g, "umpan_denah", "rata", Vector3(-0.026, 1.6, 0), Vector3(0, -90, 0), 1.38, 0.8, "DenahLayar")
 	Kit.sign_plate(g, "DENAH HANGGAR", Vector3(-0.025, 2.15, 0), -90, 1.4, 0.2, Color(0.6, 1.0, 0.9), "black", 0.003)
@@ -193,7 +194,7 @@ static func _east_niche(n: Node3D) -> void:
 static func _peti(n: Node3D) -> void:
 	# peti 1 (kelompok dekat palka)
 	Rm.put("C03", "crate_l", Vector3(21.4, Y, 19.4), 0)
-	Rm.put("C03", "crate_s", Vector3(21.0, Y + 1.6, 19.4), 20)
+	Rm.put("C03", "crate_s", Vector3(21.0, Y + 1.586, 19.4), 20)
 	# peti 2: 2,4 x 1,4 x 1,9 m
 	var c := PETI2
 	var mm := Kit.mat("metal_light")
@@ -261,9 +262,9 @@ static func _k2_unit(n: Node3D, nm: String, wall: Vector3, yaw: float, lines: in
 	# lambang: dua garis (utara) atau segitiga (selatan)
 	if lines == 2:
 		for i in 2:
-			Kit.box(g, "LambangGaris", Vector3(-0.2 + i * 0.4, 1.95, 0.21), Vector3(0.16, 0.5, 0.012), Kit.mat("nv2_putih"))
+			Kit.box(g, "LambangGaris", Vector3(-0.2 + i * 0.4, 1.95, 0.164), Vector3(0.16, 0.5, 0.012), Kit.mat("nv2_putih"))
 	else:
-		Kit.label(g, "▲", Vector3(0, 1.95, 0.21), 0, 0.02, Color(0.92, 0.94, 0.95), 64, "nomor")
+		Kit.label(g, "▲", Vector3(0, 1.95, 0.172), 0, 0.02, Color(0.92, 0.94, 0.95), 64, "nomor")
 	Kit.sign_plate(g, "K-2 " + nm, Vector3(0, 2.45, 0.19), 0, 1.3, 0.24, Color(0.6, 1.0, 0.9), "black", 0.003)
 	# dua lampu denyut (cahaya nyata di titik fisik umpan)
 	for i in 2:
@@ -301,8 +302,8 @@ static func _props(n: Node3D) -> void:
 	Rm.put("C03", "crate_m", Vector3(36.8, Y, 14.4), -10)
 	Rm.put("C03", "crate_s", Vector3(35.4, Y + 1.2, 14.2), 30)
 	Rm.put("C03", "debris_pile", Vector3(38.6, Y, 16.6), 20)
-	Rm.put("C03", "fire_ext", Vector3(13.9, Y + 0.7, 7.2), 90)
-	Rm.put("C03", "med_box", Vector3(13.9, Y + 1.4, 20.4), 90)
+	Rm.put("C03", "fire_ext", Vector3(13.6, Y + 0.7, 8.36), 90)
+	Rm.put("C03", "med_box", Vector3(13.6, Y + 1.4, 20.45), 90)
 	for i in 3:
 		Kit.pipe(n, "Selang", Vector3(30.0, Y + 0.05, 14.0 + i * 0.12), Vector3(32.4, Y + 0.05, 14.8 - i * 0.2), 0.045, Kit.mat("black"))
 	for p in [Vector3(20.0, Y, 9.2), Vector3(31.0, Y, 14.5), Vector3(36.0, Y, 7.5), Vector3(18.0, Y, 15.0)]:
@@ -400,6 +401,7 @@ static func _mech_aktuator(n: Node3D) -> void:
 	var m := Nm.mech(n, "DUDUKAN_AKTUATOR_C03", "dudukan", "C03", ["kosong", "terpasang"], "kosong",
 		"Soket kuning segi enam dengan dua pita hitam di (39,2/10,4), cocok dengan benda B05. kosong=gambar rahang; terpasang=model terpasang + lampu MOTOR TERHUBUNG.")
 	var c := AKT + Vector3(0.15, 1.1, 0)
+	Kit.box(n, "AlasSoket", Vector3(39.532, Y + 0.85, c.z), Vector3(0.05, 1.1, 0.5), Kit.mat("metal"))   # menutup celah soket ke pelat dinding
 	for st in ["kosong", "terpasang"]:
 		var s := Nm.state(m, st)
 		var on: bool = st == "terpasang"
@@ -409,12 +411,12 @@ static func _mech_aktuator(n: Node3D) -> void:
 			Kit.item(s, "aktuator", "tancap", c)
 			Kit.item(s, "soket_aktuator", "kabel", c)
 			Kit.item(s, "soket_aktuator", "lampu", c + Vector3(0.05, 0.355, 0.0), Vector3.ZERO, {"led_r": "led_g"})
-			Nb.label_fit(s, "MOTOR TERHUBUNG", c + Vector3(-0.07, 0.55, 0.0), -90, 0.8, Color(0.6, 1, 0.7), 40)
+			Nb.label_fit(s, "MOTOR TERHUBUNG", c + Vector3(0.19, 0.55, 0.0), -90, 0.8, Color(0.6, 1, 0.7), 40)
 		else:
 			# rahang berbaris sebagai panduan, lampu merah
 			Kit.item(s, "soket_aktuator", "rahang", c)
 			Kit.item(s, "soket_aktuator", "lampu", c + Vector3(0.05, 0.355, 0.0))
-			Nb.label_fit(s, "AKTUATOR BELUM TERPASANG", c + Vector3(-0.07, 0.55, 0.0), -90, 1.0, Color(1.0, 0.5, 0.35), 40)
+			Nb.label_fit(s, "AKTUATOR BELUM TERPASANG", c + Vector3(0.19, 0.55, 0.0), -90, 1.0, Color(1.0, 0.5, 0.35), 40)
 		Nm.end_state()
 	Nm.finish(m)
 
@@ -433,12 +435,12 @@ static func _mech_kait(n: Node3D) -> void:
 		Kit.item(s, "tuas_kait", "dudukan", pv)
 		Kit.item(s, "tuas_kait", "tuas", pv, Vector3(-ang, 0, 0))
 		Kit.item(s, "tuas_kait", "knop", pv + tip, Vector3.ZERO, {"led_r": "led_g"} if free else {})
-		Kit.item(s, "pembaca_kartu", "lampu", c + Vector3(0.38, 0.22, 0.025), Vector3.ZERO, {"led_a": "led_g" if free else "led_r"}, Vector3(2.2, 2.2, 1))
+		Kit.item(s, "pembaca_kartu", "lampu", c + Vector3(0.38, 0.22, 0.01), Vector3.ZERO, {"led_a": "led_g" if free else "led_r"}, Vector3(2.2, 2.2, 1))
 		Nb.label_fit(s, "KAIT BEBAS" if free else "KAIT MACET", c + Vector3(0, 0.27, 0.035), 0, 0.6, Color(0.6, 1, 0.7) if free else Color(1, 0.5, 0.35), 44)
 		# ikon rantai: tertutup (macet) atau terbuka (bebas)
 		for i in 2:
 			var ox: float = -0.3 + i * (0.3 if free else 0.18)
-			Kit.torus(s, "Rantai", c + Vector3(ox, 0.0, 0.04), 0.05, 0.012, Kit.mat("nv2_putih"), Vector3(90, 0, 0))
+			Kit.torus(s, "Rantai", c + Vector3(ox, 0.0, 0.015), 0.05, 0.012, Kit.mat("nv2_putih"), Vector3(90, 0, 0))
 		Nm.end_state()
 	Nm.finish(m)
 
@@ -491,7 +493,7 @@ static func _mech_pintu_c05(n: Node3D) -> void:
 				Kit.box(s, "DaunPintuBuka", Vector3(35.0 + sg * 4.0, Y + 2.0, zc), Vector3(2.3, 4.0, 0.2), Kit.mat("metal_dark"))
 		if st == "melengkung":
 			for p in [Vector3(34.3, 0.06, 2.55), Vector3(35.8, 0.06, 3.05)]:
-				Kit.cyl(s, "BautJatuh", Vector3(p.x, Y + p.y, p.z), 0.05, 0.14, Kit.mat("metal"), false, Vector3(90, 20, 0), 6)
+				Kit.cyl(s, "BautJatuh", Vector3(p.x, Y + p.y - 0.011, p.z), 0.05, 0.14, Kit.mat("metal"), false, Vector3(90, 20, 0), 6)
 		Nm.end_state()
 	Nm.sweep(m, "Sweep", Vector3(35.0, Y + 2.0, 2.2), Vector3(4.7, 4.0, 1.4), {"keterangan": "ambang pintu alat berat; kosong sebelum menutup"})
 	Nm.navblock(m, "tertutup", 32.75, 1.7, 37.25, 2.0, Y, 4.0)
@@ -528,7 +530,7 @@ static func _mech_bak(n: Node3D) -> void:
 		var s := Nm.state(m, st)
 		var f: float = fl[st]
 		Kit.box(s, "PelampungBak", BAK + Vector3(1.285, 0.28 + f * 0.6, 0.0), Vector3(0.016, 0.06, 0.08), Kit.mat("lamp_cyan"))
-		Kit.box(s, "PelampungUkurC01", Vector3(-3.575, Y + 0.8 + f * 1.4, 13.6), Vector3(0.016, 0.07, 0.1), Kit.mat("lamp_cyan"))
+		Kit.box(s, "PelampungUkurC01", Vector3(-3.658, Y + 0.8 + f * 1.4, 13.6), Vector3(0.016, 0.07, 0.1), Kit.mat("lamp_cyan"))
 		Nm.end_state()
 	Nm.finish(m)
 

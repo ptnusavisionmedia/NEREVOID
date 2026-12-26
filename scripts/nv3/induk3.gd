@@ -4,7 +4,7 @@ extends Node3D
 
 signal kalah
 
-const DIR := "res://assets/nadir/models/makhluk/induk"
+const Rupa := preload("res://scripts/nv3/rupa_makhluk.gd")
 const HP := 1300.0
 const JARI_HANTAM := 2.3
 const LEBAR_SAPU := 2.6
@@ -20,8 +20,9 @@ var _jeda := 3.5
 var _anakan := 18.0
 var _serang := {}               # serangan berjalan: {jenis, t, lama, pos, arah, tanda}
 var _antre: Array = []
-var _bagian := {}
-var _awal := {}
+var _rupa: Node3D               # RupaMakhluk; null bila model belum dipasang
+var _rupa_serang := {}          # serangan yang klipnya sedang jalan
+var _rupa_goyang := 0.0
 var _jam := 0.0
 var _buka := 0.0
 var _goyang := 0.0
@@ -40,14 +41,9 @@ func _ready() -> void:
 	name = "Induk"
 	hp_maks = HP * [0.7, 1.0, 1.2][clampi(int(dunia.sesi.mode), 0, 2)]
 	hp = hp_maks
-	if ResourceLoader.exists(DIR + ".glb"):
-		var g: Node3D = (load(DIR + ".glb") as PackedScene).instantiate()
-		add_child(g)
-		for n in g.find_children("*", "Node3D", true, false):
-			_bagian[String(n.name)] = n
-			_awal[String(n.name)] = [(n as Node3D).position, (n as Node3D).rotation]
-			if n is MeshInstance3D and not String(n.name).begins_with("inti") and (n as MeshInstance3D).mesh.get_surface_count() == 1 and ResourceLoader.exists(DIR + "_bahan.tres"):
-				(n as MeshInstance3D).material_override = load(DIR + "_bahan.tres")
+	_rupa = Rupa.buat("induk")
+	if _rupa:
+		add_child(_rupa)
 	_sasaran(Vector3(0, 1.9, 0.5), 1.35, 3.8, false)
 	_sasaran(Vector3(0, 1.92, -0.62), 0.55, 1.1, true)
 
@@ -73,7 +69,7 @@ func kena(p: Vector3, dmg: float, inti: bool) -> void:
 		return
 	var kali: float = 0.0 if tahap == 1 and terbuka <= 0.0 else (1.0 if inti and terbuka > 0.0 else 0.12)
 	dunia.percik(p, "induk")
-	dunia.sfx("sakit" if kali >= 1.0 else "benda", p)
+	dunia.sfx("induk_sakit" if kali >= 1.0 else "peluru_besi", p)
 	hp -= dmg * kali
 	if kali >= 1.0:
 		_goyang = 0.25
@@ -82,16 +78,17 @@ func kena(p: Vector3, dmg: float, inti: bool) -> void:
 	elif tahap == 2 and hp < hp_maks * 0.4:
 		tahap = 3
 		_anakan = 2.0
-		dunia.sfx("geram", global_position)
+		dunia.sfx("induk_lihat", global_position)
 		dunia.sesi.toast.emit("Induk mengamuk.", "bahaya")
 
 
-func kena_uap(_p: Vector3) -> void:
+func kena_uap(p: Vector3) -> void:
 	uap += 1
 	_batal()
 	terbuka = 5.0
 	_jeda = 5.5
-	dunia.sfx("geram", global_position)
+	dunia.sfx("uap", p)
+	dunia.sfx("induk_sakit", global_position)
 	dunia.pemain.add_trauma(0.5)
 	if uap >= 3 and tahap == 1:
 		tahap = 2
@@ -140,7 +137,7 @@ func _mulai(jenis: String) -> void:
 		s["tanda"].global_position = global_position + arah * 9.0 + Vector3(0, 0.05, 0)
 		s["tanda"].rotation.y = atan2(arah.x, arah.z)
 	_serang = s
-	dunia.sfx("geram", global_position)
+	dunia.sfx("induk_serang", global_position)
 
 
 func _batal() -> void:
@@ -218,11 +215,13 @@ func _atur_serangan(dt: float) -> void:
 func _gugur() -> void:
 	mati = true
 	_batal()
-	dunia.sfx("geram", global_position)
+	dunia.sfx("induk_mati", global_position)
 	dunia.pemain.add_trauma(0.8)
 	for b in get_children():
 		if b is Sasaran:
 			b.collision_layer = 0
+	if _rupa:
+		_rupa.mati()
 	var tw := create_tween()
 	tw.tween_property(self, "position:y", position.y - 1.4, 2.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.parallel().tween_property(self, "rotation:z", 0.22, 2.2)
@@ -230,21 +229,29 @@ func _gugur() -> void:
 
 
 # ------------------------------------------------------------------ gerak tubuh
-func _putar(n: String, r: Vector3) -> void:
-	if _bagian.has(n):
-		(_bagian[n] as Node3D).rotation = (_awal[n][1] as Vector3) + r
-
-
 func _gerakkan(dt: float) -> void:
 	_buka = move_toward(_buka, 1.0 if terbuka > 0.0 else 0.0, dt * 2.5)
-	_putar("cangkangL", Vector3(0, 1.2 * _buka, 0))
-	_putar("cangkangR", Vector3(0, -1.2 * _buka, 0))
-	_putar("badan", Vector3(sin(_jam * 1.1) * 0.03 - _hantam * 0.5, 0, sin(_jam * 34.0) * 0.05 * _goyang * 4.0))
-	_putar("kepala", Vector3(sin(_jam * 0.8) * 0.06, sin(_jam * 0.5) * 0.12, 0))
-	var f: float = clampf(_serang["t"] / _serang["lama"], 0.0, 1.0) if not _serang.is_empty() else 0.0
-	_putar("lenganL", Vector3(2.0 * f - _hantam * 2.0, 0, sin(_jam) * 0.05))
-	_putar("lenganR", Vector3(2.0 * f - _hantam * 2.0, 0, -sin(_jam) * 0.05))
-	for i in range(1, 7):
-		_putar("tentakel%d" % i, Vector3(sin(_jam * 1.3 + i) * 0.14, 0, cos(_jam * 1.1 + i * 1.7) * 0.14))
-	if _bagian.has("inti"):
-		(_bagian["inti"] as Node3D).scale = Vector3.ONE * (1.0 + sin(_jam * 5.0) * 0.05 * _buka)
+	if _rupa == null:
+		return
+	# klip: serangan > goyah (inti kena) > teriak saat terbuka > diam
+	if not _serang.is_empty():
+		if not is_same(_serang, _rupa_serang):
+			_rupa_serang = _serang
+			_rupa.serang_dalam(float(_serang["lama"]) - float(_serang["t"]), String(_serang.get("jenis", "hantam")))
+	else:
+		if not _rupa_serang.is_empty() and _hantam <= 0.0 and not _rupa.selesai() and _jeda > 2.4:
+			_rupa.mainkan("limbung", 1.0, 0.2)               # dibatalkan uap
+		_rupa_serang = {}
+		if _goyang > _rupa_goyang and (_rupa.klip != "limbung" or _rupa.selesai()):
+			_rupa.mainkan("limbung", 1.3, 0.08)
+		elif _rupa.klip != "diam" and _rupa.selesai():
+			_rupa.mainkan("diam", 1.0, 0.35)
+	if _goyang > _rupa_goyang:
+		_rupa.kilat()
+	_rupa_goyang = _goyang
+	# cangkang dan inti di atas klip
+	_rupa.putar_tulang("cangkangL", Vector3.UP, 1.2 * _buka)
+	_rupa.putar_tulang("cangkangR", Vector3.UP, -1.2 * _buka)
+	_rupa.skala_tulang("inti", 1.0 + sin(_jam * 5.0) * 0.05 * _buka)
+	_rupa.mata_nyala = 1.0 + _buka * (0.6 + 0.4 * sin(_jam * 5.0))
+	_rupa.position.x = sin(_jam * 34.0) * 0.05 * _goyang * 4.0

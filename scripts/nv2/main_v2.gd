@@ -32,6 +32,7 @@ var ancaman: NV2Threat = null
 var runtime: Node = null
 var ida: Node = null
 var hub: Node = null
+var suara: NV2Suara = null
 var kamera: Node3D = null
 var dunia3: K3Dunia = null
 var ui3: K3Ui = null
@@ -128,7 +129,7 @@ func _tampil_menu() -> void:
 	var baris := HBoxContainer.new()
 	kotak.add_child(baris)
 	var grup := ButtonGroup.new()
-	var nama: Array[String] = ["Cerita", "Normal", "Sulit"]
+	var nama: Array[String] = ["Mudah", "Normal", "Sulit"]
 	for i in 3:
 		var b := Button.new()
 		b.text = nama[i]
@@ -331,6 +332,9 @@ func _bangun_dunia() -> void:
 	if sesi.kampanye != null:
 		_bangun_kampanye()
 	hub.tempatkan_di_cp()
+	suara = NV2Suara.new()
+	add_child(suara)
+	suara.siapkan(self)
 	if DisplayServer.get_name() != "headless" and not (OS.get_environment("NV2_TANPA_TANGKAP") == "1"):
 		var g: Node = get_node_or_null("/root/Game")
 		if g == null or not bool(g.get("touch_mode")):
@@ -350,6 +354,9 @@ func _bangun_kampanye() -> void:
 	hud.k3 = ui3
 	hub.k3 = dunia3
 	dunia3.siapkan(self)
+	var jejak := K3Jejak.new()
+	dunia3.add_child(jejak)
+	jejak.siapkan(dunia3, hub)
 	for w: String in K3Denah.SAYAP:             # makhluk V2 tidak memasuki sayap V3; sayap itu punya musuhnya sendiri
 		for r: Array in K3Denah.SAYAP[w]:
 			ancaman.ruang_list.append({"kode": r[0], "aabb": AABB(Vector3(r[2], K3Denah.Y[w] - 0.5, r[3]), Vector3(r[4], 4.0, r[5]))})
@@ -358,9 +365,10 @@ func _bangun_kampanye() -> void:
 
 
 func _bersihkan_dunia() -> void:
-	for n in [dunia3, ui3, kamera, hub, ida, ancaman, hud, runtime, pemain, peta]:
+	for n in [suara, dunia3, ui3, kamera, hub, ida, ancaman, hud, runtime, pemain, peta]:
 		if n != null and is_instance_valid(n):
 			(n as Node).queue_free()
+	suara = null
 	dunia3 = null
 	ui3 = null
 	kamera = null

@@ -25,7 +25,7 @@ func _jalan() -> void:
 	bot.pasang_pencatat()
 	var s: NV2Session = bot.sesi
 	var tuju := {}
-	var daftar: Array = Rute.rute("B" if benih % 2 == 0 else "A")
+	var daftar: Array = _rute(benih % 2 == 0)
 	var i := 0
 	if dari != "":
 		for x in daftar.size():
@@ -67,7 +67,7 @@ func _jalan() -> void:
 	cek(k.fakta("segel_lengkap") and k.fakta("induk_mati") and k.fakta("akumulator"), "tiga segel, Induk, akumulator")
 	if dari == "":
 		cek(int(k.s["pita"]) == bot.D.PITA_TOTAL, "12 pita terkumpul (%d)" % int(k.s["pita"]))
-		cek(bot.d3.ui.laporan().contains("DUA BELAS SUARA"), "bab tambahan ada di laporan akhir")
+		cek(bot.d3.ui.laporan().contains("Rekaman: 12 dari 12"), "rekaman lengkap di laporan akhir")
 		var sisa: Array = bot.D.TARUH.keys().filter(func(x: String) -> bool: return bot.ida.zona.has("K3:" + x) and not x in k.s["diambil"])
 		print("belum diambil: " + str(sisa))
 	cek(NV2Simpan.periksa(s._ke_dict()).is_empty(), "simpanan akhir sah")
@@ -129,6 +129,14 @@ func _kampanye() -> void:
 	if tid == "K15":
 		if await bot.bos():
 			await bot.pakai("K_AKUMULATOR_M06")
+	elif tid in ["K18", "K19", "K20"]:
+		var sisa: int = s.kampanye.s["mati"].size()
+		await bot.hancurkan(tid)
+		if s.kampanye.s["mati"].size() == sisa:
+			_macet += 1
+			if _macet > 25:
+				cek(false, "macet pada " + tid)
+				bot.jumlah_mati = 99
 	elif not await bot.pakai(n):
 		await bot.detik(1.0)
 		_macet += 1
@@ -142,4 +150,18 @@ var _macet := 0
 
 func _nilai(n: String, p: Vector3, w: String) -> float:
 	var z: Vector3 = bot.ida.zona["K3:" + n]["stand"]
-	return z.distance_to(p) + (0.0 if K3Denah.sayap(bot._ruang_dari(n) if not bot.d3.lepas.has(n) else bot.d3.ruang) == w else 200.0)
+	return z.distance_to(p) + (0.0 if K3Denah.sayap(bot._ruang_dari(n)) == w else 200.0)
+
+
+## Urutan pemain biasa: tiap titik sekali tekan.
+func _rute(tuas: bool) -> Array:
+	var a: Array = []
+	for t: String in ["A02_SURAT", "A02_POS", "A03_PILAR", "A04_KONTROL", "A05A_AMBANG", "AB_BAWAH", "B01_LABEL", "B01_MODUL", "B01_RODA", "B02_SOKET",
+			"B02_PANEL", "B03_GALERI", "B03_MOTOR", "B03_TANGKI", "B03_KACA", "B04_AMBANG", "B04_EKSPOR", "B04_KOPER", "B05_AMBANG", "B05_SURAT",
+			"B05_AKTUATOR", "BC_BORDES", "C01_CATWALK", "C01_POROS", "C01_MOTOR"]:
+		a.append([t, ""])
+	a.append(["@tunggu", 14.0])
+	a.append(["@uap_tuas"] if tuas else ["C01_LEPAS", ""])
+	a += [["@tunggu_kondisi", 4], ["C02_SEGEL", ""], ["C02_KAMERA", ""], ["C03_AMBANG", ""], ["C03_AKTUATOR", ""], ["C03_REL", ""], ["@tunggu", 4.0],
+		["@pastikan_rel"], ["C03_KAIT", ""], ["C03_PALKA", ""]]
+	return a + Rute.kabin_masuk() + [["C04_KUNCI", ""], ["C04_LUNCUR", ""]]

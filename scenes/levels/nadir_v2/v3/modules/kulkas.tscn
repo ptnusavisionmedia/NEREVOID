@@ -122,55 +122,55 @@ _surfaces = [{
 "vertex_data": PackedByteArray("FK7HPgAAwDIpXI8+FK7HPgAAwLIL16O+FK7HvgAAwLIL16O+AIAAAP9//78AgAAA/3//vwCAAAD/f/+/")
 }]
 
-[node name="kulkas" type="Node3D" unique_id=1814036163]
+[node name="kulkas" type="Node3D" unique_id=2079332822]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=25979174]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1544208691]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1458019391]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=340241759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
 shape = SubResource("BoxShape3D_25tal")
 
-[node name="kulkas__bake" type="MeshInstance3D" parent="." unique_id=186052819]
+[node name="kulkas__bake" type="MeshInstance3D" parent="." unique_id=1172416230]
 material_override = ExtResource("1_w7fhy")
 mesh = SubResource("ArrayMesh_7rv1a")
 metadata/gabung = true
 
-[node name="kulkas__bake2" type="MeshInstance3D" parent="." unique_id=1815693435]
+[node name="kulkas__bake2" type="MeshInstance3D" parent="." unique_id=1773269752]
 material_override = ExtResource("1_w7fhy")
 mesh = SubResource("ArrayMesh_chnqf")
 metadata/gabung = true
 
-[node name="kulkas__bake3" type="MeshInstance3D" parent="." unique_id=1631457115]
+[node name="kulkas__bake3" type="MeshInstance3D" parent="." unique_id=1431194713]
 material_override = ExtResource("1_w7fhy")
 mesh = SubResource("ArrayMesh_4s0xv")
 metadata/gabung = true
 
-[node name="kulkas__bake4" type="MeshInstance3D" parent="." unique_id=730339275]
+[node name="kulkas__bake4" type="MeshInstance3D" parent="." unique_id=2101689002]
 material_override = ExtResource("1_w7fhy")
 mesh = SubResource("ArrayMesh_r0usl")
 metadata/gabung = true
 
-[node name="kulkas__bake5" type="MeshInstance3D" parent="." unique_id=1706982416]
+[node name="kulkas__bake5" type="MeshInstance3D" parent="." unique_id=446594465]
 material_override = ExtResource("1_w7fhy")
 mesh = SubResource("ArrayMesh_j7nx1")
 metadata/gabung = true
 
-[node name="kulkas__bake6" type="MeshInstance3D" parent="." unique_id=116699920]
+[node name="kulkas__bake6" type="MeshInstance3D" parent="." unique_id=453694757]
 material_override = ExtResource("1_w7fhy")
 mesh = SubResource("ArrayMesh_pucis")
 metadata/gabung = true
 
-[node name="kulkas__bake7" type="MeshInstance3D" parent="." unique_id=506412821]
+[node name="kulkas__bake7" type="MeshInstance3D" parent="." unique_id=1333561277]
 material_override = ExtResource("1_w7fhy")
 mesh = SubResource("ArrayMesh_5hp3d")
 metadata/gabung = true
 
-[node name="kulkas__bake8" type="MeshInstance3D" parent="." unique_id=290624043]
+[node name="kulkas__bake8" type="MeshInstance3D" parent="." unique_id=1806954913]
 material_override = ExtResource("1_w7fhy")
 mesh = SubResource("ArrayMesh_w6hlw")
 metadata/gabung = true
 
-[node name="kulkas__bake9" type="MeshInstance3D" parent="." unique_id=337872477]
+[node name="kulkas__bake9" type="MeshInstance3D" parent="." unique_id=472279442]
 material_override = ExtResource("1_w7fhy")
 mesh = SubResource("ArrayMesh_0w2ry")
 metadata/gabung = true

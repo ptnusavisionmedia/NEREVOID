@@ -171,69 +171,69 @@ _surfaces = [{
 "vertex_data": PackedByteArray("HEi9P3kkGkAMZu08PSjDPwd4GECX4Yc6ZFLFP3dRGEBSHv48Q3K/P+n9GUAig3E9Z3fDP2gUGUA0sXU997Eh3ArbwKT3sSHcCtvApPexIdwK28Ck97Eh3ArbwKT3sSHcCtvApA==")
 }]
 
-[node name="sarang_dinding" type="Node3D" unique_id=1434012722]
+[node name="sarang_dinding" type="Node3D" unique_id=1299208364]
 
-[node name="sarang_dinding__bake" type="MeshInstance3D" parent="." unique_id=1459332828]
+[node name="sarang_dinding__bake" type="MeshInstance3D" parent="." unique_id=2018374036]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_2cd37")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake2" type="MeshInstance3D" parent="." unique_id=1970550906]
+[node name="sarang_dinding__bake2" type="MeshInstance3D" parent="." unique_id=1794331964]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_1sf7e")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake3" type="MeshInstance3D" parent="." unique_id=502003871]
+[node name="sarang_dinding__bake3" type="MeshInstance3D" parent="." unique_id=566239631]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_3c2c0")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake4" type="MeshInstance3D" parent="." unique_id=196475115]
+[node name="sarang_dinding__bake4" type="MeshInstance3D" parent="." unique_id=1519881905]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_phhrj")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake5" type="MeshInstance3D" parent="." unique_id=610328606]
+[node name="sarang_dinding__bake5" type="MeshInstance3D" parent="." unique_id=1107031086]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_ycep1")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake6" type="MeshInstance3D" parent="." unique_id=960809501]
+[node name="sarang_dinding__bake6" type="MeshInstance3D" parent="." unique_id=747003851]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_7f10q")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake7" type="MeshInstance3D" parent="." unique_id=585135483]
+[node name="sarang_dinding__bake7" type="MeshInstance3D" parent="." unique_id=1425258176]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_igtuc")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake8" type="MeshInstance3D" parent="." unique_id=1474863883]
+[node name="sarang_dinding__bake8" type="MeshInstance3D" parent="." unique_id=1604210534]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_v73sl")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake9" type="MeshInstance3D" parent="." unique_id=724099657]
+[node name="sarang_dinding__bake9" type="MeshInstance3D" parent="." unique_id=1130115816]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_6clic")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake10" type="MeshInstance3D" parent="." unique_id=1676016171]
+[node name="sarang_dinding__bake10" type="MeshInstance3D" parent="." unique_id=951286277]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_55d1f")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake11" type="MeshInstance3D" parent="." unique_id=178259625]
+[node name="sarang_dinding__bake11" type="MeshInstance3D" parent="." unique_id=1585303358]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_it2gw")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake12" type="MeshInstance3D" parent="." unique_id=2107632998]
+[node name="sarang_dinding__bake12" type="MeshInstance3D" parent="." unique_id=2076555452]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_jg633")
 metadata/gabung = true
 
-[node name="sarang_dinding__bake13" type="MeshInstance3D" parent="." unique_id=451930975]
+[node name="sarang_dinding__bake13" type="MeshInstance3D" parent="." unique_id=646566983]
 material_override = ExtResource("1_bccog")
 mesh = SubResource("ArrayMesh_fkvmp")
 metadata/gabung = true

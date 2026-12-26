@@ -542,6 +542,9 @@ func fokus_ok(titik: String) -> bool:
 	return ida.fokus_titik() == titik
 
 
+var tekan_saja := false              # kampanye: hanya tombol, seperti pemain
+
+
 func tekan_interaksi(frame_tekan: int = 3) -> void:
 	if mode_sentuh:
 		await _sentuh_tombol("interaksi", frame_tekan)
@@ -549,47 +552,6 @@ func tekan_interaksi(frame_tekan: int = 3) -> void:
 	Input.action_press("interaksi")
 	await frames(frame_tekan)
 	Input.action_release("interaksi")
-	await frames(2)
-
-
-func tahan_interaksi(detik_tahan: float) -> void:
-	if mode_sentuh:
-		await _sentuh_tombol("interaksi", int((detik_tahan + 0.25) * 60.0))
-		return
-	Input.action_press("interaksi")
-	await detik(detik_tahan + 0.25)
-	Input.action_release("interaksi")
-	await frames(3)
-
-
-func tekan_angka(n: int) -> void:
-	if mode_sentuh:
-		var tb: Button = null
-		for b in ida._menu_layer.find_children("*", "Button", true, false):
-			if (b as Button).text.begins_with("%d " % n):
-				tb = b
-		if tb != null:
-			# jari menggulir daftar sampai tombol terlihat, lalu mengetuk
-			var gl: Node = tb.find_parent("Gulir")
-			if gl is ScrollContainer:
-				(gl as ScrollContainer).ensure_control_visible(tb)
-				await frames(3)
-				await tree_.process_frame
-			await klik(tb)
-		return
-	var ev := InputEventKey.new()
-	ev.keycode = KEY_1 + (n - 1)
-	ev.physical_keycode = ev.keycode
-	ev.pressed = true
-	Input.parse_input_event(ev)
-	await tree_.process_frame
-	await tree_.process_frame
-	var ev2 := InputEventKey.new()
-	ev2.keycode = ev.keycode
-	ev2.physical_keycode = ev.keycode
-	ev2.pressed = false
-	Input.parse_input_event(ev2)
-	await tree_.process_frame
 	await frames(2)
 
 
@@ -688,26 +650,23 @@ func langkah(titik: String, aksi: String = "", opsi: Dictionary = {}) -> Diction
 				break
 			hadap_ke(z["look"], z["look"])
 			await frames(4)
-		var ht: float = float(ida.TAHAN.get(titik, 0.0))
-		if ida.perlu_menu(titik):
+		# satu tekan menjalankan seluruh urutan titik itu; aksi uji yang lain dikirim langsung ke dunia
+		var urut: Array = ida.rangkai(z, titik)
+		var catatan := {}
+		var catat_hasil := func(t: String, _a: String, h: Dictionary) -> void: catatan[t] = h
+		ida.interaksi_selesai.connect(catat_hasil)
+		if tekan_saja or aksi == "" or (urut.size() == 1 and str(urut[0][1]) == aksi):
 			await tekan_interaksi()
-			if not ida.menu_terbuka:
-				catat("  GAGAL MENU %s/%s: menu tidak terbuka (fokus=%s hp=%.0f paused=%s)" % [titik, aksi, ida.fokus_titik(), sesi.hp, str(tree_.paused)])
-				return {"ok": false, "sebab": "menu tidak terbuka", "tahap": "menu"}
-			var a_eff: String = aksi if aksi != "" else ida.aksi_bawaan(titik)
-			var i: int = ida._menu_aksi.find(a_eff)
-			if i < 0:
-				ida.tutup_menu()
-				catat("  GAGAL MENU %s: aksi %s tak ada di %s" % [titik, a_eff, str(ida._menu_aksi)])
-				return {"ok": false, "sebab": "aksi %s tak ada di menu %s" % [a_eff, str(ida._menu_aksi)], "tahap": "menu"}
-			await tekan_angka(i + 1)
-		elif ht > 0.0:
-			await tahan_interaksi(ht)
 		else:
-			await tekan_interaksi()
+			ida.aktifkan(z, aksi)
 		await tunggu_permintaan(n0)
 		await frames(3)
 		hasil = ida.hasil_terakhir
+		ida.interaksi_selesai.disconnect(catat_hasil)
+		# zona otomatis yang terlewati saat menekan tidak boleh terbaca sebagai hasil tekanan ini
+		var akhir: String = str(urut.back()[0]) if tekan_saja or aksi == "" else titik
+		if not titik.begins_with("K3:") and not catatan.is_empty() and not catatan.has(akhir) and not catatan.has(titik):
+			hasil = {"ok": false, "alasan": "tekanan tidak masuk"}
 	var ok: bool = bool(hasil.get("ok", false)) and ida.jumlah_permintaan > n0 or (otomatis and bool(hasil.get("ok", false)))
 	var rec: Dictionary = {"titik": titik, "aksi": aksi, "ok": ok, "alasan": str(hasil.get("alasan", "")), "umpan": str(hasil.get("umpan", "")),
 		"diterapkan": bool(hasil.get("diterapkan", false)), "tujuan": sesi.tujuan_id, "cp": sesi.cp, "kondisi": sesi.kondisi}
@@ -773,6 +732,8 @@ func _modal() -> Node:
 
 ## Keputusan akhir lewat UI: E01 satu langkah, E02 dua langkah. Menunggu panel dari sinyal sesi, klik tombol sungguhan.
 func konfirmasi_akhir(jenis: String) -> bool:
+	if jenis == "E01":                                  # satu tekan: menekan tombol luncur sudah menamatkan permainan
+		return str(sesi.S["akhir"]) == "E01"
 	var n: int = 0
 	while not hud.ada_panel("keputusan") and n < 300:
 		await frames(2)

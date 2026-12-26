@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" path="res://assets/nadir/textures/makhluk/awak_a_n.jpg" id="4_nq2ob"]
 
 [resource]
-resource_name = "awak_a_bahan"
 albedo_texture = ExtResource("1_6qykp")
 metallic = 1.0
 metallic_texture = ExtResource("3_l06qs")
@@ -18,4 +17,3 @@ emission_energy_multiplier = 1.4
 emission_texture = ExtResource("2_a8400")
 normal_enabled = true
 normal_texture = ExtResource("4_nq2ob")
-texture_filter = 5
