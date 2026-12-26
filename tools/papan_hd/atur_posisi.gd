@@ -1,7 +1,7 @@
 extends SceneTree
 ## Menempatkan semua papan secara wajar: menempel di permukaan rata, terbaca dari lantai (tidak tertutup tiang, pipa,
 ## atau saluran), dan tidak bertumpuk dengan papan lain. Menggeser sesedikit mungkin dari tempat rancangan.
-##   godot --headless --path . --script res://tools/papan_hd/atur_posisi.gd -- v1|v2 [periksa] [pandangan.json]
+##   godot --headless --path . --script res://tools/papan_hd/atur_posisi.gd -- v1|v2|v3 [periksa] [pandangan.json]
 ## Tanpa "periksa" menulis assets/nadir/models/papan/posisi_v*.json (generator memakainya); dengan "periksa" hanya
 ## menguji hasil akhir dan keluar dengan kode 1 bila ada papan yang tidak wajar.
 
@@ -24,7 +24,7 @@ func _jalan() -> void:
 	var a := OS.get_cmdline_user_args()
 	var v := a[0]
 	var periksa := a.has("periksa")
-	var st := (load("res://scenes/levels/%s/stasiun_nadir.tscn" % ("nadir_v2" if v == "v2" else "nadir")) as PackedScene).instantiate() as Node3D
+	var st := (load("res://scenes/levels/%s/stasiun_nadir.tscn" % {"v1": "nadir", "v2": "nadir_v2", "v3": "nadir_v2/v3"}[v]) as PackedScene).instantiate() as Node3D
 	st.set_script(null)
 	for n in st.find_children("*", "CollisionObject3D", true, false):
 		(n as CollisionObject3D).collision_layer = 0
@@ -186,8 +186,13 @@ func _mata(xf: Transform3D, o: Vector3, samping: float) -> Vector3:
 	maju.y = 0.0
 	maju = maju.normalized()
 	var x := xf.basis.x * samping
-	var bawah := _sinar(o + maju * 1.0, o + maju * 1.0 - Vector3(0, 9, 0))
-	var y: float = (bawah.position.y if bawah else o.y - 2.0) + MATA
+	var lantai := -INF                                  # beberapa sinar berdekatan: lantai kisi berlubang tidak boleh terlewat
+	for d: Vector2 in [Vector2.ZERO, Vector2(0.043, 0.031), Vector2(-0.057, 0.019), Vector2(0.023, -0.071), Vector2(-0.031, -0.047), Vector2(0.11, 0.09)]:
+		var q := o + maju * 1.0 + Vector3(d.x, 0, d.y)
+		var bawah := _sinar(q, q - Vector3(0, 9, 0))
+		if bawah:
+			lantai = maxf(lantai, bawah.position.y)
+	var y: float = (lantai if lantai > -INF else o.y - 2.0) + MATA
 	y = clampf(y, o.y - 3.5, o.y + 1.2)
 	var dari := Vector3(o.x, y, o.z) + maju * 0.45
 	var h := _sinar(dari, dari + maju * 2.6 + x)

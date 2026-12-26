@@ -116,69 +116,69 @@ size = Vector3(0.006, 0.03, 0.77)
 [sub_resource type="BoxMesh" id="BoxMesh_uw3hf"]
 size = Vector3(0.008, 0.03, 0.008)
 
-[node name="ranjang_klinik" type="Node3D" unique_id=1454755172]
+[node name="ranjang_klinik" type="Node3D" unique_id=1945432598]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1543742152]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1940137913]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=631115336]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1820637953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
 shape = SubResource("BoxShape3D_yyqr1")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=1673111315]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=920507079]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.7, 0)
 shape = SubResource("BoxShape3D_6nii0")
 
-[node name="ranjang_klinik__bake" type="MeshInstance3D" parent="." unique_id=228708042]
+[node name="ranjang_klinik__bake" type="MeshInstance3D" parent="." unique_id=826446753]
 material_override = ExtResource("1_5wb6c")
 mesh = SubResource("ArrayMesh_mqmaq")
 metadata/gabung = true
 
-[node name="ranjang_klinik__bake2" type="MeshInstance3D" parent="." unique_id=1013468989]
+[node name="ranjang_klinik__bake2" type="MeshInstance3D" parent="." unique_id=766691177]
 material_override = ExtResource("1_5wb6c")
 mesh = SubResource("ArrayMesh_c8vca")
 metadata/gabung = true
 
-[node name="ranjang_klinik__bake3" type="MeshInstance3D" parent="." unique_id=791331132]
+[node name="ranjang_klinik__bake3" type="MeshInstance3D" parent="." unique_id=52070825]
 material_override = ExtResource("1_5wb6c")
 mesh = SubResource("ArrayMesh_th6tv")
 metadata/gabung = true
 
-[node name="ranjang_klinik__bake4" type="MeshInstance3D" parent="." unique_id=496475211]
+[node name="ranjang_klinik__bake4" type="MeshInstance3D" parent="." unique_id=1163706816]
 material_override = ExtResource("1_5wb6c")
 mesh = SubResource("ArrayMesh_w8r8c")
 metadata/gabung = true
 
-[node name="ranjang_klinik__bake5" type="MeshInstance3D" parent="." unique_id=309555351]
+[node name="ranjang_klinik__bake5" type="MeshInstance3D" parent="." unique_id=1574803682]
 material_override = ExtResource("1_5wb6c")
 mesh = SubResource("ArrayMesh_xqrai")
 metadata/gabung = true
 
-[node name="ranjang_klinik__glass_dirty" type="MeshInstance3D" parent="." unique_id=1889889704]
+[node name="ranjang_klinik__glass_dirty" type="MeshInstance3D" parent="." unique_id=1228741528]
 material_override = ExtResource("2_2fwdd")
 mesh = SubResource("ArrayMesh_3anyi")
 metadata/gabung = true
 
-[node name="Sambungan" type="MeshInstance3D" parent="." unique_id=1778548839]
+[node name="Sambungan" type="MeshInstance3D" parent="." unique_id=1546995464]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99, 0.88, 0)
 material_override = ExtResource("3_s242w")
 mesh = SubResource("BoxMesh_7nbg8")
 
-[node name="Sambungan2" type="MeshInstance3D" parent="." unique_id=1006166155]
+[node name="Sambungan2" type="MeshInstance3D" parent="." unique_id=197396534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99, 0.74, 0)
 material_override = ExtResource("3_s242w")
 mesh = SubResource("BoxMesh_7nbg8")
 
-[node name="Sambungan3" type="MeshInstance3D" parent="." unique_id=993309780]
+[node name="Sambungan3" type="MeshInstance3D" parent="." unique_id=510804705]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, 0.72, 0)
 material_override = ExtResource("3_s242w")
 mesh = SubResource("BoxMesh_7nbg8")
 
-[node name="Sambungan4" type="MeshInstance3D" parent="." unique_id=1352913065]
+[node name="Sambungan4" type="MeshInstance3D" parent="." unique_id=380634866]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, 0.58, 0)
 material_override = ExtResource("3_s242w")
 mesh = SubResource("BoxMesh_7nbg8")
 
-[node name="Sambungan5" type="MeshInstance3D" parent="." unique_id=1378416300]
+[node name="Sambungan5" type="MeshInstance3D" parent="." unique_id=1882076911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.845, 1.94, -0.44)
 material_override = ExtResource("3_s242w")
 mesh = SubResource("BoxMesh_uw3hf")

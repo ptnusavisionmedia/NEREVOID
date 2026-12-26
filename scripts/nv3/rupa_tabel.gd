@@ -3,7 +3,7 @@ extends RefCounted
 ## KLIP[nama][klip] = [lama detik, pecahan klip saat pukulan mendarat (-1 = bukan serangan), laju m/s tanpa selip kaki (0 = di tempat), berulang]
 
 const TINGGI := {"anakan": 0.5, "awak_a": 1.75, "awak_b": 1.75, "awak_c": 1.75, "induk": 4.5, "pemburu": 2.35, "pendengar": 1.9, "penghantam": 2.3, "penyelam": 1.0, "perayap": 1.8, "selam_berat": 2.0}
-const TRI := {"anakan": 6190, "awak_a": 9004, "awak_b": 9004, "awak_c": 9496, "induk": 19654, "pemburu": 11326, "pendengar": 10342, "penghantam": 11884, "penyelam": 10974, "perayap": 10904, "selam_berat": 10340}
+const TRI := {"anakan": 6050, "awak_a": 11466, "awak_b": 11728, "awak_c": 11731, "induk": 19656, "pemburu": 11960, "pendengar": 11296, "penghantam": 12137, "penyelam": 11466, "perayap": 11466, "selam_berat": 11928}
 const KLIP := {
 	"anakan": {
 		"diam": [3.0, -1.0, 0.0, true],
@@ -17,8 +17,8 @@ const KLIP := {
 	},
 	"awak_a": {
 		"diam": [4.0, -1.0, 0.0, true],
-		"jalan": [1.3333, -1.0, 0.8, true],
-		"lari": [0.8667, -1.0, 2.1, true],
+		"jalan": [1.2667, -1.0, 0.8, true],
+		"lari": [0.8, -1.0, 2.1, true],
 		"serang": [1.3333, 0.465, 0.0, false],
 		"serang2": [1.5333, 0.4435, 0.0, false],
 		"limbung": [0.9333, -1.0, 0.0, false],
@@ -27,23 +27,23 @@ const KLIP := {
 	},
 	"awak_b": {
 		"diam": [4.0, -1.0, 0.0, true],
-		"jalan": [1.3, -1.0, 0.8, true],
-		"lari": [0.8333, -1.0, 2.1, true],
+		"jalan": [1.9, -1.0, 0.8, true],
+		"lari": [1.0, -1.0, 2.1, true],
 		"serang": [1.5, 0.44, 0.0, false],
 		"serang2": [1.4, 0.4429, 0.0, false],
 		"limbung": [0.9333, -1.0, 0.0, false],
-		"mati": [1.6, -1.0, 0.0, false],
 		"teriak": [1.9, -1.0, 0.0, false],
+		"mati": [1.7, -1.0, 0.0, false],
 	},
 	"awak_c": {
 		"diam": [4.0, -1.0, 0.0, true],
-		"jalan": [1.2333, -1.0, 0.8, true],
-		"lari": [0.8, -1.0, 2.1, true],
+		"jalan": [2.1, -1.0, 0.8, true],
+		"lari": [1.0333, -1.0, 2.1, true],
 		"serang": [1.3, 0.4769, 0.0, false],
 		"serang2": [1.5, 0.44, 0.0, false],
 		"limbung": [0.9333, -1.0, 0.0, false],
-		"mati": [1.7, -1.0, 0.0, false],
 		"teriak": [1.9, -1.0, 0.0, false],
+		"mati": [1.8, -1.0, 0.0, false],
 	},
 	"induk": {
 		"diam": [6.0, -1.0, 0.0, true],
@@ -87,8 +87,8 @@ const KLIP := {
 	},
 	"penyelam": {
 		"diam": [4.4, -1.0, 0.0, true],
-		"jalan": [0.5, -1.0, 2.5, true],
-		"lari": [0.4333, -1.0, 4.0, true],
+		"jalan": [0.9, -1.0, 2.5, true],
+		"lari": [0.5667, -1.0, 4.0, true],
 		"serang": [1.3333, 0.45, 0.0, false],
 		"serang2": [1.3, 0.4385, 0.0, false],
 		"limbung": [0.9333, -1.0, 0.0, false],
@@ -99,24 +99,24 @@ const KLIP := {
 	},
 	"perayap": {
 		"diam": [4.2, -1.0, 0.0, true],
-		"jalan": [0.8333, -1.0, 1.8, true],
-		"lari": [0.5667, -1.0, 4.2, true],
-		"serang": [1.2667, 0.4342, 0.0, false],
-		"serang2": [1.3333, 0.4125, 0.0, false],
-		"limbung": [0.9, -1.0, 0.0, false],
-		"mati": [1.9, -1.0, 0.0, false],
+		"jalan": [1.1, -1.0, 1.8, true],
+		"lari": [0.7333, -1.0, 4.2, true],
+		"serang": [1.3, 0.4923, 0.0, false],
+		"serang2": [1.3333, 0.435, 0.0, false],
+		"limbung": [0.9333, -1.0, 0.0, false],
 		"teriak": [1.9, -1.0, 0.0, false],
+		"mati": [1.7, -1.0, 0.0, false],
 		"ancang": [0.6, -1.0, 0.0, false],
 		"terjang": [0.5, -1.0, 7.5, true],
 	},
 	"selam_berat": {
 		"diam": [4.6, -1.0, 0.0, true],
-		"jalan": [1.6, -1.0, 0.7, true],
-		"lari": [1.0667, -1.0, 1.6, true],
+		"jalan": [2.6, -1.0, 0.7, true],
+		"lari": [1.4333, -1.0, 1.6, true],
 		"serang": [1.9, 0.4632, 0.0, false],
 		"serang2": [1.8, 0.4667, 0.0, false],
 		"limbung": [1.1, -1.0, 0.0, false],
-		"mati": [2.1, -1.0, 0.0, false],
 		"teriak": [1.9, -1.0, 0.0, false],
+		"mati": [2.1, -1.0, 0.0, false],
 	},
 }

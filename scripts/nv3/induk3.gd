@@ -68,7 +68,7 @@ func kena(p: Vector3, dmg: float, inti: bool) -> void:
 	if mati:
 		return
 	var kali: float = 0.0 if tahap == 1 and terbuka <= 0.0 else (1.0 if inti and terbuka > 0.0 else 0.12)
-	dunia.percik(p, "induk")
+	dunia.percik(p, "induk_inti" if kali >= 1.0 else "induk")
 	dunia.sfx("induk_sakit" if kali >= 1.0 else "peluru_besi", p)
 	hp -= dmg * kali
 	if kali >= 1.0:
@@ -86,6 +86,7 @@ func kena_uap(p: Vector3) -> void:
 	uap += 1
 	_batal()
 	terbuka = 5.0
+	_efek_inti()
 	_jeda = 5.5
 	dunia.sfx("uap", p)
 	dunia.sfx("induk_sakit", global_position)
@@ -137,12 +138,21 @@ func _mulai(jenis: String) -> void:
 		s["tanda"].global_position = global_position + arah * 9.0 + Vector3(0, 0.05, 0)
 		s["tanda"].rotation.y = atan2(arah.x, arah.z)
 	_serang = s
+	var fx: K3Efek = dunia.efek
+	if fx != null:                                     # tanda berurat di lantai menggantikan bidang polos
+		s["tanda"].visible = false
+		if jenis == "hantam":
+			fx.bos_tanda_hantam(s["pos"], JARI_HANTAM, s["lama"])
+		else:
+			fx.bos_tanda_sapu(global_position, s["arah"], 18.0, LEBAR_SAPU, s["lama"])
 	dunia.sfx("induk_serang", global_position)
 
 
 func _batal() -> void:
 	if _serang.has("tanda") and is_instance_valid(_serang["tanda"]):
 		_serang["tanda"].queue_free()
+		if dunia.efek != null:
+			dunia.efek.bos_batal()
 	_serang = {}
 	_antre.clear()
 
@@ -193,6 +203,13 @@ func _atur_serangan(dt: float) -> void:
 			_hantam = 0.35
 			dunia.sfx("dentum", _serang["pos"])
 			dunia.pemain.add_trauma(0.35)
+			var fx: K3Efek = dunia.efek
+			if fx != null:
+				fx.bos_batal()
+				if _serang["jenis"] == "hantam":
+					fx.bos_hantam(_serang["pos"], JARI_HANTAM)
+				else:
+					fx.bos_sapu(global_position, _serang["arah"], 18.0, LEBAR_SAPU)
 			if _terkena(_serang):
 				dunia.lukai(self, 30.0 if _serang["jenis"] == "hantam" else 34.0)
 			_serang["tanda"].queue_free()
@@ -200,6 +217,7 @@ func _atur_serangan(dt: float) -> void:
 			if _antre.is_empty():
 				if tahap >= 2:
 					terbuka = 3.6 if tahap == 2 else 4.4
+					_efek_inti()
 				_jeda = terbuka + (1.2 if tahap == 3 else 2.0)
 			else:
 				_jeda = 0.15
@@ -217,6 +235,8 @@ func _gugur() -> void:
 	_batal()
 	dunia.sfx("induk_mati", global_position)
 	dunia.pemain.add_trauma(0.8)
+	if dunia.efek != null:
+		dunia.efek.bos_mati(global_position)
 	for b in get_children():
 		if b is Sasaran:
 			b.collision_layer = 0
@@ -226,6 +246,11 @@ func _gugur() -> void:
 	tw.tween_property(self, "position:y", position.y - 1.4, 2.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.parallel().tween_property(self, "rotation:z", 0.22, 2.2)
 	tw.tween_callback(func() -> void: kalah.emit())
+
+
+func _efek_inti() -> void:
+	if dunia.efek != null:
+		dunia.efek.bos_inti(self, terbuka, Vector3(0, 1.92, -0.62))
 
 
 # ------------------------------------------------------------------ gerak tubuh

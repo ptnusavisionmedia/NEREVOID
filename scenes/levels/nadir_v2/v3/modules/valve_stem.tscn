@@ -47,19 +47,19 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_plb2m")
 
-[node name="valve_stem" type="Node3D" unique_id=298283231]
+[node name="valve_stem" type="Node3D" unique_id=2097939577]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=66340134]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1534040457]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=786572039]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=592029611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("CylinderShape3D_p28ak")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=928259982]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Col" unique_id=621989251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 shape = SubResource("CylinderShape3D_vrc1t")
 
-[node name="valve_stem__bake" type="MeshInstance3D" parent="." unique_id=1050274821]
+[node name="valve_stem__bake" type="MeshInstance3D" parent="." unique_id=1649762496]
 material_override = ExtResource("1_qcr1w")
 mesh = SubResource("ArrayMesh_mxv8t")
 metadata/gabung = true

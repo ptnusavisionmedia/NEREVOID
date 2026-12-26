@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import alat, hp
 import i_a, i_b, i_c, i_d
-import k3_a, k3_b, k3_c
+import k3_a, k3_b, k3_c, k3_d
 import renggang
 from renggang import renggangkan
 

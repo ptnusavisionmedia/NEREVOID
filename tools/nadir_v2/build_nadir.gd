@@ -75,6 +75,7 @@ func _init() -> void:
 		var path: String = OUT + BERKAS[d] + (".scn" if OPTIMIZE else ".tscn")
 		var err := Kit.save_scene(roots[d], path)
 		print("[nadir] simpan ", path, " err=", err, " node=", _count(roots[d]))
+	Batch.Kulit.tulis_minta()
 	_station(roots.keys())
 	for d in roots:
 		(roots[d] as Node).free()
@@ -151,6 +152,8 @@ func _station(decks: Array) -> void:
 			var m3 := Kit.marker(mk3, m[0], m[1], m[2])
 			for k in (m[3] as Dictionary):
 				m3.set_meta(k, (m[3] as Dictionary)[k])
+			if (m[3] as Dictionary).has("rebah"):      # senjata panjang direbahkan: sisi kiri di alas, gagang ke pemain, laras ke kiri pemain
+				m3.basis = m3.basis * Basis(Vector3.UP, Vector3.BACK, Vector3.RIGHT)
 	var err := Kit.save_scene(root, OUT + "stasiun_nadir.tscn")
 	print("[nadir] simpan stasiun_nadir.tscn err=", err)
 	root.free()

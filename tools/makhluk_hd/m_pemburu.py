@@ -1,252 +1,210 @@
-"""Pemburu, subjek N-07: jangkung, tanpa mata, mahkota tulang mengipas, lengan panjang bertaji."""
+"""Pemburu, subjek N-07: ikan viper yang belajar berdiri. Taring bening melewati mata, deret fotofor biru, layar punggung, ekor panjang."""
 import numpy as np
-from medan import V, satuan, basis, putar, lengkung, fbm, derau, punggung, halus
-from tubuh import makhluk, Bagian, lipat, robek, compang, pita, dekat, tempel, taburan, teritip, tangan, cakaran
+from medan import V, satuan, putar, fbm, punggung, halus
+from tubuh import makhluk, Bagian, tempel, taburan
+from laut import (cermin, urat, gumpal, dekat_ruas, sirip, gigi, sepanjang, insang, kelopak, fotofor, kaki_selaput, tangan_sirip, ruas_tangan, tulang_sirip,
+                  rangka_jinjit, rantai_tulang)
+
+EKOR = [V(0, 1.07, 0.30), V(0, 0.96, 0.52), V(0, 0.83, 0.74), V(0, 0.75, 0.95), V(0, 0.78, 1.18)]
+MATA = (V(0.079, 1.905, -0.425), satuan(V(0.80, 0.16, -0.58)), 0.046)
+ATAS = [V(-0.092, 1.795, -0.270), V(-0.088, 1.812, -0.430), V(-0.060, 1.822, -0.580), V(0, 1.826, -0.650), V(0.060, 1.822, -0.580), V(0.088, 1.812, -0.430), V(0.092, 1.795, -0.270)]
+BAWAH = [V(-0.090, 1.765, -0.265), V(-0.090, 1.660, -0.420), V(-0.064, 1.590, -0.600), V(0, 1.565, -0.690), V(0.064, 1.590, -0.600), V(0.090, 1.660, -0.420), V(0.090, 1.765, -0.265)]
+TG = dict(s=1.30, pjg=0.30, sebar=24, tekuk=24)
 
 
-@makhluk("pemburu", 2.35, 9000, h=0.0042)
+def titik():
+    J = {"pinggul": V(0, 1.10, 0.15), "badan": V(0, 1.19, 0.12), "dada": V(0, 1.40, 0.03), "kepala": V(0, 1.66, -0.10), "tengkorak": V(0, 1.78, -0.20), "rahang": V(0, 1.775, -0.255)}
+    for S, x in (("L", -1), ("R", 1)):
+        J["lengan" + S] = V(x * 0.160, 1.545, -0.040)
+        J["hasta" + S] = V(x * 0.310, 1.215, 0.115)
+        J["pgl" + S] = V(x * 0.290, 0.860, -0.105)
+        J["paha" + S] = V(x * 0.100, 1.075, 0.145)
+        J["betis" + S] = V(x * 0.195, 0.735, -0.105)
+        J["mata" + S] = V(x * 0.170, 0.345, 0.215)
+        J["bola" + S] = V(x * 0.185, 0.038, 0.000)
+    return J
+
+
+def _maju(J, S):
+    return satuan(satuan(J["pgl" + S] - J["hasta" + S]) + V(0, -0.45, 0))
+
+
+@makhluk("pemburu", 2.35, 11500, h=0.0044, ulur=0.018)
 def pemburu():
-    J = {"pinggul": V(0, 1.19, 0.07), "badan": V(0, 1.27, 0.06), "kepala": V(0, 1.80, -0.13)}
-    for s, x in (("L", -1), ("R", 1)):
-        J["lengan" + s] = V(x * 0.235, 1.735 + (0.015 if x < 0 else 0), -0.03)
-        J["hasta" + s] = V(x * 0.350, 1.315, 0.075)
-        J["pgl" + s] = V(x * 0.325, 0.905, -0.10)
-        J["paha" + s] = V(x * 0.105, 1.15, 0.06)
-        J["betis" + s] = V(x * 0.150, 0.655, -0.085)
-        J["tumit" + s] = V(x * 0.150, 0.285, 0.135)
-        J["bola" + s] = V(x * 0.158, 0.045, -0.005)
-    KL, TL = "licin", "tulang"
+    J = titik()
+    KL, SR, GG = "kulit_viper", "sirip_viper", "gigi_kaca"
 
-    def urat(F, ax, benih, a=0.006):
-        """serat otot sejajar anggota badan"""
-        B = basis(ax, (0.2, 0.1, 1))
-
-        def f(P):
-            u, v, t = (P[0] * B[0, i] + P[1] * B[1, i] + P[2] * B[2, i] for i in range(3))
-            return a * (punggung((u * 26, v * 26, t * 4), 1.0, 3, benih) - 0.45)
-        F.riak(f)
-        F.riak(lambda P: 0.0012 * (fbm(P, 150, 2, benih) - 0.5))
-        return F
-
-    def tulangan(G, benih=1, a=0.005):
-        G.riak(lambda P: a * (fbm(P, 20, 3, benih) - 0.5), detail=False)
-        G.riak(lambda P: 0.0035 * (punggung(P, 55, 3, benih) - 0.45))
-        return G
+    def deret(b, F, asal, n, r, sisi, turun=0.0, bahan="fotofor"):
+        """fotofor berbingkai di permukaan F"""
+        t = []
+        for i, p in enumerate(sepanjang(asal, n)):
+            q, m = tempel(F, p, sisi, 0.16)
+            if q is not None:
+                t.append((q, m))
+        B = b.lapis(KL, 0.006)
+        for q, m in t:
+            B.tr(q, m, r * 1.35, r * 0.45, k=0.004)
+        fotofor(b, [q + m * r * 0.1 for q, m in t], r, bahan)
 
     def f_pinggul(b):
         F = b.lapis(KL, 0.05)
-        F.el((0, 1.19, 0.06), (0.125, 0.085, 0.095))
-        for s, x in (("L", -1), ("R", 1)):
-            F.el(J["paha" + s], (0.082, 0.09, 0.085))
-        urat(F, (1, 0.3, 0), 2)
-        T = tulangan(b.lapis(TL, 0.012), 4)
-        for x in (-1, 1):                   # tulang pinggul menonjol
-            T.rantai([(x * 0.03, 1.245, 0.145), (x * 0.115, 1.26, 0.09), (x * 0.145, 1.225, 0.0), (x * 0.115, 1.165, -0.05)], (0.018, 0.024, 0.026, 0.010), pipih=((x, 0, 0), 0.6))
-        S = b.lapis("tali")
-        S.salin(F, 0.022, pita((0, 1, 0.12), 1.205, 0.045))
-        K = b.lapis("jas")                  # sisa kain pengikat, menutup depan dan belakang
+        F.el((0, 1.10, 0.15), (0.118, 0.105, 0.130))
+        for S in "LR":
+            F.el(J["paha" + S], (0.088, 0.098, 0.098))
+        urat(F, (0, 1, 0), 2, 0.009)
+        for x in (-1, 1):
+            deret(b, F, [V(x * 0.10, 1.045, 0.05), V(x * 0.115, 1.03, 0.20)], 3, 0.0105, (x, -0.35, -0.2))
 
-        def kain(P):
-            t = np.clip(1.22 - P[1], 0, 1)
-            g = 0.016 * np.sin(P[0] * 75 + 3 * derau(P, 6, 1)) * np.clip(t * 5, 0, 1)
-            zd = -0.055 - 0.10 * t + g
-            zb = 0.165 + 0.13 * t + g
-            return np.minimum(np.abs(P[2] - zd), np.abs(P[2] - zb)) * 0.8 - 0.0065
-        K.pakai(kain, (-0.13, 0.60, -0.22), (0.13, 1.235, 0.33))
-        K.potong(lambda P: np.abs(P[0] - 0.01 * np.sin(P[1] * 20)) - (0.105 - 0.05 * np.clip(1.2 - P[1], 0, 1) + 0.03 * (fbm(P, 14, 3, 6) - 0.5)))
-        K.potong(lambda P: np.maximum(np.where(P[2] > 0.05, compang(0.72, 0.10, 16, 4)(P), compang(0.80, 0.09, 16, 7)(P)), P[1] - 1.225))
-        K.potong(robek(0.63, 8, 5))
-        K.riak(lipat((1, 0, 0.1), 20, 5, 0.006, 4))
-        K.tanda(lambda P: 0.9 * (1 - halus(P[1] + 0.15 * fbm(P, 9, 3, 3), 0.85, 1.05)))
+    def f_ekor(b):
+        F = b.lapis(KL, 0.05)
+        F.rantai([V(0, 1.10, 0.18)] + EKOR[:4] + [V(0, 0.755, 1.03)], (0.112, 0.092, 0.070, 0.052, 0.036, 0.024), n=8, pipih=((1, 0, 0), 0.80))
+        urat(F, (0, 0, 1), 7, 0.008)
+        q = [V(0, 0.755 + 0.012 * i, 1.00) for i in (-2, -1, 0, 1, 2)]
+        sirip(b, q, [V(0, 0.755 + y, z) for y, z in ((-0.25, 1.22), (-0.125, 1.17), (0.0, 1.13), (0.13, 1.19), (0.27, 1.27))], bahan=SR, lekuk=0.4, jari=0.010)
+        q = sepanjang([V(0, 1.195, 0.26), V(0, 1.045, 0.52), V(0, 0.885, 0.76), V(0, 0.795, 0.92)], 8)
+        sirip(b, q, [p + V(0, 0.150 - 0.012 * i, 0.10) for i, p in enumerate(q)], bahan=SR, jari=0.0095, robek=(11, 6, 0.67))
+        q = sepanjang([V(0, 0.90, 0.52), V(0, 0.775, 0.74), V(0, 0.715, 0.90)], 4)
+        sirip(b, q, [p + V(0, -0.115 + 0.012 * i, 0.10) for i, p in enumerate(q)], bahan=SR, jari=0.0095)
+        for x in (-1, 1):
+            deret(b, F, [V(x * 0.07, 1.02, 0.30), V(x * 0.06, 0.90, 0.54), V(x * 0.045, 0.785, 0.76), V(x * 0.03, 0.735, 0.93)], 9, 0.0095, (x, -0.35, 0))
 
     def f_badan(b):
-        F = b.lapis(KL, 0.045)
-        F.el((0, 1.30, 0.055), (0.098, 0.10, 0.08))
-        F.el((0, 1.42, 0.035), (0.088, 0.14, 0.072))
-        F.el((0, 1.62, -0.01), (0.145, 0.175, 0.125), putar(x=-22))
-        F.el((0, 1.735, 0.045), (0.14, 0.085, 0.09), putar(x=-30))
-        for s, x in (("L", -1), ("R", 1)):
-            F.rc(J["lengan" + s] + V(-x * 0.02, 0, 0), (x * 0.04, 1.755, 0.02), 0.058, 0.07)
-            F.otot((x * 0.02, 1.62, -0.115), J["lengan" + s] + V(-x * 0.02, -0.01, -0.03), 0.045, k=0.03)
-        F.rc((0, 1.72, 0.0), J["kepala"], 0.075, 0.056)
-        urat(F, (0.3, 1, 0), 5, 0.007)
-        T = tulangan(b.lapis(TL, 0.010), 6)
-        for x in (-1, 1):                   # rusuk pelat melingkar
+        F = b.lapis(KL, 0.05)
+        F.rantai([V(0, 1.12, 0.14), V(0, 1.26, 0.085), V(0, 1.42, 0.015), V(0, 1.56, -0.045), J["kepala"] + V(0, 0.02, -0.01)], (0.108, 0.098, 0.132, 0.128, 0.098), n=8)
+        for S, x in (("L", -1), ("R", 1)):
+            F.el(J["lengan" + S] + V(-x * 0.03, 0, 0), (0.078, 0.080, 0.082))
+            F.otot(V(x * 0.03, 1.40, -0.095), J["lengan" + S] + V(0, -0.02, -0.03), 0.050, k=0.03)
+        for x in (-1, 1):                                      # iga menonjol di kulit tipis
             for i in range(6):
-                y = 1.70 - i * 0.055
-                lb = 0.148 - 0.006 * i - 0.004 * i * i * 0.6
-                zz = -0.02 + 0.009 * i
-                T.rantai([(x * 0.025, y + 0.03, 0.128 - 0.006 * i), (x * lb * 0.8, y + 0.018, 0.09), (x * lb, y - 0.012, zz), (x * lb * 0.78, y - 0.045, zz - 0.095),
-                          (x * 0.022, y - 0.05 - 0.004 * i, zz - 0.128 + 0.004 * i)], (0.010, 0.0125, 0.0135, 0.0105, 0.005), k=0.006, n=5, pipih=((0, 1, 0.2), 1.2))
-        T.rantai([(0, 1.70, -0.135), (0, 1.58, -0.152), (0, 1.40, -0.118)], (0.026, 0.022, 0.009), pipih=((0, 0, 1), 0.7))
-        for i in range(11):                 # duri tulang belakang
-            t = i / 10
-            y = 1.28 + 0.50 * t
-            z = 0.115 + 0.065 * np.sin(t * 2.6)
-            pj = 0.045 + 0.085 * np.sin(np.clip(t * 1.15, 0, 1) * 3.0)
-            T.el((0, y, z), (0.02, 0.022, 0.024), k=0.012)
-            T.rantai([(0, y, z), (0, y + pj * 0.25, z + pj * 0.6), (0, y + pj * 0.75, z + pj)], (0.016, 0.011, 0.003), k=0.01, n=4)
-        S = b.lapis("tali")                  # sisa tali penahan
-        S.salin(F, 0.030, pita((0.5, 0.86, 0.0), 1.40, 0.04))
-        M = b.lapis("baja:tua", 0.003)
-        p, n = tempel(F, (-0.062, 1.655, -0.14), (-0.1, 0.0, -1))
-        if p is not None:                   # pelat nomor subjek N-07
-            Rz = putar(z=14)
-            q = p + V(0, 0, -0.043)
-            M.kt(q, (0.105, 0.062, 0.010), 0.004, Rz)
-            H = b.lapis("cat:hitam")
-            huruf = {"N": [(0, 0, 0, 1), (0, 1, 1, 0), (1, 0, 1, 1)], "-": [(0, .5, .8, .5)], "0": [(0, 0, 0, 1), (0, 1, 1, 1), (1, 1, 1, 0), (1, 0, 0, 0)], "7": [(0, 1, 1, 1), (1, 1, .35, 0)]}
-            for i, c in enumerate("N-07"):
-                for x0, y0, x1, y1 in huruf[c]:
-                    f = lambda u, v: q + Rz @ V((0.036 - i * 0.0225) - u * 0.0145, -0.015 + v * 0.03, -0.005)
-                    H.rc(f(x0, y0), f(x1, y1), 0.0026)
-        C = b.lapis("baja:tua", 0.004)      # kalung penahan dan rantai putus
-        c = V(0, 1.785, -0.105)
-        C.sl(c - V(0, 0.022, -0.012), c + V(0, 0.022, -0.012), 0.093, r=0.006)
-        C.kt(c + V(0, -0.005, -0.098), (0.045, 0.05, 0.03), 0.006)
-        q = c + V(0.012, -0.045, -0.113)
-        for i in range(6):
-            C.tr(q, (1, 0, 0) if i % 2 else (0, 0.2, 1), 0.0135, 0.0052)
-            q = q + V(0.012, -0.018, 0.0045 if i < 3 else 0.001)
+                y = 1.51 - i * 0.047
+                F.rantai([V(x * 0.040, y + 0.035, 0.115 + 0.006 * i), V(x * 0.128, y, 0.045 + 0.008 * i), V(x * 0.090, y - 0.040, -0.075 + 0.012 * i)], (0.010, 0.0145, 0.008), k=0.014, n=5)
+        g = insang(F, [[V(x * 0.062, 1.690 - 0.012 * i, -0.055 + 0.042 * i), V(x * 0.108, 1.625 - 0.008 * i, -0.055 + 0.036 * i), V(x * 0.090, 1.555, -0.080 + 0.036 * i)] for x in (-1, 1) for i in range(3)], 0.0105)
+        F.tanda(dekat_ruas(*g))
+        urat(F, (0, 1, 0), 5, 0.009)
+        q = sepanjang([V(0, 1.72, 0.015), V(0, 1.56, 0.090), V(0, 1.40, 0.155), V(0, 1.25, 0.195)], 8)
+        L = (0.36, 0.30, 0.25, 0.21, 0.19, 0.17, 0.16, 0.15)
+        sirip(b, q, [p + satuan(V(0, 0.75 - 0.05 * i, 1.0)) * L[i] for i, p in enumerate(q)], bahan=SR, taji=0.16, jari=0.0105, robek=(11, 9, 0.67))
+        for x in (-1, 1):
+            deret(b, F, [V(x * 0.075, 1.50, -0.11), V(x * 0.075, 1.38, -0.075), V(x * 0.070, 1.24, -0.005)], 6, 0.0115, (x * 0.8, -0.1, -1))
+            deret(b, F, [V(x * 0.10, 1.46, 0.02), V(x * 0.10, 1.34, 0.06), V(x * 0.09, 1.20, 0.10)], 5, 0.0095, (x, 0, 0))
 
     def f_kepala(b):
-        a = J["kepala"]
-        F = b.lapis(KL, 0.03)
-        F.rantai([a, (0, 1.875, -0.15), (0, 1.945, -0.185)], (0.055, 0.052, 0.06), n=4)
-        F.el((0, 1.965, -0.20), (0.075, 0.075, 0.115), putar(x=16))
-        F.rc((0, 1.93, -0.24), (0, 1.885, -0.345), 0.055, 0.038)
-        F.rantai([(0.0, 1.885, -0.18), (0, 1.822, -0.27), (0, 1.778, -0.375)], (0.042, 0.03, 0.021), n=4)       # rahang bawah
-        F.el((0, 1.850, -0.345), (0.034, 0.026, 0.085), putar(x=24), k=0.012, op="-")
-        F.el((0, 1.860, -0.28), (0.07, 0.014, 0.07), putar(x=24), k=0.012, op="-")
-        urat(F, (0, 1, 0.3), 8, 0.006)
+        F = b.lapis(KL, 0.045)
+        F.rantai([J["kepala"], V(0, 1.75, -0.15), V(0, 1.845, -0.235)], (0.092, 0.090, 0.098), n=6)
+        F.rantai([V(0, 1.860, -0.215), V(0, 1.885, -0.340), V(0, 1.868, -0.480), V(0, 1.842, -0.620)], (0.102, 0.098, 0.074, 0.038), n=8, pipih=((0, 1, 0), 0.92))
+        F.rantai(ATAS, (0.024, 0.026, 0.022, 0.020, 0.022, 0.026, 0.024), k=0.025, n=6)
+        F.el((0, 1.772, -0.440), (0.062, 0.038, 0.180), k=0.02, op="-")
+        for x in (-1, 1):
+            F.rantai([V(x * 0.030, 1.955, -0.48), V(x * 0.082, 1.972, -0.40), V(x * 0.100, 1.945, -0.27)], (0.014, 0.027, 0.018), k=0.022)      # alis bertulang
+        c, d, r = MATA
+        for x in (-1, 1):
+            kelopak(F, cermin(c, x), cermin(d, x), r, tebal=0.30)
+        gumpal(F, 3, 0.009, 14)
+        urat(F, (0, 0, 1), 9, 0.007)
+        F.tanda(dekat_ruas(((0, 1.775, -0.30), (0, 1.780, -0.56), 0.040, 0.075)))
+        rng = np.random.default_rng(2)
+        T = b.lapis(GG, 0.0015)
+        q = sepanjang(ATAS, 14, 0.10, 0.90)
+        L = [0.050, 0.095, 0.060, 0.115, 0.070, 0.155, 0.130, 0.130, 0.155, 0.070, 0.115, 0.060, 0.095, 0.050]
+        gigi(T, q + V(0, -0.012, 0), [satuan(V(p[0] * 1.2, -1, -0.10)) for p in q], L, 0.0092, (0, 0, -0.5), rng, 0.08)
+        for x in (-1, 1):                                      # fotofor bawah mata
+            deret(b, F, [V(x * 0.095, 1.835, -0.47), V(x * 0.102, 1.825, -0.38), V(x * 0.10, 1.835, -0.28)], 4, 0.0105, (x, -0.2, 0))
+        # sungut punggung panjang berujung cahaya
+        D = b.lapis(KL, 0.012)
+        D.rantai([V(0, 1.930, -0.20), V(0, 2.120, -0.100), V(0, 2.270, 0.020), V(0, 2.310, 0.200)], (0.022, 0.0135, 0.0095, 0.0075), n=8)
+        U = b.lapis("fotofor", 0.006)
+        U.el((0, 2.305, 0.225), (0.022, 0.024, 0.032))
+        for x in (-1, 1):                                      # duri tutup insang
+            for i in range(3):
+                p = V(x * 0.095, 1.80 - 0.045 * i, -0.17 + 0.01 * i)
+                D.rantai([p, p + V(x * 0.045, 0.004, 0.05), p + V(x * 0.060, 0.012, 0.115 - 0.02 * i)], (0.020, 0.011, 0.002), k=0.012, n=4)
 
-        def insang(P):                       # celah insang berpendar di leher
-            t = np.abs(((P[1] + 0.35 * P[2]) / 0.026) % 1 - 0.5)
-            return (1 - halus(t, 0.05, 0.16)) * (1 - halus(np.abs(P[1] - 1.862), 0.02, 0.042)) * halus(np.abs(P[0]), 0.026, 0.04) * (P[2] > -0.215)
-        F.riak(lambda P: -0.009 * insang(P))
-        F.tanda(insang)
-        T = tulangan(b.lapis(TL, 0.014), 3, 0.006)
-        G = b.bantu(0.03)                    # topeng tulang tanpa mata
-        G.el((0, 1.982, -0.205), (0.083, 0.062, 0.125), putar(x=20))
-        G.rc((0, 1.968, -0.27), (0, 1.888, -0.425), 0.054, 0.021, k=0.035)
-        T.salin(G, 0.0, lambda P: 0.85 * ((1.932 + 0.36 * (P[2] + 0.23)) - P[1]) + 0.010 * np.sin(P[2] * 90))
-        for x in (-1, 1):                    # rongga mata yang tertutup tulang, tulang pipi
-            T.el((x * 0.056, 1.968, -0.300), (0.026, 0.017, 0.036), putar(y=x * 28, x=26), k=0.010, op="-")
-            T.el((x * 0.0125, 1.925, -0.425), (0.006, 0.010, 0.022), putar(x=35), k=0.004, op="-")
-            T.rc((x * 0.018, 2.008, -0.315), (x * 0.088, 2.002, -0.232), 0.013, 0.017, k=0.010)
-            T.rc((x * 0.03, 1.995, -0.325), (x * 0.082, 1.985, -0.225), 0.012, 0.018)
-            T.rantai([(x * 0.082, 1.955, -0.225), (x * 0.075, 1.915, -0.24), (x * 0.048, 1.885, -0.30)], (0.02, 0.014, 0.006), k=0.01, n=4)
-        T.rc((0, 2.032, -0.24), (0, 1.925, -0.40), 0.012, 0.007)
-        # mahkota mengipas; satu bilah patah
-        for sd, pj, r in ((-74, 0.25, 0.024), (-44, 0.36, 0.028), (-15, 0.415, 0.031), (15, 0.40, 0.031), (44, 0.17, 0.028), (74, 0.27, 0.024)):
-            q = np.radians(sd)
-            ar = satuan(V(np.sin(q), np.cos(q) * 0.92, 0.42))
-            pk = V(np.sin(q) * 0.052, 1.985 + np.cos(q) * 0.036, -0.165)
-            n = satuan(np.cross(ar, (np.cos(q), -np.sin(q), 0.0)))
-            patah = sd == 44
-            T.rantai([pk, pk + ar * pj * 0.45 + V(0, 0, 0.03), pk + ar * pj + V(0, 0, -0.035)], (r, r * 0.86, r * (0.62 if patah else 0.10)), k=0.018, n=7, pipih=(n, 0.34))
-            for k in (0.42, 0.66):           # gerigi tepi
-                if not patah:
-                    p = pk + ar * pj * k + V(0, 0, 0.02)
-                    sm = np.cross(ar, n)
-                    T.rc(p, p + sm * np.sign(sd) * 0.045 + ar * 0.03, r * 0.42, 0.003, k=0.012)
-        D = b.lapis("gigi", 0.001)
-        for x in (-1, 1):                    # gigi jarum
-            for i in range(7):
-                z = -0.262 - i * 0.0225
-                xx = x * (0.044 - 0.0041 * i)
-                D.rc((xx, 1.892 - 0.0 + (z + 0.30) * 0.30, z), (xx * 0.94, 1.892 + (z + 0.30) * 0.30 - 0.040 - 0.020 * (i % 2), z - 0.007), 0.0062, 0.0014)
-                if i < 6:
-                    D.rc((xx * 0.66, 1.812 + (z + 0.30) * 0.44, z), (xx * 0.75, 1.812 + (z + 0.30) * 0.44 + 0.036 + 0.014 * (i % 2), z - 0.006), 0.005, 0.0012)
-
-    def f_lengan(b, s):
-        x = 1 if s == "R" else -1
-        a, e = J["lengan" + s], J["hasta" + s]
-        F = b.lapis(KL, 0.02)
-        F.rc(a, e, 0.05, 0.037)
-        F.el(a, (0.06, 0.066, 0.062))
-        F.otot(a, e + V(0, 0.04, -0.01), 0.05, k=0.03, puncak=0.3)
-        F.otot(a + V(0, -0.06, 0.02), e, 0.04, k=0.03, puncak=0.5)
-        F.el(e, (0.043, 0.045, 0.045))
-        urat(F, e - a, 11)
-        T = tulangan(b.lapis(TL, 0.008), 7)  # pelat bahu bersusun dan duri
-        for i in range(3):
-            c = a + (e - a) * (0.02 + 0.15 * i) + V(x * 0.022, 0.012, 0.004)
-            r = 0.074 - 0.009 * i
-            T.el(c, (r * 0.62, r * 1.0, r), putar(z=x * -28))
-            T.rantai([c + V(x * 0.02, 0.02, 0.01), c + V(x * 0.075, 0.075 - 0.02 * i, 0.03), c + V(x * 0.085, 0.145 - 0.045 * i, 0.055)], (0.02, 0.013, 0.003), k=0.015, n=5)
-
-    def f_hasta(b, s):
-        x = 1 if s == "R" else -1
-        e, w = J["hasta" + s], J["pgl" + s]
-        d = satuan(w - e)
-        F = b.lapis(KL, 0.018)
-        F.rc(e, w, 0.038, 0.025)
-        F.otot(e, e + d * 0.24, 0.041, puncak=0.35)
-        uj = tangan(F, w, satuan(d + V(0, -0.5, 0.1)), (-x, 0, 0.3), 1.28, 0.42, sisi=x, k=0.007, pjg=1.75, buka=0.2)
-        urat(F, d, 13)
-        T = tulangan(b.lapis(TL, 0.008), 9, 0.003)
-        cakaran(T, uj, 0.085, (-x, 0, 0.3))
-        for p, dd, r in uj:                  # ruas jari berpelat
-            T.el(p - dd * 0.05, (r * 1.15, r * 1.15, 0.02), basis(dd), k=0.002)
-        # taji sabit dari siku ke belakang-atas
-        T.rantai([e + d * 0.20 + V(x * 0.026, 0, 0.012), e + d * 0.05 + V(x * 0.036, 0, 0.055), e + d * -0.14 + V(x * 0.05, 0, 0.115), e - d * 0.30 + V(x * 0.055, 0, 0.115)],
-                 (0.022, 0.032, 0.021, 0.003), k=0.01, n=7, pipih=((1, 0, 0), 0.42))
-        T.rantai([e + d * 0.10 + V(x * 0.03, 0, -0.005), e + d * 0.24 + V(x * 0.03, 0, 0.0), e + d * 0.38 + V(x * 0.02, 0, 0)], (0.014, 0.026, 0.008), n=5, pipih=((1, 0, 0), 0.5))
-        C = b.lapis("baja:tua", 0.003)       # borgol
-        c = w - d * 0.045
-        C.sl(c - d * 0.02, c + d * 0.02, 0.041, r=0.005)
-        if s == "R":
-            q = c + V(0, -0.01, 0.052)
-            for i in range(4):
-                C.tr(q, (1, 0, 0) if i % 2 else (0, 0.2, 1), 0.0125, 0.0048)
-                q = q + V(0, -0.0195, 0.002)
-
-    def f_paha(b, s):
-        x = 1 if s == "R" else -1
-        a, e = J["paha" + s], J["betis" + s]
-        F = b.lapis(KL, 0.03)
-        F.rc(a, e, 0.07, 0.043)
-        F.el(a, (0.078, 0.085, 0.082))
-        F.otot(a + V(x * 0.012, -0.03, -0.03), e + V(0, 0.04, -0.01), 0.064)
-        F.otot(a + V(0, -0.02, 0.04), e + V(0, 0.02, 0.025), 0.055)
-        F.el(e, (0.05, 0.054, 0.052))
-        urat(F, e - a, 15, 0.008)
-        T = tulangan(b.lapis(TL, 0.01), 11)
-        T.el(e + V(0, 0.01, -0.042), (0.04, 0.062, 0.022), putar(x=-12))
-        T.rantai([e + V(0, 0.045, -0.05), e + V(0, 0.09, -0.085), e + V(0, 0.14, -0.10)], (0.018, 0.012, 0.003), k=0.012, n=4)
-        T.rantai([a + V(x * 0.066, -0.03, -0.01), a + (e - a) * 0.35 + V(x * 0.072, 0, -0.01), a + (e - a) * 0.72 + V(x * 0.05, 0, -0.01)], (0.014, 0.034, 0.008), n=6, pipih=((1, 0, 0), 0.4))
-
-    def f_betis(b, s):
-        x = 1 if s == "R" else -1
-        e, t, q = J["betis" + s], J["tumit" + s], J["bola" + s]
+    def f_rahang(b):
         F = b.lapis(KL, 0.022)
-        F.rc(e, t, 0.044, 0.026)
-        F.otot(e + V(0, -0.01, 0.02), e + (t - e) * 0.62 + V(0, 0, 0.018), 0.052, puncak=0.4)
-        F.rc(t, t + V(0, 0.055, 0.045), 0.026, 0.017)
-        F.rc(t, q, 0.030, 0.032)
-        T = b.lapis(TL, 0.006)
-        for i, a in enumerate((-26, 2, 30)):
-            f = putar(y=-x * 6 + a) @ V(0, 0, -1)
-            m = q + f * 0.085 + V(0, 0.022, 0)
-            F.rc(q, m, 0.027, 0.021)
-            F.rc(m, q + f * 0.15 + V(0, -0.022, 0), 0.021, 0.016)
-            T.rantai([q + f * 0.135 + V(0, -0.006, 0), q + f * 0.19 + V(0, 0.0, 0), q + f * 0.245 + V(0, -0.042, 0)], (0.0165, 0.012, 0.0028), k=0.002, n=4)
-        f = putar(y=180) @ V(0, 0, -1)
-        F.rc(q, q + f * 0.06 + V(0, -0.018, 0), 0.025, 0.016)
-        T.rc(q + f * 0.055 + V(0, -0.014, 0), q + f * 0.10 + V(0, -0.04, 0), 0.013, 0.003, k=0)
-        F.potong(lambda P: -P[1])
-        T.potong(lambda P: -P[1])
-        urat(F, t - e, 17)
-        T.rantai([e + V(0, -0.05, -0.036), e + (t - e) * 0.35 + V(0, 0, -0.044), e + (t - e) * 0.8 + V(0, 0, -0.026)], (0.012, 0.029, 0.007), k=0.008, n=6, pipih=((0, 0.5, 1), 0.45))
-        T.rantai([t + V(0, -0.02, 0.022), t + V(0, 0.03, 0.06), t + V(0, 0.11, 0.085)], (0.014, 0.012, 0.003), k=0.01, n=4)
-        tulangan(T, 13, 0.003)
+        F.rantai(BAWAH, (0.028, 0.031, 0.026, 0.026, 0.026, 0.031, 0.028), n=7)
+        F.rantai([V(0, 1.725, -0.275), V(0, 1.640, -0.420), V(0, 1.578, -0.610)], (0.066, 0.052, 0.034), n=7, pipih=((0, 1, 0.5), 0.55))
+        F.el((0, 1.705, -0.435), (0.056, 0.050, 0.175), putar(x=-24), k=0.02, op="-")
+        gumpal(F, 5, 0.008, 14)
+        urat(F, (0, 0, 1), 10, 0.006)
+        F.tanda(dekat_ruas(((0, 1.710, -0.32), (0, 1.630, -0.56), 0.036, 0.066)))
+        rng = np.random.default_rng(6)
+        T = b.lapis(GG, 0.0015)
+        q = sepanjang(BAWAH, 14, 0.12, 0.88)
+        L = [0.060, 0.120, 0.075, 0.160, 0.095, 0.270, 0.215, 0.215, 0.270, 0.095, 0.160, 0.075, 0.120, 0.060]
+        gigi(T, q + V(0, 0.012, 0.004), [satuan(V(p[0] * 1.6, 1, 0.02)) for p in q], L, 0.0110, (0, 0, -0.55), rng, 0.06, n=6)
+        S = b.lapis(KL, 0.008)                                 # umbai dagu panjang
+        S.rantai([V(0, 1.565, -0.655), V(0, 1.470, -0.690), V(0.010, 1.360, -0.650), V(0, 1.270, -0.690)], (0.016, 0.0095, 0.0075, 0.006), n=7)
+        U = b.lapis("fotofor", 0.004)
+        U.el((0, 1.250, -0.695), (0.018, 0.026, 0.018))
 
-    d = [Bagian("pinggul", None, J["pinggul"], f_pinggul, 1.1), Bagian("badan", "pinggul", J["badan"], f_badan, 3.0),
-         Bagian("kepala", "badan", J["kepala"], f_kepala, 2.5, h=0.0032)]
-    for s in "LR":
-        d += [Bagian("lengan" + s, "badan", J["lengan" + s], lambda b, s=s: f_lengan(b, s), 0.85),
-              Bagian("hasta" + s, "lengan" + s, J["hasta" + s], lambda b, s=s: f_hasta(b, s), 1.55, h=0.0032),
-              Bagian("paha" + s, "pinggul", J["paha" + s], lambda b, s=s: f_paha(b, s), 0.7),
-              Bagian("betis" + s, "paha" + s, J["betis" + s], lambda b, s=s: f_betis(b, s), 1.1, h=0.0036)]
+    def f_lengan(b, S):
+        x = 1 if S == "R" else -1
+        F = b.lapis(KL, 0.025)
+        a, e = J["lengan" + S], J["hasta" + S]
+        F.rc(a, e, 0.056, 0.036)
+        F.otot(a, e, 0.066, k=0.025)
+        F.el(e, (0.041,) * 3)
+        urat(F, e - a, 11, 0.008)
+        q = [a + (e - a) * u + V(x * 0.028, 0.0, 0.030) for u in (0.40, 0.68, 0.98)]
+        sirip(b, q, [p + V(x * 0.040, -0.01, 0.120) for p in q], bahan=SR)
+
+    def f_hasta(b, S):
+        x = 1 if S == "R" else -1
+        F = b.lapis(KL, 0.022)
+        e, w = J["hasta" + S], J["pgl" + S]
+        F.rc(e, w, 0.039, 0.027)
+        F.otot(e, w, 0.050, k=0.02)
+        tangan_sirip(b, F, w, _maju(J, S), (-x, 0, 0.3), r=0.0125, cakar=0.115, selaput=SR, isi=0.45, **TG)
+        urat(F, w - e, 12, 0.007)
+        q = [e + (w - e) * u + V(x * 0.018, 0, 0.026) for u in (0.03, 0.32, 0.62)]
+        sirip(b, q, [p + V(x * 0.050, 0.045, 0.130 - 0.03 * i) for i, p in enumerate(q)], bahan=SR, taji=0.25)
+        deret(b, F, [e + (w - e) * 0.2 + V(x * 0.03, 0, 0), e + (w - e) * 0.85 + V(x * 0.02, 0, 0)], 4, 0.0080, (x, 0, 0))
+
+    def f_paha(b, S):
+        x = 1 if S == "R" else -1
+        F = b.lapis(KL, 0.03)
+        a, e = J["paha" + S], J["betis" + S]
+        F.rc(a, e, 0.086, 0.046)
+        F.otot(a, e, 0.104, k=0.04, puncak=0.35)
+        F.el(e, (0.048,) * 3)
+        urat(F, e - a, 14, 0.009)
+        deret(b, F, [a + (e - a) * 0.25 + V(x * 0.05, 0, 0), a + (e - a) * 0.9 + V(x * 0.03, 0, 0)], 4, 0.0095, (x, 0, 0.1))
+
+    def f_betis(b, S):
+        x = 1 if S == "R" else -1
+        F = b.lapis(KL, 0.022)
+        a, e = J["betis" + S], J["mata" + S]
+        F.rc(a, e, 0.043, 0.026)
+        F.otot(a, e, 0.056, k=0.025, puncak=0.32)
+        kaki_selaput(b, F, e, J["bola" + S], -x * 8, 3, 0.235, 58, 0.0205, 0.070, SR)
+        urat(F, e - a, 15, 0.007)
+        q = [a + (e - a) * u + V(0, 0, 0.026) for u in (0.45, 0.72, 1.0)]
+        sirip(b, q, [p + V(x * 0.01, 0.035, 0.110) for p in q], bahan=SR)
+
+    d = [Bagian("pinggul", None, J["pinggul"], f_pinggul, 0.6), Bagian("ekor", "pinggul", EKOR[0], f_ekor, 1.5), Bagian("badan", "pinggul", J["badan"], f_badan, 2.0),
+         Bagian("kepala", "badan", J["kepala"], f_kepala, 2.6, h=0.0032), Bagian("rahang", "kepala", J["rahang"], f_rahang, 1.9, h=0.0030)]
+    for S in "LR":
+        d += [Bagian("lengan" + S, "badan", J["lengan" + S], lambda b, S=S: f_lengan(b, S), 0.5), Bagian("hasta" + S, "lengan" + S, J["hasta" + S], lambda b, S=S: f_hasta(b, S), 1.25, h=0.0034),
+              Bagian("paha" + S, "pinggul", J["paha" + S], lambda b, S=S: f_paha(b, S), 0.55), Bagian("betis" + S, "paha" + S, J["betis" + S], lambda b, S=S: f_betis(b, S), 1.0, h=0.0036)]
     return d
+
+
+def rangka():
+    from rupa_data import T
+    J = titik()
+    kaki = {S: (J["mata" + S], J["bola" + S], (8 if S == "L" else -8), 0.27) for S in "LR"}
+    d = rangka_jinjit(J, J["dada"], J["tengkorak"], V(0, 1.92, -0.35), (J["rahang"], V(0, 1.57, -0.66)), kaki, 0.85)
+    for t in d:
+        if t["n"] == "kepala":
+            t["seg"] = [(V(0, 1.86, -0.24), V(0, 1.84, -0.62)), (V(-0.08, 1.9, -0.35), V(0.08, 1.9, -0.35)), (V(-0.12, 1.77, -0.13), V(0.12, 1.77, -0.13))]
+        if t["n"] == "leher":
+            t["seg"] = [(J["kepala"], V(0, 1.76, -0.16))]
+    d.append(T("layar1", "kepala", "kepala", V(0, 1.96, -0.19), V(0, 2.18, -0.06), 0.012))
+    d.append(T("layar2", "layar1", "kepala", V(0, 2.18, -0.06), V(0, 2.30, 0.22), 0.012, [(V(0, 2.18, -0.06), V(0, 2.27, 0.02)), (V(0, 2.27, 0.02), V(0, 2.31, 0.23))]))
+    d.append(T("janggut", "rahang", "rahang", V(0, 1.530, -0.675), V(0, 1.24, -0.695), 0.010))
+    rantai_tulang(d, "ekor", "pinggul", "ekor", EKOR, 0.045)
+    for S, x in (("L", -1), ("R", 1)):
+        w = J["pgl" + S]
+        tulang_sirip(d, T, S, "hasta" + S, w, ruas_tangan(w, _maju(J, S), (-x, 0, 0.3), **TG), 0.115)
+    c, n, r = MATA
+    return d, [("kepala", cermin(c, x) + cermin(n, x) * 0.006, r, cermin(n, x), 0.88) for x in (-1, 1)]

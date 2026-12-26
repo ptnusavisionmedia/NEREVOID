@@ -4,7 +4,7 @@ extends SceneTree
 
 const IM := preload("res://scripts/game/item_model.gd")
 const WAJIB := {
-	"k3_p9": ["slide"], "k3_sg4": ["pompa"], "k3_tb1": ["tombak"], "k3_pisau": [], "k3_tangan": ["kanan", "kiri"], "k3_tangan2": ["kanan_pisau", "kiri_p9"],
+	"k3_p9": ["slide"], "k3_sg4": ["pompa"], "k3_tb1": ["tombak"], "k3_ar7": ["slide", "magasin"], "k3_peluru_ar7": [], "k3_papan_nama": ["lampu"], "k3_pisau": [], "k3_tangan": ["kanan", "kiri"], "k3_tangan2": ["kanan_pisau", "kiri_p9"],
 	"k3_peluru_p9": [], "k3_peluru_sg4": [], "k3_tombak3": [], "k3_mesiu": [], "k3_selongsong": [], "k3_besi": [], "k3_kain": [], "k3_antiseptik": [], "k3_p3k": [],
 	"k3_kantong": [], "k3_magasin": [], "k3_popor": [], "k3_pegas": [], "k3_sekering": [], "k3_sabuk": [], "k3_pelumas": [], "k3_pelarut": [], "k3_pita": [],
 	"k3_kunci_dapur": [], "k3_kunci_senjata": [], "k3_kunci_ratih": [], "k3_kunci_lift": [], "k3_kunci_aki": [], "k3_kunci_kecil": [],

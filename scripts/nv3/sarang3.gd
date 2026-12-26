@@ -76,8 +76,7 @@ func _pecahkan() -> void:
 	collision_layer = 0
 	dunia.sfx("induk_sakit", global_position)
 	dunia.sfx("bunuh", global_position)
-	for i in 5:
-		dunia.percik(global_position + Vector3(randf_range(-0.4, 0.4), randf_range(0.2, 0.9), randf_range(-0.4, 0.4)), "sarang")
+	dunia.efek_sarang_pecah(global_position)
 	pecah.emit(self)
 	if _telur != null:
 		_telur.visible = false

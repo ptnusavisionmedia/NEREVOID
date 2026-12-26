@@ -357,6 +357,10 @@ func _bangun_kampanye() -> void:
 	var jejak := K3Jejak.new()
 	dunia3.add_child(jejak)
 	jejak.siapkan(dunia3, hub)
+	hud.k3_jejak = jejak
+	var papan := K3Papan.new()
+	dunia3.add_child(papan)
+	papan.siapkan(dunia3)
 	for w: String in K3Denah.SAYAP:             # makhluk V2 tidak memasuki sayap V3; sayap itu punya musuhnya sendiri
 		for r: Array in K3Denah.SAYAP[w]:
 			ancaman.ruang_list.append({"kode": r[0], "aabb": AABB(Vector3(r[2], K3Denah.Y[w] - 0.5, r[3]), Vector3(r[4], 4.0, r[5]))})

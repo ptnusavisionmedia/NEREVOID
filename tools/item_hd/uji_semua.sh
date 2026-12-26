@@ -21,7 +21,7 @@ export -f satu
   for i in 0 1 2 3; do echo "k3_inti$i|nv3/test_k3|bagi=$i/4"; done
   for b in benda pintu panel,lift musuh,pemburu bos,gugur jaring ambang bekal serbu; do echo "k3_${b/,/_}|nv3/test_dunia3|bagian=$b"; done
   for m in 0 1 2; do echo "k3_tamat$m|nv3/tamat_k3|mode=$m benih=$((m+1))"; done
-  echo "k3_langsung|nv3/test_langsung|"; echo "suara|suara/uji_suara|"; echo "rupa|makhluk_hd/uji_rupa|"; echo "celah|nv3/uji_celah|"
+  echo "k3_langsung|nv3/test_langsung|"; echo "suara|suara/uji_suara|"; echo "rupa|makhluk_hd/uji_rupa|"; echo "celah|nv3/uji_celah|"; echo "k3_efek|nv3/uji_efek|"
   echo "k3_audit|nadir_v2/audit_v3|"
   echo "k3_audit_layang|nadir_v2/audit_layang|"
   echo "smoke|nv2/smoke_v2|"; echo "tanda|nv2/test_tanda|"; echo "v1_tanda|nv2/test_tanda|v1"

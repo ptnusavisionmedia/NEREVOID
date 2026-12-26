@@ -608,6 +608,11 @@ func menuju_titik(kunci: String, opsi: Dictionary = {}) -> Dictionary:
 	return {"ok": true, "sebab": ""}
 
 
+## Bot kampanye memeriksa di sini apakah pemain yang membidik kasar tetap mendapat benda yang benar.
+func bidik_manusia(_titik: String, _z: Dictionary) -> void:
+	pass
+
+
 ## Satu langkah rute: titik (kunci zona), aksi ("" = bawaan), opsi.
 func langkah(titik: String, aksi: String = "", opsi: Dictionary = {}) -> Dictionary:
 	var kunci: String = str(opsi.get("kunci", titik))
@@ -631,6 +636,7 @@ func langkah(titik: String, aksi: String = "", opsi: Dictionary = {}) -> Diction
 			hasil = ida.hasil_terakhir
 		await frames(4)
 	else:
+		await bidik_manusia(titik, z)
 		if not fokus_ok(titik):
 			# coba geser kecil
 			for dx in [Vector2(0.15, 0), Vector2(-0.15, 0), Vector2(0, 0.15), Vector2(0, -0.15)]:

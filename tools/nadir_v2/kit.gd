@@ -500,7 +500,18 @@ static func _siku(parent: Node, nm: String, p: Vector3, u: Vector3, v: Vector3, 
 
 
 ## pelat rambu Blender (tools/papan_hd); `plate` dan `px` tersisa dari versi lama, ukuran huruf kini dihitung saat mencetak
+## Peta V3: papan nama ruang dan penunjuk arah lama (sudah digantikan K3Papan di atas setiap pintu) serta papan kode
+## teka-teki lama tidak dipasang lagi. Peta V2 tetap memakainya.
+const PAPAN_LAMA_V3 := ["B01  BENGKEL", "PANEL DAYA  ◂", "TANGGA AB  ▸  A", "HANGGAR  C", "LAB  ◂", "B03  LABORATORIUM OBSERVASI", "ARSIP ▲",
+	"B04  ARSIP  -  AREA KERING", "GUDANG ◂", "B05  GUDANG AKTUATOR", "TANGGA BC  ▼  C", "C01  RUANG POMPA", "C02  LORONG DRAINASE", "HANGGAR ▸",
+	"◂ C02  GERBANG DRAINASE", "C04  RUANG PELUNCURAN", "KELUAR • KE C03", "C03  HANGGAR",
+	"PANEL BEBAN  •  PINTU LAB 2  K-2 1  LAMPU 1", "J05  LABEL RAK\n▣ MODUL → B02     ◯ RODA → C01",
+	"JEJAK 0/3\n▣ PITA MOTOR   ◍ TANGKI   ▭ KACA B06 ◂ BARAT"]
+
+
 static func sign_plate(parent: Node, text: String, pos: Vector3, yaw_deg: float, w := 0.9, h := 0.28, col := Color(0.9, 0.95, 1.0), _plate := "black", _px := 0.0035, gaya := "") -> Node3D:
+	if Paths.v3() and text in PAPAN_LAMA_V3:
+		return null
 	return Papan.pelat(load("res://tools/nadir_v2/kit.gd"), parent, text, pos, yaw_deg, w, h, col, gaya)
 
 

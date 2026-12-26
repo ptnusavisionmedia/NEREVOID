@@ -425,16 +425,16 @@ static func _b02() -> void:
 	Kit.item(s, "modul_daya", "tancap")
 	_akhir(s)
 	# panel beban di atas soket: tiga petak
-	Kit.item(n, "panel_beban", "utuh", V(2.2, Y + 2.45, 11.03))
-	var pb := _mech("B02", "PANEL_B02", "panel", ["padam", "siap", "teralir"], "padam", V(2.2, Y + 2.45, 11.07), 0.0, "Papan beban tiga petak (T08); teralir menyalakan garis ke LAB")
+	Kit.item(n, "panel_beban", "utuh", V(2.2, Y + 1.75, 11.58))
+	var pb := _mech("B02", "PANEL_B02", "panel", ["padam", "siap", "teralir"], "padam", V(2.2, Y + 1.75, 11.62), 0.0, "Papan beban tiga petak (T08); teralir menyalakan garis ke LAB")
 	var pk := {"padam": "black", "siap": "screen_a", "teralir": "led_g"}
 	for kk in ["padam", "siap", "teralir"]:
 		s = _state(pb, kk, false)
 		for i in 3:
 			Kit.item(s, "panel_beban", "petak", V(-0.3 + i * 0.3, 0.02, 0.012), Vector3.ZERO, {"led_a": pk[kk]})
 		if kk == "teralir":
-			Kit.box(s, "GarisLab", V(-0.75, -0.2, -0.066), V(0.9, 0.025, 0.012), Kit.mat("lamp_cyan"))
-			Kit.box(s, "GarisLab", V(-1.2, -0.1, -0.064), V(0.03, 1.4, 0.016), Kit.mat("lamp_cyan"))
+			Kit.box(s, "GarisLab", V(-0.75, -0.2, -0.616), V(0.9, 0.025, 0.012), Kit.mat("lamp_cyan"))
+			Kit.box(s, "GarisLab", V(-1.2, -0.1, -0.614), V(0.03, 1.4, 0.016), Kit.mat("lamp_cyan"))
 		_akhir(s, false)
 	Kit.sign_plate(n, "PANEL BEBAN  •  PINTU LAB 2  K-2 1  LAMPU 1", V(2.2, Y + 2.95, 11.03), 0, 1.3, 0.22, Color(1.0, 0.8, 0.4), "black", 0.0028)
 	# kabel daya: kabinet -> pintu lab; cabang ke hanggar
@@ -992,8 +992,9 @@ static func _pintu_mech(id: String, L: Dictionary, ket: String) -> void:
 	else:
 		plus = A if A.x1 < B.x0 else B
 		minus = B if plus == A else A
-	Kit.sign_plate(m, Rm._title(minus.id), V(0, h + 0.5, gp / 2.0 + 0.05), 0, 1.1, 0.34, Color(0.92, 0.95, 1.0), "black", 0.0032)
-	Kit.sign_plate(m, Rm._title(plus.id), V(0, h + 0.5, -gp / 2.0 - 0.05), 180, 1.1, 0.34, Color(0.92, 0.95, 1.0), "black", 0.0032)
+	if not Kit.Paths.v3():
+		Kit.sign_plate(m, Rm._title(minus.id), V(0, h + 0.5, gp / 2.0 + 0.05), 0, 1.1, 0.34, Color(0.92, 0.95, 1.0), "black", 0.0032)
+		Kit.sign_plate(m, Rm._title(plus.id), V(0, h + 0.5, -gp / 2.0 - 0.05), 180, 1.1, 0.34, Color(0.92, 0.95, 1.0), "black", 0.0032)
 	var s := _state(m, "tertutup")
 	Rm._leaf(s, w, h, "door", true, true)
 	for sg in [-1, 1]:
@@ -1037,7 +1038,7 @@ static func _penanda() -> void:
 	_I("I_B01_MODUL", "B01", V(20.5, Y + 1.1, 18.85), V(20.5, Y, 17.2), V(20.5, Y + 1.1, 18.5))
 	_I("I_B01_RODA", "B01", V(18.4, Y + 1.25, 18.85), V(18.4, Y, 17.2), V(18.4, Y + 1.25, 18.5))
 	_I("I_B02_SOKET", "B02", V(2.2, Y + 1.15, 11.62), V(2.2, Y, 12.5), V(2.2, Y + 1.15, 11.6))
-	_I("I_B02_PANEL", "B02", V(2.2, Y + 2.45, 11.07), V(2.2, Y, 12.5), V(2.2, Y + 2.45, 11.07))
+	_I("I_B02_PANEL", "B02", V(2.2, Y + 1.75, 11.62), V(2.2, Y, 12.5), V(2.2, Y + 1.75, 11.62))
 	_I("I_B03_GALERI", "B03", V(-1.8, Y + 1.0, 14.0), V(-1.8, Y, 14.0), V(-4.0, Y + 1.5, 14.0), 2.5)
 	_I("I_B03_MOTOR", "B03", V(-2.5, Y + 1.2, 10.5), V(-2.5, Y, 11.8), V(-2.5, Y + 1.2, 10.6))
 	_I("I_B03_TANGKI", "B03", V(-11.0, Y + 0.75, 9.86), V(-11.0, Y, 10.8), V(-11.0, Y + 0.75, 9.86))

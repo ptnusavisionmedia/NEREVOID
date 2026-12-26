@@ -5,7 +5,7 @@ import bpy, sys, os, json, math
 from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import alat, k3_alat, k3_a, k3_b, k3_c
+import alat, k3_alat, k3_a, k3_b, k3_c, k3_d
 from k3_tangan_pose import POSE
 
 

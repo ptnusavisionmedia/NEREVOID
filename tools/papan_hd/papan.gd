@@ -26,7 +26,7 @@ static func reset() -> void:
 	_mesh.clear()
 	_atlas = _json(D + "atlas.json")
 	_atlas3 = _json(D3 + "atlas.json") if OS.get_environment("NV2_WORK").begins_with("v3") else {}
-	_posisi = {"v1": _json(D + "posisi_v1.json"), "v2": _json(D + "posisi_v2.json")}
+	_posisi = {"v1": _json(D + "posisi_v1.json"), "v2": _json(D + "posisi_v2.json"), "v3": _json(D + "posisi_v3.json")}
 
 
 static func _json(p: String) -> Dictionary:
@@ -153,7 +153,10 @@ static func _tempat(kit: GDScript, g: Node3D, teks: String, w: float, h: float, 
 	var p := g.get_parent()
 	var pp: Vector3 = (p as Node3D).position if p is Node3D else Vector3.ZERO      # induk bernama sama di ruang lain
 	var k := "%s(%.1f,%.1f,%.1f)/%s@%.2f,%.2f,%.2f" % [p.name if p else &"", pp.x, pp.y, pp.z, teks.replace("\n", " "), g.position.x, g.position.y, g.position.z]
-	var d: Dictionary = (_posisi.get(_versi(kit), {}) as Dictionary).get(k, {})
+	var vp := _versi(kit)
+	if vp == "v2" and OS.get_environment("NV2_WORK").begins_with("v3"):
+		vp = "v3"               # peta V3 punya dinding dan papan sendiri: geserannya dihitung terpisah
+	var d: Dictionary = (_posisi.get(vp, {}) as Dictionary).get(k, {})
 	papan[k] = {"w": w, "h": h, "jenis": jenis, "teks": teks}
 	g.set_meta("papan", k)
 	g.set_meta("papan_ukuran", Vector2(w, h))

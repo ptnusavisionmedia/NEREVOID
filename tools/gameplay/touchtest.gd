@@ -21,6 +21,8 @@ func check(c: bool, msg: String) -> void:
 func frames(n: int) -> void:
 	for i in n:
 		await physics_frame
+	for i in 2:                     # status sentuh dihitung di _process; saat mesin sibuk beberapa bingkai fisika bisa lewat tanpa itu
+		await process_frame
 
 
 ## koordinat uji dalam ruang viewport; diubah ke ruang jendela seperti sentuhan asli

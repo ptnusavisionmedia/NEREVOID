@@ -419,10 +419,11 @@ static func _leaf(g: Node3D, w: float, h: float, kind: String, closed: bool, win
 	Kit.box(g, "Reforco", Vector3(0, h / 2.0, 0), Vector3(w - 0.3, h - 0.3, th + 0.05), Kit.mat("metal_light"))
 	for s in [-1, 1]:
 		var z: float = s * (th / 2.0 + 0.035)
-		Kit.torus(g, "Roda", Vector3(0, h * 0.5, z), 0.27, 0.025, Kit.mat("yellow"), Vector3(90, 0, 0))
-		Kit.cyl(g, "Cubo", Vector3(0, h * 0.5, z), 0.06, 0.1, Kit.mat("metal"), false, Vector3(90, 0, 0), 10)
-		for i in 3:
-			Kit.box(g, "Raio", Vector3(0, h * 0.5, z), Vector3(0.52, 0.024, 0.024), Kit.mat("yellow"), false, Vector3(0, 0, i * 60))
+		if not Kit.Paths.v3():           # V3: pintu membuka sendiri, tanpa roda tangan
+			Kit.torus(g, "Roda", Vector3(0, h * 0.5, z), 0.27, 0.025, Kit.mat("yellow"), Vector3(90, 0, 0))
+			Kit.cyl(g, "Cubo", Vector3(0, h * 0.5, z), 0.06, 0.1, Kit.mat("metal"), false, Vector3(90, 0, 0), 10)
+			for i in 3:
+				Kit.box(g, "Raio", Vector3(0, h * 0.5, z), Vector3(0.52, 0.024, 0.024), Kit.mat("yellow"), false, Vector3(0, 0, i * 60))
 		if win and not big:
 			Kit.box(g, "Visor", Vector3(0, h * 0.78, z), Vector3(0.36, 0.36, 0.05), Kit.mat("glass_dirty"))
 			Kit.box(g, "VisorQ", Vector3(0, h * 0.78, z + s * 0.0), Vector3(0.42, 0.42, 0.04), dm)
@@ -458,8 +459,9 @@ static func _signals(g: Node3D, L: Dictionary, w: float, h: float) -> void:
 	var dest_minus: String = _title(plus.id)
 	if not L.opts.get("nosign", false):
 		var sc: Color = L.opts.get("signcol", Color(0.92, 0.95, 1.0))
-		Kit.sign_plate(g, dest_plus, Vector3(0, h + 0.5, GAP / 2.0 + 0.05), 0, 1.1, 0.34, sc, "black", 0.0032)
-		Kit.sign_plate(g, dest_minus, Vector3(0, h + 0.5, -GAP / 2.0 - 0.05), 180, 1.1, 0.34, sc, "black", 0.0032)
+		if not Kit.Paths.v3():           # V3: papan nama dipasang saat main (scripts/nv3/papan3.gd)
+			Kit.sign_plate(g, dest_plus, Vector3(0, h + 0.5, GAP / 2.0 + 0.05), 0, 1.1, 0.34, sc, "black", 0.0032)
+			Kit.sign_plate(g, dest_minus, Vector3(0, h + 0.5, -GAP / 2.0 - 0.05), 180, 1.1, 0.34, sc, "black", 0.0032)
 
 
 static func _window_node(parent: Node3D, L: Dictionary, P: Vector3, yaw: float, th: float) -> void:

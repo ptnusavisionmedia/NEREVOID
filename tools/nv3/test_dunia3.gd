@@ -162,8 +162,7 @@ func u_pintu() -> void:
 			await tik(20)
 			hadap(r["asal"] + Vector3(0, 1.25, 0))
 			await tik(2)
-			var h: Dictionary = m.ida.tekan_sekali()
-			cek(not h["ok"] and not k.pintu_terbuka(n), "palang menolak dari sisi lain " + n)
+			cek(not k.pintu_terbuka(n), "palang menolak dari sisi lain " + n)
 			await tik(20)
 			if p.has("mesin"):
 				cek(not k.palang_bebas(n) and k.coba_pintu(n, p["sisi"])["alasan"] == p["pesan"] and not k.pintu_terbuka(n), "palang tertahan sebelum jalurnya terbuka " + n)
@@ -175,27 +174,25 @@ func u_pintu() -> void:
 				k.hubungkan()
 				cek(k.pintu_terbuka(n), "jalan pintas yang sah dipertahankan " + n)
 				k.s["pintu"].erase(n)
+		if tutup and p["cara"] == "kunci":
+			m.pemain.taruh_di_kaki(asal)
+			await tik(30)
+			cek(r["buka"] == 0.0 and not k.pintu_terbuka(n), "tanpa kunci tetap tertutup " + n)
+			k.terima(p["kunci"], 1)
+		elif tutup and p["cara"] == "fakta":
+			m.pemain.taruh_di_kaki(asal)
+			await tik(30)
+			cek(r["buka"] == 0.0, "terkunci tetap tertutup " + n)
+			if p["fakta"] == "daya_lift":
+				m.sesi.autosimpan = false
+				m.sesi.S["daya_dialirkan"] = true
+			k._set_fakta(p["fakta"])
+			d._pada_berubah("teka")
 		m.pemain.taruh_di_kaki(asal)
 		await tik(30)
-		hadap(r["asal"] + Vector3(0, 1.25, 0))
-		await tik(2)
-		if tutup:
-			cek(r["buka"] == 0.0, "terkunci tetap tertutup " + n)
-			if p["cara"] == "kunci":
-				cek(not m.ida.tekan_sekali()["ok"], "tanpa kunci ditolak " + n)
-				k.terima(p["kunci"], 1)
-				await tik(20)
-			elif p["cara"] == "fakta":
-				if p["fakta"] == "daya_lift":
-					m.sesi.autosimpan = false
-					m.sesi.S["daya_dialirkan"] = true
-				k._set_fakta(p["fakta"])
-				d._pada_berubah("teka")
-			if p["cara"] != "fakta":
-				var h2: Dictionary = m.ida.tekan_sekali()
-				cek(h2["ok"], "membuka %s: %s" % [n, str(h2)])
+		cek(k.pintu_terbuka(n) and not d.ida.zona.has("K3:" + n), "terbuka tanpa tombol " + n)
 		await tik(45)
-		cek(r["buka"] == 1.0 and not d.ida.zona.has("K3:" + n), "daun terbuka " + n)
+		cek(r["buka"] == 1.0, "daun terbuka " + n)
 		if K3Denah.sayap(p["a"]) != "" and K3Denah.sayap(p["b"]) != "" or not kotak:
 			var arah: Vector3 = (r["asal"] - asal).normalized()
 			m.pemain.rotation.y = atan2(-arah.x, -arah.z)
@@ -305,7 +302,7 @@ func u_musuh() -> void:
 func u_pemburu() -> void:
 	tanpa_musuh()
 	d.muat_ulang()
-	k._set_fakta("sekering")
+	k._set_fakta("segel_ratih")          # Pemburu pertama di Sayap Hunian; pertemuan "sekering" dihapus agar awal lebih ringan
 	m.pemain.taruh_di_kaki(d.pintu["D_H01_H02"]["asal"] + Vector3(-1.5, 0, 0))
 	for i in 900:
 		await physics_frame
@@ -323,7 +320,7 @@ func u_pemburu() -> void:
 		await physics_frame
 		if d.pemburu == null:
 			break
-	cek(d.pemburu == null and "h1" in k.s["pemburu"], "Pemburu pergi dan tidak mengulang kemunculan yang sama")
+	cek(d.pemburu == null and "h2" in k.s["pemburu"], "Pemburu pergi dan tidak mengulang kemunculan yang sama")
 
 
 func u_lift() -> void:
@@ -600,6 +597,11 @@ func u_serbu() -> void:
 	await tuntaskan()
 	cek(k.fakta("segel_lengkap"), "koper terisi sesudah bertahan")
 	var jejak: K3Jejak = d.find_child("K3Jejak", true, false)
+	m.hud.arah_t = 0.0
+	jejak._susun()
+	cek(jejak.multimesh.visible_instance_count == 0, "jejak cahaya mati sebelum diminta")
+	m.hud.bantuan_tingkat = 3
+	m.hud.arah_t = 60.0
 	for f: Array in [["T_H02", "K01"], ["T_H02", "K02"]]:
 		m.sesi.tujuan_id = f[1]
 		cek(d.penanda.has(f[0]), "penanda awal " + f[0])

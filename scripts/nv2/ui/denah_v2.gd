@@ -1,12 +1,9 @@
 class_name NV2Denah
 extends Control
-## Denah sederhana tiga dek untuk peta pemain, digambar dari koordinat Nadir-A/B/C.svg (meter, +X timur, -Z utara).
-## Hanya ruang yang sudah dilewati dan ruang tujuan yang tampil (tanpa membocorkan sisanya).
-## Ruang berpagar (A00, A03s, B06, C05) hanya tampak setelah ruang tetangganya dilewati, dan tidak pernah ditandai sebagai jalur.
+## Peta besar di Buku: bisa diperbesar (roda tetikus) dan digeser. Juga pemilik ukuran ruang dek lama (meter, +X timur, -Z utara).
+## Semua ruang bernama dan selalu tampak; ruang yang belum didatangi redup.
 
 const Gaya = preload("res://scripts/ui/gaya_ui.gd")
-const Cetak = preload("res://scripts/ui/denah_cetak.gd")
-const Pintu = preload("res://scripts/ui/pintu_denah.gd")
 
 # [kode, nama, x, z, lebar, dalam, dibatasi]
 const DEKS := {
@@ -24,24 +21,20 @@ const DEKS := {
 		["C02", "DRAINASE", -3.0, 9.5, 16.0, 3.0, false], ["C03", "HANGGAR", 13.6, 2.0, 26.0, 20.0, false],
 		["C04", "PELUNCURAN", 13.6, 22.6, 12.0, 10.0, false], ["C05", "AKSES", 32.0, -5.2, 6.0, 6.6, true]],
 }
-# ruang berpagar tampak bila salah satu tetangga ini sudah dilewati
-const TETANGGA := {"A00": ["A01"], "A03s": ["A03"], "B06": ["B03"], "C05": ["C03"]}
 const DEK_Y := {"A": 0.0, "B": -6.0, "C": -12.0}
 const DEK_NAMA := {"A": "Dek A · Dok", "B": "Dek B · Bengkel dan lab", "C": "Dek C · Pompa dan hanggar"}
 
-var deck: String = "A"
-var visited: Dictionary = {}
-var target: String = ""
-var player_pos: Vector3 = Vector3.ZERO
-var player_yaw: float = 0.0
-var player_ada: bool = false
-var font_skala: float = 1.0
-var _t: float = 0.0
+const TINGGI_KET := 26.0
 
-const X0 := -42.0
-const X1 := 41.0
-const Z0 := -7.0
-const Z1 := 34.0
+signal ubah
+
+var deck: String = "A"                  # lantai yang tampil: A, B, C
+var data: Callable                      # -> kamus isian PetaGambar.lukis (lewat, target, pemain, pintu, sisa, jalur)
+var font_skala: float = 1.0
+var zum: float = 0.0                    # 0 = seluruh lantai
+var pusat := Vector2.INF
+var _t: float = 0.0
+var _seret := false
 
 
 static func dek_dari_y(y: float) -> String:
@@ -75,7 +68,7 @@ static func dek_ruang(kode: String) -> Array:
 
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	clip_contents = true
 
 
@@ -85,36 +78,73 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
-func _tampak(kode: String, dibatasi: bool) -> bool:
-	if visited.has(kode) or kode == target:
-		return true
-	if dibatasi:
-		for n in TETANGGA.get(kode, []):
-			if visited.has(n):
-				return true
-	return false
+func area() -> Rect2:
+	return Rect2(Vector2.ZERO, size - Vector2(0, TINGGI_KET))
+
+
+func _penuh(b: Rect2) -> float:
+	return minf(area().size.x / b.size.x, area().size.y / b.size.y)
+
+
+func perbesar(k: float, di := Vector2.INF) -> void:
+	var b := PetaGambar.batas(deck, _sayap())
+	var s0 := skala()
+	var c0 := pusat if pusat != Vector2.INF else b.get_center()
+	var titik := (di if di != Vector2.INF else area().get_center()) - area().get_center()
+	zum = clampf(s0 * k, _penuh(b), _penuh(b) * 4.0)
+	pusat = _dalam(c0 + titik / s0 - titik / zum, b)
+
+
+func skala() -> float:
+	return maxf(zum, _penuh(PetaGambar.batas(deck, _sayap())))
+
+
+func _dalam(p: Vector2, b: Rect2) -> Vector2:
+	var sela := (b.size - area().size / skala()) * 0.5
+	sela = Vector2(maxf(0.0, sela.x), maxf(0.0, sela.y))
+	return p.clamp(b.get_center() - sela, b.get_center() + sela)
+
+
+func _sayap() -> bool:
+	return data.is_valid() and bool(data.call().get("sayap", false))
+
+
+func _gui_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton:
+		if e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			if e.pressed:
+				perbesar(1.2 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.2, e.position)
+			accept_event()
+		elif e.button_index == MOUSE_BUTTON_LEFT:
+			_seret = e.pressed
+			accept_event()
+	elif e is InputEventMouseMotion and _seret or e is InputEventScreenDrag:
+		var b := PetaGambar.batas(deck, _sayap())
+		pusat = _dalam((pusat if pusat != Vector2.INF else b.get_center()) - e.relative / skala(), b)
+		accept_event()
 
 
 func _draw() -> void:
-	if K3Denah.SAYAP.has(deck):
-		_gambar_sayap()
-		return
-	var pemain := {}
-	if player_ada and DEK_NAMA.has(deck) and dek_dari_y(player_pos.y) == deck:
-		pemain = {"pos": player_pos, "yaw": player_yaw}
-	var jumlah: int = Cetak.lukis(self, Rect2(Vector2.ZERO, size), DEKS[deck], Pintu.V2[deck], Rect2(X0, Z0, X1 - X0, Z1 - Z0), {
-		"tampak": _tampak, "lewat": func(k: String) -> bool: return visited.has(k), "target": target, "waktu": _t,
-		"skala": font_skala, "pemain": pemain})
-	if jumlah == 0:
-		draw_string(Gaya.fon(560), Vector2(size.x * 0.5 - 110.0, size.y * 0.5), "Belum ada ruang di dek ini.", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Gaya.TINTA_PUDAR)
+	var o: Dictionary = data.call() if data.is_valid() else {}
+	var b := PetaGambar.batas(deck, bool(o.get("sayap", false)))
+	var c := pusat if pusat != Vector2.INF else b.get_center()
+	o["skala"] = skala()
+	o["pusat"] = _dalam(c, b)
+	o["waktu"] = _t
+	o["teks"] = font_skala
+	if str(o.get("lantai", "")) != deck:
+		o.erase("pemain")
+	o["jalur"] = jalur_lantai(o.get("jalur3", PackedVector3Array()), deck)
+	PetaGambar.lukis(self, area(), deck, o)
+	draw_rect(area(), Color(PetaGambar.GARIS, 0.6), false, 2.0)
+	var y := size.y - TINGGI_KET
+	draw_rect(Rect2(0, y, size.x, TINGGI_KET), PetaGambar.DASAR.darkened(0.25))
+	PetaGambar.keterangan(self, Vector2(12, y + TINGGI_KET * 0.5), 13 if size.x > 640.0 else 10)
 
 
-func _gambar_sayap() -> void:
-	var pemain := {}
-	if player_ada and K3Denah.sayap(K3Denah.ruang_di(player_pos - Vector3(0, 1.05, 0))) == deck:
-		pemain = {"pos": player_pos, "yaw": player_yaw}
-	var jumlah: int = Cetak.lukis(self, Rect2(Vector2.ZERO, size), K3Denah.SAYAP[deck], K3Denah.pintu[deck], K3Denah.BATAS[deck], {
-		"tampak": _tampak, "lewat": func(k: String) -> bool: return visited.has(k), "target": target, "waktu": _t,
-		"skala": font_skala, "pemain": pemain})
-	if jumlah == 0:
-		draw_string(Gaya.fon(560), Vector2(size.x * 0.5 - 110.0, size.y * 0.5), "Belum ada ruang di sayap ini.", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Gaya.TINTA_PUDAR)
+## Bagian jalur yang berada di satu lantai; Vector2.INF memutus garis.
+static func jalur_lantai(j: PackedVector3Array, lantai: String) -> PackedVector2Array:
+	var a := PackedVector2Array()
+	for p: Vector3 in j:
+		a.append(Vector2(p.x, p.z) if PetaGambar.lantai_di(p.y) == lantai else Vector2.INF)
+	return a

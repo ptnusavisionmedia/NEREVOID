@@ -253,7 +253,7 @@ func ekonomi() -> void:
 		for l in D.LOKER:
 			for i: Array in D.LOKER[l]:
 				total[i[0]] = float(total.get(i[0], 0)) + i[1]
-		var tembak: float = (total["peluru_p9"] * 20.0 * 1.5 + total["peluru_sg4"] * 65.0 + total["tombak"] * 120.0) * kali
+		var tembak: float = (total["peluru_p9"] * 20.0 * 1.5 + total["peluru_sg4"] * 65.0 + total["peluru_ar7"] * 21.0 * 1.4 + total["tombak"] * 120.0) * kali
 		var darah := 0.0
 		var n := 0
 		for m in D.MUSUH:

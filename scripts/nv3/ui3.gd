@@ -6,7 +6,7 @@ extends CanvasLayer
 const D := preload("res://scripts/nv3/data_k3.gd")
 const Model := preload("res://scripts/nv3/model_k3.gd")
 const Gaya := preload("res://scripts/ui/gaya_ui.gd")
-const KUNCI := {"k3_tas": KEY_I, "k3_isi": KEY_R, "k3_ganti": KEY_X, "k3_senjata1": KEY_1, "k3_senjata2": KEY_2, "k3_senjata3": KEY_3, "k3_senjata4": KEY_4}
+const KUNCI := {"k3_tas": KEY_I, "k3_isi": KEY_R, "k3_ganti": KEY_X, "k3_senjata1": KEY_1, "k3_senjata2": KEY_2, "k3_senjata3": KEY_3, "k3_senjata4": KEY_4, "k3_senjata5": KEY_5}
 const WARNA_KUNCI := Color(0.98, 0.76, 0.32)
 
 var dunia: Node
@@ -190,7 +190,7 @@ func _lukis_kartu(v: Vector2) -> void:
 		var a: float = clampf(t / 0.15, 0.0, 1.0) * clampf((2.6 - t) / 0.4, 0.0, 1.0)
 		var teks := "+%d  %s" % [int(x[1]), D.BARANG[x[0]]["nama"]]
 		var l: float = Gaya.fon(700).get_string_size(teks, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 66.0
-		var p := Vector2(v.x - 24.0 - l + (1.0 - a) * 40.0, v.y * 0.44 + (_kartu.size() - 1 - i) * -52.0)
+		var p := Vector2(v.x - 24.0 - l + (1.0 - a) * 40.0, v.y * 0.44 + (_kartu.size() - 1 - i) * 52.0)
 		_gambar.draw_rect(Rect2(p, Vector2(l, 46)), Color(0.03, 0.06, 0.07, 0.72 * a))
 		_gambar.draw_rect(Rect2(p, Vector2(3, 46)), Color(WARNA_KUNCI, a))
 		_gambar.draw_texture_rect(ikon(x[0]), Rect2(p + Vector2(8, 3), Vector2(40, 40)), false, Color(1, 1, 1, a))
@@ -206,6 +206,8 @@ func _lukis_senjata(v: Vector2, id: String) -> void:
 	var f := Gaya.fon(600)
 	var ln: float = f.get_string_size(nama, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 	Gaya.tulis(_gambar, p - Vector2(ln, 0), nama, 15, Color(0.80, 0.85, 0.85))
+	if not hud._sentuh_aktif():
+		_lukis_slot(p - Vector2(0, 122 if id != "pisau" else 76), id)
 	if id == "pisau":
 		return
 	var mag: int = int(k.s["mag"][id])
@@ -216,6 +218,22 @@ func _lukis_senjata(v: Vector2, id: String) -> void:
 	var lm: float = Gaya.fon(800).get_string_size(tm, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x
 	Gaya.tulis(_gambar, p - Vector2(ls, 22), ts, 20, Color(0.80, 0.85, 0.85))
 	Gaya.tulis(_gambar, p - Vector2(ls + lm, 22), tm, 34, Color(1.0, 0.45, 0.38) if mag * 4 <= k.mag_maks(id) else Gaya.GADING, 800)
+
+
+## Deret senjata yang dimiliki: nomor tombol, gambar, dan bingkai kuning pada yang dipegang.
+func _lukis_slot(p: Vector2, pakai: String) -> void:
+	var ada: Array = []
+	for i in D.URUT_SENJATA.size():
+		if k.punya(D.URUT_SENJATA[i]):
+			ada.append(i)
+	for n in ada.size():
+		var i: int = ada[ada.size() - 1 - n]
+		var id: String = D.URUT_SENJATA[i]
+		var r := Rect2(p - Vector2(54.0 * (n + 1) - 6.0, 0), Vector2(48, 48))
+		_gambar.draw_rect(r, Color(0.03, 0.06, 0.07, 0.78 if id == pakai else 0.5))
+		_gambar.draw_texture_rect(ikon(id), r.grow(-4.0), false, Color(2.4, 2.4, 2.4, 1.0) if id == pakai else Color(1.7, 1.7, 1.7, 0.75))
+		_gambar.draw_rect(r, WARNA_KUNCI if id == pakai else Color(0.6, 0.72, 0.76, 0.45), false, 2.0 if id == pakai else 1.0)
+		Gaya.tulis(_gambar, r.position + Vector2(4, 14), str(i + 1), 12, WARNA_KUNCI if id == pakai else Color(0.8, 0.85, 0.85), 700)
 
 
 # ================================================================== alat panel

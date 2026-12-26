@@ -126,68 +126,68 @@ _surfaces = [{
 [sub_resource type="BoxMesh" id="BoxMesh_80xrr"]
 size = Vector3(0.036, 0.016, 0.115)
 
-[node name="locker_row" type="Node3D" unique_id=281388887]
+[node name="locker_row" type="Node3D" unique_id=1163981859]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1105434132]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1667949196]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=754569705]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1715519164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 shape = SubResource("BoxShape3D_cewr3")
 
-[node name="PintuTerbuka" type="Node3D" parent="." unique_id=22340874]
+[node name="PintuTerbuka" type="Node3D" parent="." unique_id=1564153103]
 transform = Transform3D(0.2756374, 0, -0.9612617, 0, 1, 0, 0.9612617, 0, 0.2756374, -0.23, 0.95, 0.27)
 
-[node name="locker_row__bake" type="MeshInstance3D" parent="." unique_id=957108294]
+[node name="locker_row__bake" type="MeshInstance3D" parent="." unique_id=67393673]
 material_override = ExtResource("1_iannc")
 mesh = SubResource("ArrayMesh_uwxu8")
 metadata/gabung = true
 
-[node name="locker_row__bake2" type="MeshInstance3D" parent="." unique_id=1142590724]
+[node name="locker_row__bake2" type="MeshInstance3D" parent="." unique_id=7698394]
 material_override = ExtResource("1_iannc")
 mesh = SubResource("ArrayMesh_hv4st")
 metadata/gabung = true
 
-[node name="locker_row__bake3" type="MeshInstance3D" parent="." unique_id=1739594105]
+[node name="locker_row__bake3" type="MeshInstance3D" parent="." unique_id=1373035981]
 material_override = ExtResource("1_iannc")
 mesh = SubResource("ArrayMesh_bongb")
 metadata/gabung = true
 
-[node name="locker_row__bake4" type="MeshInstance3D" parent="." unique_id=353623053]
+[node name="locker_row__bake4" type="MeshInstance3D" parent="." unique_id=835901579]
 material_override = ExtResource("1_iannc")
 mesh = SubResource("ArrayMesh_u1q48")
 metadata/gabung = true
 
-[node name="locker_row__bake5" type="MeshInstance3D" parent="." unique_id=1881465971]
+[node name="locker_row__bake5" type="MeshInstance3D" parent="." unique_id=2093697300]
 material_override = ExtResource("1_iannc")
 mesh = SubResource("ArrayMesh_etg58")
 metadata/gabung = true
 
-[node name="locker_row__bake6" type="MeshInstance3D" parent="." unique_id=12464622]
+[node name="locker_row__bake6" type="MeshInstance3D" parent="." unique_id=1093195422]
 material_override = ExtResource("1_iannc")
 mesh = SubResource("ArrayMesh_6oo48")
 metadata/gabung = true
 
-[node name="locker_row__bake7" type="MeshInstance3D" parent="." unique_id=452918681]
+[node name="locker_row__bake7" type="MeshInstance3D" parent="." unique_id=1544522138]
 material_override = ExtResource("1_iannc")
 mesh = SubResource("ArrayMesh_mefwt")
 metadata/gabung = true
 
-[node name="locker_row__bake8" type="MeshInstance3D" parent="." unique_id=1542506010]
+[node name="locker_row__bake8" type="MeshInstance3D" parent="." unique_id=770114341]
 material_override = ExtResource("1_iannc")
 mesh = SubResource("ArrayMesh_uqbbc")
 metadata/gabung = true
 
-[node name="locker_row__bake9" type="MeshInstance3D" parent="." unique_id=46529944]
+[node name="locker_row__bake9" type="MeshInstance3D" parent="." unique_id=1038758152]
 material_override = ExtResource("1_iannc")
 mesh = SubResource("ArrayMesh_wt3l0")
 metadata/gabung = true
 
-[node name="Sambungan" type="MeshInstance3D" parent="." unique_id=877967530]
+[node name="Sambungan" type="MeshInstance3D" parent="." unique_id=1521162258]
 transform = Transform3D(1, 0, 0, 0, 0.9284858, -0.3713678, 0, 0.3713678, 0.9284858, -0.09, 0.212, 0.045)
 material_override = ExtResource("2_lieyo")
 mesh = SubResource("BoxMesh_80xrr")
 
-[node name="Sambungan2" type="MeshInstance3D" parent="." unique_id=221544228]
+[node name="Sambungan2" type="MeshInstance3D" parent="." unique_id=2058378035]
 transform = Transform3D(1, 0, 0, 0, 0.9284858, -0.3713678, 0, 0.3713678, 0.9284858, 0.09, 0.212, 0.045)
 material_override = ExtResource("2_lieyo")
 mesh = SubResource("BoxMesh_80xrr")

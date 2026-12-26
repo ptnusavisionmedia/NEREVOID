@@ -8,9 +8,11 @@ const BARANG := {
 	"pisau": {"nama": "Pisau selam", "jenis": "senjata", "tumpuk": 1, "model": "k3_pisau", "ket": "Baja tahan karat. Senyap, tetapi kau harus dekat."},
 	"p9": {"nama": "Pistol P-9", "jenis": "senjata", "tumpuk": 1, "model": "k3_p9", "ket": "Pistol dinas 9 mm. Bidik kepala, hemat peluru."},
 	"sg4": {"nama": "Senapan SG-4", "jenis": "senjata", "tumpuk": 1, "model": "k3_sg4", "ket": "Senapan pompa penjaga karantina. Mendorong mundur dari jarak dekat. Sangat bising."},
+	"ar7": {"nama": "Senapan serbu AR-7", "jenis": "senjata", "tumpuk": 1, "model": "k3_ar7", "ket": "Senapan otomatis regu pengawal. Tahan tombol tembak untuk memberondong. Senjata terbaik di stasiun."},
 	"tb1": {"nama": "Pelontar tombak TB-1", "jenis": "senjata", "tumpuk": 1, "model": "k3_tb1", "ket": "Alat kerja penyelam. Hampir tanpa suara, isi ulangnya lambat."},
 	"peluru_p9": {"nama": "Peluru 9 mm", "jenis": "peluru", "tumpuk": 40, "model": "k3_peluru_p9", "ket": "Untuk Pistol P-9."},
 	"peluru_sg4": {"nama": "Selongsong isi", "jenis": "peluru", "tumpuk": 16, "model": "k3_peluru_sg4", "ket": "Untuk Senapan SG-4."},
+	"peluru_ar7": {"nama": "Peluru 5,7 mm", "jenis": "peluru", "tumpuk": 120, "model": "k3_peluru_ar7", "ket": "Untuk Senapan serbu AR-7."},
 	"tombak": {"nama": "Tombak baja", "jenis": "peluru", "tumpuk": 9, "model": "k3_tombak3", "ket": "Untuk Pelontar TB-1."},
 	"mesiu": {"nama": "Mesiu", "jenis": "bahan", "tumpuk": 4, "model": "k3_mesiu", "ket": "Gabungkan dua untuk peluru pistol, atau dengan selongsong kosong."},
 	"selongsong": {"nama": "Selongsong kosong", "jenis": "bahan", "tumpuk": 4, "model": "k3_selongsong", "ket": "Dengan mesiu jadi peluru senapan. Dengan besi jadi tombak."},
@@ -42,9 +44,10 @@ const SENJATA := {
 	"pisau": {"dmg": 14.0, "jeda": 0.55, "jangkau": 1.9, "mag": 0, "bunyi": 3.0, "sebar": 0.0, "butir": 1, "dorong": 0.4, "isi": 0.0, "kepala": 1.3},
 	"p9": {"dmg": 20.0, "jeda": 0.32, "jangkau": 60.0, "mag": 10, "bunyi": 22.0, "sebar": 0.6, "butir": 1, "dorong": 0.8, "isi": 1.6, "kepala": 2.4, "peluru": "peluru_p9"},
 	"sg4": {"dmg": 13.0, "jeda": 0.95, "jangkau": 22.0, "mag": 5, "bunyi": 30.0, "sebar": 4.2, "butir": 8, "dorong": 3.0, "isi": 0.65, "kepala": 1.5, "peluru": "peluru_sg4", "satuan": true},
+	"ar7": {"dmg": 21.0, "jeda": 0.105, "jangkau": 70.0, "mag": 40, "bunyi": 28.0, "sebar": 1.0, "butir": 1, "dorong": 0.9, "isi": 2.1, "kepala": 2.0, "peluru": "peluru_ar7", "otomatis": true},
 	"tb1": {"dmg": 120.0, "jeda": 0.5, "jangkau": 45.0, "mag": 1, "bunyi": 6.0, "sebar": 0.0, "butir": 1, "dorong": 2.2, "isi": 2.2, "kepala": 2.0, "peluru": "tombak"},
 }
-const URUT_SENJATA: Array[String] = ["pisau", "p9", "sg4", "tb1"]
+const URUT_SENJATA: Array[String] = ["pisau", "p9", "sg4", "ar7", "tb1"]
 
 ## Bahan racikan dari simpanan lama langsung menjadi barang jadi: bahan -> [barang, jumlah per bahan]
 const UBAH_BAHAN := {"mesiu": ["peluru_p9", 6], "selongsong": ["peluru_sg4", 2], "besi": ["tombak", 2], "kain": ["peluru_p9", 4], "antiseptik": ["perban", 1]}
@@ -100,24 +103,24 @@ const TARUH := {
 	"P_H04_1": ["c:N05", 1], "P_H04_2": ["perban", 1], "P_H04_3": ["peluru_p9", 8], "P_H04_4": ["kunci_kecil", 1], "P_H04_5": ["pita", 1],
 	"P_H05_1": ["kunci_dapur", 1], "P_H05_2": ["c:N06", 1], "P_H05_3": ["peluru_p9", 8], "P_H05_4": ["peluru_p9", 6], "P_H05_5": ["p3k", 1], "P_H05_6": ["pita", 1],
 	"P_H06_1": ["perban", 1], "P_H06_2": ["c:N07", 1], "P_H06_3": ["p3k", 1], "P_H06_4": ["peluru_p9", 8], "P_H06_5": ["peluru_p9", 8],
-	"P_H07_1": ["c:N08", 1], "P_H07_2": ["peluru_sg4", 4], "P_H07_3": ["pita", 1], "P_H07_4": ["peluru_p9", 10],
+	"P_H07_1": ["c:N08", 1], "P_H07_2": ["peluru_sg4", 4], "P_H07_3": ["pita", 1], "P_H07_4": ["peluru_ar7", 40],
 	"P_B01_1": ["peluru_p9", 8], "P_B01_2": ["peluru_p9", 8], "P_B01_3": ["kunci_kecil", 1], "P_B02_1": ["c:N09", 1],
 	"P_B03_1": ["perban", 1], "P_B03_2": ["peluru_p9", 8], "P_B03_3": ["pita", 1],
 	"P_R01_1": ["c:N10", 1], "P_R01_2": ["peluru_p9", 8],
 	"P_R02_1": ["peluru_p9", 10], "P_R02_2": ["perban", 1], "P_R02_3": ["c:N11", 1],
-	"P_R03_1": ["c:N12", 1], "P_R03_2": ["peluru_p9", 8], "P_R03_3": ["peluru_p9", 12], "P_R03_4": ["perban", 1], "P_R03_5": ["pita", 1],
+	"P_R03_1": ["c:N12", 1], "P_R03_2": ["peluru_p9", 8], "P_R03_3": ["peluru_sg4", 6], "P_R03_4": ["perban", 1], "P_R03_5": ["pita", 1],
 	"P_R04_1": ["c:N13", 1], "P_R04_2": ["peluru_p9", 10], "P_R04_3": ["pita", 1], "P_R04_4": ["kunci_senjata", 1, "kolam_surut"],
-	"P_R05_1": ["perban", 1], "P_R05_2": ["peluru_p9", 12], "P_R05_3": ["c:N14", 1],
-	"P_R06_1": ["sg4", 1], "P_R06_2": ["segel_aman", 1], "P_R06_3": ["peluru_sg4", 6], "P_R06_4": ["popor", 1], "P_R06_5": ["peluru_sg4", 4], "P_R06_6": ["c:N15", 1],
+	"P_R05_1": ["sg4", 1], "P_R05_2": ["peluru_p9", 12], "P_R05_3": ["c:N14", 1],
+	"P_R06_1": ["ar7", 1], "P_R06_2": ["segel_aman", 1], "P_R06_3": ["peluru_ar7", 60], "P_R06_4": ["popor", 1], "P_R06_5": ["peluru_ar7", 40], "P_R06_6": ["c:N15", 1],
 	"P_R07_1": ["kunci_ratih", 1], "P_R07_2": ["c:N16", 1], "P_R07_3": ["c:N17", 1], "P_R07_4": ["perban", 1], "P_R07_5": ["pita", 1],
 	"P_M01_1": ["c:N18", 1], "P_M01_2": ["peluru_sg4", 4],
-	"P_M02_1": ["peluru_p9", 10], "P_M02_2": ["peluru_sg4", 4], "P_M02_3": ["c:N19", 1], "P_M02_4": ["pita", 1], "P_M02_5": ["peluru_p9", 10],
+	"P_M02_1": ["peluru_p9", 10], "P_M02_2": ["peluru_sg4", 4], "P_M02_3": ["c:N19", 1], "P_M02_4": ["pita", 1], "P_M02_5": ["peluru_ar7", 40],
 	"P_M03_1": ["perban", 1], "P_M03_2": ["peluru_sg4", 4], "P_M03_3": ["c:N20", 1],
 	"P_M04_1": ["tb1", 1], "P_M04_2": ["tombak", 3], "P_M04_3": ["sabuk", 1], "P_M04_4": ["perban", 1], "P_M04_5": ["kunci_kecil", 1], "P_M04_6": ["pita", 1],
-	"P_M05_1": ["pelumas", 1, "tekanan"], "P_M05_2": ["c:N21", 1], "P_M05_3": ["peluru_sg4", 5], "P_M05_4": ["tombak", 3],
-	"P_B05_1": ["p3k", 1], "P_B05_2": ["peluru_sg4", 4], "P_B05_3": ["peluru_sg4", 4],
-	"P_C01_1": ["peluru_p9", 14], "P_C01_2": ["tombak", 3], "P_C01_3": ["pita", 1],
-	"P_C03_1": ["peluru_sg4", 6], "P_C03_2": ["p3k", 1], "P_C03_3": ["peluru_p9", 14], "P_C03_4": ["c:N22", 1],
+	"P_M05_1": ["pelumas", 1, "tekanan"], "P_M05_2": ["c:N21", 1], "P_M05_3": ["peluru_sg4", 5], "P_M05_4": ["peluru_ar7", 40],
+	"P_B05_1": ["p3k", 1], "P_B05_2": ["peluru_sg4", 4], "P_B05_3": ["peluru_ar7", 40],
+	"P_C01_1": ["peluru_ar7", 40], "P_C01_2": ["tombak", 3], "P_C01_3": ["pita", 1],
+	"P_C03_1": ["peluru_sg4", 6], "P_C03_2": ["p3k", 1], "P_C03_3": ["peluru_ar7", 60], "P_C03_4": ["c:N22", 1],
 }
 const LOKER := {"L_H05": [["magasin", 1]], "L_R02": [["p3k", 1], ["peluru_p9", 10]], "L_M04": [["pegas", 1]], "L_B01": [["peluru_p9", 15]]}
 const ISI_BRANKAS := [["sekering", 1], ["perban", 1]]
@@ -125,11 +128,11 @@ const PITA_TOTAL := 12
 
 ## penanda -> [jenis, mode minimum (0 Cerita), fakta yang memunculkan ("" = sejak awal)]
 const MUSUH := {
-	"S_H01_1": ["awak", 0, ""], "S_H01_2": ["anakan", 0, "sekering_pasang"], "S_H01_3": ["awak", 1, "koper"],
-	"S_H03_1": ["awak", 0, ""], "S_H03_2": ["awak", 0, ""], "S_H03_3": ["awak", 2, ""], "S_H03_4": ["selam_berat", 1, "segel_aman"],
-	"S_H04_1": ["awak", 0, ""], "S_H04_2": ["anakan", 1, "daya_klinik"],
-	"S_H05_1": ["awak", 0, ""], "S_H05_2": ["awak", 1, ""], "S_H05_3": ["anakan", 0, "daya_klinik"],
-	"S_H06_1": ["awak", 0, ""], "S_H06_2": ["awak", 2, "brankas"],
+	"S_H01_1": ["awak", 0, "daya_klinik"], "S_H01_2": ["anakan", 1, "sekering_pasang"], "S_H01_3": ["awak", 1, "koper"],
+	"S_H03_1": ["awak", 0, ""], "S_H03_2": ["awak", 2, ""], "S_H03_3": ["awak", 2, "daya_klinik"], "S_H03_4": ["selam_berat", 1, "segel_aman"],
+	"S_H04_1": ["awak", 2, ""], "S_H04_2": ["anakan", 1, "segel_aman"],
+	"S_H05_1": ["awak", 0, ""], "S_H05_2": ["awak", 2, ""], "S_H05_3": ["anakan", 1, "segel_aman"],
+	"S_H06_1": ["awak", 1, ""], "S_H06_2": ["awak", 2, "brankas"],
 	"S_R01_1": ["awak", 0, ""], "S_R01_2": ["anakan", 0, "pelarut_jadi"], "S_R01_3": ["awak", 1, "segel_aman"],
 	"S_R02_1": ["awak", 0, ""], "S_R02_2": ["awak", 1, ""],
 	"S_R03_1": ["awak", 0, ""], "S_R03_2": ["anakan", 1, ""], "S_R03_3": ["anakan", 0, "pelarut_jadi"],
@@ -143,13 +146,15 @@ const MUSUH := {
 }
 ## Musuh kampanye di ruang lama dek A, B, C. Titiknya dicari dunia3 di dalam ruang itu (tanpa penanda peta).
 const MUSUH_LAMA := {
-	"S_A05a_1": ["awak", 0, "sekering_pasang"], "S_A05a_2": ["anakan", 0, "sekering_pasang"],
-	"S_B01_1": ["awak", 0, "ditandai"], "S_B01_2": ["anakan", 0, "modul"], "S_B01_3": ["awak", 1, "daya_lift"],
-	"S_B02_1": ["awak", 0, "modul"], "S_B02_2": ["anakan", 0, "daya_lift"],
+	"S_A05a_1": ["awak", 2, "sekering_pasang"], "S_A05a_2": ["anakan", 1, "sekering_pasang"],
+	"S_B01_1": ["awak", 2, "ditandai"], "S_B01_2": ["anakan", 1, "daya_lift"], "S_B01_3": ["awak", 0, "segel_aman"],
+	"S_B02_1": ["awak", 0, "segel_aman"], "S_B02_2": ["anakan", 2, "daya_lift"],
 	"S_B04_1": ["awak", 0, "segel_teknik"], "S_B04_2": ["awak", 0, "segel_teknik"], "S_B04_3": ["selam_berat", 1, "segel_teknik"],
 	"S_B05_1": ["awak", 0, "koper"], "S_B05_2": ["anakan", 0, "koper"],
 	"S_C02_1": ["awak", 0, "kering"], "S_C02_2": ["awak", 0, "kering"],
 }
+## Makhluk rute dasar yang tidak muncul di kampanye, supaya awal permainan tenang: pemain belajar dulu, pertarungan memuncak dari Karantina.
+const SLOT_SEPI := ["A03-02", "A03-03", "A05a-02", "A05a-03", "A05a-04", "B01-02", "B01-03", "B01-04", "B01-06"]
 ## Sarang yang wajib dihancurkan di tiap sayap: penanda sarang -> penanda peta tempatnya. Tumbuh setelah fakta di SARANG_SYARAT.
 const SARANG := {
 	"N_H01_1": "S_H01_3", "N_H03_1": "S_H03_3", "N_H05_1": "S_H05_2",
@@ -160,22 +165,21 @@ const SARANG := {
 const SARANG_SYARAT := {"H": "daya_klinik", "R": "pelarut_jadi", "M": ""}
 ## Bertahan: mesin -> [detik, kalimat, jenis musuh yang datang berulang]. Selama itu musuh berdatangan; selesai = mesin menyala.
 const BERTAHAN := {
-	"K_BEBAN": [30.0, "Listrik Klinik", ["awak", "anakan"]], "K_TAKARAN": [40.0, "Pelarut", ["anakan", "awak", "anakan"]],
+	"K_BEBAN": [18.0, "Listrik Klinik", ["anakan"]], "K_TAKARAN": [40.0, "Pelarut", ["anakan", "awak", "anakan"]],
 	"K_KETUKAN": [35.0, "Kotak dokumen", ["awak", "awak"]], "K_TEKANAN": [35.0, "Tekanan", ["anakan", "awak"]],
 	"K_TURBIN": [60.0, "Turbin", ["awak", "anakan", "selam_berat", "awak"]], "K_SEGEL": [50.0, "Koper", ["awak", "anakan", "awak"]],
 }
 ## Musuh yang bangkit lagi saat kemajuan besar, supaya jalan balik tidak kosong: fakta -> ruang.
 const BANGKIT := {
-	"sekering_pasang": ["H01", "H03"], "segel_aman": ["R01", "R02", "R04", "H01"], "kunci_ratih": ["R01", "H01", "H03"], "segel_ratih": ["H01", "H05", "M01"],
+	"segel_aman": ["R01", "R02", "R04", "H01"], "kunci_ratih": ["R01", "H01", "H03"], "segel_ratih": ["H01", "H05", "M01"],
 	"sabuk": ["M01"], "tekanan": ["M04", "M01"], "segel_teknik": ["M01", "R01", "R03"], "kunci_aki": ["M01", "M02", "M04"], "akumulator": ["M01", "M05", "R01"],
 }
 ## Menyalakan sesuatu memancing serangan: fakta -> jenis yang datang, berurutan. Jumlahnya mengikuti mode (Cerita dikurangi satu, Sulit ditambah satu).
 const GELOMBANG := {
-	"kolam_surut": ["awak", "anakan", "awak"], "sekering": ["awak", "awak"], "segel_aman": ["awak", "awak"], "sabuk": ["anakan", "awak"],
+	"kolam_surut": ["awak", "anakan", "awak"], "sekering": ["awak"], "segel_aman": ["awak", "awak"], "sabuk": ["anakan", "awak"],
 }
 ## Kemunculan Pemburu: fakta -> ruang-ruang calon (penanda S_<ruang>_*), dipilih yang jauh dan tak terlihat.
 const PEMBURU := [
-	{"id": "h1", "fakta": "sekering", "ruang": ["H01", "H03", "H05"], "wilayah": "H"},
 	{"id": "r1", "fakta": "segel_aman", "ruang": ["R01", "R04", "R07"], "wilayah": "R"},
 	{"id": "h2", "fakta": "segel_ratih", "ruang": ["H01", "H03", "H04"], "wilayah": "H"},
 	{"id": "m1", "fakta": "segel_teknik", "ruang": ["M01", "M04", "M05"], "wilayah": "M"},
@@ -281,9 +285,11 @@ const DASAR := {
 	"T33": [8, "C04", "Luncurkan kapal. Kabur!", ""],
 }
 const BAB := ["", "Stasiun yang diam", "Bengkel", "Tiga rekaman", "Tiga dokumen", "Koper", "Air naik", "Induk", "Kabur"]
+## pintu mekanik dek lama: "ruang_ruang" -> mesin yang menguncinya
+const PINTU_LAMA := {"A04_A05a": "PINTU_A04_TIMUR", "B02_B03": "PINTU_LAB", "B03_B04": "PINTU_B04", "B04_B05": "PINTU_GUDANG", "B05_BC": "PINTU_BC", "C01_C02": "SEGEL_C02"}
 const DOKUMEN_TOTAL := 6
 const NAMA_LAMA := {
-	"A01": "Dok", "A02": "Pos Jaga", "A03": "Simpang", "A03r": "Simpang", "A03a": "Jalur Servis", "A04": "Ruang Kontrol", "A05a": "Lorong Timur", "AB": "Tangga ke Bengkel",
+	"A01": "Dok", "A02": "Pos Jaga", "A03": "Simpang", "A03r": "Lorong Dok", "A03a": "Jalur Servis", "A03n": "Jalur Servis", "A05": "Lorong Timur", "A05b": "Ujung Lorong Timur", "A04": "Ruang Kontrol", "A05a": "Lorong Timur", "AB": "Tangga ke Bengkel",
 	"B01": "Bengkel", "B02": "Ruang Daya", "B03": "Laboratorium", "B04": "Ruang Arsip", "B05": "Gudang", "BC": "Tangga ke Pompa",
 	"C01": "Ruang Pompa", "C02": "Lorong Bawah", "C03": "Hanggar", "C04": "NADIR-2", "C05": "Galeri",
 }

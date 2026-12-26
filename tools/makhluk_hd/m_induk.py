@@ -4,6 +4,7 @@ tentakel1..3 = kiri depan ke belakang, tentakel4..6 = kanan depan ke belakang.""
 import numpy as np
 from medan import V, satuan, basis, putar, lengkung, fbm, derau, punggung, halus
 from tubuh import makhluk, Bagian, taburan, teritip, tumbuh_karang, selubung, tempel
+from laut import sirip, gigi, sepanjang, kutil, dekat_ruas
 
 
 @makhluk("induk", 4.5, 20000, h=0.017, jarak=9.0, pita=0.13, ulur=0.07)
@@ -143,61 +144,78 @@ def induk():
         tumbuh_karang(X, rng, tk[15:23], 0.16, 0.046, 1, 0.7, 0.5)
 
     def f_kepala(b):
+        """kepala ikan sungut raksasa: tengkorak lebar, rahang bawah terbelah, gigi kaca panjang, umpan menyala"""
         a = J["kepala"]
-        F = b.lapis(KL, 0.14)
-        F.rantai([a, (0, 3.50, -0.16), (0, 3.62, -0.30)], (0.36, 0.33, 0.36), n=5)
-        F.el((0, 3.66, -0.34), (0.36, 0.33, 0.40))
-        F.el((0, 3.33, -0.52), (0.30, 0.30, 0.34))                      # kantong mulut
-        F.el((0, 3.27, -0.86), (0.15, 0.20, 0.30), k=0.05, op="-")
-        otot(F, (0, 1, 0.3), 7, 0.05)
+        F = b.lapis(KL, 0.12)
+        F.rantai([a, (0, 3.48, -0.14), (0, 3.60, -0.28)], (0.40, 0.40, 0.42), n=5)
+        F.el((0, 3.68, -0.34), (0.60, 0.37, 0.53), putar(x=-6))
+        atas = [V(-0.56, 3.45, -0.34), V(-0.50, 3.48, -0.66), V(-0.29, 3.50, -0.91), V(0, 3.52, -1.00), V(0.29, 3.50, -0.91), V(0.50, 3.48, -0.66), V(0.56, 3.45, -0.34)]
+        F.rantai(atas, (0.085, 0.080, 0.078, 0.082, 0.078, 0.080, 0.085), n=6, k=0.09)        # bibir atas
+        F.el((0, 3.27, -0.74), (0.45, 0.21, 0.44), k=0.06, op="-")                              # rongga mulut
+        F.el((0, 3.17, -0.42), (0.37, 0.20, 0.33), k=0.08)                                      # kantong kerongkongan
+        F.el((0, 3.31, -0.72), (0.34, 0.16, 0.34), k=0.04, op="-")
+        F.tanda(dekat_ruas(((-0.18, 3.33, -0.62), (0.18, 3.33, -0.62), 0.24, 0.38)))
+        otot(F, (0, 1, 0.3), 7, 0.04)
+        F.riak(lambda P: 0.030 * (punggung(P, 5.5, 3, 31) - 0.45), detail=False)
 
         def insang(P):
             return ((1 - halus(np.abs(((P[1] + 0.3 * P[2]) / 0.11) % 1 - 0.5), 0.06, 0.19)) * (1 - halus(np.abs(P[1] - 3.46), 0.06, 0.17))
-                    * (P[2] > -0.34) * (P[2] < 0.1))
+                    * (P[2] > -0.20) * (P[2] < 0.1))
         F.riak(lambda P: -0.035 * insang(P))
         F.tanda(insang)
-        T = b.lapis(TL, 0.045)
-        G = b.bantu(0.12)                      # topeng tulang meruncing ke bawah, tanpa moncong
-        G.el((0, 3.76, -0.40), (0.40, 0.34, 0.43), putar(x=-10))
-        G.rc((0, 3.72, -0.64), (0, 3.33, -0.90), 0.21, 0.045, k=0.18)
-        T.salin(G, 0.0, lambda P: 0.8 * ((3.52 + 0.55 * np.abs(P[0]) + 0.35 * np.clip(P[2] + 0.62, 0, 1) - 0.62 * np.clip(0.16 - np.abs(P[0]), 0, 1) * 2.2 * (P[2] < -0.5)) - P[1]))
-        T.rantai([(0, 4.02, -0.52), (0, 3.80, -0.84), (0, 3.52, -0.94), (0, 3.27, -0.92)], (0.05, 0.06, 0.045, 0.012), n=6)      # bubungan tengah
-        for x in (-1, 1):
-            for i, (u, v, w, r) in enumerate(((0.165, 3.735, -0.80, 0.062), (0.275, 3.80, -0.68, 0.046), (0.150, 3.590, -0.86, 0.040))):
-                T.el((x * u, v, w), (r * 1.7, r * 1.15, r * 1.6), putar(z=x * 24), k=0.035, op="-")
-            # alis tulang tajam menaungi mata
-            T.rantai([(x * 0.05, 3.76, -0.89), (x * 0.20, 3.83, -0.84), (x * 0.36, 3.95, -0.66), (x * 0.47, 4.06, -0.46)], (0.035, 0.056, 0.058, 0.010), k=0.03, n=6)
-            T.rantai([(x * 0.08, 3.64, -0.91), (x * 0.24, 3.69, -0.80), (x * 0.40, 3.76, -0.56)], (0.018, 0.034, 0.024), k=0.03, n=5)
-            # dua pasang rahang samping seperti kaki kepiting
-            T.rantai([(x * 0.33, 3.58, -0.36), (x * 0.53, 3.36, -0.66), (x * 0.45, 3.06, -0.98), (x * 0.13, 2.93, -1.10)], (0.105, 0.105, 0.075, 0.010), n=8, pipih=((0, 0.5, 1), 0.8))
-            T.rantai([(x * 0.20, 3.46, -0.60), (x * 0.31, 3.27, -0.82), (x * 0.23, 3.09, -0.98), (x * 0.05, 3.05, -1.02)], (0.07, 0.066, 0.045, 0.008), n=7)
-            for p0, p1 in (((0.51, 3.27, -0.78), (0.37, 3.24, -0.84)), ((0.47, 3.12, -0.92), (0.33, 3.12, -0.98)), ((0.37, 3.01, -1.03), (0.25, 3.06, -1.06)), ((0.29, 3.20, -0.88), (0.19, 3.20, -0.92))):
-                T.rc((x * p0[0], p0[1], p0[2]), (x * p1[0], p1[1], p1[2]), 0.045, 0.006, k=0.03)
-            T.rantai([(x * 0.53, 3.38, -0.62), (x * 0.68, 3.36, -0.62), (x * 0.80, 3.46, -0.56)], (0.06, 0.04, 0.008), k=0.04, n=4)
-        # mahkota duri tidak beraturan, menyapu ke belakang
-        for sd, pj, r in ((-86, 0.50, 0.065), (-63, 0.86, 0.08), (-41, 0.58, 0.07), (-19, 0.92, 0.09), (4, 0.62, 0.075), (24, 1.00, 0.09), (45, 0.46, 0.085), (66, 0.80, 0.08), (87, 0.55, 0.065)):
-            q = np.radians(sd)
-            ar = satuan(V(np.sin(q) * 1.1, 0.62 * np.cos(q) + 0.14, 0.85))
-            pk = V(np.sin(q) * 0.30, 3.86 + np.cos(q) * 0.12, -0.20)
-            patah = sd == 45
-            T.rantai([pk, pk + ar * pj * 0.5 + V(0, -0.05, 0.05), pk + ar * pj + V(0, 0.16, -0.04)], (r, r * 0.82, r * 0.6 if patah else 0.010), k=0.05, n=7)
-        pelat(T, 9, 0.022)
-        M = b.lapis("mata_induk")
-        for x in (-1, 1):
-            for u, v, w, r in ((0.160, 3.733, -0.765, 0.055), (0.268, 3.798, -0.645, 0.040), (0.145, 3.588, -0.825, 0.034)):
-                M.el((x * u, v, w), (r,) * 3)
-        D = b.lapis("gigi_induk", 0.004)       # gigi jarum mengelilingi rongga mulut
-        for i in range(15):
-            q = i / 15 * 6.283
-            c = V(np.cos(q) * 0.165, 3.265 + np.sin(q) * 0.21, -0.80 - 0.03 * np.sin(q))
-            e = V(np.cos(q) * 0.055, 3.265 + np.sin(q) * 0.075, -0.90 - 0.05 * (i % 2))
-            D.rc(c, e, 0.030, 0.005)
-        U = b.lapis(KL, 0.03)                  # sulur dagu
         rng = np.random.default_rng(6)
+        for x in (-1, 1):                                      # rahang bawah: dua belah, engsel di samping
+            q = [V(x * 0.50, 3.52, -0.32), V(x * 0.57, 3.30, -0.64), V(x * 0.43, 3.07, -0.96), V(x * 0.22, 2.97, -1.11), V(x * 0.035, 2.95, -1.15)]
+            R = b.lapis(KL, 0.05)
+            R.rantai(q, (0.150, 0.120, 0.098, 0.082, 0.060), n=8)
+            R.riak(lambda P: 0.045 * (punggung(P, 7, 3, 33) - 0.45), detail=False)
+            for i, p in enumerate(sepanjang(q, 6, 0.08, 0.8)):       # bonggol di tepi luar rahang
+                d_ = satuan(V(p[0], -0.35, -0.2))
+                R.rantai([p + d_ * 0.07, p + d_ * (0.17 + 0.03 * (i % 2)) + V(0, -0.03, 0.02)], (0.040, 0.008), k=0.04, n=4)
+            D = b.lapis("gigi_induk", 0.006)
+            g = sepanjang(q, 8, 0.16, 0.99)
+            gigi(D, g + np.array([(-x * 0.03, rr, 0.0) for rr in np.linspace(0.085, 0.040, 8)], np.float32), [satuan(V(-p[0] * 0.25, 1, -0.20)) for p in g], [0.26, 0.46, 0.30, 0.54, 0.34, 0.48, 0.28, 0.36], 0.050, (0, 0, -0.5), rng, 0.12)
+        D = b.lapis("gigi_induk", 0.006)                       # gigi atas
+        g = sepanjang(atas, 15, 0.08, 0.92)
+        gigi(D, g + V(0, -0.062, -0.025), [satuan(V(-p[0] * 0.25, -1, -0.22)) for p in g], [0.19, 0.28, 0.21, 0.40, 0.26, 0.33, 0.46, 0.22, 0.46, 0.33, 0.26, 0.40, 0.21, 0.28, 0.19], 0.046, (0, 0, -0.45), rng, 0.12)
+        G = b.lapis("daging_induk", 0.05)                      # lidah dan langit-langit merah
+        G.rantai([(0, 3.20, -0.42), (0, 3.20, -0.68), (0, 3.15, -0.90)], (0.150, 0.130, 0.055), pipih=((0, 1, 0), 0.5))
+        M = b.lapis("mata_induk")
+        B = b.lapis(KL, 0.05)
+        for x in (-1, 1):
+            for u, v, w, r in ((0.250, 3.862, -0.735, 0.066), (0.395, 3.800, -0.660, 0.044), (0.130, 3.925, -0.715, 0.034)):
+                B.el((x * u, v - 0.012, w + 0.035), (r * 1.55,) * 3)
+                M.el((x * u, v, w - 0.012), (r,) * 3)
+            T = b.lapis(TL, 0.035)                             # duri alis
+            T.rantai([(x * 0.30, 3.94, -0.62), (x * 0.45, 4.05, -0.48), (x * 0.52, 4.18, -0.28)], (0.070, 0.042, 0.008), k=0.04, n=6)
+            T.rantai([(x * 0.55, 3.70, -0.38), (x * 0.72, 3.74, -0.24), (x * 0.84, 3.84, -0.06)], (0.060, 0.038, 0.008), k=0.04, n=5)
+            # sirip dada raksasa di sisi kepala
+            pk = [V(x * 0.50, 3.86, -0.16), V(x * 0.55, 3.70, -0.10), V(x * 0.54, 3.52, -0.08), V(x * 0.46, 3.34, -0.10)]
+            uj = [V(x * 0.95, 4.34, 0.14), V(x * 1.22, 3.88, 0.20), V(x * 1.20, 3.42, 0.18), V(x * 0.86, 3.04, 0.08)]
+            sirip(b, pk, uj, tebal=0.020, jari=0.042, bahan="sirip_sungut", taji=0.14, pendar=0.10, lekuk=0.5)
+        # umpan: sungut pancing di atas dahi dengan bohlam menyala
+        P_ = b.lapis(KL, 0.03)
+        batang = [V(0, 3.98, -0.46), V(0, 4.34, -0.52), V(0, 4.50, -0.80), V(0, 4.42, -1.08), V(0, 4.20, -1.22)]
+        P_.rantai(batang, (0.085, 0.050, 0.038, 0.032, 0.030), n=8)
+        U = b.lapis("umpan", 0.04)
+        e = batang[-1]
+        U.el(e + V(0, -0.11, 0), (0.12, 0.15, 0.12))
+        for i in range(5):
+            an = i * 1.257
+            d = V(np.cos(an), 0, np.sin(an))
+            U.rantai([e + V(0, -0.20, 0) + d * 0.05, e + V(0, -0.32, 0) + d * 0.14, e + V(0, -0.47 - 0.05 * (i % 2), 0) + d * 0.10], (0.034, 0.021, 0.013), n=4)
+        K = b.lapis(KL, 0.02)
+        K.el(e + V(0, 0.005, 0), (0.090, 0.075, 0.090))
+        # sirip punggung kepala
+        q = [V(0, 4.02, -0.28), V(0, 4.02, -0.10), V(0, 3.93, 0.06), V(0, 3.74, 0.12), V(0, 3.52, 0.16)]
+        sirip(b, q, [p + V(0, 0.36 - 0.03 * i, 0.28 + 0.05 * i) for i, p in enumerate(q)], tebal=0.020, jari=0.040, bahan="sirip_sungut", taji=0.18, pendar=0.10)
+        rng = np.random.default_rng(61)
+        kutil(b.lapis(KL, 0.03), rng, taburan(F, rng, (0, 3.95, -0.3), (0, 1, -0.2), 0.45, 34), 0.022, 0.060)
+        U_ = b.lapis(KL, 0.03)                                 # sungut dagu
         for i in range(9):
-            xx = (i - 4) * 0.055
+            xx = (i - 4) * 0.060
             L = rng.uniform(0.45, 0.85)
-            U.rantai([(xx, 3.16, -0.62 - 0.05 * (i % 2)), (xx * 1.3, 3.00, -0.80), (xx * 1.7 + 0.05 * rng.normal(), 3.10 - L, -0.98 - 0.08 * rng.random())], (0.055, 0.042, 0.010), n=6)
+            U_.rantai([(xx, 3.10, -0.58 - 0.05 * (i % 2)), (xx * 1.3, 2.93, -0.80), (xx * 1.7 + 0.05 * rng.normal(), 3.05 - L, -0.95 - 0.08 * rng.random())], (0.055, 0.040, 0.012), n=6)
 
     def f_lengan(b, s):
         x = 1 if s == "R" else -1

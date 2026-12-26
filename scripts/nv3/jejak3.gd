@@ -1,6 +1,6 @@
 class_name K3Jejak
 extends MultiMeshInstance3D
-## Panah cahaya di lantai dari pemain menuju tujuan aktif, mengikuti jaring jalan. Satu MultiMesh, tanpa lampu.
+## Panah cahaya di lantai dari pemain menuju tujuan aktif, mengikuti jaring jalan. Menyala sebentar saat pemain meminta petunjuk ketiga. Satu MultiMesh, tanpa lampu.
 ## Bila jalan terputus pintu terkunci, panah berhenti di pintu itu.
 
 const JARAK := 1.15
@@ -57,21 +57,26 @@ func _process(dt: float) -> void:
 		multimesh.set_instance_color(i, Color(1.0, 0.72, 0.28, kuat))
 
 
-func _susun() -> void:
-	multimesh.visible_instance_count = 0
-	if not bool(dunia.hud.opsi.get("jejak", true)) or not dunia.pemain.alive or dunia.hud.is_modal():
-		return
+## Jalan dari kaki pemain ke tujuan aktif (kosong bila tidak ada).
+func jalur() -> PackedVector3Array:
 	var tuju: Vector3 = hub.sasaran_mentah(dunia.sesi.tujuan_id)
 	if tuju == Vector3.INF:
+		return PackedVector3Array()
+	return NavigationServer3D.map_get_path(get_world_3d().navigation_map, dunia.kaki_pemain(), tuju, true)
+
+
+func _susun() -> void:
+	multimesh.visible_instance_count = 0
+	if not dunia.hud.jalan_aktif() or not dunia.pemain.alive or dunia.hud.is_modal():
 		return
 	var kaki: Vector3 = dunia.kaki_pemain()
-	var jalur: PackedVector3Array = NavigationServer3D.map_get_path(get_world_3d().navigation_map, kaki, tuju, true)
+	var j: PackedVector3Array = jalur()
 	var n := 0
 	var tempuh := 0.0
 	var berikut := MULAI
-	for i in range(1, jalur.size()):
-		var a: Vector3 = jalur[i - 1]
-		var b: Vector3 = jalur[i]
+	for i in range(1, j.size()):
+		var a: Vector3 = j[i - 1]
+		var b: Vector3 = j[i]
 		var l: float = a.distance_to(b)
 		if l < 0.01:
 			continue

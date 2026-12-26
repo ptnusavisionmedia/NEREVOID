@@ -282,9 +282,10 @@ static func _a00() -> void:
 	Kit.end_body()
 	Kit.box(g, "Moldura", Vector3(0, 1.35, 0.02), Vector3(2.9, 3.2, 0.08), Kit.mat("yellow"))
 	Kit.box(g, "Reforco", Vector3(0, 1.35, 0.15), Vector3(2.0, 2.3, 0.04), Kit.mat("rust"))
-	Kit.torus(g, "Roda", Vector3(0, 1.4, 0.2), 0.32, 0.03, Kit.mat("yellow"), Vector3(90, 0, 0))
-	for i in 3:
-		Kit.box(g, "Raio", Vector3(0, 1.4, 0.2), Vector3(0.62, 0.028, 0.028), Kit.mat("yellow"), false, Vector3(0, 0, i * 60))
+	if not Rm.Kit.Paths.v3():
+		Kit.torus(g, "Roda", Vector3(0, 1.4, 0.2), 0.32, 0.03, Kit.mat("yellow"), Vector3(90, 0, 0))
+		for i in 3:
+			Kit.box(g, "Raio", Vector3(0, 1.4, 0.2), Vector3(0.62, 0.028, 0.028), Kit.mat("yellow"), false, Vector3(0, 0, i * 60))
 	Kit.box(g, "Dobra", Vector3(0.6, 1.0, 0.18), Vector3(0.9, 0.08, 0.05), Kit.mat("metal"), false, Vector3(0, 0, 38))
 	Kit.box(g, "LampadaSegel", Vector3(1.0, 2.2, 0.18), Vector3(0.16, 0.16, 0.05), Kit.mat("led_r"))
 	Kit.box(g, "FaixaPerigo", Vector3(0, 0.3, 0.17), Vector3(2.2, 0.4, 0.02), Kit.mat("hazard"))
@@ -551,9 +552,10 @@ static func _a03() -> void:
 		var c: Vector3 = poses[k]
 		Kit.box(s, "PantauBingkai", c + Vector3(0.056, 0.4, 0), Vector3(0.04, 0.42, 0.42), Kit.mat("black"))
 		Kit.box(s, "PantauKaca", c + Vector3(0.075, 0.4, 0), Vector3(0.012, 0.34, 0.34), Kit.mat("glass_dirty"))
-		Kit.cyl(s, "Cubo", c + Vector3(0.08, -0.2, 0), 0.04, 0.06, Kit.mat("metal"), false, Vector3(0, 0, 90), 10)
-		Kit.torus(s, "Roda", c + Vector3(0.1, -0.2, 0), 0.2, 0.02, Kit.mat("yellow"), Vector3(0, 0, 90))
-		Kit.box(s, "Gagang", c + Vector3(0.1, -0.2, 0), Vector3(0.025, 0.4, 0.025), Kit.mat("yellow"))
+		if not Rm.Kit.Paths.v3():
+			Kit.cyl(s, "Cubo", c + Vector3(0.08, -0.2, 0), 0.04, 0.06, Kit.mat("metal"), false, Vector3(0, 0, 90), 10)
+			Kit.torus(s, "Roda", c + Vector3(0.1, -0.2, 0), 0.2, 0.02, Kit.mat("yellow"), Vector3(0, 0, 90))
+			Kit.box(s, "Gagang", c + Vector3(0.1, -0.2, 0), Vector3(0.025, 0.4, 0.025), Kit.mat("yellow"))
 	# ----- ceruk servis A03s
 	var sn := Rm.enter("A03s")
 	Rm.put("A03s", "cabinet_power", Vector3(2.93, 0, 17.5), -90)

@@ -38,10 +38,13 @@ var session: Node
 var player: Node
 var touch: Node
 var k3: Node = null                   # antarmuka kampanye V3 (null pada rute singkat)
+var k3_jejak: Node = null             # cahaya penunjuk jalan kampanye
+var arah_t: float = 0.0               # detik penunjuk jalan masih menyala (diminta lewat Petunjuk)
+var ruang_kini: String = ""
 
 var opsi: Dictionary = {
 	"takarir": true, "kilat_kurang": false, "teks": 1.0, "volume": 1.0, "sens": 1.0,
-	"touch_skala": 1.0, "touch_sens": 1.0, "getar": true, "paksa_sentuh": false, "tanda": true, "jejak": true,
+	"touch_skala": 1.0, "touch_sens": 1.0, "getar": true, "paksa_sentuh": false, "tanda": true, "jejak_selalu": false,
 }
 var slot_aktif: int = 0
 var bantuan_tingkat: int = 0
@@ -76,6 +79,10 @@ var _banner: PanelContainer
 var _banner_lbl: Label
 var _left_col: VBoxContainer
 var _right_col: VBoxContainer
+var _kiri_bawah: VBoxContainer          # kesehatan dan perban
+var _mini: PetaKecil
+var _sisa := {}                         # ruang -> barang yang belum diambil
+var _jalur_peta := PackedVector3Array()
 var _bottom_col: VBoxContainer
 var _overlay: Control
 var _tepi: Array[TextureRect] = []
@@ -371,7 +378,17 @@ func _bangun_hud() -> void:
 	var ov := VBoxContainer.new()
 	ov.add_theme_constant_override("separation", 2)
 	ov.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_obj_box.add_child(ov)
+	var baris_tujuan := HBoxContainer.new()
+	baris_tujuan.add_theme_constant_override("separation", 10)
+	baris_tujuan.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_obj_box.add_child(baris_tujuan)
+	var garis := ColorRect.new()                       # garis kuning penanda tugas aktif
+	garis.color = Gaya.KUNING
+	garis.custom_minimum_size.x = 4
+	garis.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	baris_tujuan.add_child(garis)
+	ov.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	baris_tujuan.add_child(ov)
 	_kode_lbl = _lbl(ov, "", 0.8, AMBER)
 	_tujuan_lbl = _lbl(ov, "", 1.1, PUTIH)
 	_tujuan_lbl.set_meta("tujuan", true)
@@ -385,14 +402,21 @@ func _bangun_hud() -> void:
 	_right_col.add_theme_constant_override("separation", 6)
 	_right_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud.add_child(_right_col)
-	_status_lbl = _beri_pelat(_lbl(_right_col, "", 0.85, PUTIH), Gaya.hud(12, 5), Control.SIZE_SHRINK_END)
+	_mini = PetaKecil.new()
+	_mini.data = data_peta
+	_hud.add_child(_mini)
+	_kiri_bawah = VBoxContainer.new()
+	_kiri_bawah.add_theme_constant_override("separation", 5)
+	_kiri_bawah.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hud.add_child(_kiri_bawah)
+	_status_lbl = _beri_pelat(_lbl(_kiri_bawah, "", 0.85, PUTIH), Gaya.hud(12, 5), Control.SIZE_SHRINK_END)
 	_status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hp_bar = Panel.new()
 	_hp_bar.add_theme_stylebox_override("panel", Gaya.kotak("batang", 5, [0, 0, 0, 0]))
-	_hp_bar.custom_minimum_size = Vector2(150, 14)
+	_hp_bar.custom_minimum_size = Vector2(160, 16)
 	_hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hp_bar.size_flags_horizontal = Control.SIZE_SHRINK_END
-	_right_col.add_child(_hp_bar)
+	_kiri_bawah.add_child(_hp_bar)
 	_hp_fill = TextureRect.new()
 	_hp_fill.texture = Gaya.tek("batang_isi")
 	_hp_fill.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -454,12 +478,24 @@ func _layout() -> void:
 	var m: float = 12.0 if v.y > 500.0 else 6.0
 	var sentuh: bool = _sentuh_aktif()
 	_left_col.position = Vector2(m, m)
-	_left_col.size = Vector2(minf(v.x * 0.46, 560.0), 10)
+	_left_col.size = Vector2(minf(v.x * 0.46, 440.0 * lerpf(1.0, 1.3, clampf(float(opsi.teks) - 1.0, 0.0, 0.5) * 2.0)), 10)
 	_left_col.set_meta("maks", _left_col.size.x)
 	_susun_kolom(sentuh)
 	var atas_kanan: float = m
 	var sesak: bool = v.y < 500.0 and float(opsi.teks) > 1.1 and not sentuh      # layar pendek dengan teks besar
 	var lebar_k: float = clampf(v.x * (0.36 if sesak else 0.28), 200.0, 360.0)
+	var up: Vector2 = Vector2(224, 220) if v.y > 500.0 else Vector2(150, 140)
+	_mini.teks = float(opsi.teks)
+	_mini.visible = not sesak
+	if sentuh:                                         # di antara deret tombol atas dan kelompok tombol kanan bawah
+		var sk: float = float(opsi.touch_skala)
+		_mini.position = Vector2((touch as NV2Touch).safe_rect().end.x - up.x - 10.0, (touch as NV2Touch).safe_rect().position.y + 74.0 * sk)
+		_mini.visible = _mini.position.y + up.y < v.y - 280.0 * sk
+	else:
+		_mini.position = Vector2(v.x - m - up.x, m)
+		if _mini.visible:
+			atas_kanan = m + up.y + 8.0
+	_mini.size = up
 	_right_col.position = Vector2(v.x - m - lebar_k, atas_kanan)
 	_right_col.size = Vector2(lebar_k, 10)
 	_right_col.set_meta("maks", lebar_k)
@@ -473,6 +509,7 @@ func _layout() -> void:
 		bw = v.x - bx - m
 	_bottom_col.custom_minimum_size = Vector2(bw, 0)
 	_bottom_col.set_meta("maks", bw)
+	_kiri_bawah.set_meta("maks", maxf(170.0, v.x * 0.24))
 	_bottom_col.size = Vector2(bw, 10)
 	_bottom_col.position = Vector2(bx, v.y - m - _bottom_col.size.y)
 	_banner.position = Vector2(m, v.y * 0.5 - 40.0)
@@ -494,16 +531,15 @@ func _layout() -> void:
 
 ## Di mode sentuh, kolom kanan atas dipakai tombol; status dan toast pindah ke kolom kiri agar tidak menimpa tombol.
 func _susun_kolom(sentuh: bool) -> void:
-	var tujuan_col: Control = _left_col if sentuh else _right_col
-	for n in [_status_lbl, _hp_bar, _toast_box]:
-		if n.get_parent() != tujuan_col:
-			n.get_parent().remove_child(n)
-			tujuan_col.add_child(n)
-	_status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if sentuh else HORIZONTAL_ALIGNMENT_RIGHT
-	_hp_bar.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if sentuh else Control.SIZE_SHRINK_END
-	_status_lbl.size_flags_horizontal = _hp_bar.size_flags_horizontal
+	for x: Array in [[_status_lbl, _left_col if sentuh else _kiri_bawah], [_hp_bar, _left_col if sentuh else _kiri_bawah], [_toast_box, _left_col if sentuh else _right_col]]:
+		if x[0].get_parent() != x[1]:
+			x[0].get_parent().remove_child(x[0])
+			x[1].add_child(x[0])
+	_status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_hp_bar.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_status_lbl.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	for t in _toast_box.get_children():
-		(t as Control).size_flags_horizontal = _hp_bar.size_flags_horizontal
+		(t as Control).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if sentuh else Control.SIZE_SHRINK_END
 	var sesak: bool = _layar().y < 500.0 and float(opsi.teks) > 1.1      # layar pendek dengan teks besar
 	_toast_maks = 1 if sentuh or sesak else 3
 	_takarir_maks = 1 if sesak else (2 if (sentuh and _layar().y < 500.0) else 3)
@@ -538,6 +574,8 @@ func _atur_margin(root: Control) -> void:
 
 # =============================================================== sinyal sesi
 func _pada_tujuan(t: Dictionary) -> void:
+	if t.get("id", "") != _tujuan_cur.get("id", ""):
+		arah_t = 0.0
 	_tujuan_cur = t
 	var lvl: Variant = session.get("bantuan_tingkat") if session != null else null
 	bantuan_tingkat = clampi(int(lvl), 0, 3) if lvl != null else 0
@@ -558,7 +596,8 @@ func _render_tujuan() -> void:
 	if kosong:
 		return
 	var kode: String = String(t.get("kode_ruang", t.get("ruang", "")))
-	kode = String(t.get("nama_ruang", kode))
+	if t.has("nama_ruang"):                              # nama ruang dan wilayahnya, supaya mudah dicari di peta
+		kode = "%s  ·  %s" % [String(t["nama_ruang"]), PetaGambar.wilayah(kode)]
 	_kode_lbl.text = kode
 	_kode_lbl.visible = kode != ""
 	_tujuan_lbl.text = String(t.get("tujuan", ""))
@@ -568,10 +607,7 @@ func _render_tujuan() -> void:
 	var teks_b: String = _teks_bantuan(bantuan_tingkat)
 	_bantuan_lbl.text = teks_b
 	_bantuan_lbl.visible = teks_b != ""
-	var tombol: String = "Ketuk Bantu" if _sentuh_aktif() else "[%s] Petunjuk" % _nama_tombol("nv2_bantuan")
-	_hint_lbl.text = "%s %d/3  ·  %s Buku" % [tombol, bantuan_tingkat, "Buku" if _sentuh_aktif() else "[%s]" % _nama_tombol("nv2_buku")]
-	if _sentuh_aktif():
-		_hint_lbl.text = "Petunjuk %d/3 · ketuk Bantu" % bantuan_tingkat
+	_render_hint_diam()
 
 
 func _teks_bantuan(tingkat: int) -> String:
@@ -592,6 +628,11 @@ func _teks_bantuan(tingkat: int) -> String:
 ## Tingkat bantuan hanya naik atas permintaan pemain (tombol Petunjuk / Bantu / tombol di buku).
 func minta_bantuan() -> void:
 	if session == null or _tujuan_cur.is_empty():
+		return
+	if k3 != null and bantuan_tingkat >= 1:              # tingkat 2: arah; tingkat 3 dan seterusnya: jalan di lantai
+		arah_t = 20.0
+	if bantuan_tingkat >= 3 and k3 != null:
+		_pesan("Jalan ditunjukkan selama 20 detik.", 2.5)
 		return
 	if bantuan_tingkat >= 3:
 		_pesan("Semua petunjuk untuk tujuan ini sudah dibuka.", 2.5)
@@ -771,14 +812,18 @@ func _refresh_status() -> void:
 	var peluru: int = int(session.get("peluru"))
 	var perban: int = int(session.get("perban"))
 	var bagian: Array[String] = []
+	if k3 != null:                                       # senjata dan peluru digambar K3Ui di kanan bawah
+		peluru = 0
 	if peluru > 0:
 		bagian.append("Peluru %d" % peluru)
 	if perban > 0:
 		bagian.append("Perban %d" % perban)
-	var luka: bool = hp < hpm - 0.5
+	var luka: bool = hp < hpm - 0.5 or k3 != null
 	var teks: String = ""
 	if luka:
-		teks = "HP %d/%d" % [int(round(hp)), int(round(hpm))]
+		teks = ("Kesehatan %d" % int(round(hp))) if k3 != null else "HP %d/%d" % [int(round(hp)), int(round(hpm))]
+	if k3 != null and perban > 0 and not _sentuh_aktif():
+		bagian = ["[%s] Perban %d" % [_nama_tombol("perban"), perban]]
 	if not bagian.is_empty():
 		teks += ("  ·  " if teks != "" else "") + "  ·  ".join(bagian)
 	_status_lbl.text = teks
@@ -864,8 +909,19 @@ func _munculkan_ikon_buku() -> void:
 	_ikon_buku_t = 6.0
 
 
+## Penunjuk jalan kampanye menyala: sebentar sesudah diminta, atau terus bila dipilih di Pengaturan.
+func arah_aktif() -> bool:
+	return arah_t > 0.0 or bool(opsi.get("jejak_selalu", false))
+
+
+func jalan_aktif() -> bool:
+	return bool(opsi.get("jejak_selalu", false)) or (arah_t > 0.0 and bantuan_tingkat >= 3)
+
+
 func penanda_dunia() -> Variant:
-	if bantuan_tingkat < 2 and k3 == null:              # kampanye selalu menunjukkan arah
+	if bantuan_tingkat < 2 and not (k3 != null and bool(opsi.get("jejak_selalu", false))):
+		return null
+	if k3 != null and not arah_aktif():
 		return null
 	var p: Variant = _tujuan_cur.get("penanda", null)
 	if p == null and session != null and session.has_method("penanda_tujuan"):
@@ -934,6 +990,7 @@ func _process(delta: float) -> void:
 		_pesan_t = maxf(0.0, _pesan_t - delta)
 		_bahaya_t = maxf(0.0, _bahaya_t - delta)
 		_mesin_t = maxf(0.0, _mesin_t - delta)
+		arah_t = maxf(0.0, arah_t - delta)
 		_k2_t = maxf(0.0, _k2_t - delta)
 		_ketik_daftar(_takarir_aktif, delta)
 		_ketik_daftar(_toast_aktif, delta)
@@ -976,6 +1033,8 @@ func _naikkan_bawah() -> void:
 	var tinggi: float = _bottom_col.get_combined_minimum_size().y
 	_bottom_col.size = Vector2(_bottom_col.size.x, tinggi)
 	_bottom_col.position.y = v.y - m - tinggi
+	_kiri_bawah.size = Vector2(v.x * 0.24, _kiri_bawah.get_combined_minimum_size().y)
+	_kiri_bawah.position = Vector2(m, v.y - m - _kiri_bawah.size.y)
 
 
 func _refresh_mesin_ringan() -> void:
@@ -1008,7 +1067,8 @@ func _render_hint_diam() -> void:
 	if _sentuh_aktif():
 		_hint_lbl.text = "Petunjuk %d/3 · ketuk Bantu" % bantuan_tingkat
 	else:
-		_hint_lbl.text = "[%s] Petunjuk %d/3  ·  [%s] Buku" % [_nama_tombol("nv2_bantuan"), bantuan_tingkat, _nama_tombol("nv2_buku")]
+		var p: String = "Tunjukkan jalan" if k3 != null and bantuan_tingkat >= 3 else "Petunjuk %d/3" % bantuan_tingkat
+		_hint_lbl.text = "[%s] %s   [%s] Peta   [%s] Buku" % [_nama_tombol("nv2_bantuan"), p, _nama_tombol("nv2_peta"), _nama_tombol("nv2_buku")]
 
 
 func _prompt_teks() -> String:
@@ -1038,12 +1098,15 @@ func _lacak_ruang() -> void:
 				visited[String(k)] = true
 	if k3 != null and k3.dunia.ruang != "":
 		visited[k3.dunia.ruang] = true
+		ruang_kini = k3.dunia.ruang
 	elif player is Node3D:
 		var pos: Vector3 = (player as Node3D).global_position
 		var dek: String = NV2Denah.dek_dari_y(pos.y)
 		var kode: String = NV2Denah.ruang_di(dek, pos.x, pos.z)
 		if kode != "":
 			visited[kode] = true
+			ruang_kini = kode
+	_sisa = k3.k.sisa_barang() if k3 != null and k3.k != null else {}
 
 
 func tujuan_teks() -> String:
@@ -1364,13 +1427,17 @@ func _isi_tujuan(body: VBoxContainer) -> void:
 		return
 	var kode: String = String(t.get("kode_ruang", t.get("ruang", "")))
 	_lbl(body, "Apa yang harus kulakukan?", 0.8, ABU)
-	_lbl(body, "%s  %s" % [kode, String(t.get("tujuan", ""))], 1.2, PUTIH)
+	if t.has("nama_ruang"):
+		_lbl(body, "%s  ·  %s" % [String(t["nama_ruang"]), PetaGambar.wilayah(kode)], 0.95, AMBER)
+		kode = ""
+	_lbl(body, ("%s  %s" % [kode, String(t.get("tujuan", ""))]).strip_edges(), 1.2, PUTIH)
 	if String(t.get("proses", "")) != "":
 		_lbl(body, String(t.proses), 0.9, HIJAU)
 	for i in range(1, bantuan_tingkat + 1):
 		_lbl(body, _teks_bantuan(i), 0.95, BIRU)
-	var bt := _tombol(body, "Petunjuk berikutnya (%d/3)" % bantuan_tingkat if bantuan_tingkat < 3 else "Semua petunjuk terbuka", func() -> void: minta_bantuan())
-	bt.disabled = bantuan_tingkat >= 3
+	var habis: String = "Tunjukkan jalan" if k3 != null else "Semua petunjuk terbuka"
+	var bt := _tombol(body, "Petunjuk berikutnya (%d/3)" % bantuan_tingkat if bantuan_tingkat < 3 else habis, func() -> void: minta_bantuan())
+	bt.disabled = bantuan_tingkat >= 3 and k3 == null
 	_tombol(body, "Apa yang sudah kutahu?", func() -> void:
 		_ringkasan_buka = not _ringkasan_buka
 		_isi_buku())
@@ -1405,45 +1472,71 @@ func _status_kabin(ruang: String) -> String:
 
 
 func _isi_peta(body: VBoxContainer) -> void:
-	var pos_dek: String = _deck_peta
+	_deck_peta = PetaGambar.lantai_dari(_deck_peta)
+	var ruang: String = String(_tujuan_cur.get("ruang", "")) if _akhir_id == "" else ""
+	var disini: String = data_peta().get("lantai", "")
+	var tuju: Array = PetaGambar.lantai_ruang(ruang)
+	var sempit: bool = _layar().x < 900.0
 	var baris := HBoxContainer.new()
 	baris.add_theme_constant_override("separation", 6)
 	body.add_child(baris)
-	for d in ["A", "B", "C"] + (["H", "R", "M"] if k3 != null else []):
-		var dk: String = d
-		var b := _tombol(baris, ("● " if dk == _deck_peta else "") + ("Dek " + dk if dk in ["A", "B", "C"] else String({"H": "Hunian", "R": "Karantina", "M": "Mesin"}[dk])), func() -> void:
-			_deck_peta = dk
+	for d: String in PetaGambar.LANTAI:
+		var ket: Array[String] = []
+		if d == disini:
+			ket.append("kamu")
+		if d in tuju:
+			ket.append("tujuan")
+		var judul: String = {"A": "Atas", "B": "Tengah", "C": "Bawah"}[d] if sempit else "Lantai " + String({"A": "atas", "B": "tengah", "C": "bawah"}[d])
+		var b := _tombol(baris, ("● " if d == _deck_peta else "") + judul + ("  (%s)" % ", ".join(ket) if not ket.is_empty() and not sempit else ""), func() -> void:
+			_deck_peta = d
 			_isi_buku())
 		b.custom_minimum_size.x = 96
-	var v: Vector2 = _layar()
+	var renggang := Control.new()
+	renggang.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	baris.add_child(renggang)
+	for x: Array in [["−", 1.0 / 1.4], ["+", 1.4]]:
+		var bz := _tombol(baris, x[0], func() -> void: _denah.perbesar(x[1]))
+		bz.custom_minimum_size.x = 48
+		bz.tooltip_text = "Perkecil" if x[1] < 1.0 else "Perbesar"
+		bz.accessibility_name = bz.tooltip_text
+	if k3 != null and bantuan_tingkat >= 2 and k3_jejak != null:
+		_jalur_peta = k3_jejak.jalur()
+	else:
+		_jalur_peta = PackedVector3Array()
 	_denah = NV2Denah.new()
-	_denah.deck = pos_dek
-	_denah.visited = visited
-	var ruang: String = String(_tujuan_cur.get("ruang", ""))
-	_denah.target = ruang if _akhir_id == "" else ""
+	_denah.deck = _deck_peta
+	_denah.data = data_peta
 	_denah.font_skala = float(opsi.teks)
-	if player is Node3D:
-		_denah.player_ada = true
-		_denah.player_pos = (player as Node3D).global_position
-		_denah.player_yaw = (player as Node3D).global_rotation.y
-	_denah.custom_minimum_size = Vector2(0, clampf(v.y * 0.55, 150.0, 460.0))
+	_denah.custom_minimum_size = Vector2(0, clampf(_layar().y * 0.61, 150.0, 640.0))
 	_denah.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(_denah)
-	_lbl(body, "%s  ·  U di atas  ·  Lingkaran merah = tujuan" % String(NV2Denah.DEK_NAMA.get(pos_dek, K3Denah.NAMA.get(pos_dek, ""))), 0.8, ABU)
-	if ruang != "" and _akhir_id == "":
-		var dek_t: Array = NV2Denah.dek_ruang(ruang)
-		var di_dek: String = "" if dek_t.is_empty() else "  (dek %s)" % ", ".join(dek_t)
-		_lbl(body, "Tujuan: %s%s — %s" % [ruang, di_dek, String(_tujuan_cur.get("tujuan", ""))], 0.9, AMBER)
+	var kata: String = String((PetaGambar.NAMA_SAYAP if k3 != null else PetaGambar.NAMA_LANTAI)[_deck_peta])
+	if ruang != "":
+		kata = "Tujuan: %s, %s.   %s" % [PetaGambar.nama(ruang), PetaGambar.wilayah(ruang), String(_tujuan_cur.get("tujuan", ""))]
+	_lbl(body, kata, 0.9, AMBER)
+
+
+## Isian kedua peta: tempat pemain, ruang yang sudah didatangi, tujuan, keadaan pintu, dan barang yang tertinggal.
+func data_peta() -> Dictionary:
+	var o := {"sayap": k3 != null, "lewat": visited, "disini": ruang_kini, "target": String(_tujuan_cur.get("ruang", "")) if _akhir_id == "" else "",
+		"sisa": _sisa, "buka": _pintu_buka, "jalur3": _jalur_peta if is_modal() else PackedVector3Array()}
+	if player is Node3D:
+		var p: Vector3 = (player as Node3D).global_position
+		o["pemain"] = {"pos": p, "yaw": (player as Node3D).global_rotation.y}
+		o["lantai"] = PetaGambar.lantai_di(p.y - 1.05)
+	return o
+
+
+func _pintu_buka(p: Array) -> bool:
+	if String(p[6]) != "":
+		return k3 == null or k3.k == null or k3.k.pintu_terbuka(p[6])
+	return String(p[7]) == "" or session == null or not session.has_method("keadaan_mesin") or String(session.call("keadaan_mesin", p[7])) == "terbuka"
 
 
 func _awal_deck_peta() -> void:
-	if player is Node3D:
-		_deck_peta = NV2Denah.dek_dari_y((player as Node3D).global_position.y)
-		if k3 != null and k3.dunia.ruang != "":
-			_deck_peta = K3Denah.sayap(k3.dunia.ruang)
+	_deck_peta = data_peta().get("lantai", "A")
 
 
-# =============================================================== catatan
 func _muat_jurnal_db() -> void:
 	_baca_jurnal("res://data/nv2/jurnal_nv2.json", _jurnal_db)
 	_baca_jurnal("res://data/nv3/jurnal_k3.json", _jurnal_k3)
@@ -1655,8 +1748,8 @@ func buka_pengaturan() -> void:
 	_centang(body, "Tanda pada benda yang bisa dipakai", bool(opsi.tanda), func(v: bool) -> void:
 		opsi.tanda = v
 		_terapkan_dan_simpan())
-	_centang(body, "Cahaya penunjuk jalan di lantai", bool(opsi.get("jejak", true)), func(v: bool) -> void:
-		opsi.jejak = v
+	_centang(body, "Selalu tunjukkan jalan ke tujuan (kampanye)", bool(opsi.get("jejak_selalu", false)), func(v: bool) -> void:
+		opsi.jejak_selalu = v
 		_terapkan_dan_simpan())
 	_centang(body, "Kurangi kilatan dan guncangan", bool(opsi.kilat_kurang), func(v: bool) -> void:
 		opsi.kilat_kurang = v

@@ -6,7 +6,7 @@ from mathutils import Matrix, Vector, Euler
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import alat, hp, k3_alat
-import k3_a, k3_b, k3_c
+import k3_a, k3_b, k3_c, k3_d
 from k3_tangan_pose import POSE
 
 argv = sys.argv[sys.argv.index("--") + 1:]

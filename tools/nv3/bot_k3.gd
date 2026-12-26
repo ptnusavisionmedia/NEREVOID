@@ -81,7 +81,7 @@ func _tembak_ke(p: Vector3, jarak: float) -> void:
 	if pemain.reloading > 0.0 or pemain.cooldown > 0.0 or pemain.healing > 0.0:
 		return
 	var pilih := "pisau"
-	for id: String in (["sg4", "p9", "tb1"] if jarak < 6.0 else ["p9", "tb1", "sg4"]):
+	for id: String in (["ar7", "sg4", "p9", "tb1"] if jarak < 6.0 else ["ar7", "p9", "tb1", "sg4"]):
 		if k.punya_senjata(id) and int(k.s["mag"][id]) + k.jumlah(D.SENJATA[id]["peluru"]) > 0:
 			pilih = id
 			break
@@ -209,7 +209,46 @@ func tombol(teks: String) -> bool:
 	return false
 
 
+## Titik tujuan yang tidak bisa difokus dengan pandangan mendatar setinggi mata dan bidikan meleset: penyebab pemain mentok.
+var buntu: Array = []
+var dibidik := 0
+
+
+func bidik_manusia(titik: String, z: Dictionary) -> void:
+	if ida.titik_tujuan() != titik or mati_flag:
+		return
+	dibidik += 1
+	var salah := 0
+	for sudut: float in [-16.0, 0.0, 16.0]:
+		var arah: Vector3 = ((z["look"] as Vector3) - kaki()) * Vector3(1, 0, 1)
+		if arah.length() < 0.15:
+			break
+		hadap_ke(kaki() + arah.rotated(Vector3.UP, deg_to_rad(sudut)))
+		await frames(3)
+		if not fokus_ok(titik):
+			salah += 1
+	if salah > 1:
+		buntu.append(titik)
+		catat("BIDIKAN KASAR GAGAL %s: fokus=%s look=%s kaki=%s" % [titik, ida.fokus_titik(), str(z["look"]), str(kaki())])
+	hadap_ke(z["look"], z["look"])
+	await frames(4)
+
+
+## Pintu terbuka sendiri: cukup berjalan ke depannya, di sisi yang bisa dicapai.
+func ke_pintu(n: String) -> bool:
+	for coba in 4:
+		if mati_flag or k.pintu_terbuka(n):
+			break
+		if n != d3.BAWAH:
+			await ke_sayap(K3Denah.sayap(_ruang_dari(n)))
+		await jalan_ke(NavigationServer3D.map_get_closest_point(peta_nav(), d3.muka_pintu(n, k.terjangkau(d3._ruang_penuh(kaki())))), 0.6, {"batas": 240.0})
+		await detik(0.6)
+	return k.pintu_terbuka(n)
+
+
 func pakai(n: String) -> bool:
+	if n.begins_with("D_"):
+		return not k.pintu_terbuka(n) and await ke_pintu(n)
 	for coba in 6:
 		if mati_flag or not ida.zona.has("K3:" + n):
 			return false
@@ -270,7 +309,7 @@ func ke_sayap(w: String) -> void:
 	if l == Vector3.INF:
 		return
 	if d3.jalur_bawah(w):
-		await langkah("K3:" + d3.BAWAH, "", {"batas": 240.0})
+		await pakai(d3.BAWAH)
 		return
 	var asal := "LFH" if d3.sayap_pemain() in ["", "H"] else "LF" + str(d3.sayap_pemain())
 	var tuju := "LFH" if w in ["", "H"] else "LF" + w
@@ -311,7 +350,7 @@ func pekerjaan() -> Array:
 			if K3Denah.sayap(q) != "":
 				r[q] = true
 	var a: Array = []
-	for z: String in ida.zona:
+	for z: String in ida.zona.keys() + d3.pintu.keys().map(func(x: String) -> String: return "K3:" + x):
 		if not z.begins_with("K3:"):
 			continue
 		var n: String = z.substr(3)

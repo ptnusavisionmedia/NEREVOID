@@ -147,24 +147,24 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_qi128")
 
-[node name="radio_charger" type="Node3D" unique_id=1705964632]
+[node name="radio_charger" type="Node3D" unique_id=486347934]
 
-[node name="radio_charger__bake" type="MeshInstance3D" parent="." unique_id=786766633]
+[node name="radio_charger__bake" type="MeshInstance3D" parent="." unique_id=1700484236]
 material_override = ExtResource("1_8mkgl")
 mesh = SubResource("ArrayMesh_6mhoc")
 metadata/gabung = true
 
-[node name="radio_charger__led_g" type="MeshInstance3D" parent="." unique_id=1724169523]
+[node name="radio_charger__led_g" type="MeshInstance3D" parent="." unique_id=680572417]
 material_override = ExtResource("2_cu0xo")
 mesh = SubResource("ArrayMesh_xk1hf")
 metadata/gabung = true
 
-[node name="radio_charger__led_r" type="MeshInstance3D" parent="." unique_id=782118023]
+[node name="radio_charger__led_r" type="MeshInstance3D" parent="." unique_id=2002027759]
 material_override = ExtResource("3_0aeji")
 mesh = SubResource("ArrayMesh_kf074")
 metadata/gabung = true
 
-[node name="radio_charger__screen_g" type="MeshInstance3D" parent="." unique_id=318474883]
+[node name="radio_charger__screen_g" type="MeshInstance3D" parent="." unique_id=432513713]
 material_override = ExtResource("4_h6exv")
 mesh = SubResource("ArrayMesh_2dsau")
 metadata/gabung = true

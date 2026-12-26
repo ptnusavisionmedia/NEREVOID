@@ -252,6 +252,98 @@ def lambung(nm, hx, s=1.0):
     return n.pakai(w, r, n.math("MULTIPLY", n.ramp(rus, 0.75, 1.0), 0.6), nor)
 
 
+def _atas(n):
+    """0 = menghadap bawah, 1 = menghadap atas (pose ikat)"""
+    s = n.node("ShaderNodeSeparateXYZ")
+    n.link(n.node("ShaderNodeNewGeometry").outputs["Normal"], s.inputs[0])
+    return n.math("ADD", n.math("MULTIPLY", s.outputs[2], 0.5, False), 0.5)
+
+
+def satwa(nm, atas, bawah, noda, s=1.0, pola="bercak", daging=0x7E2A2C, pendar=None, kuat=0.5, kasar=0.13, sisik=0.0, padat=0.85, batas=(0.18, 0.62)):
+    """kulit hewan laut basah: punggung gelap, perut pucat, pola, lendir. m = daging terbuka (insang, mulut) atau pendar"""
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    m = _m(n)
+    a = srgb(atas)
+    w = n.campur(n.ramp(n.noise(6 * s, 7, 0.68), 0.34, 0.68), a, tuple(c * 0.55 for c in a[:3]) + (1,))
+    pt = n.ramp(n.math("ADD", _atas(n), n.math("MULTIPLY", n.math("SUBTRACT", n.noise(5 * s, 5), 0.5, False), 0.55, False)), *batas)
+    w = n.campur(pt, srgb(bawah), w)
+    if pola == "bercak":
+        p = n.ramp(n.noise(8 * s, 6, 0.62), 0.50, 0.575)
+    elif pola == "totol":
+        p = n.math("SUBTRACT", 1.0, n.ramp(n.math("ADD", _sel(n, 15 * s), n.math("MULTIPLY", n.noise(22 * s), 0.25)), 0.34, 0.46))
+    elif pola == "cincin":
+        d = n.math("ADD", _sel(n, 9 * s), n.math("MULTIPLY", n.noise(20 * s), 0.18))
+        p = n.math("MULTIPLY", n.ramp(d, 0.22, 0.30), n.math("SUBTRACT", 1.0, n.ramp(d, 0.36, 0.46)))
+    elif pola == "loreng":
+        g = n.node("ShaderNodeTexWave", bands_direction="Y")
+        n.link(n.koordinat(), g.inputs["Vector"])
+        g.inputs["Scale"].default_value, g.inputs["Distortion"].default_value, g.inputs["Detail Scale"].default_value = 2.6 * s, 5.0, 1.6
+        p = n.ramp(g.outputs["Fac"], 0.48, 0.62)
+    else:
+        p = 0.0
+    if pola != "polos":
+        w = n.campur(n.math("MULTIPLY", p, padat), w, srgb(noda))
+    ur = n.math("MULTIPLY", _retak(n, 12 * s, 0.07), n.ramp(n.noise(4 * s), 0.40, 0.62))
+    w = n.campur(n.math("MULTIPLY", ur, 0.35), w, srgb(0x3A2430))
+    w = n.campur(n.math("MULTIPLY", rus, 0.38), w, tuple(min(1, c * 1.5 + 0.05) for c in srgb(bawah)[:3]) + (1,))
+    w = n.campur(n.math("MULTIPLY", cek, 0.8), w, srgb(0x08090B))
+    w = n.campur(n.math("MULTIPLY", n.celah(0.07 / s), 0.6), w, srgb(0x07080A))
+    w = n.campur(n.math("MULTIPLY", m, 0.92), w, n.campur(n.ramp(n.noise(26 * s, 5), 0.35, 0.65), srgb(daging), tuple(c * 0.45 for c in srgb(daging)[:3]) + (1,)))
+    if pendar:                                        # cincin: polanya sendiri yang menyala
+        _nyala(n, srgb(pendar), n.math("MULTIPLY", n.math("MULTIPLY", p, n.ramp(n.noise(3 * s), 0.42, 0.6)) if pola == "cincin" else m, kuat))
+    r = n.math("ADD", n.math("MULTIPLY", n.noise(18 * s, 5), 0.30), kasar - 0.05)
+    nor = n.bump(n.noise(210 * s, 3), 0.22, 0.0016 / s)
+    if sisik:
+        nor = n.bump(n.math("SUBTRACT", 1.0, n.ramp(_sel(n, 85 * s), 0.10, 0.62)), sisik, 0.003 / s, nor)
+    else:
+        nor = n.bump(n.noise(60 * s, 6, 0.7), 0.35, 0.004 / s, nor)
+    nor = n.bump(ur, 0.35, 0.003 / s, nor)
+    return n.pakai(w, r, 0.0, nor)
+
+
+def kitin(nm, dasar, tua, terang, s=1.0, pola=True, kasar=0.24, perut=None):
+    """cangkang krustasea basah: butir, bercak, rusuk pucat, celah hitam"""
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    w = n.campur(n.ramp(n.noise(5 * s, 8, 0.7), 0.36, 0.64), srgb(dasar), srgb(tua))
+    if perut:
+        w = n.campur(n.ramp(_atas(n), 0.12, 0.46), srgb(perut), w)
+    if pola:
+        d = n.math("ADD", _sel(n, 17 * s), n.math("MULTIPLY", n.noise(30 * s), 0.25))
+        w = n.campur(n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.ramp(d, 0.24, 0.38)), 0.55), w, srgb(terang))
+    w = n.campur(n.math("MULTIPLY", n.ramp(n.noise(11 * s, 9, 0.74), 0.55, 0.70), 0.55), w, srgb(0x2A2C1E))       # ganggang
+    w = n.campur(n.math("MULTIPLY", rus, 0.6), w, srgb(terang))
+    w = n.campur(n.math("MULTIPLY", cek, 0.85), w, srgb(0x0E0808))
+    w = n.campur(n.math("MULTIPLY", n.celah(0.05 / s), 0.75), w, srgb(0x0A0606))
+    w = n.campur(n.math("MULTIPLY", _m(n), 0.92), w, srgb(0x120D0C))
+    bt = n.math("SUBTRACT", 1.0, n.ramp(_sel(n, 75 * s), 0.08, 0.42))
+    nor = n.bump(n.noise(150 * s, 5, 0.7), 0.35, 0.002 / s)
+    nor = n.bump(bt, 0.45, 0.0035 / s, nor)
+    return n.pakai(w, n.math("ADD", n.math("MULTIPLY", n.noise(16 * s, 6), 0.34), kasar - 0.08), 0.0, nor)
+
+
+def bening(nm, pangkal, ujung, pendar=0.03, s=1.0):
+    """gigi bening seperti kaca, gusi gelap di celah"""
+    n = N(nm)
+    rus, cek = _lekuk(n)
+    w = n.campur(n.ramp(n.noise(30 * s, 5), 0.35, 0.7), srgb(ujung), srgb(pangkal))
+    w = n.campur(n.math("MULTIPLY", n.celah(0.03 / s), 0.75), w, srgb(0x3A1416))
+    _nyala(n, srgb(ujung), pendar)
+    return n.pakai(w, n.math("ADD", n.math("MULTIPLY", n.noise(40 * s), 0.12), 0.06), 0.0, n.bump(n.noise(60 * s, 4, 0.6, n.koordinat((1, 1, 0.2))), 0.25, 0.002))
+
+
+
+def pijar(nm, tepi, tengah, kuat, s=1.0):
+    """jaringan bening bercahaya dari dalam: urat gelap, inti terang"""
+    n = N(nm)
+    a = n.ramp(n.noise(22 * s, 4), 0.36, 0.66)
+    ur = _retak(n, 30 * s, 0.10, 0.2)
+    w = n.campur(a, srgb(tepi), srgb(tengah))
+    _nyala(n, w, n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.math("MULTIPLY", ur, 0.75)), kuat))
+    return n.pakai(n.campur(ur, w, srgb(0x0C1A18)), 0.1, 0.0, n.bump(ur, 0.4, 0.002))
+
+
 DAFTAR = {
     "kulit_hanyut": lambda k: kulit(k, 0x7D8A6E, 0x3D3A46, 0x2A3A30, 0.34),
     "kulit_pucat": lambda k: kulit(k, 0xA29E94, 0x57424E, 0x4A3444, 0.44, 1.0),
@@ -301,6 +393,36 @@ DAFTAR = {
     "kaca_helm": kaca_helm,
     "inti": lambda k: inti(k, 0.5),
     "lampu_merah": lambda k: lampu(k, 0xFF4A20, 0.95),
+    # --- makhluk laut
+    "kulit_sungut": lambda k: satwa(k, 0x2C2A2C, 0x5E4A44, 0x120F12, 1.0, "bercak", 0x5E1C20, kasar=0.10),
+    "kulit_gurita": lambda k: satwa(k, 0x4C2A30, 0x8E7468, 0x2A5C8C, 1.0, "cincin", 0x7A3430, 0x2E9BFF, 0.42, kasar=0.11, padat=0.85),
+    "kulit_belut": lambda k: satwa(k, 0x4E4A22, 0x9A8C50, 0x16160E, 0.9, "totol", 0x8C2A2C, kasar=0.12, padat=0.92),
+    "kulit_gua": lambda k: satwa(k, 0x6E5460, 0xB89890, 0x241824, 1.2, "totol", 0xA8323A, kasar=0.10, padat=0.8),
+    "kulit_hiu": lambda k: satwa(k, 0x3E4A54, 0xB4B6AC, 0x222A32, 0.8, "bercak", 0x9A2A2C, kasar=0.18, sisik=0.25, padat=0.7, batas=(0.30, 0.52)),
+    "kulit_viper": lambda k: satwa(k, 0x232C38, 0x5E7480, 0x0C1018, 1.0, "loreng", 0x7A2432, kasar=0.12, sisik=0.75, padat=0.7),
+    "kulit_umang": lambda k: satwa(k, 0x7A4436, 0xB08468, 0x3A1E1E, 1.0, "totol", 0x9A3A34, kasar=0.14, padat=0.7),
+    "kulit_induk": lambda k: satwa(k, 0x2E3A44, 0x7A6C68, 0x141A22, 0.33, "bercak", 0x9A2E34, 0x35D8D0, 0.5, kasar=0.12, padat=0.75),
+    "daging": lambda k: satwa(k, 0x6E262A, 0x84403C, 0x3A0E14, 1.6, "bercak", kasar=0.08, padat=0.6),
+    "daging_induk": lambda k: satwa(k, 0x8A3034, 0xA04A44, 0x4A1218, 0.45, "bercak", kasar=0.08, padat=0.6),
+    "batil": lambda k: satwa(k, 0xC6A894, 0xD8BEA8, 0x8A5A54, 2.0, "bercak", kasar=0.12, padat=0.4),
+    "kitin_kepiting": lambda k: kitin(k, 0x6E2C1E, 0x34161A, 0xC08A5A, 1.0, perut=0xA88A66),
+    "kitin_belut": lambda k: kitin(k, 0x5A3A22, 0x2A1A14, 0xB89858, 1.2),
+    "kitin_udang": lambda k: kitin(k, 0x2C5A44, 0x16302E, 0xC8904A, 0.8, perut=0x9A6A40),
+    "kitin_udang_b": lambda k: kitin(k, 0x9A3A1E, 0x5A1E1A, 0xE0B070, 0.8),
+    "kitin_umang": lambda k: kitin(k, 0x7A3424, 0x3C1A1C, 0xC49A72, 1.0, perut=0xA88468),
+    "kitin_kecil": lambda k: kitin(k, 0x5E4438, 0x2C2022, 0xB09478, 1.8, perut=0x9A8470),
+    "sirip_sungut": lambda k: selaput(k, 0x241C20, 0x5E4038, 0x58D0E8, 0.10),
+    "sirip_belut": lambda k: selaput(k, 0x3E3A1C, 0x7E7038, 0x9A7A20, 0.0),
+    "sirip_gua": lambda k: selaput(k, 0x4A1E2A, 0x96525A, 0xFF5A40, 0.12),
+    "sirip_hiu": lambda k: selaput(k, 0x2A343C, 0x54626A, 0x40D8C8, 0.25),
+    "sirip_viper": lambda k: selaput(k, 0x161E2A, 0x34485A, 0x4AA8FF, 0.16),
+    "sirip_udang": lambda k: selaput(k, 0x1E5A58, 0xB05A34, 0xFF5A30, 0.25),
+    "gigi_kaca": lambda k: bening(k, 0x9A9A8A, 0xD8E0D8, 0.04),
+    "gigi_kaca_induk": lambda k: bening(k, 0x9A9A8A, 0xD8E0D8, 0.05, 0.4),
+    "fotofor": lambda k: lampu(k, 0x3AB8FF, 0.95),
+    "fotofor_hijau": lambda k: lampu(k, 0x48FFC0, 0.85),
+    "umpan": lambda k: pijar(k, 0x1E8C78, 0x9CFFD8, 0.85),
+    "mata_hitam": lambda k: lampu(k, 0x0B090B, 0.05),
 }
 
 

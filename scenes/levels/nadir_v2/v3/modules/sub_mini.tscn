@@ -31,17 +31,17 @@ roughness = 0.4
 [sub_resource type="QuadMesh" id="QuadMesh_t5dyt"]
 size = Vector2(2.5, 1.3)
 
-[node name="sub_mini" type="Node3D" unique_id=414811566]
+[node name="sub_mini" type="Node3D" unique_id=1359625670]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1122316254]
+[node name="Col" type="StaticBody3D" parent="." unique_id=563359718]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1595730559]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=233170856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 shape = SubResource("BoxShape3D_lbupf")
 
 [node name="ModelBlender" type="Node3D" parent="." unique_id=1731561275 instance=ExtResource("1_tfbgk")]
 
-[node name="Luz" type="OmniLight3D" parent="." unique_id=1116242549]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=740138282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.35, 0)
 light_color = Color(1, 0.62, 0.28, 1)
 light_energy = 1.3
@@ -53,19 +53,19 @@ distance_fade_length = 8.0
 omni_range = 3.0
 omni_attenuation = 1.3
 
-[node name="Noda" type="MeshInstance3D" parent="." unique_id=2086093083]
+[node name="Noda" type="MeshInstance3D" parent="." unique_id=252328420]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 1.084)
 material_override = SubResource("StandardMaterial3D_wfutl")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_crfgy")
 
-[node name="Noda2" type="MeshInstance3D" parent="." unique_id=2024825169]
+[node name="Noda2" type="MeshInstance3D" parent="." unique_id=1384628484]
 transform = Transform3D(-0.9396926, 0.34202012, 0, 0.34202012, 0.9396926, 0, 0, 0, -1, -1.5, 1.7, -1.084)
 material_override = SubResource("StandardMaterial3D_27df5")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_t5dyt")
 
-[node name="Luz2" type="OmniLight3D" parent="." unique_id=745182453]
+[node name="Luz2" type="OmniLight3D" parent="." unique_id=185760082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.4, 2)
 light_color = Color(0.95, 0.93, 0.85, 1)
 light_energy = 1.4

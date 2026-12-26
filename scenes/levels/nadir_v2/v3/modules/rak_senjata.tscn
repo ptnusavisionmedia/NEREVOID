@@ -161,70 +161,70 @@ _surfaces = [{
 "vertex_data": PackedByteArray("gMtOP+UFN7sgpEY+BiBDP+UFN7vGMkS+BiBDPw4GN7shpEY+AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }]
 
-[node name="rak_senjata" type="Node3D" unique_id=2055184829]
+[node name="rak_senjata" type="Node3D" unique_id=1170201471]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1924894640]
+[node name="Col" type="StaticBody3D" parent="." unique_id=148358470]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1405080428]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=222763858]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_lv55h")
 
-[node name="rak_senjata__bake" type="MeshInstance3D" parent="." unique_id=23842593]
+[node name="rak_senjata__bake" type="MeshInstance3D" parent="." unique_id=734302094]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_d5lst")
 metadata/gabung = true
 
-[node name="rak_senjata__bake2" type="MeshInstance3D" parent="." unique_id=1295279153]
+[node name="rak_senjata__bake2" type="MeshInstance3D" parent="." unique_id=1893082013]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_0lyk3")
 metadata/gabung = true
 
-[node name="rak_senjata__bake3" type="MeshInstance3D" parent="." unique_id=1334632843]
+[node name="rak_senjata__bake3" type="MeshInstance3D" parent="." unique_id=1526423096]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_rmokq")
 metadata/gabung = true
 
-[node name="rak_senjata__bake4" type="MeshInstance3D" parent="." unique_id=376357838]
+[node name="rak_senjata__bake4" type="MeshInstance3D" parent="." unique_id=466832261]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_1cddq")
 metadata/gabung = true
 
-[node name="rak_senjata__bake5" type="MeshInstance3D" parent="." unique_id=14579576]
+[node name="rak_senjata__bake5" type="MeshInstance3D" parent="." unique_id=1159557644]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_mqqq0")
 metadata/gabung = true
 
-[node name="rak_senjata__bake6" type="MeshInstance3D" parent="." unique_id=1929955764]
+[node name="rak_senjata__bake6" type="MeshInstance3D" parent="." unique_id=22939551]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_qa3kp")
 metadata/gabung = true
 
-[node name="rak_senjata__bake7" type="MeshInstance3D" parent="." unique_id=170769589]
+[node name="rak_senjata__bake7" type="MeshInstance3D" parent="." unique_id=1618150455]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_e1olt")
 metadata/gabung = true
 
-[node name="rak_senjata__bake8" type="MeshInstance3D" parent="." unique_id=1513356510]
+[node name="rak_senjata__bake8" type="MeshInstance3D" parent="." unique_id=241130294]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_v8ld0")
 metadata/gabung = true
 
-[node name="rak_senjata__bake9" type="MeshInstance3D" parent="." unique_id=1500939177]
+[node name="rak_senjata__bake9" type="MeshInstance3D" parent="." unique_id=245524768]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_6oywh")
 metadata/gabung = true
 
-[node name="rak_senjata__bake10" type="MeshInstance3D" parent="." unique_id=1087687416]
+[node name="rak_senjata__bake10" type="MeshInstance3D" parent="." unique_id=978835157]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_5w4s5")
 metadata/gabung = true
 
-[node name="rak_senjata__bake11" type="MeshInstance3D" parent="." unique_id=489135732]
+[node name="rak_senjata__bake11" type="MeshInstance3D" parent="." unique_id=238170650]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_tc4ln")
 metadata/gabung = true
 
-[node name="rak_senjata__bake12" type="MeshInstance3D" parent="." unique_id=908457693]
+[node name="rak_senjata__bake12" type="MeshInstance3D" parent="." unique_id=1300686978]
 material_override = ExtResource("1_y04ap")
 mesh = SubResource("ArrayMesh_qywsp")
 metadata/gabung = true

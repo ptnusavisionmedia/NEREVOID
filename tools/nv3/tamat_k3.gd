@@ -71,6 +71,7 @@ func _jalan() -> void:
 		var sisa: Array = bot.D.TARUH.keys().filter(func(x: String) -> bool: return bot.ida.zona.has("K3:" + x) and not x in k.s["diambil"])
 		print("belum diambil: " + str(sisa))
 	cek(NV2Simpan.periksa(s._ke_dict()).is_empty(), "simpanan akhir sah")
+	cek(bot.buntu.is_empty() and bot.dibidik > 0, "semua %d tujuan mudah difokus setinggi mata: %s" % [bot.dibidik, str(bot.buntu)])
 	cek(s.pelanggaran.is_empty(), "tanpa aksi ditolak yang mengubah status: " + str(s.pelanggaran))
 	print("jarak=%d m  waktu permainan=%d mnt  tembakan=%d  musuh mati=%d  obat=%d  mati=%d  catatan=%d  pita=%d" % [int(bot.jalan_m), int(k.s["waktu"]) / 60,
 		bot.tembakan, (k.s["mati"] as Array).size(), bot.jumlah_perban, bot.jumlah_mati, (k.s["catatan"] as Array).size(), int(k.s["pita"])])
@@ -149,7 +150,7 @@ var _macet := 0
 
 
 func _nilai(n: String, p: Vector3, w: String) -> float:
-	var z: Vector3 = bot.ida.zona["K3:" + n]["stand"]
+	var z: Vector3 = bot.d3.pintu[n]["asal"] if n.begins_with("D_") else bot.ida.zona["K3:" + n]["stand"]
 	return z.distance_to(p) + (0.0 if K3Denah.sayap(bot._ruang_dari(n)) == w else 200.0)
 
 
@@ -157,11 +158,11 @@ func _nilai(n: String, p: Vector3, w: String) -> float:
 func _rute(tuas: bool) -> Array:
 	var a: Array = []
 	for t: String in ["A02_SURAT", "A02_POS", "A03_PILAR", "A04_KONTROL", "A05A_AMBANG", "AB_BAWAH", "B01_LABEL", "B01_MODUL", "B01_RODA", "B02_SOKET",
-			"B02_PANEL", "B03_GALERI", "B03_MOTOR", "B03_TANGKI", "B03_KACA", "B04_AMBANG", "B04_EKSPOR", "B04_KOPER", "B05_AMBANG", "B05_SURAT",
+			"B03_GALERI", "B03_MOTOR", "B03_TANGKI", "B03_KACA", "B04_AMBANG", "B04_EKSPOR", "B04_KOPER", "B05_AMBANG", "B05_SURAT",
 			"B05_AKTUATOR", "BC_BORDES", "C01_CATWALK", "C01_POROS", "C01_MOTOR"]:
 		a.append([t, ""])
 	a.append(["@tunggu", 14.0])
 	a.append(["@uap_tuas"] if tuas else ["C01_LEPAS", ""])
-	a += [["@tunggu_kondisi", 4], ["C02_SEGEL", ""], ["C02_KAMERA", ""], ["C03_AMBANG", ""], ["C03_AKTUATOR", ""], ["C03_REL", ""], ["@tunggu", 4.0],
+	a += [["@tunggu_kondisi", 4], ["C02_KAMERA", ""], ["C03_AMBANG", ""], ["C03_AKTUATOR", ""], ["C03_REL", ""], ["@tunggu", 4.0],
 		["@pastikan_rel"], ["C03_KAIT", ""], ["C03_PALKA", ""]]
 	return a + Rute.kabin_masuk() + [["C04_KUNCI", ""], ["C04_LUNCUR", ""]]

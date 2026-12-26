@@ -158,60 +158,60 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_oeotk")
 
-[node name="lemari_obat" type="Node3D" unique_id=721959446]
+[node name="lemari_obat" type="Node3D" unique_id=1469011395]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=1012655640]
+[node name="Col" type="StaticBody3D" parent="." unique_id=1505309741]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=977124258]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=737902431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
 shape = SubResource("BoxShape3D_wm0yp")
 
-[node name="lemari_obat__bake" type="MeshInstance3D" parent="." unique_id=1295043278]
+[node name="lemari_obat__bake" type="MeshInstance3D" parent="." unique_id=1718180727]
 material_override = ExtResource("1_prv4n")
 mesh = SubResource("ArrayMesh_4fmes")
 metadata/gabung = true
 
-[node name="lemari_obat__bake2" type="MeshInstance3D" parent="." unique_id=1843738963]
+[node name="lemari_obat__bake2" type="MeshInstance3D" parent="." unique_id=820806465]
 material_override = ExtResource("1_prv4n")
 mesh = SubResource("ArrayMesh_ent35")
 metadata/gabung = true
 
-[node name="lemari_obat__bake3" type="MeshInstance3D" parent="." unique_id=2038897659]
+[node name="lemari_obat__bake3" type="MeshInstance3D" parent="." unique_id=846574999]
 material_override = ExtResource("1_prv4n")
 mesh = SubResource("ArrayMesh_rxcd8")
 metadata/gabung = true
 
-[node name="lemari_obat__bake4" type="MeshInstance3D" parent="." unique_id=729833082]
+[node name="lemari_obat__bake4" type="MeshInstance3D" parent="." unique_id=1801250505]
 material_override = ExtResource("1_prv4n")
 mesh = SubResource("ArrayMesh_igqm2")
 metadata/gabung = true
 
-[node name="lemari_obat__bake5" type="MeshInstance3D" parent="." unique_id=1624973242]
+[node name="lemari_obat__bake5" type="MeshInstance3D" parent="." unique_id=248194599]
 material_override = ExtResource("1_prv4n")
 mesh = SubResource("ArrayMesh_d1of8")
 metadata/gabung = true
 
-[node name="lemari_obat__bake6" type="MeshInstance3D" parent="." unique_id=1958906725]
+[node name="lemari_obat__bake6" type="MeshInstance3D" parent="." unique_id=345524812]
 material_override = ExtResource("1_prv4n")
 mesh = SubResource("ArrayMesh_mtdlk")
 metadata/gabung = true
 
-[node name="lemari_obat__bake7" type="MeshInstance3D" parent="." unique_id=1879395471]
+[node name="lemari_obat__bake7" type="MeshInstance3D" parent="." unique_id=938682725]
 material_override = ExtResource("1_prv4n")
 mesh = SubResource("ArrayMesh_dnrc0")
 metadata/gabung = true
 
-[node name="lemari_obat__bake8" type="MeshInstance3D" parent="." unique_id=281355823]
+[node name="lemari_obat__bake8" type="MeshInstance3D" parent="." unique_id=137689669]
 material_override = ExtResource("1_prv4n")
 mesh = SubResource("ArrayMesh_lxihh")
 metadata/gabung = true
 
-[node name="lemari_obat__bake9" type="MeshInstance3D" parent="." unique_id=124518071]
+[node name="lemari_obat__bake9" type="MeshInstance3D" parent="." unique_id=484868842]
 material_override = ExtResource("1_prv4n")
 mesh = SubResource("ArrayMesh_bs3ws")
 metadata/gabung = true
 
-[node name="lemari_obat__glass" type="MeshInstance3D" parent="." unique_id=693852913]
+[node name="lemari_obat__glass" type="MeshInstance3D" parent="." unique_id=1071665638]
 material_override = ExtResource("2_pdk5a")
 mesh = SubResource("ArrayMesh_rudpa")
 metadata/gabung = true

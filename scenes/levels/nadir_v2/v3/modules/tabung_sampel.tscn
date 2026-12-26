@@ -521,190 +521,190 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AADmtvhTE0BsZua+iITuPfhTE0CXjd6+ADSFOfhTE0AA1n26ADSFOfhTE0AA1n26iITuPfhTE0CXjd6+gGVmPvhTE0BNiMe+AJj/OfhTE0AAomS6gGVmPvhTE0BNiMe+vumiPvhTE0CO66K+vumiPvhTE0CO66K+eobHPvhTE0AjaWa+AABhOvhTE0AAbgO6AABhOvhTE0AAbgO6eobHPvhTE0AjaWa+xovePvhTE0DMi+69ADR6OvhTE0AAeIy5xovePvhTE0DMi+69ZmbmPvhTE0AAAOq2AADmtvhTE0BsZua+iITuPdajsD6Xjd6+iITuPfhTE0CXjd6+iITuPfhTE0CXjd6+gGVmPtajsD5NiMe+gGVmPvhTE0BNiMe+gGVmPvhTE0BNiMe+vumiPtajsD6O66K+vumiPvhTE0CO66K+vumiPvhTE0CO66K+eobHPtajsD4jaWa+eobHPvhTE0AjaWa+eobHPvhTE0AjaWa+xovePtajsD7Mi+69xovePvhTE0DMi+69xovePvhTE0DMi+69ZmbmPtajsD4AAOq2ZmbmPvhTE0AAAOq2AADmtvhTE0BsZua+ADSFOfhTE0AA1n26AADmtvhTE0AAUoS6ADSFOfhTE0AA1n26gGVmPvhTE0BNiMe+AJj/OfhTE0AAomS6AJj/OfhTE0AAomS6vumiPvhTE0CO66K+AMw1OvhTE0AAbjm6vumiPvhTE0CO66K+AABhOvhTE0AAbgO6AMw1OvhTE0AAbjm6AABhOvhTE0AAbgO6xovePvhTE0DMi+69ADR6OvhTE0AAeIy5ADR6OvhTE0AAeIy5ZmbmPvhTE0AAAOq2AICCOvhTE0AAAOq2AID5/xOA/L8AgPn/E4D8vx2A3v8RgP2/HIDd//b/b5cDgPr//v9xlwOA+v/+/3GX/3/9//7/+9//f/3//v/73/9//f/+//vf/X/6/wpA/r/9f/r/CkD+vwmA7/8IQADAC4Dw//X/e7IBgPz//f9+sgGA/P/9/36yAID9/+r//r8AgP3/6v/+vwCA/f/q//6/AAAAAP///r/+/wsb8uT+v/7/Cxvy5P6//v8LG/Lk/r/+/9kuJNH+v/7/2S4k0f6//v/ZLiTR/r/+/wBA/r/+v/7/AED+v/6//v8AQP6//r/+/yVR2a7+v/7/JVHZrv6//v8lUdmu/r/+//JkDJv+v/7/8mQMm/6//v/yZAyb/r/+//5//3/+v/7//n//f/6//n/9/wCA/r8cgN7/AID9v/5//f8AgP6/HoDf/3La9L8AgPz/gNr+vwCA/P+A2v6/AYD5/2rI/b8BgPn/asj9vw6A7/9nyPq//X/5/wFA/b8JgPH/AUABwAmA8f8BQAHACYDy/3ul/L8CgPn/e6X9vwKA+f97pf2//3/7/+GO/b//f/v/4Y79v/9/+//hjv2/")
 }]
 
-[node name="tabung_sampel" type="Node3D" unique_id=1877532714]
+[node name="tabung_sampel" type="Node3D" unique_id=664458217]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=813938702]
+[node name="Col" type="StaticBody3D" parent="." unique_id=375481230]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1203673179]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=118378750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 shape = SubResource("BoxShape3D_63ae8")
 
-[node name="tabung_sampel__bake" type="MeshInstance3D" parent="." unique_id=1609469203]
+[node name="tabung_sampel__bake" type="MeshInstance3D" parent="." unique_id=1143724401]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_74o6c")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake2" type="MeshInstance3D" parent="." unique_id=1043628114]
+[node name="tabung_sampel__bake2" type="MeshInstance3D" parent="." unique_id=985511837]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_q42ik")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake3" type="MeshInstance3D" parent="." unique_id=2129725541]
+[node name="tabung_sampel__bake3" type="MeshInstance3D" parent="." unique_id=144676718]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_sux1h")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake4" type="MeshInstance3D" parent="." unique_id=1771443865]
+[node name="tabung_sampel__bake4" type="MeshInstance3D" parent="." unique_id=142319665]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_3pndx")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake5" type="MeshInstance3D" parent="." unique_id=1076082538]
+[node name="tabung_sampel__bake5" type="MeshInstance3D" parent="." unique_id=1176625064]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_tal22")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake6" type="MeshInstance3D" parent="." unique_id=2018171036]
+[node name="tabung_sampel__bake6" type="MeshInstance3D" parent="." unique_id=1067101007]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_ueexr")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake7" type="MeshInstance3D" parent="." unique_id=1220953091]
+[node name="tabung_sampel__bake7" type="MeshInstance3D" parent="." unique_id=1869891214]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_30w3g")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake8" type="MeshInstance3D" parent="." unique_id=555560867]
+[node name="tabung_sampel__bake8" type="MeshInstance3D" parent="." unique_id=92039822]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_hx1t2")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake9" type="MeshInstance3D" parent="." unique_id=96215105]
+[node name="tabung_sampel__bake9" type="MeshInstance3D" parent="." unique_id=1437885957]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_ylbye")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake10" type="MeshInstance3D" parent="." unique_id=1763466467]
+[node name="tabung_sampel__bake10" type="MeshInstance3D" parent="." unique_id=1814250362]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_cbq4b")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake11" type="MeshInstance3D" parent="." unique_id=703629666]
+[node name="tabung_sampel__bake11" type="MeshInstance3D" parent="." unique_id=747932013]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_fa3da")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake12" type="MeshInstance3D" parent="." unique_id=1651117178]
+[node name="tabung_sampel__bake12" type="MeshInstance3D" parent="." unique_id=1630323932]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_eb1o5")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake13" type="MeshInstance3D" parent="." unique_id=1536430156]
+[node name="tabung_sampel__bake13" type="MeshInstance3D" parent="." unique_id=709209090]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_cymq4")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake14" type="MeshInstance3D" parent="." unique_id=1414533254]
+[node name="tabung_sampel__bake14" type="MeshInstance3D" parent="." unique_id=1412006775]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_jft8n")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake15" type="MeshInstance3D" parent="." unique_id=574213169]
+[node name="tabung_sampel__bake15" type="MeshInstance3D" parent="." unique_id=270104783]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_hryry")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake16" type="MeshInstance3D" parent="." unique_id=2095174619]
+[node name="tabung_sampel__bake16" type="MeshInstance3D" parent="." unique_id=144029652]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_xqbrw")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake17" type="MeshInstance3D" parent="." unique_id=1316731967]
+[node name="tabung_sampel__bake17" type="MeshInstance3D" parent="." unique_id=1194592796]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_bl26q")
 metadata/gabung = true
 
-[node name="tabung_sampel__bake18" type="MeshInstance3D" parent="." unique_id=1664660409]
+[node name="tabung_sampel__bake18" type="MeshInstance3D" parent="." unique_id=209552602]
 material_override = ExtResource("1_l6fnv")
 mesh = SubResource("ArrayMesh_ukb0w")
 metadata/gabung = true
 
-[node name="tabung_sampel__glass" type="MeshInstance3D" parent="." unique_id=1975704143]
+[node name="tabung_sampel__glass" type="MeshInstance3D" parent="." unique_id=1890403454]
 material_override = ExtResource("2_a2ar3")
 mesh = SubResource("ArrayMesh_2vu25")
 metadata/gabung = true
 
-[node name="tabung_sampel__glass2" type="MeshInstance3D" parent="." unique_id=614870680]
+[node name="tabung_sampel__glass2" type="MeshInstance3D" parent="." unique_id=580672589]
 material_override = ExtResource("2_a2ar3")
 mesh = SubResource("ArrayMesh_2e5r7")
 metadata/gabung = true
 
-[node name="tabung_sampel__glass3" type="MeshInstance3D" parent="." unique_id=267894399]
+[node name="tabung_sampel__glass3" type="MeshInstance3D" parent="." unique_id=1852229087]
 material_override = ExtResource("2_a2ar3")
 mesh = SubResource("ArrayMesh_vpqux")
 metadata/gabung = true
 
-[node name="tabung_sampel__glass4" type="MeshInstance3D" parent="." unique_id=53789954]
+[node name="tabung_sampel__glass4" type="MeshInstance3D" parent="." unique_id=1159962511]
 material_override = ExtResource("2_a2ar3")
 mesh = SubResource("ArrayMesh_61o8j")
 metadata/gabung = true
 
-[node name="tabung_sampel__glass5" type="MeshInstance3D" parent="." unique_id=1287465227]
+[node name="tabung_sampel__glass5" type="MeshInstance3D" parent="." unique_id=38440481]
 material_override = ExtResource("2_a2ar3")
 mesh = SubResource("ArrayMesh_5plrv")
 metadata/gabung = true
 
-[node name="tabung_sampel__glass6" type="MeshInstance3D" parent="." unique_id=1503431324]
+[node name="tabung_sampel__glass6" type="MeshInstance3D" parent="." unique_id=948075627]
 material_override = ExtResource("2_a2ar3")
 mesh = SubResource("ArrayMesh_2k7ug")
 metadata/gabung = true
 
-[node name="tabung_sampel__glass7" type="MeshInstance3D" parent="." unique_id=1598937120]
+[node name="tabung_sampel__glass7" type="MeshInstance3D" parent="." unique_id=187501121]
 material_override = ExtResource("2_a2ar3")
 mesh = SubResource("ArrayMesh_1c64v")
 metadata/gabung = true
 
-[node name="tabung_sampel__glass8" type="MeshInstance3D" parent="." unique_id=2024482025]
+[node name="tabung_sampel__glass8" type="MeshInstance3D" parent="." unique_id=218109387]
 material_override = ExtResource("2_a2ar3")
 mesh = SubResource("ArrayMesh_7tpjg")
 metadata/gabung = true
 
-[node name="tabung_sampel__led_a" type="MeshInstance3D" parent="." unique_id=1300945637]
+[node name="tabung_sampel__led_a" type="MeshInstance3D" parent="." unique_id=1008326569]
 material_override = ExtResource("3_g88xa")
 mesh = SubResource("ArrayMesh_t5rje")
 metadata/gabung = true
 
-[node name="tabung_sampel__led_g" type="MeshInstance3D" parent="." unique_id=1839581]
+[node name="tabung_sampel__led_g" type="MeshInstance3D" parent="." unique_id=585655899]
 material_override = ExtResource("4_detd5")
 mesh = SubResource("ArrayMesh_6inep")
 metadata/gabung = true
 
-[node name="tabung_sampel__liquid" type="MeshInstance3D" parent="." unique_id=1751348099]
+[node name="tabung_sampel__liquid" type="MeshInstance3D" parent="." unique_id=1775304878]
 material_override = ExtResource("5_26kot")
 mesh = SubResource("ArrayMesh_cmpow")
 metadata/gabung = true
 
-[node name="tabung_sampel__liquid2" type="MeshInstance3D" parent="." unique_id=177847155]
+[node name="tabung_sampel__liquid2" type="MeshInstance3D" parent="." unique_id=411545434]
 material_override = ExtResource("5_26kot")
 mesh = SubResource("ArrayMesh_ymjxf")
 metadata/gabung = true
 
-[node name="tabung_sampel__liquid3" type="MeshInstance3D" parent="." unique_id=131004620]
+[node name="tabung_sampel__liquid3" type="MeshInstance3D" parent="." unique_id=1316527004]
 material_override = ExtResource("5_26kot")
 mesh = SubResource("ArrayMesh_amxcu")
 metadata/gabung = true
 
-[node name="tabung_sampel__liquid4" type="MeshInstance3D" parent="." unique_id=1694246013]
+[node name="tabung_sampel__liquid4" type="MeshInstance3D" parent="." unique_id=873747739]
 material_override = ExtResource("5_26kot")
 mesh = SubResource("ArrayMesh_qfprn")
 metadata/gabung = true
 
-[node name="tabung_sampel__liquid5" type="MeshInstance3D" parent="." unique_id=2085812243]
+[node name="tabung_sampel__liquid5" type="MeshInstance3D" parent="." unique_id=227136566]
 material_override = ExtResource("5_26kot")
 mesh = SubResource("ArrayMesh_qo0e8")
 metadata/gabung = true
 
-[node name="tabung_sampel__liquid6" type="MeshInstance3D" parent="." unique_id=1548485165]
+[node name="tabung_sampel__liquid6" type="MeshInstance3D" parent="." unique_id=1624022022]
 material_override = ExtResource("5_26kot")
 mesh = SubResource("ArrayMesh_4jwbt")
 metadata/gabung = true
 
-[node name="tabung_sampel__liquid7" type="MeshInstance3D" parent="." unique_id=588237051]
+[node name="tabung_sampel__liquid7" type="MeshInstance3D" parent="." unique_id=2021393401]
 material_override = ExtResource("5_26kot")
 mesh = SubResource("ArrayMesh_ikooj")
 metadata/gabung = true
 
-[node name="tabung_sampel__liquid8" type="MeshInstance3D" parent="." unique_id=1988508443]
+[node name="tabung_sampel__liquid8" type="MeshInstance3D" parent="." unique_id=190722334]
 material_override = ExtResource("5_26kot")
 mesh = SubResource("ArrayMesh_hflbg")
 metadata/gabung = true

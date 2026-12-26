@@ -1,5 +1,5 @@
 extends "res://scripts/nv2/player_v2.gd"
-## Pemain kampanye V3: empat senjata, magasin dan isi ulang, bidik, obat dari tas. Gerak dan senter dari V2.
+## Pemain kampanye V3: lima senjata, magasin dan isi ulang, bidik, obat dari tas. Gerak dan senter dari V2.
 
 const D := preload("res://scripts/nv3/data_k3.gd")
 const Model := preload("res://scripts/nv3/model_k3.gd")
@@ -8,6 +8,7 @@ const TANGAN := {
 	"pisau": [["k3_tangan2", "kanan_pisau"]],
 	"p9": [["k3_tangan", "kanan"], ["k3_tangan2", "kiri_p9"]],
 	"sg4": [["k3_tangan", "kanan"], ["k3_tangan", "kiri"]],
+	"ar7": [["k3_tangan", "kanan"], ["k3_tangan", "kiri", Vector3(0, 0.050, -0.315)]],
 	"tb1": [["k3_tangan", "kanan"], ["k3_tangan", "kiri", Vector3(0, 0.0445, -0.400)]],
 }
 # letak senjata terhadap kamera: siap, putaran siap (derajat), bidik
@@ -15,6 +16,7 @@ const POSE := {
 	"pisau": [Vector3(0.13, -0.14, -0.33), Vector3(48, 18, 8), Vector3(0.13, -0.14, -0.33)],
 	"p9": [Vector3(0.105, -0.150, -0.33), Vector3(1.5, 4, 0), Vector3(0, -0.0885, -0.36)],
 	"sg4": [Vector3(0.120, -0.165, -0.27), Vector3(2, 5, 0), Vector3(0, -0.1035, -0.30)],
+	"ar7": [Vector3(0.115, -0.170, -0.27), Vector3(2, 5, 0), Vector3(0, -0.1330, -0.24)],
 	"tb1": [Vector3(0.120, -0.170, -0.27), Vector3(2, 5, 0), Vector3(0, -0.110, -0.30)],
 }
 const FOV_BIDIK := 58.0
@@ -71,7 +73,7 @@ func segarkan_senjata() -> void:
 	for mi: GeometryInstance3D in _senjata.find_children("*", "GeometryInstance3D", true, false):
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_tempel_tingkat()
-	_muzzle.position = {"p9": Vector3(0, 0.05, -0.2), "sg4": Vector3(0, 0.05, -0.62)}.get(_pegang, Vector3(0, 0.03, -0.45))
+	_muzzle.position = {"p9": Vector3(0, 0.05, -0.2), "sg4": Vector3(0, 0.05, -0.62), "ar7": Vector3(0, 0.07, -0.605)}.get(_pegang, Vector3(0, 0.03, -0.45))
 
 
 func _input(event: InputEvent) -> void:
@@ -88,7 +90,7 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("k3_ganti"):
 		ganti(1)
 	else:
-		for i in 4:
+		for i in D.URUT_SENJATA.size():
 			if event.is_action_pressed("k3_senjata%d" % (i + 1)):
 				k.pegang(D.URUT_SENJATA[i])
 
@@ -148,6 +150,12 @@ func _camera_fx(delta: float, moving: bool) -> void:
 		_geser("pompa", pompa)
 		if _pegang == "sg4":
 			_geser("tangan_kiri", pompa)
+		if _pegang == "ar7":                                # magasin turun, lalu masuk lagi
+			var f: float = 1.0 - clampf(reloading / 2.1, 0.0, 1.0) if reloading > 0.0 else 0.0
+			var turun: float = smoothstep(0.08, 0.30, f) * (1.0 - smoothstep(0.50, 0.74, f))
+			for b: String in ["magasin", "tangan_kiri"]:
+				if _bagian.has(b):
+					(_bagian[b] as Node3D).position = _letak[b] + Vector3(-0.05 * turun, -0.26 * turun, 0.12 * turun * float(b != "magasin"))
 		if _bagian.has("tombak"):
 			(_bagian["tombak"] as Node3D).visible = k != null and int(k.s["mag"]["tb1"]) > 0
 
@@ -202,12 +210,22 @@ func shoot() -> void:
 		_ayun = 1.0
 		_bunyi("pisau_ayun", -6.0)
 	else:
-		_kick = {"p9": 0.045, "sg4": 0.13, "tb1": 0.06}[id]
-		add_trauma({"p9": 0.16, "sg4": 0.42, "tb1": 0.15}[id])
+		_kick = {"p9": 0.045, "sg4": 0.13, "ar7": 0.032, "tb1": 0.06}[id]
+		add_trauma({"p9": 0.16, "sg4": 0.42, "ar7": 0.10, "tb1": 0.15}[id])
 		_muzzle.light_energy = 0.0 if id == "tb1" else 7.0
 		_bunyi("tembak_" + id, 0.0)
+		if id == "ar7":                                     # laras naik sedikit tiap peluru
+			head.rotation.x = clampf(head.rotation.x + deg_to_rad(0.20 if membidik else 0.32), -1.4, 1.4)
+			rotation.y += deg_to_rad(randf_range(-0.16, 0.16))
 		if id == "sg4":
 			get_tree().create_timer(0.32, false).timeout.connect(_bunyi.bind("pompa_sg4", -5.0))
+	var fx := _efek()
+	if fx != null and id != "pisau":
+		fx.tembak(_muzzle, id)
+		if id == "p9" or id == "ar7":
+			fx.casing(_muzzle, id)
+		elif id == "sg4":                                   # selongsong keluar saat pompa ditarik
+			get_tree().create_timer(0.36, false).timeout.connect(_selongsong_pompa)
 	menembak.emit(id)
 	if dunia != null:
 		dunia.bunyi(kaki(), float(c["bunyi"]), "tembakan")
@@ -233,13 +251,30 @@ func shoot() -> void:
 			var kali: float = h.collider.pengali(h.position, arah, float(c["kepala"])) if h.collider.has_method("pengali") else 1.0
 			kena[h.collider][0] += float(c["dmg"]) * susut * kali
 			kena[h.collider][3] = kena[h.collider][3] or kali > 1.3
-		elif id != "pisau":
-			_spark(h.position, h.normal)
+		elif id == "pisau":
+			if fx != null:
+				fx.gores(h.position, h.normal, h.collider is AnimatableBody3D)
+		else:
+			if fx != null:
+				var permukaan: String = fx.jenis_permukaan(h.collider)
+				if permukaan == "logam" and (h.normal as Vector3).y > 0.8 and h.position.y < kaki().y + 0.15:
+					permukaan = "beton"                             # lantai berubin: debu dan serpih, bukan percik logam
+				fx.peluru_kena(h.position, h.normal, permukaan, h.collider is AnimatableBody3D or h.collider is RigidBody3D)
+			else:
+				_spark(h.position, h.normal)
 			if i == 0 and has_node("/root/Sfx"):
 				get_node("/root/Sfx").play_at("peluru_besi", h.position, -8.0, 25.0)
 	if id == "pisau" and not kena.is_empty():
 		_bunyi("pisau_kena", -4.0)
 	for m in kena:
+		if fx != null and m is Node:                        # makhluk dek lama tidak meminta percik sendiri; zirah Penyelam Berat memantulkan
+			if m.is_in_group("monster_v2"):
+				if m.tak_terkalahkan:                      # Penghantam memantulkan peluru: tidak berdarah
+					fx.kena_zirah(kena[m][1], -(kena[m][2] as Vector3))
+				elif m.hidup() and m.state != m.S.DORMANT:
+					fx.darah_makhluk(kena[m][1], kena[m][2])
+			elif m is K3Makhluk and m.jenis == "selam_berat" and m.pengali(kena[m][1], kena[m][2], 1.0) < 1.0:
+				fx.kena_zirah(kena[m][1], -(kena[m][2] as Vector3))
 		m.hit(kena[m][1], kena[m][0], self)
 		if m.has_method("dorong"):
 			m.dorong(kena[m][2], float(c["dorong"]))
@@ -250,6 +285,16 @@ func shoot() -> void:
 			_bunyi("kena_kepala", -5.0)
 		if ui != null:
 			ui.tanda_kena(2 if jatuh else int(kena[m][3]))
+
+
+func _efek() -> K3Efek:
+	return dunia.get("efek") as K3Efek if dunia != null else null
+
+
+func _selongsong_pompa() -> void:
+	var fx := _efek()
+	if fx != null and alive and _pegang == "sg4":
+		fx.casing(_muzzle, "sg4")
 
 
 func _bunyi(nama: String, db: float) -> void:

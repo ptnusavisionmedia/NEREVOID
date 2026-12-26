@@ -7,6 +7,7 @@ extends RefCounted
 ##     jadi chunk yang terkena lebih dari 8 lampu dibagi dua lagi sampai batas minimum.
 ##  4. Statistik: mesh sebelum/sesudah, grup, jumlah lampu maksimum per chunk.
 
+const Kulit = preload("res://tools/nadir_v2/kulit.gd")
 const CELL := 6.0
 const MIN_CELL := 1.0
 const DECAL_CELL := 8.0   # decal tipis tanpa bayangan: chunk lebih besar, lebih sedikit draw call
@@ -23,6 +24,7 @@ static func nv2_reset() -> void:
 static func optimize(deck: Node3D) -> Dictionary:
 	var st := {"meshes_before": 0, "chunks": 0, "max_lights": 0, "over_limit": 0, "flattened": 0, "lights": 0}
 	st.flattened = _flatten(deck, deck)
+	st["kulit"] = Kulit.terapkan(deck, deck)
 	var lights: Array = []
 	_collect_lights(deck, Transform3D.IDENTITY, lights)
 	st.lights = lights.size()
@@ -38,6 +40,7 @@ static func optimize(deck: Node3D) -> Dictionary:
 			var nd: MeshInstance3D = mi_it.node
 			nd.mesh = mi_it.mesh
 			nd.transform = (mi_it.pxf as Transform3D).affine_inverse() * (mi_it.xf as Transform3D)
+	items = _potong_kulit(items)
 	var by_mat := {}
 	for it in items:
 		var mid: int = (it.mat as Material).get_instance_id()
@@ -187,9 +190,56 @@ static func _collect_meshes(node: Node, xf: Transform3D, out: Array, originals: 
 							var tx := cx * Transform3D(Basis.IDENTITY, off)
 							out.append({"mesh": tm, "xf": tx, "mat": mi.material_override, "aabb": tx * tm.get_aabb()})
 			else:
-				out.append({"mesh": mi.mesh, "xf": cx, "mat": mi.material_override, "aabb": cx * mi.mesh.get_aabb()})
+				var it := {"mesh": mi.mesh, "xf": cx, "mat": mi.material_override, "aabb": cx * mi.mesh.get_aabb()}
+				if mi.has_meta("kulit_ukuran"):
+					it["sz"] = mi.get_meta("kulit_ukuran")
+				if mi.has_meta("kulit"):
+					it["kulit"] = true
+				out.append(it)
 		elif not (c3 is CollisionObject3D) and not (c3 is OccluderInstance3D):
 			_collect_meshes(c3, cx, out, originals)
+
+
+## model kulit yang panjang dipotong per sel supaya batas lampu per chunk tetap berlaku
+static func _potong_kulit(items: Array) -> Array:
+	var out: Array = []
+	for it: Dictionary in items:
+		var s: Vector3 = (it.mesh as Mesh).get_aabb().size
+		if not it.has("kulit") or maxf(s.x, maxf(s.y, s.z)) <= MAX_TILE:
+			out.append(it)
+			continue
+		for m: Mesh in _belah(it.mesh):
+			out.append({"mesh": m, "xf": it.xf, "mat": it.mat, "aabb": (it.xf as Transform3D) * m.get_aabb()})
+	return out
+
+
+static func _belah(mesh: Mesh) -> Array:
+	var arr := mesh.surface_get_arrays(0)
+	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var ns: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+	var tg: PackedFloat32Array = arr[Mesh.ARRAY_TANGENT]
+	var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var sel := {}
+	for t in ix.size() / 3:
+		var k := Vector3i(((vs[ix[t * 3]] + vs[ix[t * 3 + 1]] + vs[ix[t * 3 + 2]]) / 4.5).floor())
+		if not sel.has(k):
+			sel[k] = []
+		sel[k].append(t)
+	var hasil: Array = []
+	for k in sel:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for t: int in sel[k]:
+			for j in 3:
+				var i := ix[t * 3 + j]      # atribut lengkap: digabung Batch bersama mesh yang punya UV dan tangen
+				st.set_normal(ns[i])
+				st.set_uv(uv[i])
+				st.set_tangent(Plane(tg[i * 4], tg[i * 4 + 1], tg[i * 4 + 2], tg[i * 4 + 3]))
+				st.add_vertex(vs[i])
+		st.index()
+		hasil.append(st.commit())
+	return hasil
 
 
 static func _collect_lights(node: Node, xf: Transform3D, out: Array) -> void:
@@ -384,7 +434,7 @@ static func _pisahkan_sebidang(items: Array) -> int:
 	var cand: Array = []
 	for i in items.size():
 		var it: Dictionary = items[i]
-		if not (it.mesh is BoxMesh):
+		if not (it.mesh is BoxMesh or it.has("sz")):
 			continue
 		var m: Material = it.mat
 		if m is BaseMaterial3D and ((m as BaseMaterial3D).resource_name == "decal" or (m as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED):
@@ -400,7 +450,7 @@ static func _pisahkan_sebidang(items: Array) -> int:
 			ok = false
 		if not ok:
 			continue
-		var sz: Vector3 = (it.mesh as BoxMesh).size
+		var sz: Vector3 = it.sz if it.has("sz") else (it.mesh as BoxMesh).size
 		cand.append({"i": i, "cols": cols, "sz": sz, "c": xf.origin, "vol": sz.x * sz.y * sz.z})
 	cand.sort_custom(func(a, b): return a.vol > b.vol or (a.vol == b.vol and a.i < b.i))
 	var reg := _sep_reg      # nv2_: daftar muka bertahan lintas dek (A, B, C, poros diproses berurutan; sambungan antar-dek ikut dipisahkan)
@@ -437,8 +487,11 @@ static func _pisahkan_sebidang(items: Array) -> int:
 			nsz[a] = sz[a] + lo + hi
 			nc += (cols[a] as Vector3) * ((hi - lo) / 2.0)
 		xf2.origin = nc
+		if it2.has("sz"):     # kulit Blender: modelnya diregang sebesar angkatan kotak
+			xf2.basis = Basis(xf2.basis.x * (nsz.x / sz.x), xf2.basis.y * (nsz.y / sz.y), xf2.basis.z * (nsz.z / sz.z))
+		else:
+			it2.mesh = _tile_mesh(nsz)
 		it2.xf = xf2
-		it2.mesh = _tile_mesh(nsz)
 		it2.aabb = xf2 * (it2.mesh as Mesh).get_aabb()
 		it2["diubah"] = true
 		items[cd.i] = it2

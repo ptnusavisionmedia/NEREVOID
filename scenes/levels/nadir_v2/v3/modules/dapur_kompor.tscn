@@ -78,20 +78,20 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_21vnt")
 
-[node name="dapur_kompor" type="Node3D" unique_id=1147008771]
+[node name="dapur_kompor" type="Node3D" unique_id=358933567]
 
-[node name="Col" type="StaticBody3D" parent="." unique_id=65105106]
+[node name="Col" type="StaticBody3D" parent="." unique_id=11395288]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1310424969]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col" unique_id=1191918298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.456, 0)
 shape = SubResource("BoxShape3D_ntrbk")
 
-[node name="dapur_kompor__bake" type="MeshInstance3D" parent="." unique_id=349292756]
+[node name="dapur_kompor__bake" type="MeshInstance3D" parent="." unique_id=903562214]
 material_override = ExtResource("1_a3hqr")
 mesh = SubResource("ArrayMesh_56e5q")
 metadata/gabung = true
 
-[node name="dapur_kompor__glass_dirty" type="MeshInstance3D" parent="." unique_id=1472504072]
+[node name="dapur_kompor__glass_dirty" type="MeshInstance3D" parent="." unique_id=518183679]
 material_override = ExtResource("2_yyic1")
 mesh = SubResource("ArrayMesh_x00ti")
 metadata/gabung = true

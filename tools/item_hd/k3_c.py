@@ -761,17 +761,9 @@ def k3_akumulator(m):
 
 
 # ------------------------------------------------------------------ pintu dan penghalang
-def _roda_pintu(m, x, y, z, s, R, spec="k3l:baja"):
-    cincin(m, spec, (x, y, z), R, 0.0125, "z", (24, 6), (80, 14))
-    for i in range(3):
-        a = math.radians(90 + 120 * i)
-        tb(m, spec, [(x, y, z - s * 0.01), (x + math.cos(a) * R, y + math.sin(a) * R, z)], 0.0090, 6, 18)
-    sl(m, spec, (x, y, z - s * 0.030), 0.0240, 0.070, "z", 0.003, 14, 40)
-
-
 @benda(P5, S5, "V3 pintu", bobot="dua", **BESAR)
 def k3_pintu(m):
-    # daun pintu sayap 1,80 x 2,60 x 0,08 (roda dan rusuk menonjol sampai 0,17); dua muka, asal di tengah bawah
+    # daun pintu sayap 1,80 x 2,60 x 0,08 (rusuk dan batang kunci menonjol sampai 0,07); dua muka, asal di tengah bawah
     with bg(m, "daun", (0, 0, 0)):
         kt(m, "k3C:abu", (0, 1.300, 0), (1.796, 2.596, 0.060), 0.006, lo=True)
         for s in (-1, 1):
@@ -784,7 +776,6 @@ def k3_pintu(m):
                 pr(m, "k3C:toska", oval(1.500, h, 0.060, 2 if m.ringan else 8), 0.012, "z", (0, y, s * 0.031), 0.005, lo=True)
             for x in (-0.420, 0.420):
                 kt(m, "k3C:gelap", (x, 0.675, s * 0.044), (0.070, 1.060, 0.020), 0.006, lo=True)
-            _roda_pintu(m, 0.0, 1.300, s * 0.076, s, 0.125)
             kt(m, "k3C:gelap", (0, 1.300, s * 0.046), (0.230, 0.180, 0.016), 0.006, lo=True)
             for q in (-1, 1):                                   # batang pengunci mendatar
                 sl(m, "k3l:baja", (q * 0.480, 1.300, s * 0.050), 0.0160, 0.740, "x", 0.002, 10, 32)
@@ -802,7 +793,7 @@ def k3_pintu(m):
 
 @benda(P5, S5, "V3 pintu", bobot="dua", **BESAR)
 def k3_pintu_berat(m):
-    # daun pintu berat sarang 3,00 x 3,00 x 0,14 (rusuk dan roda menonjol sampai 0,26); dua muka, asal di tengah bawah
+    # daun pintu berat sarang 3,00 x 3,00 x 0,14 (rusuk menonjol sampai 0,11); dua muka, asal di tengah bawah
     with bg(m, "daun", (0, 0, 0)):
         kt(m, "k3C:gelap", (0, 1.500, 0), (2.996, 2.996, 0.100), 0.010, lo=True)
         for s in (-1, 1):
@@ -815,7 +806,6 @@ def k3_pintu_berat(m):
             for y in (0.720, 2.280):
                 kt(m, "k3C:abu", (0, y, s * 0.062), (2.684, 0.120, 0.036), 0.010, lo=True)
             sl(m, "k3C:abu", (0, 1.500, s * 0.064), 0.430, 0.050, "z", 0.010, 28, 88, lob=True)
-            _roda_pintu(m, 0, 1.500, s * 0.150, s, 0.260)
             for i in range(8):                       # baji pengunci di sekeliling
                 a = math.tau * i / 8
                 c, q = math.cos(a), math.sin(a)

@@ -6216,6 +6216,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/nadir/models/makhluk/pemburu_bahan.tres",
 "use_external/path": "res://assets/nadir/models/makhluk/pemburu_bahan.tres"
+},
+"pemburu_menyala": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/nadir/models/makhluk/pemburu_menyala_bahan.tres",
+"use_external/path": "res://assets/nadir/models/makhluk/pemburu_menyala_bahan.tres"
 }
 }
 }

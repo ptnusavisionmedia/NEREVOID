@@ -58,7 +58,7 @@ func _muat(nama: String) -> Node3D:
 		m.mesh.surface_set_material(0, b)
 		if m.mesh.get_surface_count() > 1:
 			var c: StandardMaterial3D
-			if nama in ["selam_berat", "induk"]:
+			if nama == "induk":
 				c = b.duplicate()
 				c.emission_energy_multiplier = 2.2
 			else:
@@ -190,6 +190,7 @@ func _jalan(nama_: PackedStringArray, mode: String) -> void:
 			var b := sk.find_bone("kepala")
 			if b >= 0:
 				kp = sk.global_transform * sk.get_bone_global_pose(b).origin
+			lebar = {"anakan": 1.9, "penyelam": 2.0, "induk": 1.4, "pendengar": 1.4, "pemburu": 1.4}.get(nama, 1.9)
 			for v: Array in [[0, 0], [40, 4], [90, 0], [150, 10]]:
 				im.append(await _ambil(v[0], v[1], kp, H * 0.62 * lebar))
 			_pose(ap, "teriak", 0.45)

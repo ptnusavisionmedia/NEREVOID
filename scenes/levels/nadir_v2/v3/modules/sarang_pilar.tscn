@@ -210,84 +210,84 @@ _surfaces = [{
 "vertex_data": PackedByteArray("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")
 }]
 
-[node name="sarang_pilar" type="Node3D" unique_id=265827945]
+[node name="sarang_pilar" type="Node3D" unique_id=1327047638]
 
-[node name="sarang_pilar__bake" type="MeshInstance3D" parent="." unique_id=56615240]
+[node name="sarang_pilar__bake" type="MeshInstance3D" parent="." unique_id=1039064527]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_g83u6")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake2" type="MeshInstance3D" parent="." unique_id=1891388938]
+[node name="sarang_pilar__bake2" type="MeshInstance3D" parent="." unique_id=1354175281]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_v55ws")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake3" type="MeshInstance3D" parent="." unique_id=132907573]
+[node name="sarang_pilar__bake3" type="MeshInstance3D" parent="." unique_id=2013059734]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_fbrsv")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake4" type="MeshInstance3D" parent="." unique_id=2050923205]
+[node name="sarang_pilar__bake4" type="MeshInstance3D" parent="." unique_id=97666128]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_v7t3n")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake5" type="MeshInstance3D" parent="." unique_id=1829353735]
+[node name="sarang_pilar__bake5" type="MeshInstance3D" parent="." unique_id=72327473]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_wvpyk")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake6" type="MeshInstance3D" parent="." unique_id=628167179]
+[node name="sarang_pilar__bake6" type="MeshInstance3D" parent="." unique_id=1161955332]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_ik5sb")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake7" type="MeshInstance3D" parent="." unique_id=658082845]
+[node name="sarang_pilar__bake7" type="MeshInstance3D" parent="." unique_id=1592852513]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_ugt28")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake8" type="MeshInstance3D" parent="." unique_id=1212714806]
+[node name="sarang_pilar__bake8" type="MeshInstance3D" parent="." unique_id=1298378816]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_2y3y4")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake9" type="MeshInstance3D" parent="." unique_id=959552285]
+[node name="sarang_pilar__bake9" type="MeshInstance3D" parent="." unique_id=712862124]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_8xd3q")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake10" type="MeshInstance3D" parent="." unique_id=1286347480]
+[node name="sarang_pilar__bake10" type="MeshInstance3D" parent="." unique_id=833582526]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_67t7c")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake11" type="MeshInstance3D" parent="." unique_id=1467584816]
+[node name="sarang_pilar__bake11" type="MeshInstance3D" parent="." unique_id=277452353]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_ifjyg")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake12" type="MeshInstance3D" parent="." unique_id=278961616]
+[node name="sarang_pilar__bake12" type="MeshInstance3D" parent="." unique_id=442563615]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_hn4yk")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake13" type="MeshInstance3D" parent="." unique_id=1768424766]
+[node name="sarang_pilar__bake13" type="MeshInstance3D" parent="." unique_id=146223924]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_bw3jx")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake14" type="MeshInstance3D" parent="." unique_id=1956857371]
+[node name="sarang_pilar__bake14" type="MeshInstance3D" parent="." unique_id=963464647]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_bbjj2")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake15" type="MeshInstance3D" parent="." unique_id=328374952]
+[node name="sarang_pilar__bake15" type="MeshInstance3D" parent="." unique_id=497090931]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_d3a7x")
 metadata/gabung = true
 
-[node name="sarang_pilar__bake16" type="MeshInstance3D" parent="." unique_id=2126132597]
+[node name="sarang_pilar__bake16" type="MeshInstance3D" parent="." unique_id=1703658164]
 material_override = ExtResource("1_5iwcv")
 mesh = SubResource("ArrayMesh_iv4fn")
 metadata/gabung = true

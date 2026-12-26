@@ -288,7 +288,7 @@ func _run() -> void:
 		var p3 := m2.global_position
 		if ps in ["meja", "lantai"]:
 			var h2 := sp.intersect_ray(PhysicsRayQueryParameters3D.create(p3 + Vector3(0.013, 0.12, 0.013), p3 + Vector3(0.013, -0.12, 0.013)))
-			if h2.is_empty() or absf((h2.position as Vector3).y - p3.y) > 0.03:
+			if h2.is_empty() or absf((h2.position as Vector3).y - (p3.y - float(m2.get_meta("tebal", 0.0)))) > 0.03:
 				_g("tumpuan", "%s %s: %s" % [n, p3, "kosong" if h2.is_empty() else "y %.3f" % h2.position.y])
 		else:
 			var a := -m2.global_transform.basis.z

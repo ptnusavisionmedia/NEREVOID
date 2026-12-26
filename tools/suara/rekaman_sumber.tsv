@@ -1,0 +1,396 @@
+air_kuras	underwater_flood/670_R13-57-Heavy Water Gurgles.wav
+ambil_1	pickup_paper_cloth_knife_UI/563_cloth1.ogg; pickup_paper_cloth_knife_UI/598_metalClick.ogg
+ambil_2	pickup_paper_cloth_knife_UI/564_cloth2.ogg; pickup_paper_cloth_knife_UI/598_metalClick.ogg
+ambil_3	pickup_paper_cloth_knife_UI/565_cloth3.ogg; pickup_paper_cloth_knife_UI/598_metalClick.ogg
+ambil_dokumen_1	pickup_paper_cloth_knife_UI/555_bookFlip1.ogg; pickup_paper_cloth_knife_UI/560_bookPlace2.ogg
+ambil_dokumen_2	pickup_paper_cloth_knife_UI/556_bookFlip2.ogg; pickup_paper_cloth_knife_UI/561_bookPlace3.ogg
+ambil_dokumen_3	pickup_paper_cloth_knife_UI/557_bookFlip3.ogg; pickup_paper_cloth_knife_UI/559_bookPlace1.ogg
+ambil_kunci_1	metal_doors_locks/250_keys_01.ogg; metal_doors_locks/251_keys_02.ogg
+ambil_kunci_2	metal_doors_locks/251_keys_02.ogg; metal_doors_locks/252_keys_03.ogg
+ambil_kunci_3	metal_doors_locks/252_keys_03.ogg; metal_doors_locks/253_keys_04.ogg
+ambil_obat_1	pickup_paper_cloth_knife_UI/563_cloth1.ogg; pickup_paper_cloth_knife_UI/595_handleSmallLeather2.ogg; pickup_paper_cloth_knife_UI/599_metalLatch.ogg
+ambil_obat_2	pickup_paper_cloth_knife_UI/564_cloth2.ogg; pickup_paper_cloth_knife_UI/594_handleSmallLeather.ogg; pickup_paper_cloth_knife_UI/599_metalLatch.ogg
+ambil_obat_3	pickup_paper_cloth_knife_UI/565_cloth3.ogg; pickup_paper_cloth_knife_UI/595_handleSmallLeather2.ogg; pickup_paper_cloth_knife_UI/599_metalLatch.ogg
+ambil_peluru_1	casings_bullet impact/636_BLLTShel_Loading cartridges into a rifle_CS_USC.wav; pickup_paper_cloth_knife_UI/593_handleCoins2.ogg
+ambil_peluru_2	casings_bullet impact/636_BLLTShel_Loading cartridges into a rifle_CS_USC.wav; pickup_paper_cloth_knife_UI/592_handleCoins.ogg
+ambil_peluru_3	casings_bullet impact/636_BLLTShel_Loading cartridges into a rifle_CS_USC.wav; pickup_paper_cloth_knife_UI/593_handleCoins2.ogg
+ambil_peluru_4	casings_bullet impact/636_BLLTShel_Loading cartridges into a rifle_CS_USC.wav; pickup_paper_cloth_knife_UI/592_handleCoins.ogg
+ambil_pita_1	pickup_paper_cloth_knife_UI/535_switch_001.ogg; pickup_paper_cloth_knife_UI/595_handleSmallLeather2.ogg; pickup_paper_cloth_knife_UI/598_metalClick.ogg
+ambil_pita_2	pickup_paper_cloth_knife_UI/536_switch_002.ogg; pickup_paper_cloth_knife_UI/594_handleSmallLeather.ogg; pickup_paper_cloth_knife_UI/598_metalClick.ogg
+ambil_pita_3	pickup_paper_cloth_knife_UI/537_switch_003.ogg; pickup_paper_cloth_knife_UI/595_handleSmallLeather2.ogg; pickup_paper_cloth_knife_UI/598_metalClick.ogg
+ambil_senjata_1	pickup_paper_cloth_knife_UI/578_drawKnife1.ogg; rifle reload_dry/014_D_13.wav; rifle reload_dry/018_D_5.wav
+ambil_senjata_2	pickup_paper_cloth_knife_UI/579_drawKnife2.ogg; rifle reload_dry/014_D_13.wav; rifle reload_dry/018_D_5.wav
+anakan_diam_1	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/028_bug_01.ogg
+anakan_diam_2	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/031_bug_04.ogg
+anakan_diam_3	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/116_bug_10.ogg
+anakan_diam_4	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/118_bug_12.ogg
+anakan_langkah_1	concrete steps_impacts/421_impactSoft_medium_000.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/193_slime_06.ogg
+anakan_langkah_2	concrete steps_impacts/422_impactSoft_medium_001.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/200_slime_13.ogg
+anakan_langkah_3	concrete steps_impacts/423_impactSoft_medium_002.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/203_slime_16.ogg
+anakan_langkah_4	concrete steps_impacts/424_impactSoft_medium_003.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/167_slime_03.ogg
+anakan_langkah_5	concrete steps_impacts/425_impactSoft_medium_004.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/172_slime_08.ogg
+anakan_lihat_1	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/028_bug_01.ogg
+anakan_lihat_2	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/031_bug_04.ogg
+anakan_lihat_3	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/116_bug_10.ogg
+anakan_mati_1	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/028_bug_01.ogg
+anakan_mati_2	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/031_bug_04.ogg
+anakan_mati_3	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/116_bug_10.ogg
+anakan_sakit_1	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/028_bug_01.ogg
+anakan_sakit_2	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/031_bug_04.ogg
+anakan_sakit_3	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/116_bug_10.ogg
+anakan_sakit_4	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/118_bug_12.ogg
+anakan_serang_1	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/028_bug_01.ogg
+anakan_serang_2	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/031_bug_04.ogg
+anakan_serang_3	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/116_bug_10.ogg
+anakan_serang_4	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _pig_/675_R01-69-Long Pig Squeals.wav; monster layers/118_bug_12.ogg
+awak_diam_1	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _walrus_/683_PointLayWalrus2013_2.mp3; monster layers/165_slime_01.ogg
+awak_diam_2	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _walrus_/683_PointLayWalrus2013_2.mp3; monster layers/167_slime_03.ogg
+awak_diam_3	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _walrus_/683_PointLayWalrus2013_2.mp3; monster layers/171_slime_07.ogg
+awak_diam_4	monster _pig_/674_R01-40-Pigs Snorting and Squealing.wav; monster _walrus_/683_PointLayWalrus2013_2.mp3; slime_splash/189_slime_02.ogg
+awak_langkah_1	concrete steps_impacts/421_impactSoft_medium_000.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/193_slime_06.ogg
+awak_langkah_2	concrete steps_impacts/422_impactSoft_medium_001.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/200_slime_13.ogg
+awak_langkah_3	concrete steps_impacts/423_impactSoft_medium_002.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/203_slime_16.ogg
+awak_langkah_4	concrete steps_impacts/424_impactSoft_medium_003.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/167_slime_03.ogg
+awak_langkah_5	concrete steps_impacts/425_impactSoft_medium_004.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/172_slime_08.ogg
+awak_lihat_1	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/165_slime_01.ogg
+awak_lihat_2	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/167_slime_03.ogg
+awak_lihat_3	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/171_slime_07.ogg
+awak_mati_1	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/165_slime_01.ogg
+awak_mati_2	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/167_slime_03.ogg
+awak_mati_3	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/171_slime_07.ogg
+awak_sakit_1	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/165_slime_01.ogg
+awak_sakit_2	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/167_slime_03.ogg
+awak_sakit_3	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/171_slime_07.ogg
+awak_sakit_4	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/189_slime_02.ogg
+awak_serang_1	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/165_slime_01.ogg
+awak_serang_2	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/167_slime_03.ogg
+awak_serang_3	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; monster layers/171_slime_07.ogg
+awak_serang_4	monster _pig_/675_R01-69-Long Pig Squeals.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/189_slime_02.ogg
+buka_kunci_1	switch_lock/644_MECHLock_Lock opens_ could be door_ gun or other small_CS_USC.wav
+buka_kunci_2	switch_lock/644_MECHLock_Lock opens_ could be door_ gun or other small_CS_USC.wav
+buka_kunci_3	switch_lock/644_MECHLock_Lock opens_ could be door_ gun or other small_CS_USC.wav
+dentum_1	hull creak_lever_valve/628_METLImpt_Metal hits against metal_ foley_CS_USC.wav
+dentum_2	hull creak_lever_valve/628_METLImpt_Metal hits against metal_ foley_CS_USC.wav
+dentum_3	hull creak_lever_valve/628_METLImpt_Metal hits against metal_ foley_CS_USC.wav
+dentum_4	hull creak_metal/673_R16-34-Banging Metal Pipe.wav
+derit_1	hull creak_metal/672_R16-30-Large Metal Squeak.wav
+derit_2	hull creak_lever_valve/626_METLFric_Sliding metal scrapes_CS_USC.wav
+derit_3	hull creak_metal/673_R16-34-Banging Metal Pipe.wav
+derit_4	hull creak_lever_valve/624_METLMvmt-GIRDERS_Steel girders wrench and tear_ creaking metal_CS_USC.wav
+derit_5	hull creak_lever_valve/626_METLFric_Sliding metal scrapes_CS_USC.wav
+detak_1	heartbeat/639_HMNHart_Human heartbeat_CS_USC.wav
+detak_2	heartbeat/639_HMNHart_Human heartbeat_CS_USC.wav
+detak_jantung	heartbeat/639_HMNHart_Human heartbeat_CS_USC.wav
+gesek_1	hull creak_lever_valve/626_METLFric_Sliding metal scrapes_CS_USC.wav
+gesek_2	hull creak_lever_valve/626_METLFric_Sliding metal scrapes_CS_USC.wav
+gesek_3	hull creak_lever_valve/626_METLFric_Sliding metal scrapes_CS_USC.wav
+gesek_4	hull creak_lever_valve/626_METLFric_Sliding metal scrapes_CS_USC.wav
+induk_diam_1	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_/685_nri-AlligatorEVER1.mp3; monster layers/165_slime_01.ogg
+induk_diam_2	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_/685_nri-AlligatorEVER1.mp3; monster layers/167_slime_03.ogg
+induk_diam_3	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_/685_nri-AlligatorEVER1.mp3; monster layers/171_slime_07.ogg
+induk_diam_4	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_/685_nri-AlligatorEVER1.mp3; slime_splash/189_slime_02.ogg
+induk_langkah_1	concrete steps_impacts/416_impactSoft_heavy_000.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/193_slime_06.ogg
+induk_langkah_2	concrete steps_impacts/417_impactSoft_heavy_001.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/200_slime_13.ogg
+induk_langkah_3	concrete steps_impacts/418_impactSoft_heavy_002.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/203_slime_16.ogg
+induk_langkah_4	concrete steps_impacts/419_impactSoft_heavy_003.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/167_slime_03.ogg
+induk_lihat_1	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/165_slime_01.ogg
+induk_lihat_2	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/167_slime_03.ogg
+induk_lihat_3	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/171_slime_07.ogg
+induk_mati_1	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/165_slime_01.ogg
+induk_mati_2	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/167_slime_03.ogg
+induk_sakit_1	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/165_slime_01.ogg
+induk_sakit_2	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/167_slime_03.ogg
+induk_sakit_3	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/171_slime_07.ogg
+induk_sakit_4	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; slime_splash/189_slime_02.ogg
+induk_serang_1	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/165_slime_01.ogg
+induk_serang_2	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/167_slime_03.ogg
+induk_serang_3	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/171_slime_07.ogg
+induk_serang_4	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; slime_splash/189_slime_02.ogg
+isi_ar7_1	rifle reload_dry/014_D_13.wav; rifle reload_dry/015_D_16.wav; rifle reload_dry/017_D_4.wav; rifle reload_dry/018_D_5.wav
+isi_ar7_2	rifle reload_dry/014_D_13.wav; rifle reload_dry/015_D_16.wav; rifle reload_dry/017_D_4.wav; rifle reload_dry/018_D_5.wav
+isi_p9_1	pistol reload_dry/008_X_11.wav; pistol reload_dry/009_X_15.wav; pistol reload_dry/010_X_18.wav
+isi_p9_2	pistol reload_dry/008_X_11.wav; pistol reload_dry/009_X_15.wav; pistol reload_dry/010_X_18.wav
+isi_sg4_1	casings_bullet impact/636_BLLTShel_Loading cartridges into a rifle_CS_USC.wav
+isi_sg4_2	casings_bullet impact/636_BLLTShel_Loading cartridges into a rifle_CS_USC.wav
+isi_sg4_3	casings_bullet impact/636_BLLTShel_Loading cartridges into a rifle_CS_USC.wav
+isi_sg4_4	casings_bullet impact/636_BLLTShel_Loading cartridges into a rifle_CS_USC.wav
+isi_ulang_1	pistol reload_dry/008_X_11.wav; pistol reload_dry/010_X_18.wav; rifle reload_dry/016_D_20.wav
+isi_ulang_2	pistol reload_dry/008_X_11.wav; pistol reload_dry/010_X_18.wav; rifle reload_dry/016_D_20.wav
+katup_1	flesh_drip_valve_breath_hurt_lift_cloth_swing/678_METLFric-Samsung Galaxy Smartphone_ CU_Valve Squeaks_Nicholas Judy_TDC.wav
+katup_2	flesh_drip_valve_breath_hurt_lift_cloth_swing/678_METLFric-Samsung Galaxy Smartphone_ CU_Valve Squeaks_Nicholas Judy_TDC.wav
+kena_1stperson_1	concrete steps_impacts/408_impactPunch_heavy_002.ogg; flesh_drip_valve_breath_hurt_lift_cloth_swing/681_VOXEfrt-Blue Snowball Microphone_ CU_Grunts_ Efforts_Nicholas Judy_TDC.wav
+kena_1stperson_2	concrete steps_impacts/410_impactPunch_heavy_004.ogg; flesh_drip_valve_breath_hurt_lift_cloth_swing/681_VOXEfrt-Blue Snowball Microphone_ CU_Grunts_ Efforts_Nicholas Judy_TDC.wav
+kena_1stperson_3	concrete steps_impacts/406_impactPunch_heavy_000.ogg; flesh_drip_valve_breath_hurt_lift_cloth_swing/681_VOXEfrt-Blue Snowball Microphone_ CU_Grunts_ Efforts_Nicholas Judy_TDC.wav
+kena_1stperson_4	concrete steps_impacts/407_impactPunch_heavy_001.ogg; flesh_drip_valve_breath_hurt_lift_cloth_swing/681_VOXEfrt-Blue Snowball Microphone_ CU_Grunts_ Efforts_Nicholas Judy_TDC.wav
+kena_kepala_1	concrete steps_impacts/386_impactPlank_medium_000.ogg; concrete steps_impacts/407_impactPunch_heavy_001.ogg; slime_splash/213_splash_10.ogg
+kena_kepala_2	concrete steps_impacts/387_impactPlank_medium_001.ogg; concrete steps_impacts/408_impactPunch_heavy_002.ogg; slime_splash/215_splash_12.ogg
+kena_kepala_3	concrete steps_impacts/388_impactPlank_medium_002.ogg; concrete steps_impacts/410_impactPunch_heavy_004.ogg; slime_splash/216_splash_13.ogg
+kena_kepala_4	concrete steps_impacts/389_impactPlank_medium_003.ogg; concrete steps_impacts/406_impactPunch_heavy_000.ogg; slime_splash/217_splash_14.ogg
+kosong_1	pistol reload_dry/010_X_18.wav
+kosong_2	rifle reload_dry/015_D_16.wav
+kosong_3	shotgun reload_pump_dry/013_O_8.wav
+langkah_air_1	steps metal_water/664_R10-31-Walking in Water.wav
+langkah_air_2	steps metal_water/664_R10-31-Walking in Water.wav
+langkah_air_3	steps metal_water/664_R10-31-Walking in Water.wav
+langkah_air_4	steps metal_water/664_R10-31-Walking in Water.wav
+langkah_air_5	steps metal_water/664_R10-31-Walking in Water.wav
+langkah_air_6	steps metal_water/664_R10-31-Walking in Water.wav
+langkah_besi_1	steps metal_water/666_R10-43-Footsteps on Hard Hollow Floor.wav
+langkah_besi_2	steps metal_water/666_R10-43-Footsteps on Hard Hollow Floor.wav
+langkah_besi_3	steps metal_water/666_R10-43-Footsteps on Hard Hollow Floor.wav
+langkah_besi_4	steps metal_water/666_R10-43-Footsteps on Hard Hollow Floor.wav
+langkah_besi_5	steps metal_water/666_R10-43-Footsteps on Hard Hollow Floor.wav
+langkah_besi_6	steps metal_water/666_R10-43-Footsteps on Hard Hollow Floor.wav
+langkah_kisi_1	steps metal_water/663_R10-56-Footsteps on Metal Staircase.wav
+langkah_kisi_2	steps metal_water/663_R10-56-Footsteps on Metal Staircase.wav
+langkah_kisi_3	steps metal_water/663_R10-56-Footsteps on Metal Staircase.wav
+langkah_kisi_4	steps metal_water/663_R10-56-Footsteps on Metal Staircase.wav
+langkah_kisi_5	steps metal_water/663_R10-56-Footsteps on Metal Staircase.wav
+langkah_kisi_6	steps metal_water/663_R10-56-Footsteps on Metal Staircase.wav
+langkah_lantai_1	steps tile/668_R10-05-Footsteps on Hard Tile Floor.wav
+langkah_lantai_2	steps tile/668_R10-05-Footsteps on Hard Tile Floor.wav
+langkah_lantai_3	steps tile/668_R10-05-Footsteps on Hard Tile Floor.wav
+langkah_lantai_4	steps tile/668_R10-05-Footsteps on Hard Tile Floor.wav
+langkah_lantai_5	steps tile/668_R10-05-Footsteps on Hard Tile Floor.wav
+langkah_lantai_6	steps tile/668_R10-05-Footsteps on Hard Tile Floor.wav
+lari_napas	flesh_drip_valve_breath_hurt_lift_cloth_swing/679_HMNBrth-Blue Snowball Microphone_Panting_ Fast_Nicholas Judy_TDC.wav
+latar_aman	station ambience_ballast_alarm_creak/610_BOATSub_Submarine control room_CS_USC.wav
+latar_bengkel	machines/616_MACHInd_Generator building_CS_USC.wav; machines/619_MACHHvac_Loud exhaust fan in large interior space_CS_USC.wav
+latar_dok	station ambience_ballast_alarm_creak/614_BOATMisc-CREAKS_Boat creaking_CS_USC.wav; underwater/688_Sdsc01-HourlySancSdCompiled-GRNMS-NOAA-PAGroup-26-amplified-soundscape-clip.mp3; underwater_flood/669_R23-05-Water Running Underwater.wav
+latar_hanggar	machines/619_MACHHvac_Loud exhaust fan in large interior space_CS_USC.wav; underwater/688_Sdsc01-HourlySancSdCompiled-GRNMS-NOAA-PAGroup-26-amplified-soundscape-clip.mp3
+latar_hunian	machines/619_MACHHvac_Loud exhaust fan in large interior space_CS_USC.wav; underwater/688_Sdsc01-HourlySancSdCompiled-GRNMS-NOAA-PAGroup-26-amplified-soundscape-clip.mp3
+latar_karantina	underwater/688_Sdsc01-HourlySancSdCompiled-GRNMS-NOAA-PAGroup-26-amplified-soundscape-clip.mp3; underwater_flood/669_R23-05-Water Running Underwater.wav
+latar_mesin	machines/616_MACHInd_Generator building_CS_USC.wav; underwater/688_Sdsc01-HourlySancSdCompiled-GRNMS-NOAA-PAGroup-26-amplified-soundscape-clip.mp3
+lift_jalan	generator_turbine/621_MOTRTurb_Engine room_ high whine from turbines_CS_USC.wav
+lift_tiba	flesh_drip_valve_breath_hurt_lift_cloth_swing/682_MACHElev-Samsung Galaxy Smartphone_ CU_Elevator_ Doors Closing_ Operating_ Opening_Nicholas Judy_TDC.wav
+luncur	station ambience_ballast_alarm_creak/609_BOATSub_Submarine ballast tubes blowing out_CS_USC.wav
+mesin_kapal	station ambience_ballast_alarm_creak/611_BOATSub_Submarine propeller under water_CS_USC.wav
+motor	machines/616_MACHInd_Generator building_CS_USC.wav
+naik	underwater_flood/669_R23-05-Water Running Underwater.wav
+palang_1	hull creak_lever_valve/628_METLImpt_Metal hits against metal_ foley_CS_USC.wav
+palang_2	hull creak_lever_valve/628_METLImpt_Metal hits against metal_ foley_CS_USC.wav
+palka_kapal	heavy metal door/657_R19-29-Banging_ Open and Close Large Metal Door.wav; metal doors/629_DOORMetl_Elevator doors or large metal cabinet_ latches_CS_USC.wav
+peluru_besi_1	casings_bullet impact/637_BLLTRico_Rifle ricochets_CS_USC.wav
+peluru_besi_2	casings_bullet impact/637_BLLTRico_Rifle ricochets_CS_USC.wav
+peluru_besi_3	casings_bullet impact/637_BLLTRico_Rifle ricochets_CS_USC.wav
+peluru_besi_4	casings_bullet impact/637_BLLTRico_Rifle ricochets_CS_USC.wav
+peluru_besi_5	casings_bullet impact/637_BLLTRico_Rifle ricochets_CS_USC.wav
+peluru_daging_1	concrete steps_impacts/406_impactPunch_heavy_000.ogg; monster layers/165_slime_01.ogg; slime_splash/213_splash_10.ogg
+peluru_daging_2	concrete steps_impacts/407_impactPunch_heavy_001.ogg; monster layers/167_slime_03.ogg; slime_splash/214_splash_11.ogg
+peluru_daging_3	concrete steps_impacts/408_impactPunch_heavy_002.ogg; monster layers/171_slime_07.ogg; slime_splash/215_splash_12.ogg
+peluru_daging_4	concrete steps_impacts/409_impactPunch_heavy_003.ogg; slime_splash/189_slime_02.ogg; slime_splash/216_splash_13.ogg
+peluru_daging_5	concrete steps_impacts/410_impactPunch_heavy_004.ogg; slime_splash/191_slime_04.ogg; slime_splash/217_splash_14.ogg
+pemburu_diam_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/200_slime_13.ogg
+pemburu_diam_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/201_slime_14.ogg
+pemburu_diam_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/202_slime_15.ogg
+pemburu_diam_4	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/203_slime_16.ogg
+pemburu_langkah_1	concrete steps_impacts/416_impactSoft_heavy_000.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/193_slime_06.ogg
+pemburu_langkah_2	concrete steps_impacts/417_impactSoft_heavy_001.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/200_slime_13.ogg
+pemburu_langkah_3	concrete steps_impacts/418_impactSoft_heavy_002.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/203_slime_16.ogg
+pemburu_langkah_4	concrete steps_impacts/419_impactSoft_heavy_003.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/167_slime_03.ogg
+pemburu_langkah_5	concrete steps_impacts/420_impactSoft_heavy_004.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/172_slime_08.ogg
+pemburu_lihat_1	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/200_slime_13.ogg
+pemburu_lihat_2	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/201_slime_14.ogg
+pemburu_lihat_3	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/202_slime_15.ogg
+pemburu_mati_1	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/200_slime_13.ogg
+pemburu_mati_2	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/201_slime_14.ogg
+pemburu_mati_3	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/202_slime_15.ogg
+pemburu_sakit_1	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/200_slime_13.ogg
+pemburu_sakit_2	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/201_slime_14.ogg
+pemburu_sakit_3	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/202_slime_15.ogg
+pemburu_sakit_4	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/203_slime_16.ogg
+pemburu_serang_1	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/200_slime_13.ogg
+pemburu_serang_2	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/201_slime_14.ogg
+pemburu_serang_3	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/202_slime_15.ogg
+pemburu_serang_4	monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster _seal_ boar_ big cat_/648_ANMLWcat_Lion growls close up_CS_USC.wav; slime_splash/203_slime_16.ogg
+pendengar_diam_1	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/179_bubble_01.ogg
+pendengar_diam_2	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/180_bubble_02.ogg
+pendengar_diam_3	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/181_bubble_03.ogg
+pendengar_diam_4	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/179_bubble_01.ogg
+pendengar_langkah_1	concrete steps_impacts/421_impactSoft_medium_000.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/193_slime_06.ogg
+pendengar_langkah_2	concrete steps_impacts/422_impactSoft_medium_001.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/200_slime_13.ogg
+pendengar_langkah_3	concrete steps_impacts/423_impactSoft_medium_002.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/203_slime_16.ogg
+pendengar_langkah_4	concrete steps_impacts/424_impactSoft_medium_003.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/167_slime_03.ogg
+pendengar_langkah_5	concrete steps_impacts/425_impactSoft_medium_004.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/172_slime_08.ogg
+pendengar_lihat_1	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/179_bubble_01.ogg
+pendengar_lihat_2	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/180_bubble_02.ogg
+pendengar_lihat_3	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/181_bubble_03.ogg
+pendengar_mati_1	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/179_bubble_01.ogg
+pendengar_mati_2	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/180_bubble_02.ogg
+pendengar_mati_3	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/181_bubble_03.ogg
+pendengar_sakit_1	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/179_bubble_01.ogg
+pendengar_sakit_2	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/180_bubble_02.ogg
+pendengar_sakit_3	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/181_bubble_03.ogg
+pendengar_sakit_4	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/179_bubble_01.ogg
+pendengar_serang_1	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/179_bubble_01.ogg
+pendengar_serang_2	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/180_bubble_02.ogg
+pendengar_serang_3	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/181_bubble_03.ogg
+pendengar_serang_4	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _seal_ boar_ big cat_/647_ANMLAqua_Seal call and flipper claps_CS_USC.wav; slime_splash/179_bubble_01.ogg
+penghantam_diam_1	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/179_bubble_01.ogg
+penghantam_diam_2	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/180_bubble_02.ogg
+penghantam_diam_3	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/181_bubble_03.ogg
+penghantam_diam_4	monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/179_bubble_01.ogg
+penghantam_langkah_1	concrete steps_impacts/416_impactSoft_heavy_000.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/193_slime_06.ogg
+penghantam_langkah_2	concrete steps_impacts/417_impactSoft_heavy_001.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/200_slime_13.ogg
+penghantam_langkah_3	concrete steps_impacts/418_impactSoft_heavy_002.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/203_slime_16.ogg
+penghantam_langkah_4	concrete steps_impacts/419_impactSoft_heavy_003.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/167_slime_03.ogg
+penghantam_langkah_5	concrete steps_impacts/420_impactSoft_heavy_004.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/172_slime_08.ogg
+penghantam_lihat_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+penghantam_lihat_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/180_bubble_02.ogg
+penghantam_lihat_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/181_bubble_03.ogg
+penghantam_mati_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+penghantam_mati_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/180_bubble_02.ogg
+penghantam_mati_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/181_bubble_03.ogg
+penghantam_sakit_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+penghantam_sakit_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/180_bubble_02.ogg
+penghantam_sakit_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/181_bubble_03.ogg
+penghantam_sakit_4	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+penghantam_serang_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+penghantam_serang_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/180_bubble_02.ogg
+penghantam_serang_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/181_bubble_03.ogg
+penghantam_serang_4	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+penyelam_diam_1	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _walrus_/683_PointLayWalrus2013_2.mp3; slime_splash/179_bubble_01.ogg
+penyelam_diam_2	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _walrus_/683_PointLayWalrus2013_2.mp3; slime_splash/180_bubble_02.ogg
+penyelam_diam_3	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _walrus_/683_PointLayWalrus2013_2.mp3; slime_splash/181_bubble_03.ogg
+penyelam_diam_4	monster _harbor seal_/687_Phvi-roar-NOAA-PAGroup-01-harbor-seal-clip.wav; monster _walrus_/683_PointLayWalrus2013_2.mp3; slime_splash/179_bubble_01.ogg
+penyelam_langkah_1	concrete steps_impacts/416_impactSoft_heavy_000.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/193_slime_06.ogg
+penyelam_langkah_2	concrete steps_impacts/417_impactSoft_heavy_001.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/200_slime_13.ogg
+penyelam_langkah_3	concrete steps_impacts/418_impactSoft_heavy_002.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/203_slime_16.ogg
+penyelam_langkah_4	concrete steps_impacts/419_impactSoft_heavy_003.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/167_slime_03.ogg
+penyelam_langkah_5	concrete steps_impacts/420_impactSoft_heavy_004.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/172_slime_08.ogg
+penyelam_lihat_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/179_bubble_01.ogg
+penyelam_lihat_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/180_bubble_02.ogg
+penyelam_lihat_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/181_bubble_03.ogg
+penyelam_mati_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/179_bubble_01.ogg
+penyelam_mati_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/180_bubble_02.ogg
+penyelam_mati_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/181_bubble_03.ogg
+penyelam_sakit_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/179_bubble_01.ogg
+penyelam_sakit_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/180_bubble_02.ogg
+penyelam_sakit_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/181_bubble_03.ogg
+penyelam_sakit_4	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/179_bubble_01.ogg
+penyelam_serang_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/179_bubble_01.ogg
+penyelam_serang_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/180_bubble_02.ogg
+penyelam_serang_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/181_bubble_03.ogg
+penyelam_serang_4	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/179_bubble_01.ogg
+perayap_diam_1	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_/685_nri-AlligatorEVER1.mp3; monster layers/028_bug_01.ogg
+perayap_diam_2	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_/685_nri-AlligatorEVER1.mp3; monster layers/031_bug_04.ogg
+perayap_diam_3	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_/685_nri-AlligatorEVER1.mp3; monster layers/116_bug_10.ogg
+perayap_diam_4	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_/685_nri-AlligatorEVER1.mp3; monster layers/118_bug_12.ogg
+perayap_langkah_1	concrete steps_impacts/421_impactSoft_medium_000.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/193_slime_06.ogg
+perayap_langkah_2	concrete steps_impacts/422_impactSoft_medium_001.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/200_slime_13.ogg
+perayap_langkah_3	concrete steps_impacts/423_impactSoft_medium_002.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/203_slime_16.ogg
+perayap_langkah_4	concrete steps_impacts/424_impactSoft_medium_003.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/167_slime_03.ogg
+perayap_langkah_5	concrete steps_impacts/425_impactSoft_medium_004.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/172_slime_08.ogg
+perayap_lihat_1	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/028_bug_01.ogg
+perayap_lihat_2	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/031_bug_04.ogg
+perayap_lihat_3	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/116_bug_10.ogg
+perayap_mati_1	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/028_bug_01.ogg
+perayap_mati_2	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/031_bug_04.ogg
+perayap_mati_3	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/116_bug_10.ogg
+perayap_sakit_1	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/028_bug_01.ogg
+perayap_sakit_2	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/031_bug_04.ogg
+perayap_sakit_3	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/116_bug_10.ogg
+perayap_sakit_4	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/118_bug_12.ogg
+perayap_serang_1	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/028_bug_01.ogg
+perayap_serang_2	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/031_bug_04.ogg
+perayap_serang_3	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/116_bug_10.ogg
+perayap_serang_4	monster _alligator_ slowed animals_/651_CREADino_Large alligator hiss_ twice_CS_USC.wav; monster _alligator_ slowed animals_/653_CREAMnstr_Half grown monster screaming_CS_USC.wav; monster layers/118_bug_12.ogg
+perban_1	pickup_paper_cloth_knife_UI/563_cloth1.ogg; pickup_paper_cloth_knife_UI/564_cloth2.ogg; pickup_paper_cloth_knife_UI/567_clothBelt.ogg
+perban_2	pickup_paper_cloth_knife_UI/564_cloth2.ogg; pickup_paper_cloth_knife_UI/565_cloth3.ogg; pickup_paper_cloth_knife_UI/568_clothBelt2.ogg
+percik_1	slime_splash/205_splash_02.ogg
+percik_2	slime_splash/206_splash_03.ogg
+percik_3	slime_splash/207_splash_04.ogg
+percik_4	slime_splash/210_splash_07.ogg
+percik_listrik_1	breaker_sparks/634_ELECArc_Electrical arcing and sparking_CS_USC.wav
+percik_listrik_2	breaker_sparks/634_ELECArc_Electrical arcing and sparking_CS_USC.wav
+percik_listrik_3	breaker_sparks/634_ELECArc_Electrical arcing and sparking_CS_USC.wav
+percik_listrik_4	breaker_sparks/634_ELECArc_Electrical arcing and sparking_CS_USC.wav
+percik_listrik_5	breaker_sparks/634_ELECArc_Electrical arcing and sparking_CS_USC.wav
+pintu_1	metal doors/654_R09-01-Metal Door Slam.wav
+pintu_2	metal doors/629_DOORMetl_Elevator doors or large metal cabinet_ latches_CS_USC.wav
+pintu_3	metal doors/629_DOORMetl_Elevator doors or large metal cabinet_ latches_CS_USC.wav
+pintu_berat_1	heavy metal door/657_R19-29-Banging_ Open and Close Large Metal Door.wav
+pintu_berat_2	metal doors/629_DOORMetl_Elevator doors or large metal cabinet_ latches_CS_USC.wav
+pintu_berat_3	metal doors/630_DOORPrisn_Jail door squeak_ could be other large door_CS_USC.wav
+pintu_geser_1	metal doors/655_R09-05-Sliding Door.wav
+pintu_geser_2	metal doors/656_R18-37-Sliding Metal Door Closes.wav
+pintu_geser_3	metal doors/632_DOORSlid_Sliding boxcar door_ could be any sliding_CHS_USC.wav
+pintu_kunci_1	metal doors/631_DOORPrisn_Shaking prison cell door_ or other metal_CS_USC.wav
+pintu_kunci_2	metal doors/631_DOORPrisn_Shaking prison cell door_ or other metal_CS_USC.wav
+pintu_kunci_3	metal doors/631_DOORPrisn_Shaking prison cell door_ or other metal_CS_USC.wav
+pisau_kena_1	concrete steps_impacts/411_impactPunch_medium_000.ogg; pickup_paper_cloth_knife_UI/596_knifeSlice.ogg; slime_splash/200_slime_13.ogg
+pisau_kena_2	concrete steps_impacts/412_impactPunch_medium_001.ogg; pickup_paper_cloth_knife_UI/596_knifeSlice.ogg; slime_splash/201_slime_14.ogg
+pisau_kena_3	concrete steps_impacts/414_impactPunch_medium_003.ogg; pickup_paper_cloth_knife_UI/596_knifeSlice.ogg; slime_splash/202_slime_15.ogg
+pisau_kena_4	concrete steps_impacts/415_impactPunch_medium_004.ogg; pickup_paper_cloth_knife_UI/596_knifeSlice.ogg; slime_splash/203_slime_16.ogg
+pompa	pump/660_R16-26-Water Pump.wav
+pompa_sg4_1	shotgun reload_pump_dry/011_O_6.wav
+pompa_sg4_2	shotgun reload_pump_dry/012_O_7.wav
+pompa_sg4_3	shotgun reload_pump_dry/013_O_8.wav
+retakan_lambung_1	hull creak_lever_valve/624_METLMvmt-GIRDERS_Steel girders wrench and tear_ creaking metal_CS_USC.wav
+retakan_lambung_2	hull creak_lever_valve/624_METLMvmt-GIRDERS_Steel girders wrench and tear_ creaking metal_CS_USC.wav
+retakan_lambung_3	hull creak_lever_valve/624_METLMvmt-GIRDERS_Steel girders wrench and tear_ creaking metal_CS_USC.wav
+sakelar_1	switch_lock/645_MECHSwtch_Footsteps_ turning off several light switches_CS_USC.wav
+sakelar_2	switch_lock/645_MECHSwtch_Footsteps_ turning off several light switches_CS_USC.wav
+sakelar_3	switch_lock/645_MECHSwtch_Footsteps_ turning off several light switches_CS_USC.wav
+sakit_1	flesh_drip_valve_breath_hurt_lift_cloth_swing/681_VOXEfrt-Blue Snowball Microphone_ CU_Grunts_ Efforts_Nicholas Judy_TDC.wav
+sakit_2	flesh_drip_valve_breath_hurt_lift_cloth_swing/681_VOXEfrt-Blue Snowball Microphone_ CU_Grunts_ Efforts_Nicholas Judy_TDC.wav
+sakit_3	flesh_drip_valve_breath_hurt_lift_cloth_swing/681_VOXEfrt-Blue Snowball Microphone_ CU_Grunts_ Efforts_Nicholas Judy_TDC.wav
+sakit_4	flesh_drip_valve_breath_hurt_lift_cloth_swing/681_VOXEfrt-Blue Snowball Microphone_ CU_Grunts_ Efforts_Nicholas Judy_TDC.wav
+selam_berat_diam_1	monster _alligator_/685_nri-AlligatorEVER1.mp3; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/179_bubble_01.ogg
+selam_berat_diam_2	monster _alligator_/685_nri-AlligatorEVER1.mp3; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/180_bubble_02.ogg
+selam_berat_diam_3	monster _alligator_/685_nri-AlligatorEVER1.mp3; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/181_bubble_03.ogg
+selam_berat_diam_4	monster _alligator_/685_nri-AlligatorEVER1.mp3; monster _walrus_/684_Large_20walrus_20herd_20resting_20on_20Alaskan_20shore-20240913_0740_Guassian.mp3; slime_splash/179_bubble_01.ogg
+selam_berat_langkah_1	concrete steps_impacts/416_impactSoft_heavy_000.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/193_slime_06.ogg
+selam_berat_langkah_2	concrete steps_impacts/417_impactSoft_heavy_001.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/200_slime_13.ogg
+selam_berat_langkah_3	concrete steps_impacts/418_impactSoft_heavy_002.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; slime_splash/203_slime_16.ogg
+selam_berat_langkah_4	concrete steps_impacts/419_impactSoft_heavy_003.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/167_slime_03.ogg
+selam_berat_langkah_5	concrete steps_impacts/420_impactSoft_heavy_004.ogg; footstep_switch/299_sfx100v2_footstep_wet_02.ogg; monster layers/172_slime_08.ogg
+selam_berat_lihat_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+selam_berat_lihat_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/180_bubble_02.ogg
+selam_berat_lihat_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/181_bubble_03.ogg
+selam_berat_mati_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+selam_berat_mati_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/180_bubble_02.ogg
+selam_berat_mati_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/181_bubble_03.ogg
+selam_berat_sakit_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+selam_berat_sakit_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/180_bubble_02.ogg
+selam_berat_sakit_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/181_bubble_03.ogg
+selam_berat_sakit_4	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+selam_berat_serang_1	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+selam_berat_serang_2	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/180_bubble_02.ogg
+selam_berat_serang_3	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/181_bubble_03.ogg
+selam_berat_serang_4	monster _alligator_ slowed animals_/650_CREADino_Large alligator growls_ dinosaur or monster_CS_USC.wav; monster _alligator_ slowed animals_/652_CREAMnstr_Deep throated growls of a big cat slowed_CS_USC.wav; slime_splash/179_bubble_01.ogg
+tembak_1	rifle shot/006_D_24P.wav
+tembak_2	rifle shot/006_D_24P.wav
+tembak_3	rifle shot/005_C_29P.wav
+tembak_4	rifle shot/005_C_29P.wav
+tembak_ar7_1	rifle shot/004_C_28P.wav
+tembak_ar7_2	rifle shot/004_C_28P.wav
+tembak_ar7_3	rifle shot/004_C_28P.wav
+tembak_ar7_4	rifle shot/007_D_32P.wav
+tembak_ar7_5	rifle shot/007_D_32P.wav
+tembak_ar7_6	rifle shot/007_D_32P.wav
+tembak_p9_1	pistol shot/000_X_31P.wav
+tembak_p9_2	pistol shot/000_X_31P.wav
+tembak_p9_3	pistol shot/001_X_39P.wav
+tembak_p9_4	pistol shot/001_X_39P.wav
+tembak_p9_5	pistol shot/001_X_39P.wav
+tembak_sg4_1	shotgun shot/002_O_17P.wav
+tembak_sg4_2	shotgun shot/002_O_17P.wav
+tembak_sg4_3	shotgun shot/002_O_17P.wav
+tembak_sg4_4	shotgun shot/002_O_17P.wav
+tembak_tb1_1	harpoon/640_WEAPBow_Cross bow load and shot_CS_USC.wav; pump/660_R16-26-Water Pump.wav
+tembak_tb1_2	harpoon/640_WEAPBow_Cross bow load and shot_CS_USC.wav; pump/660_R16-26-Water Pump.wav
+tembak_tb1_3	harpoon/640_WEAPBow_Cross bow load and shot_CS_USC.wav; pump/660_R16-26-Water Pump.wav
+tembak_tb1_4	harpoon/640_WEAPBow_Cross bow load and shot_CS_USC.wav; pump/660_R16-26-Water Pump.wav
+tetes_1	flesh_drip_valve_breath_hurt_lift_cloth_swing/677_WATRDrip_Bathtub Dripping_Nicholas Judy_TDC.wav
+tetes_2	flesh_drip_valve_breath_hurt_lift_cloth_swing/677_WATRDrip_Bathtub Dripping_Nicholas Judy_TDC.wav
+tetes_3	flesh_drip_valve_breath_hurt_lift_cloth_swing/677_WATRDrip_Bathtub Dripping_Nicholas Judy_TDC.wav
+tetes_4	flesh_drip_valve_breath_hurt_lift_cloth_swing/677_WATRDrip_Bathtub Dripping_Nicholas Judy_TDC.wav
+tetes_5	flesh_drip_valve_breath_hurt_lift_cloth_swing/677_WATRDrip_Bathtub Dripping_Nicholas Judy_TDC.wav
+tetes_6	flesh_drip_valve_breath_hurt_lift_cloth_swing/677_WATRDrip_Bathtub Dripping_Nicholas Judy_TDC.wav
+tuas_1	switch_lock/643_MECHClik_Metal clicks_ several takes_CS_USC.wav
+tuas_2	switch_lock/643_MECHClik_Metal clicks_ several takes_CS_USC.wav
+tuas_3	hull creak_lever_valve/625_METLMvmt_Metallic crank noise_ distant _ reverberant__CS_USC.wav
+turbin	generator_turbine/621_MOTRTurb_Engine room_ high whine from turbines_CS_USC.wav
+turbin_nyala	generator_turbine/620_MOTRComb_Large industrial generator starting up_CS_USC.wav
+uap	steam_flood/623_WATRStm_Steam or air hissing_CS_USC.wav

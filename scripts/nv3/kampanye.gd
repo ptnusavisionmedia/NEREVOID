@@ -10,7 +10,7 @@ signal fakta_baru(nama: String)
 const D := preload("res://scripts/nv3/data_k3.gd")
 const KAP := 99                          # cukup untuk semua barang; pemain tidak pernah perlu membuang
 ## Bekal minimum yang diberikan peti ruang aman: barang -> jumlah (peluru senjata yang belum dimiliki dilewati)
-const BEKAL := {"peluru_p9": 30, "peluru_sg4": 8, "tombak": 3, "perban": 2}
+const BEKAL := {"peluru_p9": 30, "peluru_sg4": 8, "peluru_ar7": 45, "tombak": 3, "perban": 2}
 
 var sesi: Node = null
 var s: Dictionary = {}
@@ -19,7 +19,7 @@ var s: Dictionary = {}
 static func baru_status(mode: int) -> Dictionary:
 	return {
 		"v": 1, "tas": [{"id": "p9", "n": 1}, {"id": "peluru_p9", "n": 14 if mode == 0 else (10 if mode == 1 else 6)}, {"id": "perban", "n": 1}],
-		"kap": KAP, "peti": [], "kunci": {}, "pakai": "p9", "mag": {"p9": 10, "sg4": 0, "tb1": 0},
+		"kap": KAP, "peti": [], "kunci": {}, "pakai": "p9", "mag": {"p9": 10, "sg4": 0, "ar7": 0, "tb1": 0},
 		"diambil": [], "pintu": [], "fakta": [], "tingkat": [], "mati": [], "catatan": [], "dibaca": [], "pita": 0, "segel": [],
 		"katup": [],
 		"uap": [], "aman": "", "aman_cp": "", "pemburu": [], "waktu": 0.0, "jatuh": 0, "gugur": 0, "singgah": [],
@@ -43,6 +43,9 @@ func hubungkan() -> void:
 	for daftar in [s["tas"], s["peti"]]:
 		for x: Dictionary in daftar:
 			x["n"] = int(x["n"])
+	for w: String in awal["mag"]:                           # simpanan sebelum AR-7 ada
+		if not (s["mag"] as Dictionary).has(w):
+			s["mag"][w] = 0
 	for k in ["mag", "kunci"]:
 		for j in s[k]:
 			s[k][j] = int(s[k][j])
@@ -52,6 +55,10 @@ func hubungkan() -> void:
 	for d: String in (s["pintu"] as Array).duplicate():      # simpanan lama: jalan pintas yang terbuka terlalu dini
 		if D.PINTU.has(d) and not palang_bebas(d):
 			s["pintu"].erase(d)
+	if "P_R06_1" in s["diambil"] and not punya("ar7"):      # simpanan lama: SG-4 dulu ada di tempat AR-7
+		tambah("ar7", 1)
+		tambah("peluru_ar7", 60)
+		s["mag"]["ar7"] = int(D.SENJATA["ar7"]["mag"])
 	_cermin()
 
 
@@ -186,7 +193,7 @@ func kurangi(id: String, n: int) -> bool:
 func isi_bekal() -> Array:
 	var baru: Array = []
 	for id: String in BEKAL:
-		var senjata: String = {"peluru_sg4": "sg4", "tombak": "tb1"}.get(id, "")
+		var senjata: String = {"peluru_sg4": "sg4", "peluru_ar7": "ar7", "tombak": "tb1"}.get(id, "")
 		var n: int = _banyak(id, int(BEKAL[id])) - jumlah(id)
 		if n > 0 and (senjata == "" or punya(senjata)):
 			tambah(id, n)
@@ -269,7 +276,7 @@ func jeda_isi() -> float:
 ## Nilai tembak yang tersisa (kerusakan total), dipakai dunia untuk persediaan darurat arena bos.
 func daya_tembak() -> float:
 	var t := 0.0
-	for id in ["p9", "sg4", "tb1"]:
+	for id in ["p9", "sg4", "ar7", "tb1"]:
 		if punya(id):
 			t += float(int(s["mag"][id]) + jumlah(D.SENJATA[id]["peluru"])) * float(D.SENJATA[id]["dmg"]) * float(D.SENJATA[id]["butir"])
 	return t
@@ -313,6 +320,9 @@ func terima(id: String, n: int) -> int:
 				s["tingkat"].append(id)
 			pesan.emit("%s. %s" % [b["nama"], b["ket"]], "jurnal")
 			return 0
+	if b["jenis"] == "senjata" and punya(id):               # senjata kembar menjadi pelurunya
+		tambah(D.SENJATA[id]["peluru"], mag_maks(id))
+		return 0
 	var sisa: int = tambah(id, n)
 	if b["jenis"] == "senjata" and sisa == 0:
 		s["mag"][id] = mag_maks(id)
@@ -609,7 +619,7 @@ func cegah(titik: String, _aksi: String) -> Dictionary:
 		"B04_KOPER":
 			if bool(sesi.S["ekspor"]) and not fakta("segel_lengkap"):
 				_set_fakta("koper_diperiksa")
-				return sesi._tolak("Dokumen baru %d dari %d. Ikuti cahaya di lantai." % [dokumen(), D.DOKUMEN_TOTAL])
+				return sesi._tolak("Dokumen baru %d dari %d." % [dokumen(), D.DOKUMEN_TOTAL])
 		"C03_REL":
 			if str(sesi.S["barang"]["aktuator"]) == "C03_soket" and not fakta("akumulator"):
 				_set_fakta("rel_diperiksa")
@@ -660,6 +670,16 @@ func _tujuan_segel() -> String:
 			return "K17" if "tekanan" in f else "K10"
 		return "K12" if sarang_beres("M") else "K20"
 	return "K13"
+
+
+## Barang yang belum diambil di tiap ruang, untuk tanda di peta.
+func sisa_barang() -> Dictionary:
+	var a := {}
+	for p: String in D.TARUH:
+		if ada_di_dunia(p):
+			var r: String = p.split("_")[1]
+			a[r] = int(a.get(r, 0)) + 1
+	return a
 
 
 ## Sarang sayap ini yang belum pecah (kosong bila belum tumbuh).
@@ -714,7 +734,7 @@ func tulis_ulang(d: Dictionary) -> Dictionary:
 		d["tujuan"] = t[2]
 		d["aksi"] = t[2]
 		d["patokan"] = "%s, dek %s." % [D.nama_ruang(t[1]), str(t[1])[0]]
-		d["bantuan"] = [t[2], d["patokan"], "Ikuti cahaya di lantai."]
+		d["bantuan"] = ["Tempatnya: %s." % D.nama_ruang(t[1]), "%s ada di %s. Lihat kotak kuning di peta." % [D.nama_ruang(t[1]), PetaGambar.wilayah(t[1])], "Ikuti cahaya di lantai. " + t[2]]
 		d["alasan"] = t[2]
 	d["proses"] = proses(d["id"])
 	d["nama_ruang"] = D.nama_ruang(d["ruang"])

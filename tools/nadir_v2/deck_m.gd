@@ -166,6 +166,7 @@ static func _m04() -> void:
 		B.taruh(id, "barrel", p[0], p[1], p[2])
 	var m := B.rapat(id, "meja_polos", "N", -28.6)
 	B.P_di(id, m, "meja_polos", 0.0, 0.05)
+	B.rebah(0.29, 0.0235)
 	var r := B.rak(id, "W", -2.0)
 	B.P_rak(id, r, -0.3, 0)
 	B.P_rak(id, r, 0.3, 0)

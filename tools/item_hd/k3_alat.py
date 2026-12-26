@@ -51,7 +51,7 @@ class bg:
 
 # ------------------------------------------------------------------ bahan
 WARNA = {"hitam": 0x1B1C1E, "arang": 0x222427, "abu": 0x5E656A, "muda": 0xA2A8A8, "putih": 0xD2CFC4, "krem": 0xB9AD8C, "olive": 0x4E5636,
-         "merah": 0x97201A, "oranye": 0xC95A17, "kuning": 0xCB961A, "biru": 0x24508A, "hijau": 0x2F6B45, "toska": 0x3F6E66, "coklat": 0x5A3218,
+         "merah": 0x97201A, "oranye": 0xC95A17, "kuning": 0xCB961A, "biru": 0x24508A, "hijau": 0x2F6B45, "toska": 0x3F6E66, "papan": 0x1B434D, "coklat": 0x5A3218,
          "baja": 0x9DA0A3, "gelap": 0x45484C, "parker": 0x3A3D41, "krom": 0xCDD1D5, "kuningan": 0xB9923F, "tembaga": 0xAE6238, "timah": 0x5A5D60,
          "seragam": 0x2E3B47, "sarung": 0x33342F, "sarung2": 0x34362F, "kain": 0xC9C4B4, "kanvas": 0x5B5A3E, "tali": 0x9A8456}
 

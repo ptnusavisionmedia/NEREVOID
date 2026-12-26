@@ -59,7 +59,9 @@ const AKSI_CARA := {
 const PROMPT_CARA := {"C01_LEPAS:atas": "Sambung kedua siku lalu buka bypass.", "C01_LEPAS:bawah": "Tarik tuas pelepas tekanan."}
 const AKSI_INTERNAL := ["C01_LEPAS:uap_kena"]
 ## titik yang tidak dipakai di kampanye: pekerjaannya sudah masuk ke satu tekan pada titik lain
-const SEMBUNYI_K3 := ["B04_KARTU", "B04_JAM", "B04_SEBAB", "C04_RAK", "C04_DARURAT"]
+const SEMBUNYI_K3 := ["B04_KARTU", "B04_JAM", "B04_SEBAB", "C04_RAK", "C04_DARURAT", "A03_SEKAT", "A03_SEKAT_JAUH", "A04_SEKAT", "B03_SEKAT", "C02_SEGEL"]
+## pintu yang di kampanye terbuka sendiri saat didekati: dicoba lagi tiap detik selama pemain di depannya
+const BUKA_SENDIRI_K3 := ["C02_SEGEL"]
 const JEDA_MIN := 0.3
 const PROMPT_PENDUKUNG := {
 	"A02_BALAS": "Balas ketukan atau lewat.", "A02_SURAT": "Baca surat.", "A03_UJI": "Uji dinding dok.",
@@ -163,8 +165,19 @@ func _opsi_hud(kunci: String, bawaan: Variant) -> Variant:
 	return (hud.get("opsi") as Dictionary).get(kunci, bawaan)
 
 
+## Nama barang yang bisa diambil, ditulis di bawah tandanya saat pemain dekat.
+func _nama_benda(titik: String) -> String:
+	if titik.begins_with("K3:P_"):
+		var t: Array = K3Data.TARUH.get(titik.substr(3), [])
+		if not t.is_empty():
+			var id := str(t[0])
+			return "Catatan" if id.begins_with("c:") else ("Rekaman" if id == "pita" else str(K3Data.BARANG.get(id, {}).get("nama", "")))
+	return ""
+
+
 func _sumber_tanda() -> Array:
 	var a: Array = []
+	var tuju: String = titik_tujuan()
 	var badan: Array = [(pemain as CollisionObject3D).get_rid()] if pemain is CollisionObject3D else []
 	for k in zona:
 		var z: Dictionary = zona[k]
@@ -174,7 +187,7 @@ func _sumber_tanda() -> Array:
 		var look: Vector3 = z["look"]
 		if _tanda_kembar(str(k), z):
 			continue
-		a.append({"id": k, "pos": look + Vector3(0, 0.12, 0), "fokus": str(fokus.get("kunci", "")) == str(k),
+		a.append({"id": k, "nama": _nama_benda(titik), "tujuan": titik == tuju, "pos": look + Vector3(0, 0.12, 0), "fokus": str(fokus.get("kunci", "")) == str(k),
 			"sisi": (z["stand"] as Vector3) - look, "toleransi": 1.0, "abaikan": badan})
 	return a
 
@@ -307,6 +320,8 @@ func rangkai(z: Dictionary, titik: String) -> Array:
 		"A04_SEKAT": return [[titik, "buka" if str(s["sekat_kontrol"]) == "tertutup" else "tutup"]]
 		"A04_KONTROL": return [[titik, "tandai_bengkel"]]
 		"B01_LABEL": return [[titik, "periksa"], [titik, "baca_balik"]]
+		"B02_SOKET":                                       # kampanye: modul masuk, daya langsung mengalir dan pintu Laboratorium terbuka
+			return [[titik, aksi_bawaan(titik)]] + (rangkai(z, "B02_PANEL") if k3 != null else [])
 		"B02_PANEL":
 			var a: Array = []
 			if not bool(s["daya"]["pintu"]):
@@ -396,14 +411,19 @@ func dalam_zona(z: Dictionary) -> bool:
 	return minf(d_stand, d_pos) <= float(z["radius"])
 
 
-func _pandang_ok(z: Dictionary) -> bool:
+## `longgar`: benda tujuan cukup berada di arah pandang mendatar, setinggi apa pun letaknya.
+func _pandang_ok(z: Dictionary, longgar := false) -> bool:
 	var mata: Vector3 = _mata()
 	var tgt: Vector3 = z["look"]
 	var arah: Vector3 = tgt - mata
 	var jarak: float = arah.length()
 	if jarak < 0.9:
 		return true
-	if arah.normalized().dot(_maju()) < 0.5:
+	var lurus: bool = arah.normalized().dot(_maju()) >= 0.5
+	if not lurus and longgar:
+		var m: Vector3 = _maju()
+		lurus = Vector2(arah.x, arah.z).normalized().dot(Vector2(m.x, m.z).normalized()) >= 0.5
+	if not lurus:
 		return false
 	var ruang: PhysicsDirectSpaceState3D = pemain.get_world_3d().direct_space_state
 	var q := PhysicsRayQueryParameters3D.create(mata, tgt, 1)
@@ -419,23 +439,37 @@ func hitung_fokus() -> Dictionary:
 	var skor_terbaik: float = 1e9
 	var mata: Vector3 = _mata()
 	var maju: Vector3 = _maju()
+	var titik_tuju: String = titik_tujuan()
 	for k in zona.keys():
 		var z: Dictionary = zona[k]
 		if not dalam_zona(z):
 			continue
 		if str(z["titik"]) in OTOMATIS or tersembunyi(str(z["titik"])):
 			continue          # zona otomatis tidak bersaing memperebutkan fokus tombol
-		if not _pandang_ok(z):
+		var tuju: bool = str(z["titik"]) == titik_tuju
+		if k3 != null and not tuju and titik_selesai(str(z["titik"])):
+			continue          # kampanye: benda yang sudah selesai tidak pernah menutupi benda yang masih harus dipakai
+		if not _pandang_ok(z, tuju and k3 != null):
 			continue
 		var arah: Vector3 = (z["look"] as Vector3) - mata
 		var d: float = arah.length()
 		var sudut: float = acos(clampf(arah.normalized().dot(maju), -1.0, 1.0)) if d > 0.05 else 0.0
 		# bidikan paling lurus menang; jarak memutuskan bila sudut sama
-		var skor: float = sudut * 2.0 + d * 0.5
+		var skor: float = sudut * 2.0 + d * 0.5 - (0.9 if tuju and k3 != null else 0.0)
 		if skor < skor_terbaik:
 			skor_terbaik = skor
 			terbaik = z
 	return terbaik
+
+
+## Titik peta untuk tujuan yang sedang aktif ("" bila tidak ada).
+func titik_tujuan() -> String:
+	var tid: String = str(sesi.get("tujuan_id")) if sesi != null and sesi.get("tujuan_id") != null else ""
+	if tid == "":
+		return ""
+	if K3Data.TUJUAN.has(tid):
+		return "K3:" + str(K3Data.TUJUAN[tid][3])
+	return str(NV2Data.interaksi_by_id(tid).get("titik", ""))
 
 
 func fokus_titik() -> String:
@@ -484,6 +518,22 @@ func _physics_process(dt: float) -> void:
 	_set_fokus(hitung_fokus())
 	_proses_otomatis(dt)
 	_proses_tombol()
+	if k3 != null:
+		_buka_sendiri(dt)
+
+
+var _buka_t := 0.0
+
+
+func _buka_sendiri(dt: float) -> void:
+	_buka_t -= dt
+	if _buka_t > 0.0:
+		return
+	_buka_t = 1.0
+	for t: String in BUKA_SENDIRI_K3:
+		var z: Dictionary = _zona_titik(t)
+		if not z.is_empty() and not titik_selesai(t) and dalam_zona(z):
+			_kirim(z, t, "sensor", int(sesi.sesi_id), false)
 
 
 func _proses_otomatis(dt: float) -> void:
@@ -573,7 +623,7 @@ func aktifkan(z: Dictionary, aksi: String = "", sesi_id: int = -1) -> Dictionary
 
 
 ## Bunyi benda di dek lama saat dipakai; pintu dan mesin bergerak dibunyikan NV2Suara dari sinyal sesi.
-const BUNYI := {"A02_POS": "bip", "A04_KONTROL": "sakelar", "B01_MODUL": "ambil_kunci", "B01_RODA": "ambil_kunci", "B02_SOKET": "segel", "B02_PANEL": "listrik_nyala",
+const BUNYI := {"A02_POS": "bip", "A04_KONTROL": "sakelar", "B01_MODUL": "ambil_kunci", "B01_RODA": "ambil_kunci", "B02_SOKET": "listrik_nyala", "B02_PANEL": "listrik_nyala",
 	"B03_MOTOR": "ambil_dokumen", "B03_TANGKI": "ambil_dokumen", "B03_KACA": "ambil_dokumen", "B04_EKSPOR": "bip", "B04_KOPER": "ambil_kunci", "B05_AKTUATOR": "ambil_kunci",
 	"C01_POROS": "katup", "C01_MOTOR": "pompa", "C01_LEPAS": "tuas", "C02_SEGEL": "sakelar", "C03_AKTUATOR": "segel", "C03_REL": "tuas", "C04_KUNCI": "segel", "C04_LUNCUR": "luncur",
 	"A04_PERBAN": "ambil_obat", "B05_PERBAN": "ambil_obat", "A02_SURAT": "ambil_dokumen", "B05_SURAT": "ambil_dokumen", "C02_SURAT": "ambil_dokumen"}
@@ -587,7 +637,7 @@ func _bunyi_titik(titik: String) -> void:
 
 ## Kalimat hasil di kampanye: satu kalimat, tanpa kode lembar. "" = tidak ada pemberitahuan.
 const UMPAN_K3 := {"A02_POS": "Pos jaga dilewati.", "A04_KONTROL": "Pintu timur terbuka.", "AB_BAWAH": "", "B01_MODUL": "Modul daya diambil.", "B01_RODA": "Roda katup diambil.",
-	"B02_SOKET": "Modul terpasang.", "B02_PANEL": "Daya mengalir. Pintu Laboratorium dan lift hidup.", "B03_GALERI": "", "B04_AMBANG": "", "B04_EKSPOR": "Tiga rekaman tersimpan.",
+	"B02_SOKET": "Modul terpasang. Daya mengalir, pintu Laboratorium terbuka.", "B02_PANEL": "Daya mengalir. Pintu Laboratorium dan lift hidup.", "B03_GALERI": "", "B04_AMBANG": "", "B04_EKSPOR": "Tiga rekaman tersimpan.",
 	"B04_KOPER": "Koper diambil. Pintu Gudang terbuka.", "B05_AMBANG": "", "B05_AKTUATOR": "Aktuator diambil. Jalan ke Ruang Pompa terbuka.", "BC_BORDES": "", "C01_CATWALK": "",
 	"C01_POROS": "Roda terpasang dan aliran mengarah ke bak.", "C01_MOTOR": "Pompa hidup. Bertahan sampai air surut.", "C01_LEPAS": "Tekanan lepas. Air turun lagi.", "C02_SEGEL": "Lorong Bawah terbuka.",
 	"C02_KAMERA": "Hanggar terlihat di denah.", "C03_AMBANG": "", "C03_AKTUATOR": "Aktuator terpasang. Rel siap.", "C03_REL": "Rel bergerak. Jauhi garis belang.", "C03_KAIT": "Kait kapal lepas.",
@@ -601,7 +651,7 @@ func _umpan_hasil(h: Dictionary, titik := "") -> void:
 		return
 	if k3 != null and not ok and "Lokasi:" in str(h.get("alasan", "")):      # penolakan rute dasar menyebut kode ruang: ganti dengan tujuan sekarang
 		var tid: String = sesi.tujuan_id
-		_umpan("Belum bisa. " + str(K3Data.TUJUAN[tid][2] if K3Data.TUJUAN.has(tid) else K3Data.DASAR.get(tid, ["", "", "Ikuti cahaya di lantai."])[2]), false)
+		_umpan("Belum bisa. " + str(K3Data.TUJUAN[tid][2] if K3Data.TUJUAN.has(tid) else K3Data.DASAR.get(tid, ["", "", "Lihat peta."])[2]), false)
 		return
 	if not bool(h.get("lokal", false)):
 		_umpan("" if bool(h.get("ulang", false)) else str(h.get("umpan" if ok else "alasan", "")), ok)

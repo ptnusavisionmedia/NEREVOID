@@ -73,4 +73,7 @@ if __name__ == "__main__":
         sah = {n + ".ogg" if d["varian"] == 1 else "%s_%d.ogg" % (n, i + 1) for n, d in DAFTAR.items() for i in range(d["varian"])}
         lebih = [f for f in os.listdir(KELUAR) if f.endswith(".ogg") and f not in sah]
         if lebih: print("berkas tak dikenal resep (tidak dihapus):", lebih)
+    # rekaman CC0 menimpa hasil sintesis bila sumbernya ada di ASSET/SUARA/unduhan
+    if os.path.isdir(os.path.join(os.path.dirname(KELUAR), "..", "..", "..", "ASSET", "SUARA", "unduhan")):
+        gagal += subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "rekaman.py")] + pola).returncode
     sys.exit(1 if gagal else 0)

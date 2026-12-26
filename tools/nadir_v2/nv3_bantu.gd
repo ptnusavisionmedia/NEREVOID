@@ -53,7 +53,7 @@ static func jendela(a: String, b: String, c: float, w: float, sill: float, h: fl
 	Rm.link(a, b, c, w, h, float(Rm.ROOMS[a].y) + sill, "window")
 
 
-## rumah motor di atas bukaan, papan tujuan di kedua sisi, dan penanda D_
+## rumah motor di atas bukaan dan penanda D_ (papan nama ruang dipasang saat main: scripts/nv3/papan3.gd)
 static func pasang_pintu(huruf: String) -> void:
 	for e: Array in PINTU:
 		var A: Dictionary = Rm.ROOMS[e[0]]
@@ -78,10 +78,6 @@ static func pasang_pintu(huruf: String) -> void:
 			plus = A if A.z0 > B.z0 else B
 		else:
 			plus = A if A.x1 < B.x0 else B
-		var minus: Dictionary = B if plus == A else A
-		for s in [1, -1]:
-			var tujuan: Dictionary = minus if s == 1 else plus
-			Kit.sign_plate(g, "%s  %s" % [_kode(tujuan), String(tujuan.title)], Vector3(-0.12, h + 0.146 + th / 2.0, s * (Rm.GAP / 2.0 + 0.054)), 0.0 if s == 1 else 180.0, 1.5, 0.22, Color(0.92, 0.95, 1.0))
 		var sisi: Dictionary = Rm.ROOMS[e[3]]
 		var arah := (1.0 if sisi == plus else -1.0)
 		var berdiri := P + (Vector3(0, 0, arah * float(e[4])) if z else Vector3(-arah * float(e[4]), 0, 0))
@@ -129,6 +125,14 @@ static func P_di(id: String, node: Node3D, modul: String, lx: float, lz: float, 
 	var j: float = jd if jd > 0.0 else float(DALAM.get(modul, 0.5)) + 0.55
 	var a := x * Vector3(lx, 0, sisi * j)
 	P(id, x * Vector3(lx, ATAS[modul], lz), Vector3(a.x, Rm.ROOMS[id].y, a.z), "meja")
+
+
+## titik terakhir memuat senjata panjang: rebah di alas; mundur = geser gagang supaya senjata di tengah perabot, tebal = setengah tebal
+static func rebah(mundur: float, tebal: float) -> void:
+	var m: Array = Rm.MARKERS_NV3[-1]
+	m[1] = m[1] + Basis(Vector3.UP, deg_to_rad(m[2])) * Vector3(mundur, 0, 0) + Vector3(0, tebal + 0.002, 0)
+	m[3]["rebah"] = true
+	m[3]["tebal"] = tebal          # titik ada di tengah tebal; audit tumpuan mengukur dari sisi bawahnya
 
 
 static func K_di(nama: String, id: String, node: Node3D, modul: String, lx: float, lz: float) -> void:

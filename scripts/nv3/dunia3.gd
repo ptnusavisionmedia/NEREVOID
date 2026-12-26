@@ -34,6 +34,10 @@ var benda := {}                      # penanda P_ / L_ / K_ / lepas -> Node3D
 var lepas := {}                      # id -> {id, n}
 var musuh := {}                      # penanda S_ -> K3Makhluk
 var bos: Node3D = null
+var efek: K3Efek = null
+var _tahan_efek := 0.0
+var _riak_t := 0.0
+var _hp_lalu := 0.0
 var pemburu: K3Makhluk = null
 var ruang := ""                      # ruang V3 tempat pemain berada ("" = ruang V2)
 var _hp_simpan := {}
@@ -82,6 +86,12 @@ func siapkan(utama: Node) -> void:
 	k.berubah.connect(_pada_berubah)
 	k.pesan.connect(func(t: String, j: String) -> void: sesi.toast.emit(t, j))
 	k.fakta_baru.connect(_pada_fakta)
+	efek = K3Efek.new()
+	add_child(efek)
+	efek.siapkan(pemain.cam, utama.peta)
+	sesi.mesin_berubah.connect(func(_i: String, _k: String) -> void: efek.bersihkan_bekas())
+	_hp_lalu = float(sesi.hp)
+	sesi.hp_berubah.connect(_efek_hp)
 	if not ancaman.makhluk_tewas.is_connected(_makhluk_lama_tewas):
 		ancaman.makhluk_tewas.connect(_makhluk_lama_tewas)
 	sesi.dimuat.connect(func(_i: Dictionary) -> void: muat_ulang())
@@ -122,6 +132,9 @@ func muat_ulang() -> void:
 		pemain.kunci_gerak = false
 	_naik = false
 	_baru_muat = true
+	efek.bersihkan()
+	efek.hapus_suasana()
+	_hp_lalu = float(sesi.hp)
 	for d: String in pintu:
 		pintu[d]["paksa"] = false
 	segarkan()
@@ -207,7 +220,7 @@ func _buat_pintu(n: String) -> void:
 		r["tambahan"] = t
 	pintu[n] = r
 	var w: String = Denah.sayap(d["a"]) if Denah.sayap(d["a"]) != "" else Denah.sayap(d["b"])
-	Denah.pintu[w].append([d["a"], d["b"], m.global_position.x, m.global_position.z, "x" if sx else "z", lebar])
+	Denah.pintu[w].append([d["a"], d["b"], m.global_position.x, m.global_position.z, "x" if sx else "z", lebar, n])
 
 
 ## Ruang (a atau b) di posisi p. Ruang V2 dikenali karena berada di luar persegi V3.
@@ -256,9 +269,39 @@ func _gerak_pintu(dt: float) -> void:
 			continue
 		if r["buka"] == 0.0 or r["buka"] == 1.0:
 			sfx("pintu_geser", p)
+			if r["buka"] == 0.0 and D.PINTU[n].get("berat", false):     # pintu berat merontokkan debu dari kusennya
+				efek.debu(_sisi_pemain(r) + Vector3(0, float((r["badan"] as Node3D).get_child(0).shape.size.y) - 0.15, 0))
 		r["buka"] = move_toward(r["buka"], mau, dt * 2.6)
 		var t: float = r["buka"]
 		(r["badan"] as Node3D).global_position = p + r["arah"] * (float(r["lebar"]) + 0.04) * (t * t * (3.0 - 2.0 * t))
+
+
+## Pintu tidak punya tombol: kunci dipakai dan palang diangkat begitu pemain berdiri di depannya.
+## Bila belum bisa, alasannya disebut sekali setiap kali didekati.
+func _buka_pintu_dekat() -> void:
+	var kaki: Vector3 = kaki_pemain()
+	for n: String in pintu:
+		var r: Dictionary = pintu[n]
+		var p: Vector3 = r["asal"]
+		if k.pintu_terbuka(n) or absf(kaki.y - p.y) > 2.0 or _datar(kaki, p) > 2.0:
+			r["tegur"] = false
+			continue
+		var d: Dictionary = D.PINTU[n]
+		var sini: String = _ruang_penuh(kaki)
+		if not (sini in [d["a"], d["b"]]):
+			continue
+		var h: Dictionary = k.coba_pintu(n, sini)
+		if h["ok"]:
+			sfx("palang" if d["cara"] == "palang" else "buka_kunci", p)
+			if d.get("karang", false):
+				efek.karang_runtuh(_sisi_pemain(r) + Vector3(0, 1.2, 0))
+			elif d["cara"] == "palang":
+				efek.debu(_sisi_pemain(r) + Vector3(0, 1.1, 0))
+			sesi.toast.emit("Pintu %s terbuka." % D.nama_ruang(d["b"] if sini == d["a"] else d["a"]), "info")
+		elif not r.get("tegur", false):
+			r["tegur"] = true
+			sfx("pintu_kunci", p)
+			sesi.toast.emit(str(h["alasan"]), "peringatan")
 
 
 # ================================================================== benda dan zona
@@ -331,10 +374,6 @@ func segarkan() -> void:
 			_segarkan_stasiun(n, m, st, r)
 	for n: String in pintu:
 		var buka: bool = k.pintu_terbuka(n)
-		if buka:
-			ida.zona.erase("K3:" + n)
-		elif not ida.zona.has("K3:" + n):
-			_zona(n, pintu[n]["asal"] + Vector3(0, 1.25, 0), pintu[n]["asal"], 1.9)
 		if pintu[n]["tambahan"] != null:
 			(pintu[n]["tambahan"] as Node3D).visible = not buka
 
@@ -489,13 +528,6 @@ func prompt(kunci: String) -> String:
 		return "Buka loker kecil."
 	if n.begins_with("K_KATUP"):
 		return "Putar katup %s." % D.WARNA_KATUP[n]
-	if n.begins_with("D_"):
-		var d: Dictionary = D.PINTU[n]
-		var tuju: String = d["b"] if _sisi_ruang(d, kaki_pemain()) == d["a"] else d["a"]
-		var nama: String = D.nama_ruang(tuju)
-		if d["cara"] == "palang" and k.sisi_palang(n, _sisi_ruang(d, kaki_pemain())):
-			return "Angkat palang ke %s." % nama
-		return "Buka pintu %s." % nama
 	if n.begins_with("K_LIFT"):
 		var ke: String = lantai_tuju(str(penanda[n].get_meta("room")))
 		return "Naik lift ke %s." % Denah.NAMA[ke.substr(2)] if ke != "" else "Lift belum berdaya."
@@ -525,19 +557,20 @@ func aktifkan(kunci: String) -> Dictionary:
 		h = k.ambil(n)
 		if h["ok"]:
 			_umpan_ambil(h["id"], int(h["n"]))
+			efek.ambil((penanda[n] as Node3D).global_position + Vector3(0, 0.1, 0), _warna_ambil(str(h["id"])))
 			if str(h["id"]).begins_with("c:"):
 				ui.baca(str(h["id"]).substr(2))
 	elif n.begins_with("L_"):
 		h = k.buka_loker(n)
 		if h["ok"]:
 			sfx("buka_kunci", kaki_pemain())
+			efek.ambil(_muka(n, 0.25), _warna_ambil("kunci_kecil"))
 			for x: Array in D.LOKER[n]:
 				_umpan_ambil(x[0], int(x[1]))
-	elif n.begins_with("D_"):
-		h = k.coba_pintu(n, _sisi_ruang(D.PINTU[n], kaki_pemain()))
-		sfx("pintu_kunci" if not h["ok"] else ("palang" if D.PINTU[n]["cara"] == "palang" else "buka_kunci"), pintu[n]["asal"])
 	elif n.begins_with("K_KATUP"):
 		h = k.putar_katup(n)
+		if h["ok"] and not h.get("ulang", false):
+			efek.uap(_muka(n, 0.12), Vector3(0, 0.35, 0) + _arah_muka(n), 1.1)
 		sfx("katup", kaki_pemain())
 		_buka_bagian(n, "roda", Vector3(0, 0, TAU))
 	else:
@@ -553,14 +586,22 @@ func _stasiun(n: String) -> Dictionary:
 			var baru: Array = k.isi_bekal()
 			for x: Array in baru:
 				_umpan_ambil(x[0], int(x[1]))
+			if not baru.is_empty():
+				efek.ambil(_muka(n, 0.6), _warna_ambil("peluru_p9"))
 			if baru.is_empty():
 				sesi.toast.emit("Bekalmu sudah penuh.", "info")
 		"K_LOG":
 			sesi.hp = float(sesi.hp_max)
 			k.simpan_di(str(penanda[n].get_meta("room")))
 			sfx("simpan", kaki_pemain())
+			efek.ambil(_muka(n, 0.15), Color(0.35, 0.95, 0.70))
 		"K_BEBAN": return bertahan(n)
-		"K_BRANKAS": return _mesin(k.buka_brankas(), "brankas")
+		"K_BRANKAS":
+			var hb: Dictionary = _mesin(k.buka_brankas(), "brankas")
+			if hb["ok"] and not hb.get("ulang", false):
+				efek.debu(_muka(n, 0.35))
+				efek.ambil(_muka(n, 0.35), _warna_ambil("kunci_kecil"))
+			return hb
 		"K_TAKARAN", "K_KETUKAN", "K_TEKANAN": return bertahan(n)
 		"K_LIFT":
 			var ke: String = lantai_tuju(str(penanda[n].get_meta("room")))
@@ -571,12 +612,24 @@ func _stasiun(n: String) -> Dictionary:
 			var kurang: Dictionary = k.turbin_siap()
 			return bertahan(n) if kurang.is_empty() else kurang
 		"K_SEGEL": return bertahan(n) if k.dokumen() == D.DOKUMEN_TOTAL else k.pasang_segel()
-		"K_SEKERING": return _mesin(k.pasang_sekering(), "listrik_nyala")
+		"K_SEKERING":
+			var hs: Dictionary = _mesin(k.pasang_sekering(), "listrik_nyala")
+			if hs["ok"] and not hs.get("ulang", false):
+				efek.percik_listrik(_muka(n, 0.12))
+			return hs
 		"K_KUNCIAKI": return _mesin(k.ambil_kunci_aki(), "ambil_kunci")
-		"K_AKUMULATOR": return _mesin(k.akumulator(), "tuas")
+		"K_AKUMULATOR":
+			var ha: Dictionary = _mesin(k.akumulator(), "tuas")
+			if ha["ok"] and not ha.get("ulang", false):
+				efek.mesin_hidup(_muka(n, 1.1))
+				efek.percik_listrik(_muka(n, 1.3))
+			return ha
 		"K_UAP":
 			if bos != null and k.buka_uap(n):
 				bos.kena_uap(penanda[n].global_position)
+				var ke_bos: Vector3 = bos.global_position + Vector3(0, 1.6, 0) - _muka(n, 0.3)
+				efek.uap(_muka(n, 0.3), ke_bos, 2.5)
+				efek.uap(bos.global_position + Vector3(0, 0.2, 0), Vector3.UP, 1.8)
 				sfx("katup", kaki_pemain())
 	return {"ok": true}
 
@@ -601,6 +654,10 @@ func _urus_tahan(dt: float) -> void:
 		return
 	tahan["t"] += dt
 	tahan["jeda"] -= dt
+	_tahan_efek -= dt
+	if _tahan_efek <= 0.0:
+		_tahan_efek = randf_range(1.6, 2.8)
+		_efek_mesin(n, false)
 	if tahan["jeda"] <= 0.0 and _penyerbu() + _antre_serbu.size() < 3 + int(sesi.mode) and tahan["t"] < tahan["lama"] - 4.0:
 		tahan["jeda"] = [6.0, 4.5, 3.5][clampi(int(sesi.mode), 0, 2)]
 		var jenis: String = tahan["jenis"][int(tahan["i"]) % (tahan["jenis"] as Array).size()]
@@ -611,6 +668,7 @@ func _urus_tahan(dt: float) -> void:
 	if tahan["t"] < tahan["lama"]:
 		return
 	tahan = {}
+	_efek_mesin(n, true)
 	match _jenis_stasiun(n):
 		"K_BEBAN": _mesin(k.nyalakan_klinik(), "listrik_nyala")
 		"K_TAKARAN": _mesin(k.racik_pelarut(), "ambil_kunci")
@@ -643,6 +701,7 @@ func _urus_sarang() -> void:
 		add_child(x)
 		x.global_position = p
 		x.rotation.y = float(absi(hash(n)) % 628) / 100.0
+		efek.debu(p + Vector3(0, 0.35, 0))
 		x.pecah.connect(func(y: K3Sarang) -> void:
 			jatuhkan(y.global_position + Vector3(0.5, 0, 0), "peluru_sg4" if k.punya("sg4") else "peluru_p9", 4 if k.punya("sg4") else 12)
 			jatuhkan(y.global_position - Vector3(0.5, 0, 0), "perban", 1)
@@ -848,31 +907,93 @@ func sfx(nama: String, p: Vector3) -> void:
 		ancaman.sfx(nama, p, -2.0, 30.0)
 
 
-func percik(p: Vector3, _jenis: String) -> void:
-	var c := CPUParticles3D.new()
-	c.emitting = true
-	c.one_shot = true
-	c.amount = 10
-	c.lifetime = 0.45
-	c.explosiveness = 1.0
-	c.direction = Vector3.UP
-	c.spread = 80.0
-	c.initial_velocity_min = 0.8
-	c.initial_velocity_max = 2.2
-	c.scale_amount_min = 0.5
-	var b := SphereMesh.new()
-	b.radius = 0.018
-	b.height = 0.036
-	b.radial_segments = 6
-	b.rings = 3
-	var mt := StandardMaterial3D.new()
-	mt.albedo_color = Color(0.05, 0.13, 0.13)
-	mt.roughness = 0.35
-	b.material = mt
-	c.mesh = b
-	add_child(c)
-	c.global_position = p
-	get_tree().create_timer(1.0).timeout.connect(c.queue_free)
+## Peluru mengenai makhluk, sarang, atau Induk.
+func percik(p: Vector3, jenis: String) -> void:
+	var arah: Vector3 = (p - pemain.cam.global_position).normalized()
+	match jenis:
+		"induk": efek.serpih_karang(p, -arah)              # cangkang tertutup
+		"induk_inti": efek.bos_kena_inti(p, arah)
+		"sarang":
+			efek.darah_makhluk(p, arah)
+			efek.serpih_karang(p, -arah)
+		_: efek.darah_makhluk(p, arah)
+
+
+func efek_sarang_pecah(p: Vector3) -> void:
+	efek.sarang_pecah(p)
+
+
+# ------------------------------------------------------------------ efek visual
+## Arah dari panel stasiun ke tempat pemain berdiri, mendatar.
+func _arah_muka(n: String) -> Vector3:
+	var m: Node3D = penanda[n]
+	var v: Vector3 = (_v3(m, "stand", m.global_position) - m.global_position) * Vector3(1, 0, 1)
+	return v.normalized() if v.length() > 0.05 else Vector3.ZERO
+
+
+## Titik sedikit di depan panel, supaya efek tidak muncul di dalam dinding.
+func _muka(n: String, tinggi: float) -> Vector3:
+	return (penanda[n] as Node3D).global_position + _arah_muka(n) * 0.14 + Vector3(0, tinggi, 0)
+
+
+func _sisi_pemain(r: Dictionary) -> Vector3:
+	var u: Vector3 = r["normal"]
+	return r["asal"] + u * (0.3 if (kaki_pemain() - (r["asal"] as Vector3)).dot(u) >= 0.0 else -0.3)
+
+
+func _warna_ambil(id: String) -> Color:
+	var jenis: String = "dokumen" if id.begins_with("c:") or id == "pita" else str(D.BARANG[id]["jenis"])
+	return {"peluru": Color(1.0, 0.72, 0.30), "obat": Color(0.40, 1.0, 0.55), "dokumen": Color(0.55, 0.80, 1.0),
+		"senjata": Color(1.0, 0.92, 0.70)}.get(jenis, Color(1.0, 0.85, 0.35))
+
+
+## Mesin yang sedang dipertahankan sesekali bereaksi; `selesai` memberi hentakan penutup.
+func _efek_mesin(n: String, selesai: bool) -> void:
+	var p := _muka(n, 0.2)
+	match _jenis_stasiun(n):
+		"K_BEBAN":
+			efek.percik_listrik(p)
+		"K_TURBIN":
+			if selesai:
+				efek.mesin_hidup(p)
+			else:
+				efek.percik_listrik(p)
+		"K_TAKARAN", "K_TEKANAN":
+			efek.uap(p, Vector3.UP + _arah_muka(n) * 0.4, 1.8 if selesai else 0.6)
+		"K_KETUKAN":
+			efek.debu(p)
+		"K_SEGEL":
+			efek.ambil(p, Color(0.55, 0.80, 1.0))
+
+
+## Tetes darah tiap kali kesehatan berkurang, dari makhluk mana pun.
+func _efek_hp(hp: float) -> void:
+	if hp < _hp_lalu - 0.01:
+		efek.luka_pemain(kaki_pemain())
+	_hp_lalu = hp
+
+
+## Suasana ruang, semburan uap C01, riak kolam, dan opsi kilatan.
+func _urus_efek(dt: float) -> void:
+	var redam: bool = hud != null and bool(hud.opsi.get("kilat_kurang", false))
+	if redam != efek.kurangi_kilat:
+		efek.kurangi_kilat = redam
+	var kaki: Vector3 = kaki_pemain()
+	efek.pasang_suasana(_ruang_penuh(kaki))
+	if runtime.uap_aktif():
+		var celah: Array = runtime._uap_sweeps()
+		for i in mini(celah.size(), 2):
+			if runtime.uap_fase(i)["fase"] != "semburan" or (celah[i] as Node3D).global_position.distance_to(kaki) > 18.0:
+				continue
+			for cs: CollisionShape3D in (celah[i] as Node).find_children("*", "CollisionShape3D", true, false):
+				if cs.shape is BoxShape3D:                  # uap mengisi persis kotak yang melukai
+					efek.awan_uap(cs.global_transform, (cs.shape as BoxShape3D).size)
+	if _air != null and pemain.speed_now > 0.4:
+		_riak_t -= dt
+		var b: AABB = (_air as MeshInstance3D).global_transform * (_air as MeshInstance3D).get_aabb() if _air is MeshInstance3D else AABB()
+		if _riak_t <= 0.0 and b.has_surface() and kaki.x > b.position.x and kaki.x < b.end.x and kaki.z > b.position.z and kaki.z < b.end.z and kaki.y < b.end.y and kaki.y > b.end.y - 1.5:
+			_riak_t = 0.55
+			efek.riak(Vector3(kaki.x, b.end.y + 0.004, kaki.z))
 
 
 # ================================================================== jatuhan
@@ -904,6 +1025,7 @@ func _tarik_jatuhan(dt: float) -> void:
 				continue
 			x["laju"] = 2.0
 			sfx("magnet", b.global_position)
+			efek.ambil(b.global_position + Vector3(0, 0.12, 0), _warna_ambil(str(x["id"])))
 		x["laju"] += dt * 22.0
 		b.global_position = b.global_position.move_toward(t, float(x["laju"]) * dt)
 		b.rotate_y(dt * 9.0)
@@ -921,6 +1043,7 @@ func _bebas(a: Vector3, b: Vector3) -> bool:
 ## Makhluk dek lama yang dikalahkan selalu memberi hadiah.
 func _makhluk_lama_tewas(m: Node3D) -> void:
 	k.s["jatuh"] = int(k.s["jatuh"]) + 1
+	efek.mati_makhluk(m.global_position + Vector3(0, 0.8, 0))
 	jatuhkan(m.global_position, "peluru_p9", 8)
 	if k.jumlah("perban") + k.jumlah("p3k") < 3:
 		jatuhkan(m.global_position + Vector3(0.4, 0, 0), "perban", 1)
@@ -963,12 +1086,10 @@ func _physics_process(dt: float) -> void:
 	ruang = Denah.ruang_di(kaki_pemain())
 	if ruang != "" and hud != null:
 		hud.visited[ruang] = true
-	var capai: Array = k.terjangkau(_ruang_penuh(kaki_pemain()))
-	for n: String in pintu:                                 # tanda pintu mengikuti sisi yang bisa dicapai pemain
-		if ida.zona.has("K3:" + n):
-			ida.zona["K3:" + n]["stand"] = muka_pintu(n, capai)
+	_urus_efek(0.2)
 	if not pemain.alive:
 		return
+	_buka_pintu_dekat()
 	_langkah -= 0.2
 	if _langkah <= 0.0 and pemain.speed_now > 0.5 and ruang != "":
 		_langkah = 0.6
@@ -1087,6 +1208,8 @@ func _munculkan(n: String, jenis: String, p: Vector3) -> K3Makhluk:
 		m.hp = _hp_simpan[n]
 	musuh[n] = m
 	m.tewas.connect(func(x: K3Makhluk) -> void:
+		var tinggi: float = float(x.c["tinggi"])
+		efek.mati_makhluk(x.global_position + Vector3(0, tinggi * 0.5, 0), clampf(tinggi / 1.8, 0.55, 1.25))
 		k.s["jatuh"] = int(k.s["jatuh"]) + 1
 		if D.MUSUH.has(n) or D.MUSUH_LAMA.has(n):
 			k.musuh_mati(n)

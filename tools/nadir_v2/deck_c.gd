@@ -198,7 +198,7 @@ static func _c04() -> void:
 	for i in 3:
 		Kit.box(n, "GerbangRusuk", Vector3(25.1, Y + 0.9 + i * 1.5, 27.6), Vector3(0.08, 0.16, 5.0), Kit.mat("wall_dark"))
 	Kit.box(n, "GerbangHazard", Vector3(25.12, Y + 0.35, 27.6), Vector3(0.04, 0.5, 5.0), Kit.mat("hazard"))
-	for sz in [-1, 1]:
+	for sz in ([] if Kit.Paths.v3() else [-1, 1]):
 		Kit.torus(n, "RodaGerbang", Vector3(25.08, Y + 2.2, 27.6 + sz * 1.6), 0.4, 0.035, Kit.mat("yellow"), Vector3(0, 0, 90))
 	Kit.box(n, "MotorGerbang", Vector3(25.0, Y + 0.95, 23.6), Vector3(0.9, 1.9, 1.0), Kit.mat("yellow"), true)
 	Kit.box(n, "PipaSinyal", Vector3(24.85, Y + 2.2, 23.09), Vector3(0.12, 0.12, 1.02), Kit.mat("black"))

@@ -882,6 +882,8 @@ func _patroli_dari_marker(spn: String, pos: Vector3) -> Array[Vector3]:
 
 
 func _coba_spawn(sid: String) -> void:
+	if session != null and session.get("kampanye") != null and sid in K3Data.SLOT_SEPI:
+		return
 	var s: Dictionary = slots[sid]
 	var spn := "SP_" + sid
 	var pos := marker_pos(spn)

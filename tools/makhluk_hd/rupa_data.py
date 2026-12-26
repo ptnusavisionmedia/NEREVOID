@@ -247,7 +247,9 @@ def _anakan():
         n = str(i + 1)
         d.append(T("kaki" + n, "badan", "kaki" + n, a, p, 0.012, [(a, c), (c, p)]))
         d.append(T("betis" + n, "kaki" + n, "kaki" + n, p, t, 0.010, [(p, e), (e, t)]))
-    mata = [("kepala", V(x * u, v, w), r * 1.03) for x in (-1, 1) for u, v, w, r in ((0.034, 0.247, -0.247, 0.0135), (0.060, 0.247, -0.226, 0.0095))]
+    from m_anakan import MATA
+    u, v, w, r = MATA
+    mata = [("kepala", V(x * u, v, w), r * 1.03) for x in (-1, 1)]
     return d, mata
 
 
@@ -270,12 +272,13 @@ def _induk():
          T("badan", "pinggul", "badan", (0, 1.0, 0.45), (0, 2.6, 0.45), 0.25, [((-0.6, 1.5, 0.45), (-0.6, 2.4, 0.45)), ((0.6, 1.5, 0.45), (0.6, 2.4, 0.45)), ((0, 1.5, 0.6), (0, 2.4, 0.6))]),
          T("dada", "badan", "badan", (0, 2.6, 0.4), (0, 3.25, 0.05), 0.2, [((-0.8, 3.0, 0.3), (0.8, 3.0, 0.3)), ((0, 2.9, 0.4), (0, 3.3, 0.0))]),
          T("kepala", "dada", "kepala", (0, 3.30, -0.05), (0, 3.9, -0.4), 0.09, [((0, 3.4, -0.1), (0, 3.7, -0.35)), ((-0.25, 3.8, -0.5), (0.25, 3.8, -0.5)), ((0, 3.75, -0.7), (0, 3.4, -0.92)), ((0, 4.0, -0.2), (0, 4.0, 0.2))]),
+         T("umpan1", "kepala", "kepala", (0, 3.98, -0.46), (0, 4.50, -0.80), 0.04, [((0, 4.20, -0.49), (0, 4.34, -0.52)), ((0, 4.34, -0.52), (0, 4.50, -0.80))]),
+         T("umpan2", "umpan1", "kepala", (0, 4.50, -0.80), (0, 3.90, -1.22), 0.05, [((0, 4.50, -0.80), (0, 4.42, -1.08)), ((0, 4.42, -1.08), (0, 4.20, -1.22)), ((0, 4.20, -1.22), (0, 3.80, -1.22))]),
          T("sulur", "kepala", "kepala", (0, 3.16, -0.65), (0, 2.5, -1.0), 0.05, [((-0.25, 2.95, -0.85), (0.25, 2.95, -0.85)), ((-0.3, 2.6, -1.0), (0.3, 2.6, -1.0))]),
          T("inti", "badan", "inti", (0, 2.02, -0.42), (0, 2.5, -0.42), 0.05)]
     for S, x in (("L", -1), ("R", 1)):
-        d.append(T("rahang" + S, "kepala", "kepala", (x * 0.33, 3.58, -0.36), (x * 0.13, 2.93, -1.10), 0.05,
-                   [((x * 0.42, 3.5, -0.48), (x * 0.53, 3.36, -0.66)), ((x * 0.53, 3.36, -0.66), (x * 0.45, 3.06, -0.98)), ((x * 0.45, 3.06, -0.98), (x * 0.13, 2.93, -1.1)),
-                    ((x * 0.31, 3.27, -0.82), (x * 0.23, 3.09, -0.98)), ((x * 0.23, 3.09, -0.98), (x * 0.05, 3.05, -1.02)), ((x * 0.6, 3.36, -0.62), (x * 0.8, 3.46, -0.56))]))
+        q = [V(x * 0.50, 3.52, -0.32), V(x * 0.57, 3.30, -0.64), V(x * 0.43, 3.07, -0.96), V(x * 0.22, 2.97, -1.11), V(x * 0.035, 2.95, -1.15)]
+        d.append(T("rahang" + S, "kepala", "kepala", q[0], q[-1], 0.05, list(zip(q[1:-1], q[2:]))))
         d.append(T("cangkang" + S, "badan", "cangkang" + S, (x * 1.03, 2.0, 0.12), (x * 0.4, 2.0, -0.8), 0.02))
         a, e = V(x * 1.02, 2.98, 0.22), V(x * (1.86 if x > 0 else 1.78), 2.10, -0.02)
         w = e + V(x * -0.02, -0.80, -0.62)
@@ -316,119 +319,44 @@ def _telapak(J, S, arah, s, pjg=1.0):
     return (m, V(m[0], 0.022 * s, m[2]) + f * 0.118 * s, V(m[0], 0.012 * s, m[2]) + f * (0.128 + 0.045 * pjg) * s)
 
 
-def _perayap():
-    from m_perayap import titik, C, RK, SK, BUKA
-    J = titik()
-
-    def P(*p):
-        return C + RK @ (V(*p) * SK)
-    tg, kaki = {}, {}
-    for S, x in (("L", -1), ("R", 1)):
-        d = satuan(J["pgl" + S] - J["hasta" + S])
-        tg[S] = dict(maju=satuan(d + V(0, -0.45, 0)), telapak=(-x, 0, 0.35), s=1.26, tekuk=0.5, pjg=1.55, buka=0.35, cakar=0.035)
-        kaki[S] = _telapak(J, S, -x * 16, 1.12, 1.15)
-    dg = -0.106 - 0.022 * BUKA
-    d = manusia(J, J["dada"], P(0, -0.045, 0.03), P(0, 0.12, 0), (P(0, -0.035, 0.0), P(0, dg, -0.075)), tg, kaki,
-                bobot_kepala=[(P(0, 0.05, 0.05), P(0, 0.05, -0.05)), (P(-0.03, -0.02, -0.08), P(0.03, -0.02, -0.08)), (P(0, -0.044, -0.098), P(0, -0.044, -0.06)),
-                              (P(-0.05, -0.04, -0.03), P(-0.06, 0.02, 0.0)), (P(0.05, -0.04, -0.03), P(0.06, 0.02, 0.0)), (P(0, -0.04, 0.05), P(0, 0.02, 0.09))],
-                bobot_rahang=[(P(-0.05, -0.088, -0.02), P(-0.014, dg, -0.075)), (P(0.05, -0.088, -0.02), P(0.014, dg, -0.075)), (P(-0.02, dg, -0.085), P(0.02, dg, -0.085)), (P(0, dg, -0.07), P(0, dg - 0.12, -0.07))])
-    for t in d:                                   # tali terseret ikut pinggul, bukan paha
-        if t["n"] == "dada":
-            t["seg"] = [(t["k"], t["e"]), (V(0, 1.30, 0.15), V(0, 1.45, 0.08)), (V(-0.12, 1.38, 0.0), V(0.12, 1.38, 0.0))]
-    for n, q in J["par"].items():
-        d.append(T("par" + n, "dada", "par" + n, q[0], q[1], 0.010))
-        d.append(T("sabit" + n, "par" + n, "par" + n, q[1], q[3], 0.010, [(q[1], q[2]), (q[2], q[3])]))
-    return d, [("kepala", P(-0.0315, -0.0005, -0.0745), 0.0136 * SK)]
-
-
-RUPA["perayap"] = dict(batas=11000, h_satu=0.0044, ikat={"lenganL": (0, 0, -16), "lenganR": (0, 0, 16)}, tulang=_perayap, jaga={"kepala": 0.6, "hasta": 0.5, "par1": 0.3, "par2": 0.3})
-
-
 # ---------------------------------------------------------------- pendengar
-def _pendengar():
-    from m_pendengar import titik, KP
-    J = titik()
-    tg, kaki = {}, {}
-    for S, x in (("L", -1), ("R", 1)):
-        d = satuan(J["pgl" + S] - J["hasta" + S])
-        tg[S] = dict(maju=satuan(d + V(0, -0.35, 0)), telapak=(-x, 0, 0.4), s=1.16, tekuk=0.34, pjg=2.25, buka=0.5, cakar=0.01)
-        kaki[S] = _telapak(J, S, -x * 9, 1.05, 1.7)
-    d = manusia(J, J["dada"], J["tengkorak"], KP + V(0, 0.13, 0.03), None, tg, kaki, 0.9,
-                bobot_kepala=[(KP + V(0, 0.04, 0.05), KP + V(0, 0.02, -0.06)), (KP + V(-0.03, 0.03, -0.07), KP + V(0.03, 0.03, -0.07)), (KP + V(-0.045, -0.04, -0.01), KP + V(0.045, -0.04, -0.01)), (KP + V(0, -0.08, 0.0), KP + V(0, -0.10, -0.01))])
-    for S, x in (("L", -1), ("R", 1)):
-        a = KP + V(x * 0.060, 0.006, 0.022)
-        Y = putar(y=x * -30, z=x * (10 if x > 0 else 4))
-        u, v = Y @ V(x, 0, 0), Y @ V(0, 1, 0)
-        m = a + u * 0.10 + v * 0.02
-        d.append(T("telinga" + S, "kepala", "telinga" + S, a, m, 0.022, [(a, m), (a - v * 0.03, a + v * 0.03)]))
-        d.append(T("daun" + S, "telinga" + S, "telinga" + S, m, a + u * 0.27 + v * 0.03, 0.030, [(m + u * 0.05 + v * h, a + u * 0.27 + v * h) for h in (-0.08, 0.02, 0.12)]))
-        d.append(T("bibir" + S, "kepala", "kepala", KP + V(x * 0.018, -0.066, -0.055), KP + V(x * 0.018, -0.066, -0.115), 0.007,
-                   [(KP + V(x * 0.017, -0.035, -0.105), KP + V(x * 0.017, -0.098, -0.100)), (KP + V(x * 0.022, -0.035, -0.085), KP + V(x * 0.022, -0.098, -0.080))]))
-    return d, []
-
-
-RUPA["pendengar"] = dict(batas=10500, h_satu=0.0042, ikat={"lenganL": (0, 0, -30), "lenganR": (0, 0, 30)}, tulang=_pendengar, jaga={"kepala": 0.6, "telinga": 0.35, "hasta": 0.5})
-
-
 # ---------------------------------------------------------------- penyelam
-def _penyelam():
-    from m_penyelam import titik, EKOR
-    J = titik()
-    d = [T("akar", None, "pinggul", (0, 0, 0.1), (0, 0.15, 0.1), 0.05, bobot=False),
-         T("pinggul", "akar", "pinggul", J["pinggul"], J["perut"], 0.05),
-         T("perut", "pinggul", "badan", J["perut"], (0, 0.59, 0.03), 0.06, [((0, 0.575, 0.22), (0, 0.59, 0.06)), ((0, 0.72, 0.24), (0, 0.78, 0.06))]),
-         T("dada", "perut", "badan", (0, 0.59, 0.03), J["leher"], 0.06, [((0, 0.60, 0.0), (0, 0.61, -0.36)), ((0, 0.80, 0.0), (0, 0.85, -0.25))]),
-         T("leher", "dada", "kepala", J["leher"], J["kepala"], 0.030, [(J["leher"], V(0, 0.617, -0.53))]),
-         T("kepala", "leher", "kepala", J["kepala"], (0, 0.62, -0.95), 0.014, [((0, 0.65, -0.60), (0, 0.62, -0.95)), ((0, 0.70, -0.60), (0, 0.72, -0.72))]),
-         T("rahang", "kepala", "rahang", J["rahang"], (0, 0.545, -0.975), 0.008, [((0, 0.575, -0.64), (0, 0.545, -0.975)), ((0.05, 0.55, -0.94), (0.075, 0.50, -0.93))]),
-         T("selang", "rahang", "rahang", (0.072, 0.48, -0.93), (0.066, 0.285, -0.84), 0.010, [((0.075, 0.46, -0.928), (0.066, 0.285, -0.84))])]
-    for S, x in (("L", -1), ("R", 1)):
-        a = J["lengan" + S]
-        d.append(T("bahu" + S, "dada", "badan", (x * 0.05, 0.62, -0.26), a, 0.04, [((x * 0.09, 0.64, -0.28), a)]))
-        d.append(T("lengan" + S, "bahu" + S, "lengan" + S, a, J["hasta" + S], 0.030))
-        d.append(T("hasta" + S, "lengan" + S, "hasta" + S, J["hasta" + S], J["pgl" + S], 0.022))
-        tulang_tangan(d, S, "hasta" + S, J["pgl" + S], satuan(V(x * 0.10, -0.24, -1)), (0, -1, 0.1), s=1.22, tekuk=0.10, pjg=1.6, buka=0.9, sisi=-x, cakar=0.035, r=0.008)
-        m, q = J["mata" + S], J["bola" + S]
-        f = putar(y=-x * 10) @ V(0, 0, -1)
-        d.append(T("paha" + S, "pinggul", "paha" + S, J["paha" + S], J["betis" + S], 0.036))
-        d.append(T("betis" + S, "paha" + S, "betis" + S, J["betis" + S], m, 0.025))
-        d.append(T("kaki" + S, "betis" + S, "betis" + S, m, q, 0.015))
-        d.append(T("ujung" + S, "kaki" + S, "betis" + S, q, q + f * 0.18, 0.012, [(q, q + putar(y=-x * 10 + a) @ V(0, 0, -0.18)) for a in (-34, 0, 34)]))
-    for i in range(4):
-        d.append(T("ekor%d" % (i + 1), "pinggul" if i == 0 else "ekor%d" % i, "ekor", EKOR[i], EKOR[i + 1], 0.06 - 0.008 * i))
-    mata = [("kepala", V(x * 0.056, 0.672, -0.735) + satuan(V(x * 0.80, 0.30, -0.72)) * 0.0065, 0.0205, satuan(V(x * 0.80, 0.30, -0.72)), 0.7, 2.4) for x in (-1, 1)]
-    return d, mata
-
-
-RUPA["penyelam"] = dict(batas=11000, h_satu=0.0042, ikat={}, tulang=_penyelam, jaga={"kepala": 0.6, "rahang": 0.5, "hasta": 0.4, "ekor": 0.15},
-                        padat={"rahang": 1.5}, kutub=dict(kutub_kaki=(0.55, 0.15, -1.0), kutub_tangan=(0.62, 0.15, 1.0)))
-
-
 # ---------------------------------------------------------------- penghantam
-def _penghantam():
-    from m_penghantam import titik, HK
-    J = titik()
-    tg, kaki = {}, {}
-    for S, x in (("L", -1), ("R", 1)):
-        w = J["pgl" + S]
-        d = satuan(w - J["hasta" + S])
-        if S == "R":
-            tg[S] = dict(ujung=w + d * 0.35, r=0.02)
-        else:
-            tg[S] = dict(maju=satuan(d + V(0, -0.35, 0)), telapak=(-x, 0, 0.35), s=2.45, tekuk=0.55, jari=3, pjg=0.92, buka=0.25, cakar=0.07, r=0.018)
-        m = J["mata" + S]
-        f = putar(y=-x * 14) @ V(0, 0, -1)
-        kaki[S] = (m, V(m[0], 0.045, m[2]) + f * 0.14, V(m[0], 0.03, m[2]) + f * 0.28)
-    d = manusia(J, J["dada"], HK + V(0, 0.0, 0.11), HK + V(0, 0.36, -0.05), (HK + V(0, -0.045, 0.01), HK + V(0, -0.135, -0.14)), tg, kaki, 1.6, tapak=0.2,
-                bobot_kepala=[(HK + V(0, 0.03, 0.06), HK + V(0, 0.03, -0.12)), (HK + V(-0.05, -0.03, -0.12), HK + V(0.05, -0.03, -0.12)), (HK + V(-0.06, -0.062, -0.12), HK + V(0.06, -0.062, -0.12)),
-                              (V(-0.40, 1.68, -0.45), V(0, 1.66, -0.73)), (V(0.40, 1.68, -0.45), V(0, 1.66, -0.73)), (V(0, 1.90, -0.70), V(0, 1.86, -0.15)), (V(-0.3, 1.83, -0.4), V(0.3, 1.83, -0.4)),
-                              (V(-0.3, 1.78, -0.2), V(0.3, 1.78, -0.2))],
-                bobot_rahang=[(HK + V(-0.06, -0.128, -0.07), HK + V(0.06, -0.128, -0.07)), (HK + V(-0.05, -0.122, -0.13), HK + V(0.05, -0.122, -0.13)), (HK + V(-0.08, -0.09, -0.16), HK + V(-0.078, 0.0, -0.185)), (HK + V(0.08, -0.09, -0.16), HK + V(0.078, -0.03, -0.185))])
-    d.append(T("kainD", "pinggul", "pinggul", (0, 1.0, -0.15), (0, 0.70, -0.19), 0.012, [((-0.11, 0.96, -0.185), (-0.11, 0.72, -0.20)), ((0.12, 0.96, -0.185), (0.12, 0.72, -0.20)), ((0.17, 0.90, -0.17), (0.18, 0.72, -0.18))]))
-    d.append(T("kainB", "pinggul", "pinggul", (0, 1.0, 0.31), (0, 0.70, 0.35), 0.012, [((x, 0.98, 0.32), (x, 0.72, 0.36)) for x in (-0.14, 0.0, 0.16)]))
-    dp = V(0, 0.05, -1)
-    return d, [("kepala", HK + V(x * 0.047, 0.014, -0.095), 0.0195, dp, 1.0, 1.8) for x in (-1, 1)]
+# ================================================================ makhluk laut (rangka ditulis di berkas pahatnya)
+def _dari(modul):
+    def f():
+        import importlib
+        return importlib.import_module(modul).rangka()
+    return f
 
 
-RUPA["penghantam"] = dict(batas=12000, h_satu=0.0068, ikat={"lenganL": (0, 0, -12), "lenganR": (0, 0, 12)}, tulang=_penghantam, jaga={"kepala": 0.5, "badan": 0.25, "hasta": 0.35},
-                          padat={"kepala": 1.35}, kutub=dict(kutub_kaki=(0.3, 0.0, -1.0)))
+IK_SIRIP = {"lenganL": (0, 0, -24), "lenganR": (0, 0, 24)}
+RUPA["awak_a"] = dict(batas=11500, h_satu=0.0042, ikat=IK_SIRIP, tulang=_dari("m_awak_a"), jaga={"kepala": 0.55, "rahang": 0.55, "umpan": 0.6, "hasta": 0.4}, padat={"rahang": 1.3, "umpan": 1.6})
+KUTUB6 = dict(kutub_tangan=(0.8, -0.2, 0.6))
+
+
+def pisah_dua(rad, *ujung):
+    """potong selaput lengan-badan hanya di luar radius sendi"""
+    return [("lengan" + S, tuple(n + S for n in ("lengan", "hasta", "tangan") + ujung), rad) for S in "LR"]
+
+
+def pisah_kaki(rad=0.14):
+    """tiap kaki berdiri sendiri: tidak boleh melebur dengan capit, tentakel, atau kaki tetangga"""
+    return [("kaki%d" % i, ("kaki%d" % i, "betis%d" % i), rad) for i in range(1, 7)]
+
+
+RUPA["awak_b"] = dict(batas=11800, h_satu=0.0044, pisah=pisah_dua(0.24, "jepit") + pisah_kaki(), ikat={"lenganL": (58, 0, -6), "lenganR": (58, 0, 6), "hastaL": (38, 0, 0), "hastaR": (38, 0, 0)}, tulang=_dari("m_awak_b"), jaga={"kepala": 0.5, "hasta": 0.4, "kaki": 0.25, "dada": 0.2}, kutub=KUTUB6)
+RUPA["awak_c"] = dict(batas=11800, h_satu=0.0042, ikat={"lenganL": (100, 0, -6), "lenganR": (100, 0, 6), "hastaL": (24, 0, 0), "hastaR": (24, 0, 0), "sulur": (52, 0, 0)}, pisah=pisah_dua(0.2, "jari1") + pisah_kaki(0.16), tulang=_dari("m_awak_c"), jaga={"kepala": 0.4, "sulur": 0.5, "hasta": 0.4, "kaki": 0.3}, padat={"sulur": 1.3}, kutub=KUTUB6)
+RUPA["pemburu"] = dict(batas=12000, h_satu=0.0044, ikat={"lenganL": (0, 0, -26), "lenganR": (0, 0, 26)}, tulang=_dari("m_pemburu"), jaga={"kepala": 0.55, "rahang": 0.6, "hasta": 0.4, "ekor": 0.2}, padat={"rahang": 1.3})
+RUPA["selam_berat"] = dict(batas=12000, h_satu=0.0048, pisah=pisah_dua(0.24, "jepit") + pisah_kaki(), ikat={"lenganL": (58, 0, -6), "lenganR": (58, 0, 6), "hastaL": (36, 0, 0), "hastaR": (36, 0, 0), "sulur": (44, 0, 0)}, tulang=_dari("m_selam"),
+                           jaga={"kepala": 0.5, "sulur": 0.5, "hasta": 0.4, "kaki": 0.25, "dada": 0.2}, kutub=KUTUB6)
+
+RUPA["perayap"] = dict(batas=11500, h_satu=0.0045, pisah=pisah_dua(0.17) + pisah_kaki(0.12), tulang=_dari("m_perayap"), jaga={"kepala": 0.6, "rahang": 0.4, "hasta": 0.45, "kaki": 0.3}, kutub=KUTUB6)
+
+RUPA["pendengar"] = dict(batas=11500, h_satu=0.0042, ikat=IK_SIRIP, pisah=pisah_dua(0.14, "jari1", "jari2"), tulang=_dari("m_pendengar"), jaga={"kepala": 0.55, "rahang": 0.5, "telinga": 0.5, "hasta": 0.4}, padat={"rahang": 1.3})
+
+RUPA["penyelam"] = dict(batas=11500, h_satu=0.0042, tulang=_dari("m_penyelam"), jaga={"kepala": 0.6, "rahang": 0.6, "faring": 0.6}, padat={"rahang": 1.3, "faring": 1.3})
+
+RUPA["penghantam"] = dict(batas=12200, h_satu=0.0068, ikat={"lenganL": (0, 0, -12), "lenganR": (0, 0, 12)}, tulang=_dari("m_penghantam"),
+                          pisah=[("lenganL", ("lenganL", "hastaL", "tanganL", "jari1L", "jari2L"), 0.34), ("lenganR", ("lenganR", "hastaR", "tanganR"), 0.34)],
+                          jaga={"kepala": 0.5, "rahang": 0.4, "hasta": 0.35}, padat={"kepala": 1.35, "rahang": 1.3}, kutub=dict(kutub_kaki=(0.3, 0.0, -1.0)))

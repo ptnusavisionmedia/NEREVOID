@@ -4,19 +4,21 @@ extends Node3D
 ## `sumber` mengembalikan daftar {id, pos, fokus, terkunci, toleransi, sisi}; benda yang sudah selesai tidak ikut dikirim.
 ## `sisi` (opsional) = arah mendatar tempat pemain berdiri; mencegah tanda tampak dari balik dinding.
 
-const JARAK_MUNCUL := 5.0
-const JARAK_HILANG := 6.5
+const JARAK_MUNCUL := 8.5
+const JARAK_HILANG := 10.5
+const JARAK_NAMA := 4.0
 const BEDA_TINGGI := 2.4
 const JEDA_CEK := 0.12
-const MAKS := 8
+const MAKS := 12
 const KUNING := Color(1.0, 0.82, 0.35)
 const ABU := Color(0.7, 0.76, 0.8)
-const UKURAN := 0.0011      ## ukuran piksel pada jarak 1 m (ukuran di layar tetap)
+const UKURAN := 0.00125      ## ukuran piksel pada jarak 1 m (ukuran di layar tetap)
 
 const NAIK := 62.0          ## geser lencana ke atas (piksel tekstur)
 
 static var _tex_titik: Texture2D
 static var _tex_lencana: Texture2D
+static var _tex_cincin: Texture2D
 
 var sumber: Callable
 var aktif: Callable           ## () -> bool
@@ -53,6 +55,7 @@ func _ready() -> void:
 	if _tex_titik == null:
 		_tex_titik = _lingkaran(_warna_titik)
 		_tex_lencana = _lingkaran(_warna_lencana)
+		_tex_cincin = _lingkaran(func(r: float) -> Color: return Color(1, 1, 1, smoothstep(39.0, 41.0, r) * (1.0 - smoothstep(44.0, 46.0, r))))
 
 
 func _sprite(tex: Texture2D, prioritas: int) -> Sprite3D:
@@ -82,9 +85,22 @@ func _buat(id: Variant) -> Dictionary:
 	huruf.font_size = 62
 	huruf.outline_size = 0
 	huruf.pixel_size = UKURAN
-	for n: Node3D in [titik, lencana, huruf]:
+	var cincin := _sprite(_tex_cincin, 19)
+	var nama := Label3D.new()
+	nama.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	nama.fixed_size = true
+	nama.no_depth_test = true
+	nama.shaded = false
+	nama.render_priority = 23
+	nama.outline_render_priority = 22
+	nama.font_size = 34
+	nama.outline_size = 12
+	nama.outline_modulate = Color(0.01, 0.03, 0.04, 0.9)
+	nama.pixel_size = UKURAN * 0.8
+	nama.offset = Vector2(0, -52)
+	for n: Node3D in [cincin, titik, lencana, huruf, nama]:
 		akar.add_child(n)
-	var d := {"akar": akar, "titik": titik, "lencana": lencana, "huruf": huruf, "a": 0.0, "f": 0.0}
+	var d := {"akar": akar, "titik": titik, "lencana": lencana, "huruf": huruf, "cincin": cincin, "nama": nama, "a": 0.0, "f": 0.0, "n": 0.0}
 	_simpul[id] = d
 	return d
 
@@ -115,6 +131,19 @@ func _process(dt: float) -> void:
 		s.titik.modulate = Color(w, s.a * (1.0 - s.f) * (0.88 + 0.12 * denyut))
 		s.titik.pixel_size = UKURAN * 0.8 * (1.0 + 0.1 * denyut)
 		s.titik.visible = s.f < 1.0
+		# cincin yang melebar: menarik mata ke benda; tujuan aktif lebih besar dan lebih terang
+		var tujuan := bool(d.get("tujuan", false))
+		var g := fposmod(_t * 0.75, 1.0) if denyut != 0.0 or not (tenang.is_valid() and bool(tenang.call())) else 0.35
+		s.cincin.pixel_size = UKURAN * (0.75 + (1.35 if tujuan else 0.7) * g)
+		s.cincin.modulate = Color(w, s.a * (1.0 - s.f) * (1.0 - g) * (1.0 if tujuan else 0.6))
+		s.cincin.visible = s.f < 1.0
+		s.n = move_toward(s.n, 1.0 if bool(d.get("dekat", false)) and not bool(d.get("fokus", false)) else 0.0, dt * 6.0)
+		s.nama.visible = s.n > 0.0 and s.a > 0.0
+		if s.nama.visible:
+			if str(d.get("nama", "")) != "":
+				s.nama.text = d.nama
+			s.nama.modulate = Color(0.96, 0.97, 0.93, s.a * s.n)
+			s.nama.outline_modulate.a = 0.9 * s.a * s.n
 		s.lencana.modulate = Color(w, s.a * s.f)
 		var besar := lerpf(0.7, 1.15, s.f)
 		s.lencana.pixel_size = UKURAN * besar
@@ -146,7 +175,8 @@ func _periksa() -> void:
 		if sisi.length() > 0.3 and Vector2(mata.x - p.x, mata.z - p.z).dot(Vector2(sisi.x, sisi.z).normalized()) < -0.1:
 			continue
 		d.alfa = clampf(inverse_lerp(JARAK_HILANG, JARAK_MUNCUL, jarak), 0.0, 1.0) * 0.9
-		calon.append([jarak, d])
+		d.dekat = jarak < JARAK_NAMA and str(d.get("nama", "")) != ""
+		calon.append([jarak - (20.0 if bool(d.get("tujuan", false)) else 0.0), d])
 	calon.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	var ruang := get_world_3d().direct_space_state
 	for c: Array in calon:
